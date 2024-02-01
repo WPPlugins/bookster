@@ -1,0 +1,274 @@
+<?php
+namespace Bookster\Controllers;
+
+use Bookster\Services\AppointmentsService;
+use Bookster\Services\AppointmentMetasService;
+use Bookster\Services\TransactionsService;
+use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Enums\BookStatusEnum;
+
+/**
+ * Appointment Controller
+ *
+ * @method static AppointmentsController get_instance()
+ */
+class AppointmentsController extends BaseRestController {
+    use SingletonTrait;
+
+    /** @var AppointmentsService */
+    private $appointments_service;
+    /** @var AppointmentMetasService */
+    private $appointment_metas_service;
+    /** @var TransactionsService */
+    private $transactions_service;
+
+    protected function __construct() {
+        $this->appointments_service      = AppointmentsService::get_instance();
+        $this->appointment_metas_service = AppointmentMetasService::get_instance();
+        $this->transactions_service      = TransactionsService::get_instance();
+
+        $this->init_hooks();
+    }
+
+    protected function init_hooks() {
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments',
+            [
+                [
+                    'methods'             => \WP_REST_Server::CREATABLE,
+                    'callback'            => [ $this, 'exec_post_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/booked',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_query_booked_appointments' ],
+                    'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/query',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_query_appointments' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/count',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_count_appointments' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+            ]
+        );
+
+        $appointment_id_args = [
+            'appointment_id' => [
+                'type'     => 'number',
+                'required' => true,
+            ],
+        ];
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/(?P<appointment_id>\d+)',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $appointment_id_args,
+                ],
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $appointment_id_args,
+                ],
+                [
+                    'methods'             => \WP_REST_Server::DELETABLE,
+                    'callback'            => [ $this, 'exec_delete_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $appointment_id_args,
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/(?P<appointment_id>\d+)/details',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_appointment_details' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $appointment_id_args,
+                ],
+            ]
+        );
+    }
+
+    public function query_booked_appointments( \WP_REST_Request $request ) {
+        $args         = $request->get_json_params();
+        $appointments = $this->appointments_service->query_booked_appts_with_info(
+            [
+                'datetime_start' => [
+                    'operator' => 'BETWEEN',
+                    'min'      => $args['datetime_min'],
+                    'max'      => $args['datetime_max'],
+                ],
+
+                'in_args'        => [
+                    'agent_id'    => [
+                        'values'      => $args['agent_ids'],
+                        'placeholder' => '%d',
+                        'alias'       => 'appt_agent',
+                    ],
+
+                    'book_status' => [
+                        'values'      => [
+                            BookStatusEnum::PENDING,
+                            BookStatusEnum::APPROVED,
+                        ],
+                        'placeholder' => '%s',
+                    ],
+                ],
+            ]
+        );
+
+        $data = array_map(
+            function( $appointment ) {
+                return $appointment->toArray();
+            },
+            $appointments
+        );
+
+        return [
+            'data'  => $data,
+            'total' => count( $data ),
+        ];
+    }
+
+    public function query_appointments( \WP_REST_Request $request ) {
+        $args         = $request->get_json_params();
+        $appointments = $this->appointments_service->query_where_with_info( $args );
+        $total        = $this->appointments_service->count_where_with_info( $args );
+
+        $data = array_map(
+            function( $appointment ) {
+                return $appointment->toArray();
+            },
+            $appointments
+        );
+
+        return [
+            'data'  => $data,
+            'total' => $total,
+        ];
+    }
+
+    public function count_appointments( \WP_REST_Request $request ) {
+        $args  = $request->get_json_params();
+        $count = $this->appointments_service->count_where_with_info( $args );
+
+        return $count;
+    }
+
+    public function get_appointment( \WP_REST_Request $request ) {
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        return $appointment->toArray();
+    }
+
+    public function get_appointment_details( \WP_REST_Request $request ) {
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
+        $metas       = [];
+        foreach ( $meta_models as $meta_model ) {
+            $metas[ $meta_model->meta_key ] = $meta_model->meta_value;
+        }
+        if ( empty( $metas ) ) {
+            $metas['emptyObj'] = true;
+        }
+
+        $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
+
+        return [
+            'appointment'  => $appointment->toArray(),
+            'metas'        => $metas,
+            'transactions' => array_map(
+                function( $transaction ) {
+                    return $transaction->toArray();
+                },
+                $transactions
+            ),
+        ];
+    }
+
+    public function post_appointment( \WP_REST_Request $request ) {
+        $appointment = $this->appointments_service->insert( $request->get_json_params() );
+        return $appointment->toArray();
+    }
+
+    public function patch_appointment( \WP_REST_Request $request ) {
+        $appointment = $this->appointments_service->update(
+            $request->get_param( 'appointment_id' ),
+            $request->get_json_params()
+        );
+        return $appointment->toArray();
+    }
+
+    public function delete_appointment( \WP_REST_Request $request ) {
+        return $this->appointments_service->delete( $request->get_param( 'appointment_id' ) );
+    }
+
+    public function exec_query_booked_appointments( $request ) {
+        return $this->exec_read( [ $this, 'query_booked_appointments' ], $request );
+    }
+
+    public function exec_query_appointments( $request ) {
+        return $this->exec_read( [ $this, 'query_appointments' ], $request );
+    }
+
+    public function exec_count_appointments( $request ) {
+        return $this->exec_read( [ $this, 'count_appointments' ], $request );
+    }
+
+    public function exec_get_appointment( $request ) {
+        return $this->exec_read( [ $this, 'get_appointment' ], $request );
+    }
+
+    public function exec_get_appointment_details( $request ) {
+        return $this->exec_read( [ $this, 'get_appointment_details' ], $request );
+    }
+
+    public function exec_post_appointment( $request ) {
+        return $this->exec_write( [ $this, 'post_appointment' ], $request );
+    }
+
+    public function exec_patch_appointment( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment' ], $request );
+    }
+
+    public function exec_delete_appointment( $request ) {
+        return $this->exec_write( [ $this, 'delete_appointment' ], $request );
+    }
+}

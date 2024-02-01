@@ -1,0 +1,349 @@
+<?php
+namespace Bookster\Controllers;
+
+use Bookster\Services\AgentsService;
+use Bookster\Services\AppointmentsService;
+use Bookster\Services\AppointmentAgentsService;
+use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Models\AppointmentModel;
+use Bookster\Features\Errors\ForbiddenException;
+
+/**
+ * Agent Member Controller
+ * Provide APIs for agents member
+ *
+ * @method static AsAgentController get_instance()
+ */
+class AsAgentController extends BaseRestController {
+    use SingletonTrait;
+
+    /** @var AgentsService */
+    private $agents_service;
+    /** @var AppointmentsService */
+    private $appointments_service;
+    /** @var AppointmentAgentsService */
+    private $appointment_agents_service;
+
+    protected function __construct() {
+        $this->agents_service             = AgentsService::get_instance();
+        $this->appointments_service       = AppointmentsService::get_instance();
+        $this->appointment_agents_service = AppointmentAgentsService::get_instance();
+        $this->init_hooks();
+    }
+
+    protected function init_hooks() {
+        // Endpoint:
+        // GET   /as-agent/${agent_id}/agent
+        // PATCH /as-agent/${agent_id}/profile
+        // PATCH /as-agent/${agent_id}/schedule
+        // PATCH /as-agent/${agent_id}/appointments/query
+        // GET   /as-agent/${agent_id}/appointments/${appt_id}
+        // POST  /as-agent/${agent_id}/appointments
+        // PATCH /as-agent/${agent_id}/appointments/${appt_id}
+
+        $agent_id_args       = [
+            'agent_id' => [
+                'type'     => 'number',
+                'required' => true,
+            ],
+        ];
+        $appointment_id_args = [
+            'appointment_id' => [
+                'type'     => 'number',
+                'required' => true,
+            ],
+        ];
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/agent',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_agent' ],
+                    'permission_callback' => '__return_true',
+                    'args'                => $agent_id_args,
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/profile',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_profile' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_profile_cap' ],
+                    'args'                => $agent_id_args,
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/schedule',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_schedule' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_settings_cap' ],
+                    'args'                => $agent_id_args,
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/available',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_available' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_settings_cap' ],
+                    'args'                => $agent_id_args,
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments/query',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_query_appointments' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments',
+            [
+                [
+                    'methods'             => \WP_REST_Server::CREATABLE,
+                    'callback'            => [ $this, 'exec_post_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments/(?P<appointment_id>\d+)',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
+                    'args'                => array_merge( $agent_id_args, $appointment_id_args ),
+                ],
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
+                    'args'                => array_merge( $agent_id_args, $appointment_id_args ),
+                ],
+                [
+                    'methods'             => \WP_REST_Server::DELETABLE,
+                    'callback'            => [ $this, 'exec_delete_appointment' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
+                    'args'                => array_merge( $agent_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
+    }
+
+    public function get_agent( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $agent = $this->agents_service->find_by_id_with_info( $agent_id );
+        return $agent->toArray();
+    }
+
+    public function patch_profile( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $args = $request->get_json_params();
+        $this->validate_arguments(
+            array_keys( $args ),
+            [ 'first_name', 'last_name', 'avatar_id', 'phone' ]
+        );
+
+        $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
+        return $agent->toArray();
+    }
+
+    public function patch_schedule( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $args = $request->get_json_params();
+        $this->validate_arguments(
+            array_keys( $args ),
+            [ 'weekly_schedule_enabled', 'weekly_schedule', 'dayoff_schedule_enabled', 'dayoff_schedule' ]
+        );
+
+        $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
+        return $agent->toArray();
+    }
+
+    public function patch_available( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $args = $request->get_json_params();
+        $this->validate_arguments(
+            array_keys( $args ),
+            [ 'available_agent_services' ]
+        );
+
+        $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
+        return $agent->toArray();
+    }
+
+    public function query_appointments( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $args = $request->get_json_params();
+        $args = array_merge( $args, [ 'appt_agent.agent_id' => $agent_id ] );
+
+        $appointments = $this->appointments_service->query_where_with_info( $args );
+        $total        = $this->appointments_service->count_where_with_info( $args );
+
+        $data = array_map(
+            function( $appointment ) {
+                return $appointment->toArray();
+            },
+            $appointments
+        );
+
+        return [
+            'data'  => $data,
+            'total' => $total,
+        ];
+    }
+
+    public function get_appointment( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        $this->require_appointment_assign_to_agent( $appointment, $agent_id );
+
+        return $appointment->toArray();
+    }
+
+    public function post_appointment( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $args              = $request->get_json_params();
+        $args['agent_ids'] = [ $agent_id ];
+
+        $appointment = $this->appointments_service->insert( $request->get_json_params() );
+        return $appointment->toArray();
+    }
+
+    public function patch_appointment( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        $this->require_appointment_assign_to_agent( $appointment, $agent_id );
+
+        $args = $request->get_json_params();
+        $this->validate_arguments(
+            array_keys( $args ),
+            [
+                'book_status',
+                'payment_status',
+
+                'customer_note',
+                'staff_note',
+                'datetime_start',
+                'datetime_end',
+                'abs_min_start',
+                'abs_min_end',
+                'buffer_before',
+                'buffer_after',
+                'busy_abs_min_start',
+                'busy_abs_min_end',
+                'busy_datetime_start',
+                'busy_datetime_end',
+            ]
+        );
+
+        $appointment = $this->appointments_service->update(
+            $appointment_id,
+            $args
+        );
+        return $appointment->toArray();
+    }
+
+    public function delete_appointment( \WP_REST_Request $request ) {
+        return $this->appointments_service->delete( $request->get_param( 'appointment_id' ) );
+    }
+
+    public function exec_get_agent( $request ) {
+        return $this->exec_read( [ $this, 'get_agent' ], $request );
+    }
+
+    public function exec_patch_profile( $request ) {
+        return $this->exec_write( [ $this, 'patch_profile' ], $request );
+    }
+
+    public function exec_patch_schedule( $request ) {
+        return $this->exec_write( [ $this, 'patch_schedule' ], $request );
+    }
+
+    public function exec_patch_available( $request ) {
+        return $this->exec_write( [ $this, 'patch_available' ], $request );
+    }
+
+    public function exec_query_appointments( $request ) {
+        return $this->exec_read( [ $this, 'query_appointments' ], $request );
+    }
+
+    public function exec_get_appointment( $request ) {
+        return $this->exec_read( [ $this, 'get_appointment' ], $request );
+    }
+
+    public function exec_post_appointment( $request ) {
+        return $this->exec_write( [ $this, 'post_appointment' ], $request );
+    }
+
+    public function exec_patch_appointment( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment' ], $request );
+    }
+
+    public function exec_delete_appointment( $request ) {
+        return $this->exec_write( [ $this, 'delete_appointment' ], $request );
+    }
+
+    private function require_agent_is_current_user( $agent_id ) {
+        $agent           = $this->agents_service->find_by_id( $agent_id );
+        $current_user_id = get_current_user_id();
+        if ( (int) $current_user_id === $agent->wp_user_id ) {
+            return true;
+        } else {
+            throw new ForbiddenException( "You don't have Permisson to do this !!" );
+        }
+    }
+
+    private function require_appointment_assign_to_agent( AppointmentModel $appointment, int $agent_id ) {
+        if ( in_array( $agent_id, $appointment->agent_ids, true ) ) {
+            return true;
+        } else {
+            throw new ForbiddenException( "You don't have Permisson to do this !!" );
+        }
+    }
+}

@@ -1,0 +1,1 @@
+const _=window.booksterPublicData.scheduleSettings.weekly,y=window.booksterPublicData.holidaysSettings;function h(o){const a=o!=null&&o.weekly_schedule_enabled&&o.weekly_schedule?o.weekly_schedule:_,u=o!=null&&o.dayoff_schedule_enabled&&o.dayoff_schedule?o.dayoff_schedule:{};return{weekly:a,holiday:y,dayoff:u}}export{h as g};

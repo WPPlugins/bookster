@@ -1,0 +1,305 @@
+# Copyright (C) 2024 WPBookster
+# This file is distributed under the same license as the Bookster plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookster 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2024-01-07T08:23:42+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.6.0\n"
+"X-Domain: bookster\n"
+
+#. Plugin Name of the plugin
+#: src/Engine/BEPages/ManagerPage.php:47
+#: src/Engine/BEPages/ManagerPage.php:91
+#: src/Engine/BEPages/ManagerPage.php:92
+#: src/Engine/BEPages/ManagerPage.php:102
+#: src/Engine/BEPages/ManagerPage.php:112
+#: src/Engine/BEPages/ManagerPage.php:122
+#: src/Engine/BEPages/ManagerPage.php:132
+#: src/Engine/BEPages/ManagerPage.php:142
+#: src/Engine/BEPages/ManagerPage.php:152
+#: src/Engine/BEPages/ManagerPage.php:162
+#: src/Engine/BEPages/ManagerPage.php:172
+#: src/Engine/BEPages/ManagerPage.php:182
+msgid "Bookster"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wpbookster.com/"
+msgstr ""
+
+#. Description of the plugin
+msgid "An awesome Booking system for WordPress."
+msgstr ""
+
+#. Author of the plugin
+msgid "WPBookster"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://wpbookster.com/about"
+msgstr ""
+
+#. translators: %s: Bookster Minimum php version
+#: bookster.php:64
+msgid "\"Bookster Plugin\" requires PHP %s or newer."
+msgstr ""
+
+#. translators: %s: Bookster Minimum WordPress version
+#: bookster.php:82
+msgid "\"Bookster Plugin\" requires WordPress %s or newer."
+msgstr ""
+
+#: src/Engine/Admin.php:31
+msgid "Bookster Customer Dashboard Page"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:46
+#: src/Engine/BEPages/AgentPage.php:110
+#: src/Engine/BEPages/AgentPage.php:111
+#: src/Engine/BEPages/AgentPage.php:121
+#: src/Engine/BEPages/AgentPage.php:131
+#: src/Engine/BEPages/AgentPage.php:141
+#: src/Engine/BEPages/AgentPage.php:151
+#: src/Engine/BEPages/AgentPage.php:161
+msgid "My Bookster"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:59
+#: src/Engine/BEPages/AgentPage.php:122
+msgid "My Dashboard"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:67
+#: src/Engine/BEPages/AgentPage.php:132
+msgid "My Calendar"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:75
+#: src/Engine/BEPages/AgentPage.php:142
+msgid "My Appointments"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:83
+#: src/Engine/BEPages/AgentPage.php:152
+msgid "My Profile"
+msgstr ""
+
+#: src/Engine/BEPages/AgentPage.php:91
+#: src/Engine/BEPages/AgentPage.php:162
+msgid "My Settings"
+msgstr ""
+
+#: src/Engine/BEPages/IntroPage.php:45
+msgid "Bookster Setup Walkthrough"
+msgstr ""
+
+#: src/Engine/BEPages/IntroPage.php:46
+msgid "Bookster Tours"
+msgstr ""
+
+#: src/Engine/BEPages/IntroPage.php:102
+#: templates/emails/cancelled-booking-customer.php:53
+#: templates/emails/new-booking-agent.php:53
+#: templates/emails/new-booking-customer.php:66
+msgid "Booking"
+msgstr ""
+
+#: src/Engine/BEPages/IntroPage.php:105
+msgid "Customer Dashboard"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:60
+#: src/Engine/BEPages/ManagerPage.php:103
+msgid "Dashboard"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:68
+#: src/Engine/BEPages/ManagerPage.php:113
+msgid "Calendar"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:76
+#: src/Engine/BEPages/ManagerPage.php:123
+msgid "Appointments"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:133
+msgid "Agents"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:143
+msgid "Services"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:153
+msgid "Customers"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:163
+msgid "Settings"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:173
+msgid "Customize"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:183
+msgid "Addons"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:209
+msgid "Manage"
+msgstr ""
+
+#: src/Engine/FEBlocks/BookingFormBlock.php:50
+msgid "Book Now"
+msgstr ""
+
+#: src/Engine/Notification.php:41
+msgid "Your booking has been received"
+msgstr ""
+
+#: src/Engine/Notification.php:48
+msgid "New Booking"
+msgstr ""
+
+#: src/Engine/Notification.php:58
+msgid "Booking "
+msgstr ""
+
+#: src/Engine/Notification.php:58
+msgid " has been canceled"
+msgstr ""
+
+#: src/Features/Auth/AuthFns.php:12
+msgid "Bookster Manager"
+msgstr ""
+
+#: src/Features/Auth/AuthFns.php:17
+msgid "Bookster Agent"
+msgstr ""
+
+#: src/Features/Auth/RestAuth.php:16
+msgid "Sorry, you need to Login to do this!!!."
+msgstr ""
+
+#: src/Features/Auth/RestAuth.php:28
+#: src/Features/Auth/RestAuth.php:40
+msgid "Sorry, you need to be Manager to do this!!!."
+msgstr ""
+
+#: src/Features/Auth/RestAuth.php:52
+#: src/Features/Auth/RestAuth.php:64
+#: src/Features/Auth/RestAuth.php:76
+msgid "Sorry, you need to be Agent to do this!!!."
+msgstr ""
+
+#: src/Features/Auth/RestAuth.php:104
+msgid "Sorry, you don't have Permission to do this!!!."
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:44
+msgid "Booking Canceled"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:50
+msgid "Notification to let you know - order"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:50
+msgid "belonging to"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:50
+msgid "has been canceled"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:62
+#: templates/emails/new-booking-agent.php:62
+#: templates/emails/new-booking-customer.php:76
+msgid "Customer"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:68
+#: templates/emails/new-booking-agent.php:68
+#: templates/emails/new-booking-customer.php:82
+msgid "Agent"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:74
+#: templates/emails/new-booking-agent.php:74
+msgid "COST BREAKDOWN"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:80
+#: templates/emails/new-booking-agent.php:80
+msgid "Sales Tax"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:86
+#: templates/emails/new-booking-agent.php:86
+msgid "Payments and Credits"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:93
+#: templates/emails/new-booking-agent.php:93
+#: templates/emails/new-booking-customer.php:86
+msgid "Payment methods"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:98
+#: templates/emails/new-booking-agent.php:98
+#: templates/emails/new-booking-customer.php:100
+msgid "Total"
+msgstr ""
+
+#: templates/emails/cancelled-booking-customer.php:101
+msgid "Thanks for reading."
+msgstr ""
+
+#: templates/emails/new-booking-agent.php:44
+msgid "New booking"
+msgstr ""
+
+#: templates/emails/new-booking-agent.php:50
+msgid "You have received the following order from"
+msgstr ""
+
+#: templates/emails/new-booking-agent.php:101
+msgid "Congratulations on the book service."
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:54
+msgid "Thank you for your booking"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:60
+msgid "Hi"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:62
+msgid "Just to let you know — we have received your booking"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:62
+msgid "and it is now being processed"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:90
+msgid "Will Pay locally"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:92
+msgid "Paid online"
+msgstr ""
+
+#: templates/emails/new-booking-customer.php:103
+msgid "Thanks for using our service!"
+msgstr ""
