@@ -1,0 +1,1 @@
+import{K as o}from"./index-296e9c45.js";const c=window.React;function s({onChange:t,...n}){return c.createElement(o,{className:"btr-phone-input",defaultCountry:r,onChange:e=>{t&&t(e)},...n})}const r=window.booksterPublicData.generalSettings.phone_country_code;export{s as _};

@@ -1,346 +1,293 @@
 {
   "BEConfigProvider.css": {
-    "file": "BEConfigProvider-c2845ef6.css",
+    "file": "BEConfigProvider-78305ce5.css",
     "src": "BEConfigProvider.css"
   },
   "BookingFormStoreContextProvider.css": {
-    "file": "BookingFormStoreContextProvider-13e52c45.css",
+    "file": "BookingFormStoreContextProvider-fc9fd5b5.css",
     "src": "BookingFormStoreContextProvider.css"
   },
-  "CalendarContent.css": {
-    "file": "CalendarContent-0e8f80d3.css",
-    "src": "CalendarContent.css"
+  "CalendarNav.css": {
+    "file": "CalendarNav-efbcd0d4.css",
+    "src": "CalendarNav.css"
   },
   "FEConfigProvider.css": {
     "file": "FEConfigProvider-8b9d46ab.css",
     "src": "FEConfigProvider.css"
   },
   "PhoneInput.css": {
-    "file": "PhoneInput-1733062f.css",
+    "file": "PhoneInput-2dcd0ae3.css",
     "src": "PhoneInput.css"
   },
+  "ServiceFormDrawer.css": {
+    "file": "ServiceFormDrawer-3f8831c9.css",
+    "src": "ServiceFormDrawer.css"
+  },
   "Suggestion.css": {
-    "file": "Suggestion-009df34b.css",
+    "file": "Suggestion-e5009656.css",
     "src": "Suggestion.css"
   },
   "WeeklyScheduleEditor.css": {
-    "file": "WeeklyScheduleEditor-730dde50.css",
+    "file": "WeeklyScheduleEditor-7ccd60fe.css",
     "src": "WeeklyScheduleEditor.css"
   },
-  "_AgentScheduleTab-c661b2f3.js": {
-    "file": "AgentScheduleTab-c661b2f3.js",
+  "_AgentScheduleTab-82ea700c.js": {
+    "file": "AgentScheduleTab-82ea700c.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_Palette-cead21e9.js",
+      "_Palette-5e7a2cb5.js",
       "_holiday.helper-e8005ed9.js",
-      "_WeeklyScheduleEditor-498c7eb4.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-fa3b8920.js",
-      "_vendor_antd_table-3ddc29b0.js",
+      "_WeeklyScheduleEditor-02876d4a.js",
       "_schedule.helper-18375344.js"
     ]
   },
-  "_AgentsList-3971898b.js": {
-    "file": "AgentsList-3971898b.js",
+  "_AgentsList-9b71d375.js": {
+    "file": "AgentsList-9b71d375.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_serviceQueries-986e1493.js",
-      "_ConfirmPopover-879e4a70.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
       "_schedule.helper-18375344.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_Palette-cead21e9.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-99ca05b6.js",
-      "_index-fa3b8920.js",
-      "_AgentScheduleTab-c661b2f3.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_index-a49c43f4.js",
-      "_FullPageTable-89713737.js",
-      "_usePagination-bb30f3d0.js",
-      "_BEConfigProvider-0464909c.js"
+      "_ConfirmPopover-99609376.js",
+      "_Palette-5e7a2cb5.js",
+      "_AgentScheduleTab-82ea700c.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
+      "_usePagination-c8944779.js",
+      "_BEConfigProvider-1739b839.js"
     ]
   },
-  "_AppointmentCard-d73af33b.js": {
-    "file": "AppointmentCard-d73af33b.js",
+  "_AppointmentCard-9194d2c6.js": {
+    "file": "AppointmentCard-9194d2c6.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js"
     ]
   },
-  "_AppointmentFormDrawer-51d3ffd6.js": {
-    "file": "AppointmentFormDrawer-51d3ffd6.js",
+  "_AppointmentFormDrawer-8a936dd2.js": {
+    "file": "AppointmentFormDrawer-8a936dd2.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_serviceQueries-986e1493.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_serviceQueries-5fef1c0c.js",
+      "_Palette-5e7a2cb5.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_ConfirmPopover-99609376.js"
     ]
   },
-  "_AvatarPicker-3a9a2c16.js": {
-    "file": "AvatarPicker-3a9a2c16.js",
+  "_AvatarPicker-d3868706.js": {
+    "file": "AvatarPicker-d3868706.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_form-62cd441a.js"
+      "_BEConfigProvider-1739b839.js"
     ]
   },
-  "_BEConfigProvider-0464909c.js": {
+  "_BEConfigProvider-1739b839.js": {
     "css": [
-      "BEConfigProvider-c2845ef6.css"
+      "BEConfigProvider-78305ce5.css"
     ],
-    "file": "BEConfigProvider-0464909c.js",
+    "file": "BEConfigProvider-1739b839.js",
     "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_prefetch.helper-361573d5.js",
-      "_vendor_antd_form-62cd441a.js"
+      "_prefetch.helper-fc5e88f1.js"
     ]
   },
-  "_BookingFormBlock-ff27b46e.js": {
-    "file": "BookingFormBlock-ff27b46e.js",
+  "_BookStatusBadge-6c71d118.js": {
+    "file": "BookStatusBadge-6c71d118.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_Palette-5e7a2cb5.js",
+      "_currency.helper-0af790c0.js",
+      "_datetimeTemplate.helper-94b9df37.js"
+    ]
+  },
+  "_BookingFormBlock-524f8e69.js": {
+    "file": "BookingFormBlock-524f8e69.js",
+    "imports": [
       "_index-6ccbe3a3.js",
-      "_index-f264c68a.js",
-      "_BookingFormStoreContextProvider-ca311d59.js"
+      "_index-a0b84d5c.js",
+      "_BookingFormStoreContextProvider-75a1cefc.js"
     ]
   },
-  "_BookingFormStoreContextProvider-ca311d59.js": {
+  "_BookingFormStoreContextProvider-75a1cefc.js": {
     "css": [
-      "BookingFormStoreContextProvider-13e52c45.css"
+      "BookingFormStoreContextProvider-fc9fd5b5.css"
     ],
-    "file": "BookingFormStoreContextProvider-ca311d59.js",
+    "file": "BookingFormStoreContextProvider-75a1cefc.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_Palette-cead21e9.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_index-a49c43f4.js",
-      "_index-d85e656c.js",
-      "_ServiceCard-7be663b4.js",
-      "_index-a971b9c5.js",
-      "_index-1c900835.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_Palette-5e7a2cb5.js",
+      "_PhoneInput-c948034b.js",
+      "_ServiceCard-4e6e7ffa.js",
       "_agentSchedule.helper-d1b5903b.js",
       "_schedule.helper-18375344.js"
     ]
   },
-  "_BookingLogicProvider-b16362bd.js": {
-    "file": "BookingLogicProvider-b16362bd.js",
+  "_BookingLogicProvider-7ee3cb21.js": {
+    "file": "BookingLogicProvider-7ee3cb21.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BookingFormStoreContextProvider-ca311d59.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_BookingFormStoreContextProvider-75a1cefc.js",
       "_createBookTimeInput.helper-ba84f6d8.js"
     ]
   },
-  "_CalendarContent-89daf7bc.js": {
+  "_CalendarNav.styled-940a608c.js": {
     "css": [
-      "CalendarContent-0e8f80d3.css"
+      "CalendarNav-efbcd0d4.css"
     ],
-    "file": "CalendarContent-89daf7bc.js",
+    "file": "CalendarNav.styled-940a608c.js",
     "imports": [
       "_index-d4545bdb.js",
-      "_prefetch.helper-361573d5.js",
+      "_prefetch.helper-fc5e88f1.js",
       "_schedule.helper-18375344.js",
-      "_Suggestion-c4932ee9.js",
-      "_index-f264c68a.js",
-      "_AppointmentCard-d73af33b.js"
+      "_Suggestion-2a63bf32.js",
+      "_index-a0b84d5c.js",
+      "_AppointmentCard-9194d2c6.js"
     ]
   },
-  "_ConfirmPopover-879e4a70.js": {
-    "file": "ConfirmPopover-879e4a70.js",
+  "_ConfirmPopover-99609376.js": {
+    "file": "ConfirmPopover-99609376.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_prefetch.helper-fc5e88f1.js"
     ]
   },
-  "_CustomerFormDrawer-dbed3f36.js": {
-    "file": "CustomerFormDrawer-dbed3f36.js",
+  "_CustomerFormDrawer-84940ffc.js": {
+    "file": "CustomerFormDrawer-84940ffc.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_serviceQueries-986e1493.js",
-      "_customerQueries-dd5e8daa.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_Palette-cead21e9.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-99ca05b6.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_serviceQueries-5fef1c0c.js",
+      "_customerQueries-592eac81.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js"
     ]
   },
-  "_DeleteAppointmentButton-0ebf8924.js": {
-    "file": "DeleteAppointmentButton-0ebf8924.js",
+  "_DeleteAppointmentButton-5e139b74.js": {
+    "file": "DeleteAppointmentButton-5e139b74.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_vendor_antd_table-3ddc29b0.js",
+      "_prefetch.helper-fc5e88f1.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_index-bffadbd2.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_schedule.helper-18375344.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
-      "_customerQueries-dd5e8daa.js",
-      "_Suggestion-c4932ee9.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-99ca05b6.js",
-      "_ConfirmPopover-879e4a70.js"
+      "_customerQueries-592eac81.js",
+      "_Suggestion-2a63bf32.js",
+      "_ConfirmPopover-99609376.js"
     ]
   },
-  "_FEConfigProvider-afb8d3c1.js": {
+  "_FEConfigProvider-12cb849f.js": {
     "css": [
       "FEConfigProvider-8b9d46ab.css"
     ],
-    "file": "FEConfigProvider-afb8d3c1.js",
+    "file": "FEConfigProvider-12cb849f.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_inheritsLoose-54b40604.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js"
+      "_prefetch.helper-fc5e88f1.js",
+      "_inheritsLoose-54b40604.js"
     ]
   },
-  "_FullPageTable-89713737.js": {
-    "file": "FullPageTable-89713737.js"
-  },
-  "_MyAppointmentDrawer-36a3087a.js": {
-    "file": "MyAppointmentDrawer-36a3087a.js",
+  "_MyAppointmentDrawer-283c2ab9.js": {
+    "file": "MyAppointmentDrawer-283c2ab9.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
       "page-agent.tsx",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_Palette-5e7a2cb5.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_ConfirmPopover-99609376.js"
     ]
   },
-  "_OverviewChart-5e4bc5d4.js": {
-    "file": "OverviewChart-5e4bc5d4.js",
+  "_OverviewChart-770701f1.js": {
+    "file": "OverviewChart-770701f1.js",
     "imports": [
-      "_vendor_antd_form-62cd441a.js",
-      "_prefetch.helper-361573d5.js",
-      "_currency.helper-4c1cb3bf.js"
+      "_currency.helper-0af790c0.js"
     ]
   },
-  "_Palette-cead21e9.js": {
-    "file": "Palette-cead21e9.js"
+  "_Palette-5e7a2cb5.js": {
+    "file": "Palette-5e7a2cb5.js"
   },
-  "_PhoneInput-1eb7aca0.js": {
+  "_PhoneInput-c948034b.js": {
     "css": [
-      "PhoneInput-1733062f.css"
+      "PhoneInput-2dcd0ae3.css"
     ],
-    "file": "PhoneInput-1eb7aca0.js",
+    "file": "PhoneInput-c948034b.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
       "_index-296e9c45.js"
     ]
   },
-  "_ServiceCard-7be663b4.js": {
-    "file": "ServiceCard-7be663b4.js",
+  "_ServiceCard-4e6e7ffa.js": {
+    "file": "ServiceCard-4e6e7ffa.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_index-a971b9c5.js",
-      "_vendor_antd_form-62cd441a.js"
+      "_currency.helper-0af790c0.js"
     ]
   },
-  "_ServiceFormDrawer-7ad04058.js": {
-    "file": "ServiceFormDrawer-7ad04058.js",
-    "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_serviceQueries-986e1493.js",
-      "_BEConfigProvider-0464909c.js",
-      "_queue.helper-40d58aa3.js",
-      "_ServiceCard-7be663b4.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_schedule.helper-18375344.js",
-      "_Palette-cead21e9.js",
-      "_index-99ca05b6.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_index-a971b9c5.js",
-      "_index-fa3b8920.js",
-      "_index-a49c43f4.js"
-    ]
-  },
-  "_Suggestion-c4932ee9.js": {
+  "_ServiceFormDrawer-2a06088b.js": {
     "css": [
-      "Suggestion-009df34b.css"
+      "ServiceFormDrawer-3f8831c9.css"
     ],
-    "file": "Suggestion-c4932ee9.js",
+    "file": "ServiceFormDrawer-2a06088b.js",
     "imports": [
-      "_vendor_antd_form-62cd441a.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_UIComponents-4320200c.js",
+      "_queue.helper-0fdaa210.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_ServiceCard-4e6e7ffa.js",
+      "_ConfirmPopover-99609376.js",
+      "_schedule.helper-18375344.js",
+      "_Palette-5e7a2cb5.js",
+      "_BEConfigProvider-1739b839.js",
+      "_currency.helper-0af790c0.js"
+    ]
+  },
+  "_Settings.styled-b7096893.js": {
+    "file": "Settings.styled-b7096893.js"
+  },
+  "_Suggestion-2a63bf32.js": {
+    "css": [
+      "Suggestion-e5009656.css"
+    ],
+    "file": "Suggestion-2a63bf32.js",
+    "imports": [
       "_inheritsLoose-54b40604.js",
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_table-3ddc29b0.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js"
+      "_useBreakpoint-c456240c.js"
     ]
   },
-  "_WeeklyScheduleEditor-498c7eb4.js": {
+  "_UIComponents-4320200c.js": {
+    "file": "UIComponents-4320200c.js"
+  },
+  "_WeeklyScheduleEditor-02876d4a.js": {
     "css": [
-      "WeeklyScheduleEditor-730dde50.css"
+      "WeeklyScheduleEditor-7ccd60fe.css"
     ],
-    "file": "WeeklyScheduleEditor-498c7eb4.js",
+    "file": "WeeklyScheduleEditor-02876d4a.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-99ca05b6.js",
-      "_index-bffadbd2.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_index-d85e656c.js",
+      "_BEConfigProvider-1739b839.js",
       "_index-d4545bdb.js",
       "_schedule.helper-18375344.js",
-      "_datetimeTemplate.helper-94b9df37.js",
-      "_index-fa3b8920.js"
+      "_datetimeTemplate.helper-94b9df37.js"
     ]
   },
-  "__baseGet-cd2cbcc9.js": {
-    "file": "_baseGet-cd2cbcc9.js",
+  "__baseGet-33338552.js": {
+    "file": "_baseGet-33338552.js",
     "imports": [
-      "_Suggestion-c4932ee9.js",
-      "_BEConfigProvider-0464909c.js"
+      "_Suggestion-2a63bf32.js",
+      "_BEConfigProvider-1739b839.js"
     ]
   },
   "_agentSchedule.helper-d1b5903b.js": {
     "file": "agentSchedule.helper-d1b5903b.js"
   },
-  "_colConfigs-bc60a369.js": {
-    "file": "colConfigs-bc60a369.js",
-    "imports": [
-      "_vendor_antd_form-62cd441a.js",
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_index-bffadbd2.js",
-      "_Palette-cead21e9.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_datetimeTemplate.helper-94b9df37.js"
-    ]
-  },
   "_createBookTimeInput.helper-ba84f6d8.js": {
     "file": "createBookTimeInput.helper-ba84f6d8.js"
   },
-  "_currency.helper-4c1cb3bf.js": {
-    "file": "currency.helper-4c1cb3bf.js"
+  "_currency.helper-0af790c0.js": {
+    "file": "currency.helper-0af790c0.js"
   },
-  "_customerQueries-dd5e8daa.js": {
-    "file": "customerQueries-dd5e8daa.js",
+  "_customerQueries-592eac81.js": {
+    "file": "customerQueries-592eac81.js",
     "imports": [
-      "_prefetch.helper-361573d5.js"
+      "_prefetch.helper-fc5e88f1.js"
     ]
   },
   "_datetimeTemplate.helper-94b9df37.js": {
@@ -348,13 +295,6 @@
   },
   "_holiday.helper-e8005ed9.js": {
     "file": "holiday.helper-e8005ed9.js"
-  },
-  "_index-1c900835.js": {
-    "file": "index-1c900835.js",
-    "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js"
-    ]
   },
   "_index-296e9c45.js": {
     "file": "index-296e9c45.js"
@@ -365,488 +305,378 @@
       "_index-d4545bdb.js"
     ]
   },
-  "_index-99ca05b6.js": {
-    "file": "index-99ca05b6.js",
+  "_index-a0b84d5c.js": {
+    "file": "index-a0b84d5c.js",
     "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js"
-    ]
-  },
-  "_index-a49c43f4.js": {
-    "file": "index-a49c43f4.js",
-    "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js"
-    ]
-  },
-  "_index-a971b9c5.js": {
-    "file": "index-a971b9c5.js",
-    "imports": [
-      "_vendor_antd_form-62cd441a.js"
-    ]
-  },
-  "_index-b89df8bb.js": {
-    "file": "index-b89df8bb.js",
-    "imports": [
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
-    ]
-  },
-  "_index-bffadbd2.js": {
-    "file": "index-bffadbd2.js",
-    "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_index-b89df8bb.js",
-      "_vendor_antd_form-62cd441a.js"
+      "_index-d4545bdb.js",
+      "_index-6ccbe3a3.js"
     ]
   },
   "_index-d4545bdb.js": {
     "file": "index-d4545bdb.js"
   },
-  "_index-d85e656c.js": {
-    "file": "index-d85e656c.js",
-    "imports": [
-      "_index-b89df8bb.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
-    ]
-  },
-  "_index-f264c68a.js": {
-    "file": "index-f264c68a.js",
-    "imports": [
-      "_index-d4545bdb.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-6ccbe3a3.js"
-    ]
-  },
-  "_index-fa3b8920.js": {
-    "file": "index-fa3b8920.js",
-    "imports": [
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js"
-    ]
-  },
   "_inheritsLoose-54b40604.js": {
     "file": "inheritsLoose-54b40604.js"
   },
-  "_main-6e94e5ba.js": {
-    "css": [
-      "main-11f896c0.css"
-    ],
-    "file": "main-6e94e5ba.js",
-    "imports": [
-      "_CalendarContent-89daf7bc.js",
-      "_index-d4545bdb.js"
-    ]
-  },
-  "_main-ae2d8b2f.js": {
+  "_main-2cd02ba1.js": {
     "css": [
       "main-1fdeab8b.css"
     ],
-    "file": "main-ae2d8b2f.js",
+    "file": "main-2cd02ba1.js",
     "imports": [
-      "_CalendarContent-89daf7bc.js",
+      "_CalendarNav.styled-940a608c.js",
       "_index-d4545bdb.js"
     ]
   },
-  "_prefetch.helper-361573d5.js": {
+  "_main-4236c1f3.js": {
     "css": [
-      "prefetch-5da540d5.css"
+      "main-11f896c0.css"
     ],
-    "file": "prefetch.helper-361573d5.js",
+    "file": "main-4236c1f3.js",
     "imports": [
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_CalendarNav.styled-940a608c.js",
+      "_index-d4545bdb.js"
     ]
   },
-  "_queue.helper-40d58aa3.js": {
-    "file": "queue.helper-40d58aa3.js",
-    "imports": [
-      "_prefetch.helper-361573d5.js"
-    ]
+  "_prefetch.helper-fc5e88f1.js": {
+    "css": [
+      "prefetch-8ede0c84.css"
+    ],
+    "file": "prefetch.helper-fc5e88f1.js"
+  },
+  "_queue.helper-0fdaa210.js": {
+    "file": "queue.helper-0fdaa210.js"
   },
   "_schedule.helper-18375344.js": {
     "file": "schedule.helper-18375344.js"
   },
-  "_serviceQueries-986e1493.js": {
-    "file": "serviceQueries-986e1493.js",
+  "_serviceQueries-5fef1c0c.js": {
+    "file": "serviceQueries-5fef1c0c.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js"
     ]
   },
-  "_settings.constants-404a9406.js": {
-    "file": "settings.constants-404a9406.js",
-    "imports": [
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
-    ]
+  "_settings.constants-2d982706.js": {
+    "file": "settings.constants-2d982706.js"
   },
-  "_useAgentAppointmentEvents-f55162b6.js": {
-    "file": "useAgentAppointmentEvents-f55162b6.js",
+  "_useAgentAppointmentEvents-5916ae2e.js": {
+    "file": "useAgentAppointmentEvents-5916ae2e.js",
     "imports": [
       "page-agent.tsx",
-      "_prefetch.helper-361573d5.js"
+      "_prefetch.helper-fc5e88f1.js"
     ]
   },
-  "_useAgentResources-3e5ede9a.js": {
-    "file": "useAgentResources-3e5ede9a.js",
+  "_useAgentResources-d33de6fc.js": {
+    "file": "useAgentResources-d33de6fc.js",
     "imports": [
-      "_serviceQueries-986e1493.js",
-      "_prefetch.helper-361573d5.js",
-      "_CalendarContent-89daf7bc.js"
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_CalendarNav.styled-940a608c.js"
     ]
   },
-  "_usePagination-bb30f3d0.js": {
-    "file": "usePagination-bb30f3d0.js"
+  "_useBreakpoint-c456240c.js": {
+    "file": "useBreakpoint-c456240c.js"
   },
-  "_vendor_antd_form-62cd441a.js": {
-    "file": "vendor_antd_form-62cd441a.js"
-  },
-  "_vendor_antd_table-3ddc29b0.js": {
-    "file": "vendor_antd_table-3ddc29b0.js",
-    "imports": [
-      "_vendor_antd_form-62cd441a.js"
-    ]
+  "_usePagination-c8944779.js": {
+    "file": "usePagination-c8944779.js"
   },
   "app-agent/modules/my-appointments/MyAppointmentsPage.tsx": {
-    "file": "MyAppointmentsPage-4829f0f8.js",
+    "file": "MyAppointmentsPage-497a09d3.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_MyAppointmentDrawer-36a3087a.js",
+      "_UIComponents-4320200c.js",
+      "_MyAppointmentDrawer-283c2ab9.js",
       "page-agent.tsx",
-      "_colConfigs-bc60a369.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_Palette-cead21e9.js",
-      "_FullPageTable-89713737.js",
-      "_usePagination-bb30f3d0.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_Suggestion-c4932ee9.js",
+      "_BookStatusBadge-6c71d118.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_Palette-5e7a2cb5.js",
+      "_usePagination-c8944779.js",
+      "_BEConfigProvider-1739b839.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_ConfirmPopover-99609376.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js",
-      "__baseGet-cd2cbcc9.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_useBreakpoint-c456240c.js",
+      "__baseGet-33338552.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
       "_schedule.helper-18375344.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
-      "_customerQueries-dd5e8daa.js",
-      "_index-99ca05b6.js"
+      "_customerQueries-592eac81.js"
     ],
     "isDynamicEntry": true,
     "src": "app-agent/modules/my-appointments/MyAppointmentsPage.tsx"
   },
   "app-agent/modules/my-calendar/MyCalendarPage.tsx": {
-    "file": "MyCalendarPage-04737fed.js",
+    "file": "MyCalendarPage-f62ae44e.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_CalendarContent-89daf7bc.js",
-      "_BEConfigProvider-0464909c.js",
-      "_MyAppointmentDrawer-36a3087a.js",
-      "_main-6e94e5ba.js",
+      "_CalendarNav.styled-940a608c.js",
+      "_UIComponents-4320200c.js",
+      "_MyAppointmentDrawer-283c2ab9.js",
+      "_main-4236c1f3.js",
       "page-agent.tsx",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_queue.helper-40d58aa3.js",
-      "_useAgentAppointmentEvents-f55162b6.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_BEConfigProvider-1739b839.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_queue.helper-0fdaa210.js",
+      "_useAgentAppointmentEvents-5916ae2e.js",
       "_index-d4545bdb.js",
       "_schedule.helper-18375344.js",
-      "_Suggestion-c4932ee9.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js",
-      "_index-f264c68a.js",
-      "_AppointmentCard-d73af33b.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_useBreakpoint-c456240c.js",
+      "_index-a0b84d5c.js",
+      "_AppointmentCard-9194d2c6.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
-      "__baseGet-cd2cbcc9.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js",
+      "__baseGet-33338552.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
-      "_customerQueries-dd5e8daa.js",
-      "_index-99ca05b6.js"
+      "_customerQueries-592eac81.js"
     ],
     "isDynamicEntry": true,
     "src": "app-agent/modules/my-calendar/MyCalendarPage.tsx"
   },
+  "app-agent/modules/my-dashboard/MyDashboardPage.css": {
+    "file": "MyDashboardPage-78ae0fe9.css",
+    "src": "app-agent/modules/my-dashboard/MyDashboardPage.css"
+  },
   "app-agent/modules/my-dashboard/MyDashboardPage.tsx": {
-    "file": "MyDashboardPage-bd161758.js",
+    "css": [
+      "MyDashboardPage-78ae0fe9.css"
+    ],
+    "file": "MyDashboardPage-1634a413.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_MyAppointmentDrawer-36a3087a.js",
-      "_CalendarContent-89daf7bc.js",
-      "_main-ae2d8b2f.js",
+      "_UIComponents-4320200c.js",
+      "_MyAppointmentDrawer-283c2ab9.js",
+      "_CalendarNav.styled-940a608c.js",
+      "_main-2cd02ba1.js",
       "page-agent.tsx",
-      "_useAgentAppointmentEvents-f55162b6.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_queue.helper-40d58aa3.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_OverviewChart-5e4bc5d4.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_index-a971b9c5.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
+      "_useAgentAppointmentEvents-5916ae2e.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_BEConfigProvider-1739b839.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_queue.helper-0fdaa210.js",
+      "_OverviewChart-770701f1.js",
+      "_currency.helper-0af790c0.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js",
       "_index-d4545bdb.js",
       "_schedule.helper-18375344.js",
-      "_Suggestion-c4932ee9.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-6ccbe3a3.js",
-      "_index-f264c68a.js",
-      "_AppointmentCard-d73af33b.js",
+      "_useBreakpoint-c456240c.js",
+      "_index-a0b84d5c.js",
+      "_AppointmentCard-9194d2c6.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "__baseGet-cd2cbcc9.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
+      "__baseGet-33338552.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
-      "_customerQueries-dd5e8daa.js",
-      "_index-99ca05b6.js"
+      "_customerQueries-592eac81.js"
     ],
     "isDynamicEntry": true,
     "src": "app-agent/modules/my-dashboard/MyDashboardPage.tsx"
   },
   "app-agent/modules/my-profile/MyProfilePage.tsx": {
-    "file": "MyProfilePage-02cefeea.js",
+    "file": "MyProfilePage-f4b8ff5d.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
+      "_UIComponents-4320200c.js",
       "page-agent.tsx",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_Suggestion-c4932ee9.js",
+      "_Settings.styled-b7096893.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js",
-      "__baseGet-cd2cbcc9.js",
+      "_useBreakpoint-c456240c.js",
+      "__baseGet-33338552.js",
       "_index-296e9c45.js"
     ],
     "isDynamicEntry": true,
     "src": "app-agent/modules/my-profile/MyProfilePage.tsx"
   },
   "app-agent/modules/my-settings/MySettingsPage.tsx": {
-    "file": "MySettingsPage-04c2bd21.js",
+    "file": "MySettingsPage-76a3c294.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
+      "_UIComponents-4320200c.js",
+      "_BEConfigProvider-1739b839.js",
       "page-agent.tsx",
-      "_AgentScheduleTab-c661b2f3.js",
+      "_AgentScheduleTab-82ea700c.js",
+      "_Settings.styled-b7096893.js",
+      "_prefetch.helper-fc5e88f1.js",
       "_schedule.helper-18375344.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-a49c43f4.js",
-      "_vendor_antd_table-3ddc29b0.js",
       "_agentSchedule.helper-d1b5903b.js",
-      "_WeeklyScheduleEditor-498c7eb4.js",
-      "_index-fa3b8920.js",
-      "_Suggestion-c4932ee9.js",
+      "_WeeklyScheduleEditor-02876d4a.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js",
-      "__baseGet-cd2cbcc9.js",
-      "_Palette-cead21e9.js",
+      "_useBreakpoint-c456240c.js",
+      "__baseGet-33338552.js",
+      "_Palette-5e7a2cb5.js",
       "_holiday.helper-e8005ed9.js",
-      "_index-99ca05b6.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_index-d85e656c.js",
       "_datetimeTemplate.helper-94b9df37.js"
     ],
     "isDynamicEntry": true,
     "src": "app-agent/modules/my-settings/MySettingsPage.tsx"
   },
   "app-manager/modules/addons/AddonsPage.tsx": {
-    "file": "AddonsPage-f1a95c79.js",
+    "file": "AddonsPage-754a02ab.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js"
+      "_UIComponents-4320200c.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/addons/AddonsPage.tsx"
   },
   "app-manager/modules/agents/AgentsPage.tsx": {
-    "file": "AgentsPage-8422c13f.js",
+    "file": "AgentsPage-12192976.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_AgentsList-3971898b.js",
-      "_Suggestion-c4932ee9.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_serviceQueries-986e1493.js",
+      "_UIComponents-4320200c.js",
+      "_AgentsList-9b71d375.js",
+      "_BEConfigProvider-1739b839.js",
+      "_Suggestion-2a63bf32.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_Palette-cead21e9.js",
-      "_index-99ca05b6.js",
-      "_index-fa3b8920.js",
-      "_AgentScheduleTab-c661b2f3.js",
-      "_WeeklyScheduleEditor-498c7eb4.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_index-d85e656c.js",
+      "_ConfirmPopover-99609376.js",
+      "_Palette-5e7a2cb5.js",
+      "_AgentScheduleTab-82ea700c.js",
+      "_WeeklyScheduleEditor-02876d4a.js",
       "_index-d4545bdb.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-a49c43f4.js",
-      "_FullPageTable-89713737.js",
-      "_usePagination-bb30f3d0.js",
+      "_usePagination-c8944779.js",
       "_inheritsLoose-54b40604.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js"
+      "_useBreakpoint-c456240c.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/agents/AgentsPage.tsx"
   },
   "app-manager/modules/appointments/AppointmentsPage.tsx": {
-    "file": "AppointmentsPage-155ddb80.js",
+    "file": "AppointmentsPage-f9180fac.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_CustomerFormDrawer-dbed3f36.js",
-      "_AppointmentFormDrawer-51d3ffd6.js",
-      "_serviceQueries-986e1493.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_colConfigs-bc60a369.js",
-      "_Palette-cead21e9.js",
-      "_FullPageTable-89713737.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_usePagination-bb30f3d0.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_customerQueries-dd5e8daa.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_UIComponents-4320200c.js",
+      "_CustomerFormDrawer-84940ffc.js",
+      "_AppointmentFormDrawer-8a936dd2.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_BookStatusBadge-6c71d118.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_usePagination-c8944779.js",
+      "_BEConfigProvider-1739b839.js",
+      "_customerQueries-592eac81.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-99ca05b6.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
-      "_Suggestion-c4932ee9.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js"
+      "_useBreakpoint-c456240c.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/appointments/AppointmentsPage.tsx"
   },
   "app-manager/modules/calendar/CalendarPage.tsx": {
-    "file": "CalendarPage-606d22f9.js",
+    "file": "CalendarPage-191aacee.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_CalendarContent-89daf7bc.js",
-      "_BEConfigProvider-0464909c.js",
-      "_AppointmentFormDrawer-51d3ffd6.js",
-      "_CustomerFormDrawer-dbed3f36.js",
-      "_main-6e94e5ba.js",
-      "_main-ae2d8b2f.js",
-      "_serviceQueries-986e1493.js",
-      "_useAgentResources-3e5ede9a.js",
-      "_queue.helper-40d58aa3.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_CalendarNav.styled-940a608c.js",
+      "_UIComponents-4320200c.js",
+      "_AppointmentFormDrawer-8a936dd2.js",
+      "_CustomerFormDrawer-84940ffc.js",
+      "_main-4236c1f3.js",
+      "_main-2cd02ba1.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_useAgentResources-d33de6fc.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_queue.helper-0fdaa210.js",
+      "_DeleteAppointmentButton-5e139b74.js",
       "_index-d4545bdb.js",
       "_schedule.helper-18375344.js",
-      "_Suggestion-c4932ee9.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
+      "_BEConfigProvider-1739b839.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js",
-      "_index-f264c68a.js",
-      "_AppointmentCard-d73af33b.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_useBreakpoint-c456240c.js",
+      "_index-a0b84d5c.js",
+      "_AppointmentCard-9194d2c6.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_customerQueries-dd5e8daa.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js",
+      "_customerQueries-592eac81.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-99ca05b6.js",
       "_holiday.helper-e8005ed9.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
       "_createBookTimeInput.helper-ba84f6d8.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/calendar/CalendarPage.tsx"
   },
   "app-manager/modules/customers/CustomersPage.tsx": {
-    "file": "CustomersPage-16e15f4a.js",
+    "file": "CustomersPage-61fd4d9f.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_CustomerFormDrawer-dbed3f36.js",
-      "_serviceQueries-986e1493.js",
-      "_customerQueries-dd5e8daa.js",
-      "_Palette-cead21e9.js",
-      "_FullPageTable-89713737.js",
-      "_usePagination-bb30f3d0.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_Suggestion-c4932ee9.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_UIComponents-4320200c.js",
+      "_CustomerFormDrawer-84940ffc.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_customerQueries-592eac81.js",
+      "_Palette-5e7a2cb5.js",
+      "_usePagination-c8944779.js",
+      "_BEConfigProvider-1739b839.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_Suggestion-2a63bf32.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-99ca05b6.js",
+      "_ConfirmPopover-99609376.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js"
+      "_useBreakpoint-c456240c.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/customers/CustomersPage.tsx"
   },
   "app-manager/modules/customize/CustomizePage.tsx": {
-    "file": "CustomizePage-17507618.js",
+    "file": "CustomizePage-8d1a8a2f.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BookingFormBlock-ff27b46e.js",
-      "_BookingFormStoreContextProvider-ca311d59.js",
-      "_serviceQueries-986e1493.js",
-      "_BEConfigProvider-0464909c.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_BookingFormBlock-524f8e69.js",
+      "_BookingFormStoreContextProvider-75a1cefc.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
       "_index-6ccbe3a3.js",
       "_index-d4545bdb.js",
-      "_index-f264c68a.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_index-a0b84d5c.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_Palette-cead21e9.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_Palette-5e7a2cb5.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-a49c43f4.js",
-      "_index-d85e656c.js",
-      "_index-b89df8bb.js",
-      "_ServiceCard-7be663b4.js",
-      "_index-a971b9c5.js",
-      "_index-1c900835.js",
+      "_ServiceCard-4e6e7ffa.js",
       "_agentSchedule.helper-d1b5903b.js",
       "_schedule.helper-18375344.js",
       "_holiday.helper-e8005ed9.js"
@@ -855,130 +685,134 @@
     "src": "app-manager/modules/customize/CustomizePage.tsx"
   },
   "app-manager/modules/dashboard/DashboardPage.tsx": {
-    "file": "DashboardPage-337bfe74.js",
+    "file": "DashboardPage-b17a7be8.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_AppointmentFormDrawer-51d3ffd6.js",
-      "_CustomerFormDrawer-dbed3f36.js",
-      "_CalendarContent-89daf7bc.js",
-      "_main-ae2d8b2f.js",
-      "_DeleteAppointmentButton-0ebf8924.js",
-      "_useAgentResources-3e5ede9a.js",
-      "_serviceQueries-986e1493.js",
-      "_queue.helper-40d58aa3.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_OverviewChart-5e4bc5d4.js",
-      "_index-a971b9c5.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_Palette-cead21e9.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_customerQueries-dd5e8daa.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_UIComponents-4320200c.js",
+      "_AppointmentFormDrawer-8a936dd2.js",
+      "_CustomerFormDrawer-84940ffc.js",
+      "_CalendarNav.styled-940a608c.js",
+      "_main-2cd02ba1.js",
+      "_DeleteAppointmentButton-5e139b74.js",
+      "_useAgentResources-d33de6fc.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_queue.helper-0fdaa210.js",
+      "_currency.helper-0af790c0.js",
+      "_OverviewChart-770701f1.js",
+      "_Palette-5e7a2cb5.js",
+      "_ConfirmPopover-99609376.js",
+      "_customerQueries-592eac81.js",
+      "_AvatarPicker-d3868706.js",
+      "_BEConfigProvider-1739b839.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-99ca05b6.js",
       "_index-d4545bdb.js",
       "_schedule.helper-18375344.js",
-      "_Suggestion-c4932ee9.js",
+      "_Suggestion-2a63bf32.js",
       "_inheritsLoose-54b40604.js",
       "_index-6ccbe3a3.js",
-      "_index-f264c68a.js",
-      "_AppointmentCard-d73af33b.js",
+      "_useBreakpoint-c456240c.js",
+      "_index-a0b84d5c.js",
+      "_AppointmentCard-9194d2c6.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
       "_createBookTimeInput.helper-ba84f6d8.js",
       "_holiday.helper-e8005ed9.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/dashboard/DashboardPage.tsx"
   },
-  "app-manager/modules/services/ServicesPage.tsx": {
-    "file": "ServicesPage-6e7a33ee.js",
+  "app-manager/modules/notice/NoticePage.css": {
+    "file": "NoticePage-702264b9.css",
+    "src": "app-manager/modules/notice/NoticePage.css"
+  },
+  "app-manager/modules/notice/NoticePage.tsx": {
+    "css": [
+      "NoticePage-702264b9.css"
+    ],
+    "file": "NoticePage-ac45fc6d.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_ServiceFormDrawer-7ad04058.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_serviceQueries-986e1493.js",
+      "_UIComponents-4320200c.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_Suggestion-2a63bf32.js",
+      "_BEConfigProvider-1739b839.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js",
-      "_queue.helper-40d58aa3.js",
-      "_ServiceCard-7be663b4.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_index-a971b9c5.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_Palette-cead21e9.js",
-      "_index-99ca05b6.js",
-      "_index-fa3b8920.js",
-      "_index-a49c43f4.js"
+      "_inheritsLoose-54b40604.js",
+      "_index-d4545bdb.js",
+      "_index-6ccbe3a3.js",
+      "_useBreakpoint-c456240c.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "app-manager/modules/notice/NoticePage.tsx"
+  },
+  "app-manager/modules/services/ServicesPage.tsx": {
+    "file": "ServicesPage-e60e0f20.js",
+    "imports": [
+      "_UIComponents-4320200c.js",
+      "_ServiceFormDrawer-2a06088b.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_holiday.helper-e8005ed9.js",
+      "_schedule.helper-18375344.js",
+      "_queue.helper-0fdaa210.js",
+      "_ServiceCard-4e6e7ffa.js",
+      "_currency.helper-0af790c0.js",
+      "_ConfirmPopover-99609376.js",
+      "_Palette-5e7a2cb5.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/services/ServicesPage.tsx"
   },
-  "app-manager/modules/settings/SettingsPage.css": {
-    "file": "SettingsPage-14afe884.css",
-    "src": "app-manager/modules/settings/SettingsPage.css"
-  },
   "app-manager/modules/settings/SettingsPage.tsx": {
-    "css": [
-      "SettingsPage-14afe884.css"
-    ],
-    "file": "SettingsPage-adbf602c.js",
+    "file": "SettingsPage-b09c5a02.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_serviceQueries-986e1493.js",
+      "_UIComponents-4320200c.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_Settings.styled-b7096893.js",
       "_index-296e9c45.js",
-      "_settings.constants-404a9406.js",
-      "_index-a971b9c5.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_Palette-cead21e9.js",
-      "_WeeklyScheduleEditor-498c7eb4.js",
-      "__baseGet-cd2cbcc9.js",
-      "_index-fa3b8920.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_Suggestion-c4932ee9.js",
+      "_settings.constants-2d982706.js",
+      "_Palette-5e7a2cb5.js",
+      "_WeeklyScheduleEditor-02876d4a.js",
+      "__baseGet-33338552.js",
+      "_currency.helper-0af790c0.js",
+      "_Suggestion-2a63bf32.js",
       "_schedule.helper-18375344.js",
-      "_index-a49c43f4.js",
+      "_BEConfigProvider-1739b839.js",
       "_holiday.helper-e8005ed9.js",
-      "_index-99ca05b6.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_index-d85e656c.js",
       "_index-d4545bdb.js",
       "_datetimeTemplate.helper-94b9df37.js",
       "_inheritsLoose-54b40604.js",
-      "_index-6ccbe3a3.js"
+      "_index-6ccbe3a3.js",
+      "_useBreakpoint-c456240c.js"
     ],
     "isDynamicEntry": true,
     "src": "app-manager/modules/settings/SettingsPage.tsx"
   },
+  "block-booking-button.css": {
+    "file": "block-booking-button-7c24bdbc.css",
+    "src": "block-booking-form.css"
+  },
   "block-booking-button.tsx": {
-    "file": "block-booking-button.tsx-2abaca72.js",
+    "css": [
+      "block-booking-button-7c24bdbc.css"
+    ],
+    "file": "block-booking-button.tsx-8a1e8370.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_FEConfigProvider-afb8d3c1.js",
-      "_BookingFormStoreContextProvider-ca311d59.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_BookingLogicProvider-b16362bd.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_FEConfigProvider-12cb849f.js",
+      "_useBreakpoint-c456240c.js",
+      "_BookingFormStoreContextProvider-75a1cefc.js",
+      "_BookingLogicProvider-7ee3cb21.js",
       "_inheritsLoose-54b40604.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_Palette-cead21e9.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_Palette-5e7a2cb5.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-a49c43f4.js",
-      "_index-d85e656c.js",
-      "_index-b89df8bb.js",
-      "_ServiceCard-7be663b4.js",
-      "_index-a971b9c5.js",
-      "_index-1c900835.js",
+      "_ServiceCard-4e6e7ffa.js",
       "_agentSchedule.helper-d1b5903b.js",
       "_schedule.helper-18375344.js",
       "_createBookTimeInput.helper-ba84f6d8.js"
@@ -986,31 +820,31 @@
     "isEntry": true,
     "src": "block-booking-button.tsx"
   },
+  "block-booking-form.css": {
+    "file": "block-booking-button-7c24bdbc.css",
+    "src": "block-booking-form.css"
+  },
   "block-booking-form.tsx": {
-    "file": "block-booking-form.tsx-2a0b4920.js",
+    "css": [
+      "block-booking-button-7c24bdbc.css"
+    ],
+    "file": "block-booking-form.tsx-dcbc1834.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_FEConfigProvider-afb8d3c1.js",
-      "_BookingFormBlock-ff27b46e.js",
-      "_BookingFormStoreContextProvider-ca311d59.js",
-      "_BookingLogicProvider-b16362bd.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_vendor_antd_table-3ddc29b0.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_FEConfigProvider-12cb849f.js",
+      "_BookingFormBlock-524f8e69.js",
+      "_BookingFormStoreContextProvider-75a1cefc.js",
+      "_BookingLogicProvider-7ee3cb21.js",
       "_inheritsLoose-54b40604.js",
       "_index-6ccbe3a3.js",
       "_index-d4545bdb.js",
-      "_index-f264c68a.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_index-a0b84d5c.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_Palette-cead21e9.js",
-      "_PhoneInput-1eb7aca0.js",
+      "_Palette-5e7a2cb5.js",
+      "_PhoneInput-c948034b.js",
       "_index-296e9c45.js",
-      "_index-a49c43f4.js",
-      "_index-d85e656c.js",
-      "_index-b89df8bb.js",
-      "_ServiceCard-7be663b4.js",
-      "_index-a971b9c5.js",
-      "_index-1c900835.js",
+      "_ServiceCard-4e6e7ffa.js",
       "_agentSchedule.helper-d1b5903b.js",
       "_schedule.helper-18375344.js",
       "_createBookTimeInput.helper-ba84f6d8.js"
@@ -1019,19 +853,16 @@
     "src": "block-booking-form.tsx"
   },
   "block-customer-dashboard.tsx": {
-    "file": "block-customer-dashboard.tsx-114396dd.js",
+    "file": "block-customer-dashboard.tsx-b48e7049.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_FEConfigProvider-afb8d3c1.js",
-      "_AppointmentCard-d73af33b.js",
-      "_usePagination-bb30f3d0.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_customerQueries-dd5e8daa.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_index-a49c43f4.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_FEConfigProvider-12cb849f.js",
+      "_AppointmentCard-9194d2c6.js",
+      "_usePagination-c8944779.js",
+      "_customerQueries-592eac81.js",
+      "_PhoneInput-c948034b.js",
       "_inheritsLoose-54b40604.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_currency.helper-0af790c0.js",
       "_datetimeTemplate.helper-94b9df37.js",
       "_index-296e9c45.js"
     ],
@@ -1050,57 +881,46 @@
       "app-agent/modules/my-profile/MyProfilePage.tsx",
       "app-agent/modules/my-settings/MySettingsPage.tsx"
     ],
-    "file": "page-agent.tsx-71a5b6c5.js",
+    "file": "page-agent.tsx-b1526101.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_Suggestion-c4932ee9.js",
-      "__baseGet-cd2cbcc9.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_Suggestion-2a63bf32.js",
+      "__baseGet-33338552.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
-      "_index-a971b9c5.js"
+      "_useBreakpoint-c456240c.js"
     ],
     "isEntry": true,
     "src": "page-agent.tsx"
   },
   "page-intro.tsx": {
-    "file": "page-intro.tsx-fc09bfac.js",
+    "file": "page-intro.tsx-71c017fc.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_AgentsList-3971898b.js",
-      "_serviceQueries-986e1493.js",
-      "_ConfirmPopover-879e4a70.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_settings.constants-404a9406.js",
-      "_currency.helper-4c1cb3bf.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_AgentsList-9b71d375.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_ConfirmPopover-99609376.js",
+      "_settings.constants-2d982706.js",
+      "_currency.helper-0af790c0.js",
       "_index-296e9c45.js",
-      "_vendor_antd_form-62cd441a.js",
-      "_index-a971b9c5.js",
-      "_Palette-cead21e9.js",
+      "_Palette-5e7a2cb5.js",
       "_schedule.helper-18375344.js",
-      "_WeeklyScheduleEditor-498c7eb4.js",
-      "_ServiceFormDrawer-7ad04058.js",
-      "_index-1c900835.js",
-      "_index-99ca05b6.js",
-      "_index-fa3b8920.js",
-      "_AgentScheduleTab-c661b2f3.js",
+      "_WeeklyScheduleEditor-02876d4a.js",
+      "_ServiceFormDrawer-2a06088b.js",
+      "_useBreakpoint-c456240c.js",
+      "_AgentScheduleTab-82ea700c.js",
       "_holiday.helper-e8005ed9.js",
-      "_AvatarPicker-3a9a2c16.js",
-      "_PhoneInput-1eb7aca0.js",
-      "_index-a49c43f4.js",
-      "_FullPageTable-89713737.js",
-      "_usePagination-bb30f3d0.js",
-      "_index-bffadbd2.js",
-      "_index-b89df8bb.js",
-      "_index-d85e656c.js",
+      "_AvatarPicker-d3868706.js",
+      "_PhoneInput-c948034b.js",
+      "_usePagination-c8944779.js",
       "_index-d4545bdb.js",
       "_datetimeTemplate.helper-94b9df37.js",
-      "_queue.helper-40d58aa3.js",
-      "_ServiceCard-7be663b4.js"
+      "_UIComponents-4320200c.js",
+      "_queue.helper-0fdaa210.js",
+      "_ServiceCard-4e6e7ffa.js"
     ],
     "isEntry": true,
     "src": "page-intro.tsx"
@@ -1115,22 +935,21 @@
       "app-manager/modules/customers/CustomersPage.tsx",
       "app-manager/modules/customize/CustomizePage.tsx",
       "app-manager/modules/settings/SettingsPage.tsx",
+      "app-manager/modules/notice/NoticePage.tsx",
       "app-manager/modules/addons/AddonsPage.tsx"
     ],
-    "file": "page-manager.tsx-c8ae559e.js",
+    "file": "page-manager.tsx-08b676a1.js",
     "imports": [
-      "_prefetch.helper-361573d5.js",
-      "_BEConfigProvider-0464909c.js",
-      "_Suggestion-c4932ee9.js",
-      "_serviceQueries-986e1493.js",
-      "_customerQueries-dd5e8daa.js",
-      "_index-a971b9c5.js",
-      "_currency.helper-4c1cb3bf.js",
-      "_vendor_antd_table-3ddc29b0.js",
-      "_vendor_antd_form-62cd441a.js",
+      "_prefetch.helper-fc5e88f1.js",
+      "_BEConfigProvider-1739b839.js",
+      "_Suggestion-2a63bf32.js",
+      "_serviceQueries-5fef1c0c.js",
+      "_customerQueries-592eac81.js",
+      "_currency.helper-0af790c0.js",
       "_inheritsLoose-54b40604.js",
       "_index-d4545bdb.js",
       "_index-6ccbe3a3.js",
+      "_useBreakpoint-c456240c.js",
       "_holiday.helper-e8005ed9.js",
       "_schedule.helper-18375344.js"
     ],
@@ -1138,7 +957,7 @@
     "src": "page-manager.tsx"
   },
   "prefetch.css": {
-    "file": "prefetch-5da540d5.css",
+    "file": "prefetch-8ede0c84.css",
     "src": "prefetch.css"
   }
 }

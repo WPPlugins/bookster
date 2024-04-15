@@ -212,6 +212,7 @@ class AgentsService extends BaseService {
             $builder->order_by( 'activated', 'DESC' );
             $builder->order_by( 'priority', 'ASC' );
             $builder->order_by( 'visibility', 'DESC' );
+            $builder->order_by( 'agent_id', 'DESC' );
         }
         return $builder;
     }

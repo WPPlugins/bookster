@@ -18,7 +18,7 @@ class PageSetup {
     }
 
     public function maybe_create_pages() {
-            $this->maybe_create_customer_dashboard();
+        $this->maybe_create_customer_dashboard();
     }
 
 
@@ -26,7 +26,8 @@ class PageSetup {
         global $wpdb;
 
         // Check if option exist
-        $customer_dashboard_page_id = $this->settings_service->get_permissions_settings()['customer_dashboard_page_id'];
+        $permissions_settings       = $this->settings_service->get_permissions_settings();
+        $customer_dashboard_page_id = $permissions_settings['customer_dashboard_page_id'];
         if ( null !== $customer_dashboard_page_id ) {
             $page_object = get_post( $customer_dashboard_page_id );
 
@@ -41,7 +42,9 @@ class PageSetup {
         if ( $valid_page_found ) {
             $permissions_settings['customer_dashboard_page_id'] = absint( $valid_page_found );
 
-            $this->settings_service->update_permissions_settings( $permissions_settings );
+            $this->settings_service->update_permissions_settings(
+                $this->settings_service->get_permissions_settings() + $permissions_settings
+            );
 
             return $valid_page_found;
         }

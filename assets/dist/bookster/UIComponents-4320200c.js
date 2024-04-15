@@ -1,0 +1,1 @@
+const t=window.booksterModules.components.styled,e=window.booksterModules.components.stylex,o={Standalone:t.h2("bw-pb-4 bw-text-2xl"),Wrapper:e.div("bw-flex bw-flex-wrap bw-items-center bw-gap-3 bw-pb-4"),Title:e.h2("bw-flex-auto bw-text-2xl")},l=e.div("btr-scrollbar-md bw-h-full bw-p-5 bw-pt-4 bw-overflow-auto bw-overscroll-none");export{l as P,o as a};

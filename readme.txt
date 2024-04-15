@@ -5,7 +5,7 @@ Donate link: https://wpbookster.com/
 Tags: appointment booking, appointment scheduling, booking calendar, calendar, booking, appointment
 Requires at least: 5.2
 Tested up to: 6.4.2
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,26 +13,67 @@ Advanced WordPress Appointment Booking System in a Simplified Interface
 
 == Description ==
 
-Bookster is a powerful and easy-to-use **WordPress appointment booking plugin** that allows you to create and manage appointments for your business. With Bookster, you can easily create a booking form, add multiple services, set availability, and accept payments via various methods.
+Bookster is a powerful and easy-to-use **WordPress appointment booking plugin** that allows you to schedule real-time appointments for your business. With Bookster, you can easily create a booking form, add multiple services, set availability, and accept payments via various methods.
 
-Whether you're running an online or an onsite business, Bookster can help you quickly set up and use appointment scheduling functions, even if you don't have any technical experience.
+Whether you're running an online or an onsite business, Bookster can help you quickly set up and use an appointment scheduling calendar, even if you don't have any technical experience.
 
 
-###⚡️ FEATURES
+###⚡️ POWERFUL YET FREE FEATURES
 
-- Create and manage appointments for your business
-- Set availability for different services or products
-- Accept payments through cash or Stripe
-- Send automatic booking confirmation and reminder emails to your customers
-- Get notifications when new appointments are booked
-- Track your bookings, agents, revenue, and more
+This WordPress booking software offers advanced and effective features for free:
 
-###🙌 BENEFITS
+- Easily create and manage appointments for your business.
+- Set working availability for different services or products.
+- Accept payments through cash or PayPal.
+- Send automatic booking confirmation and reminder emails to your customers.
+- Increase customer satisfaction by allowing customers to book appointments as well as cancel them as needed.
+- Get notifications when new appointments are booked on your WordPress site.
+- Track your bookings, agent performance, revenue, and more!
 
-- Increase customer satisfaction by making it easy for them to book appointments
-- Save time by automating the appointment booking process
-- Improve your business's bottom line by accepting payments online
-- Get insights into your booking and performance data to improve your business
+###🙌 INTUITIVE ADMIN DASHBOARD
+
+Enjoy a smooth workflow and ideal user interface in your administrator view:
+
+- Determining the hours of operation for each service and the availability of certain products on specific days.
+- Save time by automating the appointment booking process.
+- Filter appointments by status, time, and date range.
+- Quickly update the appointment booking information in a built-in drawer without the need to reload the page.
+- Navigate the admin's booking calendar using multi-select dropdown, date jump, and agent search box effectively.
+- Easily switch between the calendar's day, week, and month views. This helps you access a comprehensive calendar overview for better organization and planning.
+- Get insights into your bookings, cancelation cases, service reports, and performance analytics to make data-driven decisions.
+- Enhance your automation via [Add-ons and extra modules](https://docs.yaycommerce.com/bookster/addons).
+
+###🍒 4 STEPS TO SCHEDULE APPOINTMENTS ON WORDPRESS
+
+With its intuitive setup wizard and powerful features, Bookster makes scheduling appointments a breeze for both you and your clients. 
+
+Let's dive into the 4-step installation process:
+
+**Step 1: Setting Up Your Schedule**
+
+* If you haven't already, start by **installing the Bookster plugin**: Navigate to "Plugins" and click "Add New." Search for "Bookster" and install the plugin.
+* Then, launch the Setup Wizard: Upon activation, the wizard will automatically appear. Click "Start Setup" to begin.
+* On the setup screen, please define your time: Specify your **working hours**, available **time slots**, days off, and buffer intervals between appointments. Customize this to perfectly match your schedule.
+
+**Step 2: Creating Services and Pricing**
+
+* With the free version, you're allowed to create **unlimited services and categories**. Feel free to define categories for your services (e.g., massages, consultations, lessons).
+* Next, craft compelling descriptions: For each service, create detailed descriptions and upload images highlighting its benefits and duration.
+* Also, set your rates: Define service pricing in your preferred currency. You can even offer discounts or packages thanks to Bookster's Addons.
+
+**Step 3: Add Team Members** 
+
+* List your staff members who will be providing the booked services.
+* Define each agent's individual working hours and days off.
+* Associate staff members with specific service categories based on their skills.
+
+**Step 4: Grab the Shortcode to Output Your Booking Calendar**
+ 
+* Copy the unique shortcode provided by the wizard.
+* Paste the shortcode into any WordPress page or post where you want the booking calendar to appear.
+* Voila! Your responsive appointment calendar is now **ready to accept bookings**! Clients can choose services, select available staff, and schedule appointments directly through your website.
+
+###🚀 WATCH YOUR BUSINESS GROW
 
 **Is Bookster the right WordPress plugin for salons?**
 
@@ -102,6 +143,16 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 == Changelog ==
 
 
-= 1.0 =
-Jan 11, 2024 – Version 1.0
-* Initial Release
+= Feb 1, 2024 - Version 1.0.1 =
+- Fixed: Activate from WP CLI
+- Fixed: Agent List Sorting
+- Fixed: Edit Avatar Image
+- Fixed: Service Category Selector
+- Fixed: Nested Service Category Dialog
+- Fixed: Agent Dayoff Settings
+- Fixed: Scrollbar cross browser
+- Improved: Keep Data after delete plugin
+- Improved: Various UIs
+
+= Jan 11, 2024 – Version 1.0 =
+- Initial Release

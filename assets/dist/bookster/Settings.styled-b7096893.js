@@ -1,0 +1,1 @@
+const e=window.React,o=window.booksterModules.components.Button,t=window.booksterModules.components.styled,n=t.div("bw-rounded-lg bw-bg-base-bg1 bw-px-6 bw-py-8");t.div("bw-mb-6 bw-mt-2 bw-flex bw-items-center bw-gap-3");const s=()=>e.createElement(o,{className:"bw-mt-4 bw-w-36",type:"submit"},"Save Changes");export{n as C,s as S};
