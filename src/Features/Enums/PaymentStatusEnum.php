@@ -7,7 +7,7 @@ namespace Bookster\Features\Enums;
 class PaymentStatusEnum {
 
     const INCOMPLETE = 'incomplete';
-    const PAID       = 'paid';
+    const COMPLETE   = 'complete';
     const REFUNDED   = 'refunded';
     const VOIDED     = 'voided';
 }

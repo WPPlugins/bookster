@@ -4,14 +4,18 @@ namespace Bookster\Controllers;
 use Bookster\Services\AgentsService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\AppointmentAgentsService;
+use Bookster\Services\AppointmentMetasService;
+use Bookster\Services\TransactionsService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\AppointmentModel;
 use Bookster\Features\Errors\ForbiddenException;
+use Bookster\Models\AgentModel;
+use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
- * Agent Member Controller
- * Provide APIs for agents member
+ * Agent Role Controller
+ * Provide APIs for agents Role
  *
  * @method static AsAgentController get_instance()
  */
@@ -24,37 +28,27 @@ class AsAgentController extends BaseRestController {
     private $appointments_service;
     /** @var AppointmentAgentsService */
     private $appointment_agents_service;
+    /** @var AppointmentMetasService */
+    private $appointment_metas_service;
+    /** @var TransactionsService */
+    private $transactions_service;
 
     protected function __construct() {
         $this->agents_service             = AgentsService::get_instance();
         $this->appointments_service       = AppointmentsService::get_instance();
         $this->appointment_agents_service = AppointmentAgentsService::get_instance();
+        $this->appointment_metas_service  = AppointmentMetasService::get_instance();
+        $this->transactions_service       = TransactionsService::get_instance();
         $this->init_hooks();
     }
 
     protected function init_hooks() {
-        // Endpoint:
-        // GET   /as-agent/${agent_id}/agent
-        // PATCH /as-agent/${agent_id}/profile
-        // PATCH /as-agent/${agent_id}/schedule
-        // PATCH /as-agent/${agent_id}/appointments/query
-        // GET   /as-agent/${agent_id}/appointments/${appt_id}
-        // POST  /as-agent/${agent_id}/appointments
-        // PATCH /as-agent/${agent_id}/appointments/${appt_id}
-
-        $agent_id_args       = [
+        $agent_id_args = [
             'agent_id' => [
                 'type'     => 'number',
                 'required' => true,
             ],
         ];
-        $appointment_id_args = [
-            'appointment_id' => [
-                'type'     => 'number',
-                'required' => true,
-            ],
-        ];
-
         register_rest_route(
             self::REST_NAMESPACE,
             '/as-agent/(?P<agent_id>\d+)/agent',
@@ -68,6 +62,12 @@ class AsAgentController extends BaseRestController {
             ]
         );
 
+        $appointment_id_args = [
+            'appointment_id' => [
+                'type'     => 'number',
+                'required' => true,
+            ],
+        ];
         register_rest_route(
             self::REST_NAMESPACE,
             '/as-agent/(?P<agent_id>\d+)/profile',
@@ -155,13 +155,25 @@ class AsAgentController extends BaseRestController {
                 ],
             ]
         );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments/(?P<appointment_id>\d+)/details',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_appointment_details' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => array_merge( $agent_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
     }
 
     public function get_agent( \WP_REST_Request $request ) {
         $agent_id = $request->get_param( 'agent_id' );
-        $this->require_agent_is_current_user( $agent_id );
+        $agent    = $this->require_agent_is_current_user( $agent_id );
 
-        $agent = $this->agents_service->find_by_id_with_info( $agent_id );
         return $agent->toArray();
     }
 
@@ -241,14 +253,46 @@ class AsAgentController extends BaseRestController {
         return $appointment->toArray();
     }
 
+    public function get_appointment_details( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
+        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
+
+        $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
+
+        return [
+            'appointment'  => $appointment->toArray(),
+            'metas'        => $metas,
+            'transactions' => array_map(
+                function( $transaction ) {
+                    return $transaction->toArray();
+                },
+                $transactions
+            ),
+        ];
+    }
+
     public function post_appointment( \WP_REST_Request $request ) {
         $agent_id = $request->get_param( 'agent_id' );
         $this->require_agent_is_current_user( $agent_id );
 
-        $args              = $request->get_json_params();
-        $args['agent_ids'] = [ $agent_id ];
+        $payload                 = $request->get_json_params();
+        $appt_input              = $payload['apptInput'];
+        $appt_input['agent_ids'] = [ $agent_id ];
+        $meta_input              = $payload['metaInput'];
+
+        if ( ! isset( $meta_input ) || ! isset( $meta_input['bookingDetails'] ) ) {
+            throw new InvalidArgumentException( 'Invalid Argument: Appointment Details' );
+        }
 
         $appointment = $this->appointments_service->insert( $request->get_json_params() );
+        $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
+
         return $appointment->toArray();
     }
 
@@ -260,12 +304,16 @@ class AsAgentController extends BaseRestController {
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
         $this->require_appointment_assign_to_agent( $appointment, $agent_id );
 
-        $args = $request->get_json_params();
+        $payload    = $request->get_json_params();
+        $appt_input = $payload['apptInput'];
+        $meta_input = $payload['metaInput'];
         $this->validate_arguments(
-            array_keys( $args ),
+            array_keys( $appt_input ),
             [
                 'book_status',
                 'payment_status',
+                'total_amount',
+                'paid_amount',
 
                 'customer_note',
                 'staff_note',
@@ -284,8 +332,12 @@ class AsAgentController extends BaseRestController {
 
         $appointment = $this->appointments_service->update(
             $appointment_id,
-            $args
+            $appt_input
         );
+        if ( isset( $meta_input ) ) {
+            $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
+        }
+
         return $appointment->toArray();
     }
 
@@ -317,6 +369,10 @@ class AsAgentController extends BaseRestController {
         return $this->exec_read( [ $this, 'get_appointment' ], $request );
     }
 
+    public function exec_get_appointment_details( $request ) {
+        return $this->exec_read( [ $this, 'get_appointment_details' ], $request );
+    }
+
     public function exec_post_appointment( $request ) {
         return $this->exec_write( [ $this, 'post_appointment' ], $request );
     }
@@ -329,11 +385,11 @@ class AsAgentController extends BaseRestController {
         return $this->exec_write( [ $this, 'delete_appointment' ], $request );
     }
 
-    private function require_agent_is_current_user( $agent_id ) {
-        $agent           = $this->agents_service->find_by_id( $agent_id );
+    private function require_agent_is_current_user( $agent_id ): AgentModel {
+        $agent           = $this->agents_service->find_by_id_with_info( $agent_id );
         $current_user_id = get_current_user_id();
         if ( (int) $current_user_id === $agent->wp_user_id ) {
-            return true;
+            return $agent;
         } else {
             throw new ForbiddenException( "You don't have Permisson to do this !!" );
         }

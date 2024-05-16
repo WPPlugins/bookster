@@ -189,30 +189,45 @@ class AppointmentsService extends BaseService {
     private function add_query_select_clause( $builder ) {
         $builder->select( AppointmentModel::TABLE . '.*' )
         ->select(
-            "JSON_OBJECT('service_id', s.`service_id`, 'service_category_id', s.`service_category_id`,
-            'theme_color', s.`theme_color`, 'name', s.`name`) AS 'service'"
+            "CONCAT('{',
+                '\"service_id\":', s.`service_id`, ',',
+                '\"service_category_id\":', s.`service_category_id`, ',',
+                '\"theme_color\":', '\"', s.`theme_color`, '\"', ',',
+                '\"name\":', '\"', s.`name`, '\"', ',',
+                '\"price\":', '\"', s.`price`, '\"',
+            '}') AS 'service'"
         )
 
         ->select(
-            "JSON_ARRAYAGG(
-                JSON_OBJECT('agent_id', a.`agent_id`, 'avatar_id', a.`avatar_id`,
-                    'first_name', a.`first_name`, 'last_name', a.`last_name`,
-                    'email', a.`email`, 'phone', a.`phone`)
-            ) AS '_agents'"
+            "CONCAT('[', GROUP_CONCAT(
+                CONCAT('{',
+                    '\"agent_id\":', a.`agent_id`, ',',
+                    '\"avatar_id\":', IFNULL( a.`avatar_id`, 'null' ), ',',
+                    '\"first_name\":', '\"', a.`first_name`, '\"', ',',
+                    '\"last_name\":', '\"', a.`last_name`, '\"', ',',
+                    '\"email\":', '\"', a.`email`, '\"', ',',
+                    '\"phone\":', '\"', a.`phone`, '\"',
+                '}')
+            ), ']') AS '_agents'"
         )
         ->select(
-            "JSON_ARRAYAGG( a.`agent_id` ) AS 'agent_ids'"
+            "CONCAT('[', GROUP_CONCAT( a.`agent_id` ), ']') AS 'agent_ids'"
         )
 
         ->select(
-            "JSON_ARRAYAGG(
-                JSON_OBJECT('customer_id', c.`customer_id`, 'avatar_id', c.`avatar_id`,
-                    'first_name', c.`first_name`, 'last_name', c.`last_name`,
-                    'email', c.`email`, 'phone', c.`phone`)
-            ) AS '_customers'"
+            "CONCAT('[', GROUP_CONCAT(
+                CONCAT('{',
+                    '\"customer_id\":', c.`customer_id`, ',',
+                    '\"avatar_id\":', IFNULL( c.`avatar_id`, 'null' ), ',',
+                    '\"first_name\":', '\"', c.`first_name`, '\"', ',',
+                    '\"last_name\":', '\"', c.`last_name`, '\"', ',',
+                    '\"email\":', '\"', c.`email`, '\"', ',',
+                    '\"phone\":', '\"', c.`phone`, '\"',
+                '}')
+            ), ']') AS '_customers'"
         )
         ->select(
-            "JSON_ARRAYAGG( c.`customer_id` ) AS 'customer_ids'"
+            "CONCAT('[', GROUP_CONCAT( c.`customer_id` ), ']') AS 'customer_ids'"
         );
 
         $builder->group_by( AppointmentModel::TABLE . '.appointment_id' );
@@ -240,10 +255,10 @@ class AppointmentsService extends BaseService {
         ->select( AppointmentModel::TABLE . '.busy_datetime_end' )
 
         ->select(
-            "JSON_ARRAYAGG( a.`agent_id` ) AS 'agent_ids'"
+            "CONCAT('[', GROUP_CONCAT( a.`agent_id` ), ']') AS 'agent_ids'"
         )
         ->select(
-            "JSON_ARRAYAGG( c.`customer_id` ) AS 'customer_ids'"
+            "CONCAT('[', GROUP_CONCAT( c.`customer_id` ), ']') AS 'customer_ids'"
         );
 
         $builder->group_by( AppointmentModel::TABLE . '.appointment_id' );

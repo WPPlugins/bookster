@@ -1,11 +1,10 @@
 === Bookster - WordPress Appointment Booking Plugin ===
-
 Contributors: bookster
 Donate link: https://wpbookster.com/
-Tags: appointment booking, appointment scheduling, booking calendar, calendar, booking, appointment
+Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.4.2
-Stable tag: 1.0.1
+Tested up to: 6.5
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +12,11 @@ Advanced WordPress Appointment Booking System in a Simplified Interface
 
 == Description ==
 
-Bookster is a powerful and easy-to-use **WordPress appointment booking plugin** that allows you to schedule real-time appointments for your business. With Bookster, you can easily create a booking form, add multiple services, set availability, and accept payments via various methods.
+Bookster is a powerful and easy-to-use **WordPress appointment booking plugin** that allows you to schedule real-time appointments for your business. With Bookster for WordPress, you can easily create a booking form, add multiple services, set availability, and accept payments via various methods.
+
+[DOCUMENTATION](https://docs.yaycommerce.com/bookster) 
+
+[youtube https://youtu.be/w5-h34C686g]
 
 Whether you're running an online or an onsite business, Bookster can help you quickly set up and use an appointment scheduling calendar, even if you don't have any technical experience.
 
@@ -45,7 +48,7 @@ Enjoy a smooth workflow and ideal user interface in your administrator view:
 
 ###🍒 4 STEPS TO SCHEDULE APPOINTMENTS ON WORDPRESS
 
-With its intuitive setup wizard and powerful features, Bookster makes scheduling appointments a breeze for both you and your clients. 
+With its intuitive setup wizard and powerful features, Bookster for WordPress makes scheduling appointments a breeze for both you and your clients. 
 
 Let's dive into the 4-step installation process:
 
@@ -95,20 +98,10 @@ Have a question? Just shoot it. Bookster is backed by a team of experienced deve
 
 ### THIRD-PARTY INTEGRATIONS
 
-The Bookster plugin relies on some 3rd party services to provide front-end booking calendars and process payments. These external integrations include:
+The WPBookster plugin relies on some 3rd party services to provide front-end booking calendars and process payments. These external integrations include:
 
 - [stripe.com](https://stripe.com/docs/payments) to provide payment methods like bank debits or transfers.
 - [fullcalendar.io](https://fullcalendar.io/docs/plugin-index) to render event calendar. [Check policy](https://fullcalendar.io/docs/content-security-policy)
-
-> fullcalendar/core
-> fullcalendar/daygrid
-> fullcalendar/interaction
-> fullcalendar/list
-> fullcalendar/react
-> fullcalendar/resource-daygrid
-> fullcalendar/resource-timegrid
-> fullcalendar/resource-timeline
-> fullcalendar/timegrid
 
 
 == Installation ==
@@ -123,7 +116,7 @@ You’re done. Enjoy.
 == Frequently Asked Questions ==
 
 = Is there a premium version of this plugin? =
-Yes, if you're looking for more advanced features, check out [Bookster Pro](https://wpbookster.com/).
+Yes, if you're looking for more advanced features, check out [Bookster - All Access](https://wpbookster.com/). The Bookster core pro version will come with timezone conversion, multi-currency, and third-party compatibility. We're gathering feedback to refine these potential features. If you want to add feature requests, feel free to visit [Bookster's roadmap](https://feedbo.io/board/bookster/).
 
 = How can I get support if I got issues with Bookster? =
 You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-topic-0), and we'll come back shortly for a quick fix. Otherwise, feel free to [contact us](https://wpbookster.com/support).
@@ -142,6 +135,11 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 
 == Changelog ==
 
+= Apr 15, 2024 - Version 1.0.2 =
+- Added: Bookster booking button block in Gutenberg editor
+- Added: Support for Stripe addon
+- Added: Support for taxation addon
+- Fixed: UI bugs
 
 = Feb 1, 2024 - Version 1.0.1 =
 - Fixed: Activate from WP CLI

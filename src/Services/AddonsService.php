@@ -29,30 +29,33 @@ class AddonsService extends BaseService {
         }
 
         $addons_infos = AddonData::SUPPORTED_ADDONS;
-        $addons_infos = apply_filters( 'bookster_addons_infos', $addons_infos );
 
-        if ( is_admin() ) {
-            $all_plugins = \get_plugins();
+        $installed_plugins = [];
+        if ( function_exists( 'get_plugins' ) ) {
+            $installed_plugins = get_plugins();
+        }
 
-            $addons_infos = array_map(
-                function( $addons_info ) use ( $all_plugins ) {
+        $activated_addons = [];
+        $activated_addons = apply_filters( 'bookster_activated_addons', $activated_addons );
 
-                    if ( AddonStatusEnum::NOT_INSTALLED === $addons_info['status'] ) {
-                        $addon_id    = $addons_info['id'];
-                        $plugin_name = $addon_id . '/' . $addon_id . '.php';
+        $addons_infos = array_map(
+            function( $addons_info ) use ( $activated_addons, $installed_plugins ) {
 
-                        if ( is_plugin_active( $plugin_name ) ) {
-                            $addons_info['status'] = AddonStatusEnum::ACTIVATED;
-                        } elseif ( array_key_exists( $plugin_name, $all_plugins ) ) {
-                            $addons_info['status'] = AddonStatusEnum::INSTALLED;
-                        }
+                if ( AddonStatusEnum::NOT_INSTALLED === $addons_info['status'] ) {
+                    $addon_id    = $addons_info['id'];
+                    $plugin_name = $addon_id . '/' . $addon_id . '.php';
+
+                    if ( in_array( $addon_id, $activated_addons, true ) ) {
+                        $addons_info['status'] = AddonStatusEnum::ACTIVATED;
+                    } elseif ( array_key_exists( $plugin_name, $installed_plugins ) ) {
+                        $addons_info['status'] = AddonStatusEnum::INSTALLED;
                     }
+                }
 
-                    return $addons_info;
-                },
-                $addons_infos
-            );
-        }//end if
+                return $addons_info;
+            },
+            $addons_infos
+        );
 
         $this->addons_infos = $addons_infos;
         return $this->addons_infos;

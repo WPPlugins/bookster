@@ -25,8 +25,8 @@ class Auth {
         add_action( 'profile_update', [ $this, 'update_record_email' ], 10, 2 );
 
         if ( class_exists( 'woocommerce' ) ) {
-            add_filter( 'woocommerce_disable_admin_bar', [ $this, '_wc_disable_admin_bar' ], 10, 1 );
-            add_filter( 'woocommerce_prevent_admin_access', [ $this, '_wc_prevent_admin_access' ], 10, 1 );
+            add_filter( 'woocommerce_disable_admin_bar', [ $this, 'wc_disable_admin_bar' ], 10, 1 );
+            add_filter( 'woocommerce_prevent_admin_access', [ $this, 'wc_prevent_admin_access' ], 10, 1 );
         }
     }
 
@@ -84,14 +84,14 @@ class Auth {
         }
     }
 
-    public function _wc_prevent_admin_access( $prevent_admin_access ) {
+    public function wc_prevent_admin_access( $prevent_admin_access ) {
         if ( ! current_user_can( Caps::MANAGE_AGENT_PROFILE_CAP ) ) {
             return $prevent_admin_access;
         }
         return false;
     }
 
-    public function _wc_disable_admin_bar( $prevent_admin_access ) {
+    public function wc_disable_admin_bar( $prevent_admin_access ) {
         if ( ! current_user_can( Caps::MANAGE_AGENT_PROFILE_CAP ) ) {
             return $prevent_admin_access;
         }

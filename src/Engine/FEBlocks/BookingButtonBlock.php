@@ -2,52 +2,47 @@
 namespace Bookster\Engine\FEBlocks;
 
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Engine\Enqueue\EnqueueFacade;
-use Bookster\Features\Scripts\ScriptName;
-use Bookster\Services\LocalizeService;
+use Bookster\Features\Scripts\EnqueueLogic;
 
 /**
- * Booking Button Block
+ * Booking Button Gutenberg Block
  */
 class BookingButtonBlock {
     use SingletonTrait;
 
-    /** @var LocalizeService */
-    private $localize_service;
+    /** @var EnqueueLogic */
+    private $enqueue_logic;
 
-    /** Hooks Initialization */
+    /** @var bool */
+    private $rendered = false;
+
     protected function __construct() {
-        $this->localize_service = LocalizeService::get_instance();
+        $this->enqueue_logic = EnqueueLogic::get_instance();
 
-        add_shortcode( 'bookster_booking_button', [ $this, 'render_booking_button_block' ] );
+        add_action( 'init', [ $this, 'register_custom_button_block' ] );
+        add_action( 'wp_footer', [ $this, 'enqueue_booking_button_block_scripts' ] );
     }
 
-    /**
-     * Render block.
-     *
-     * @param array $block_attributes
-     */
-    public function render_booking_button_block( $block_attributes ) {
-        $block_attributes = shortcode_atts(
-            BookingFormBlock::get_instance()->get_default_attributes(),
-            BookingFormBlock::get_instance()->cast_block_attributes( $block_attributes ),
-            'bookster_booking_button'
+    public function register_custom_button_block() {
+        register_block_type(
+            BOOKSTER_PLUGIN_PATH . 'assets/dist/blocks/block.json',
+            [
+                'render_callback' => [ $this, 'render_callback' ],
+            ]
         );
+    }
 
-        $content = '<div class="bookster-root bookster-mainfe-booking-button"
-        data-id="' . esc_attr( uniqid( '', true ) ) . '"
-        data-attributes="' . esc_attr( wp_json_encode( $block_attributes ) ) . '">
-        </div>';
+    public function render_callback( $attributes, $content ) {
+        if ( ! $this->rendered ) {
+            $this->rendered = true;
+        }
 
-        $this->enqueue_scripts();
         return $content;
     }
 
-    private function enqueue_scripts() {
-        EnqueueFacade::get_instance()->get_bookster_app()->enqueue_script( ScriptName::BLOCK_BOOKING_BUTTON );
-
-        $this->localize_service->localize_public_data( ScriptName::BLOCK_BOOKING_BUTTON );
-        $this->localize_service->localize_meta( ScriptName::BLOCK_BOOKING_BUTTON );
-        $this->localize_service->localize_addons( ScriptName::BLOCK_BOOKING_BUTTON );
+    public function enqueue_booking_button_block_scripts() {
+        if ( $this->rendered ) {
+            $this->enqueue_logic->enqueue_block_booking_button();
+        }
     }
 }

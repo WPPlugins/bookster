@@ -7,6 +7,7 @@ use Bookster\Features\Auth\AuthFns;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\PaymentGatewayEnum;
+use Bookster\Services\EmailsService;
 
 /**
  * Settings Service
@@ -182,7 +183,7 @@ class SettingsService extends BaseService {
 
     private function get_notice_settings() {
         return array_replace_recursive(
-            SettingsData::DEFAULT_NOTICE_SETTINGS,
+            SettingsData::get_default_notice_settings(),
             get_option( self::CORE_NOTICE_OPTION, [] )
         );
     }

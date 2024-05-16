@@ -6,7 +6,10 @@ namespace Bookster\Features\Scripts;
  */
 class ScriptName {
 
+    public const STYLE_BOOKSTER     = 'bookster/style/bookster';
     public const STYLE_ADMIN_HIDDEN = 'bookster/style/admin-hidden';
+    public const STYLE_RESET_THEME  = 'bookster/style/reset-theme';
+    public const STYLE_ANIMXYZ      = 'bookster/style/animxyz';
 
     public const MODULE_PREFIX = 'bookster/module/';
 
@@ -14,11 +17,11 @@ class ScriptName {
     public const LIB_COMPONENTS = 'bookster/module/components';
     public const LIB_BOOKING    = 'bookster/module/booking';
 
-    public const BLOCK_BOOKING_FORM       = 'bookster/module/block-booking-form';
-    public const BLOCK_BOOKING_BUTTON     = 'bookster/module/block-booking-button';
-    public const BLOCK_CUSTOMER_DASHBOARD = 'bookster/module/block-customer-dashboard';
-
     public const PAGE_MANAGER = 'bookster/module/page-manager';
     public const PAGE_AGENT   = 'bookster/module/page-agent';
     public const PAGE_INTRO   = 'bookster/module/page-intro';
+
+    public const BLOCK_BOOKING_BUTTON     = 'bookster/module/block-booking-button';
+    public const BLOCK_BOOKING_FORM       = 'bookster/module/block-booking-form';
+    public const BLOCK_CUSTOMER_DASHBOARD = 'bookster/module/block-customer-dashboard';
 }

@@ -3,9 +3,7 @@ namespace Bookster\Engine\BEPages;
 
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Engine\Enqueue\EnqueueFacade;
-use Bookster\Features\Scripts\ScriptName;
-use Bookster\Services\LocalizeService;
+use Bookster\Features\Scripts\EnqueueLogic;
 
 /**
  * Backend Manager Page
@@ -13,15 +11,15 @@ use Bookster\Services\LocalizeService;
 class ManagerPage {
     use SingletonTrait;
 
-    /** @var LocalizeService */
-    private $localize_service;
+    /** @var EnqueueLogic */
+    private $enqueue_logic;
 
     public const MENU_SLUG = 'bookster-manager';
     private $page_suffix   = null;
 
     /** Hooks Initialization */
     protected function __construct() {
-        $this->localize_service = LocalizeService::get_instance();
+        $this->enqueue_logic = EnqueueLogic::get_instance();
 
         $this->init_hooks();
     }
@@ -214,15 +212,7 @@ class ManagerPage {
 
     public function admin_enqueue_scripts( $hook_suffix ) {
         if ( in_array( $hook_suffix, [ $this->page_suffix ], true ) ) {
-            EnqueueFacade::get_instance()->get_bookster_app()->enqueue_script( ScriptName::PAGE_MANAGER );
-            wp_enqueue_media();
-            wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-
-            $this->localize_service->localize_public_data( ScriptName::PAGE_MANAGER );
-            $this->localize_service->localize_manager_data( ScriptName::PAGE_MANAGER );
-            $this->localize_service->localize_meta( ScriptName::PAGE_MANAGER );
-            $this->localize_service->localize_addons( ScriptName::PAGE_MANAGER );
-            $this->localize_service->localize_preload( ScriptName::PAGE_MANAGER );
+            $this->enqueue_logic->enqueue_page_manager();
         }
     }
 

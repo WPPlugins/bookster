@@ -7,6 +7,7 @@ use Bookster\Services\TransactionsService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Enums\BookStatusEnum;
+use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
  * Appointment Controller
@@ -201,13 +202,7 @@ class AppointmentsController extends BaseRestController {
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
 
         $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
-        $metas       = [];
-        foreach ( $meta_models as $meta_model ) {
-            $metas[ $meta_model->meta_key ] = $meta_model->meta_value;
-        }
-        if ( empty( $metas ) ) {
-            $metas['emptyObj'] = true;
-        }
+        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
 
         $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
 
@@ -224,15 +219,33 @@ class AppointmentsController extends BaseRestController {
     }
 
     public function post_appointment( \WP_REST_Request $request ) {
-        $appointment = $this->appointments_service->insert( $request->get_json_params() );
+        $payload    = $request->get_json_params();
+        $appt_input = $payload['apptInput'];
+        $meta_input = $payload['metaInput'];
+
+        if ( ! isset( $meta_input ) || ! isset( $meta_input['bookingDetails'] ) ) {
+            throw new InvalidArgumentException( 'Invalid Argument: Appointment Details' );
+        }
+
+        $appointment = $this->appointments_service->insert( $appt_input );
+        $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
+
         return $appointment->toArray();
     }
 
     public function patch_appointment( \WP_REST_Request $request ) {
+        $payload    = $request->get_json_params();
+        $appt_input = $payload['apptInput'];
+        $meta_input = $payload['metaInput'];
+
         $appointment = $this->appointments_service->update(
             $request->get_param( 'appointment_id' ),
-            $request->get_json_params()
+            $appt_input
         );
+        if ( isset( $meta_input ) ) {
+            $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
+        }
+
         return $appointment->toArray();
     }
 

@@ -33,7 +33,7 @@ class AppointmentMetaModel extends BaseDataModel {
         return "CREATE TABLE $table (
             appointment_meta_id bigint(20) unsigned NOT NULL auto_increment,
             appointment_id bigint(20) unsigned NOT NULL,
-            meta_key varchar(255) NOT NULL,
+            meta_key varchar(127) NOT NULL,
             meta_value longtext NOT NULL,
             PRIMARY KEY  (appointment_meta_id),
             UNIQUE KEY meta_key_idx (appointment_id, meta_key)

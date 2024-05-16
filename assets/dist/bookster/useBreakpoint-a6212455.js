@@ -1,0 +1,1 @@
+const e=window.React.useEffect,n=window.React.useState,t=t=>{const[i,r]=n(window.innerWidth>=t);return e((()=>{const e=()=>{r(window.innerWidth>=t)};return window.addEventListener("resize",e),()=>window.removeEventListener("resize",e)}),[]),i},i={sm:576,md:768,lg:992,xl:1200,"2xl":1600};export{i as B,t as u};

@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Engine;
 
+use Bookster\Controllers\AddonsController;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Controllers\SettingsController;
 use Bookster\Controllers\AgentsController;
@@ -30,6 +31,7 @@ class RestAPI {
      */
     public function add_bookster_endpoint() {
         AuthController::get_instance();
+        AddonsController::get_instance();
         SettingsController::get_instance();
         AgentsController::get_instance();
         AsAgentController::get_instance();

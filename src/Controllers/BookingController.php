@@ -4,6 +4,7 @@ namespace Bookster\Controllers;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\CustomersService;
 use Bookster\Services\TransactionsService;
+use Bookster\Services\BookingService;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Auth\RestAuth;
@@ -13,7 +14,7 @@ use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Features\Utils\ArrayUtils;
 
 /**
- * Appointment Controller
+ * Booking Controller
  *
  * @method static BookingController get_instance()
  */
@@ -28,12 +29,15 @@ class BookingController extends BaseRestController {
     private $transactions_service;
     /** @var AppointmentMetasService */
     private $appointment_metas_service;
+    /** @var BookingService */
+    private $booking_service;
 
     protected function __construct() {
         $this->appointments_service      = AppointmentsService::get_instance();
         $this->customers_service         = CustomersService::get_instance();
         $this->transactions_service      = TransactionsService::get_instance();
         $this->appointment_metas_service = AppointmentMetasService::get_instance();
+        $this->booking_service           = BookingService::get_instance();
         $this->init_hooks();
     }
 
@@ -73,6 +77,10 @@ class BookingController extends BaseRestController {
     public function book_appointment( \WP_REST_Request $request ) {
         $booking_input = $request->get_json_params();
 
+        $details                                      = $this->booking_service->make_booking_details( $booking_input );
+        $booking_input['apptInput']['total_amount']   = $details->tax->total->to_string();
+        $booking_input['metaInput']['bookingDetails'] = $details->to_json();
+
         /**
          * Some data need to be prepared in the backend, e.g: total_amount, payment gateway, ...
          */
@@ -101,7 +109,7 @@ class BookingController extends BaseRestController {
         $meta_input['displayActivities'] = [
             [
                 'title'     => 'Booked by Customer ' . $customer_name,
-                'timestamp' => $appointment->created_at,
+                'timestamp' => get_date_from_gmt( $appointment->created_at ),
             ],
         ];
 
@@ -155,12 +163,13 @@ class BookingController extends BaseRestController {
             }
         }
 
-        $transaction = $transaction_id ? $this->transactions_service->get_by_id( $transaction_id ) : null;
+        $transaction     = $transaction_id ? $this->transactions_service->get_by_id( $transaction_id ) : null;
+        $booking_details = $this->appointment_metas_service->get_by_meta_key( $appointment->appointment_id, 'bookingDetails' );
 
         /**
          * Do something after new booking, without blocking the response, e.g: send email, send sms, call webhook ...
          */
-        do_action( 'bookster_new_booking_event', $appointment, $transaction, $customer );
+        do_action( 'bookster_new_booking_event', $appointment, $transaction, $customer, $booking_details );
 
         $trigger_once_flag->delete();
     }

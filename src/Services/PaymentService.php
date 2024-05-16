@@ -30,7 +30,7 @@ class PaymentService extends BaseService {
         $payment_settings  = $this->settings_service->get_public_data()['paymentSettings'];
         $currency_position = $payment_settings['currency_position'];
         $currency          = $payment_settings['currency'];
-        $symbol            = $payment_settings['symbol'] ?? $currency;
+        $symbol            = $payment_settings['currency_symbol'] ?? $currency;
 
         switch ( $currency_position ) {
             case 'before':

@@ -1,0 +1,1 @@
+const n=window.booksterModules.utils.HTTPError;async function o(o,s){let e=s||"An Error has occurred!";return"string"==typeof o?e=o:o instanceof n?e=(await o.response.clone().json()).message:o instanceof Error&&(e=o.message),e}async function s(o){return o instanceof n?(await o.response.clone().json()).code:null}export{s as a,o as g};

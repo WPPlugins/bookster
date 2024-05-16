@@ -22,14 +22,15 @@ class Initialize {
         \Bookster\Engine\Admin::get_instance();
         \Bookster\Engine\Booking\BookingLogic::get_instance();
 
-        \Bookster\Engine\Enqueue\EnqueueFacade::get_instance();
+        \Bookster\Engine\Register\RegisterFacade::get_instance();
 
         \Bookster\Engine\BEPages\ManagerPage::get_instance();
         \Bookster\Engine\BEPages\AgentPage::get_instance();
         \Bookster\Engine\BEPages\IntroPage::get_instance();
 
-        \Bookster\Engine\FEBlocks\CustomerDashboardBlock::get_instance();
-        \Bookster\Engine\FEBlocks\BookingFormBlock::get_instance();
+        \Bookster\Engine\FEBlocks\CustomerDashboardShortcode::get_instance();
+        \Bookster\Engine\FEBlocks\BookingButtonShortcode::get_instance();
+        \Bookster\Engine\FEBlocks\BookingFormShortcode::get_instance();
         \Bookster\Engine\FEBlocks\BookingButtonBlock::get_instance();
     }
 }

@@ -3,6 +3,7 @@ namespace Bookster\Models\Migrations;
 
 use Bookster\Features\Logger;
 use Bookster\Services\ServicesCategoriesService;
+use Bookster\Models\AppointmentModel;
 
 /**
  * Core Migrations
@@ -12,6 +13,9 @@ class Migrations {
     public static function do_migrations( $previous_version ) {
         if ( version_compare( $previous_version, '1.0', '<' ) ) {
             self::exec_migration( [ self::class, 'migrate_1_0' ] );
+        }
+        if ( version_compare( $previous_version, '1.1', '<' ) ) {
+            self::exec_migration( [ self::class, 'migrate_1_1' ] );
         }
     }
 
@@ -24,6 +28,15 @@ class Migrations {
                     'description' => 'Default category for services',
                 ]
             );
+        }
+    }
+
+    public static function migrate_1_1() {
+        global $wpdb;
+        $result = $wpdb->query( $wpdb->prepare( 'UPDATE `' . $wpdb->prefix . AppointmentModel::TABLE . '` SET payment_status = %s WHERE payment_status = %s;', 'complete', 'paid' ) );
+
+        if ( false === $result ) {
+            throw new \Exception( 'Error Migrate Version 1.1: ' . $wpdb->last_error );
         }
     }
 

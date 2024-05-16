@@ -273,14 +273,18 @@ class ServicesService extends BaseService {
 
         $builder->select( ServiceModel::TABLE . '.*' )
             ->select(
-                "JSON_ARRAYAGG(
-                    JSON_OBJECT(
-                        'available_agent_service_id', avai_agent_service.`available_agent_service_id`,
-                        'agent_id', avai_agent_service.`agent_id`,
-                        'service_id', avai_agent_service.`service_id`,
-                        'available', avai_agent_service.`available`,
-                        'meta', avai_agent_service.`meta`)
-                ) AS '_available_agent_services'"
+                "CONCAT('[', GROUP_CONCAT(
+                    CONCAT('{',
+                        '\"available_agent_service_id\":', avai_agent_service.`available_agent_service_id`, ',',
+                        '\"agent_id\":', avai_agent_service.`agent_id`, ',',
+                        '\"service_id\":', avai_agent_service.`service_id`, ',',
+                        '\"available\":', avai_agent_service.`available`, ',',
+                        '\"meta\":', IF(
+                            ISNULL(avai_agent_service.`meta`), 'null',
+                            CONCAT ('\"', avai_agent_service.`meta`, '\"')
+                        ),
+                    '}')
+                ), ']') AS '_available_agent_services'"
             )
             ->join(
                 AvailableAgentServiceModel::TABLE . ' as `avai_agent_service`',

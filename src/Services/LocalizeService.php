@@ -90,7 +90,7 @@ class LocalizeService extends BaseService {
             ],
             'wpPath'   => [
                 'lossPasswordUrl' => wp_lostpassword_url(),
-                'registration'    => get_option( 'users_can_register' ) ? wp_registration_url() : null,
+                'registerUrl'     => get_option( 'users_can_register' ) ? wp_registration_url() : null,
                 'logoutUrl'       => str_replace( '&amp;', '&', wp_logout_url() ),
                 'adminUrl'        => admin_url(),
                 'managerAppUrl'   => admin_url( 'admin.php?page=' . ManagerPage::MENU_SLUG ),

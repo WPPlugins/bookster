@@ -32,7 +32,7 @@ class CustomerMetaModel extends BaseDataModel {
         return "CREATE TABLE $table (
             customer_meta_id bigint(20) unsigned NOT NULL auto_increment,
             customer_id bigint(20) unsigned NOT NULL,
-            meta_key varchar(255) NOT NULL,
+            meta_key varchar(127) NOT NULL,
             meta_value longtext NOT NULL,
             PRIMARY KEY  (customer_meta_id),
             UNIQUE KEY meta_key_idx (customer_id, meta_key)

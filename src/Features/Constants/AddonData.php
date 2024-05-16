@@ -31,11 +31,11 @@ class AddonData {
             'status'      => AddonStatusEnum::NOT_INSTALLED,
         ],
         [
-            'id'          => 'bookster-discount-and-fees',
-            'name'        => 'Discount & Fees',
+            'id'          => 'bookster-pricing',
+            'name'        => 'Pricing',
             'description' => 'Add and Edit Discounts and Fees for Services and Appointments',
             'cover'       => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/pricing.jpg',
-            'status'      => AddonStatusEnum::COMMING_SOON,
+            'status'      => AddonStatusEnum::NOT_INSTALLED,
         ],
         [
             'id'          => 'bookster-group-booking',

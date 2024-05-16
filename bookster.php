@@ -11,9 +11,9 @@
  * Plugin Name:       Bookster
  * Plugin URI:        https://wpbookster.com/
  * Description:       An awesome Booking system for WordPress.
- * Version:           1.0.1
- * Requires at least: 5.2
- * Requires PHP:      7.2
+ * Version:           1.0.2
+ * Requires at least: 6.2
+ * Requires PHP:      7.4
  * Author:            WPBookster
  * Author URI:        https://wpbookster.com/about
  * Text Domain:       bookster
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     die( 'We\'re sorry, but you can not directly access this file.' );
 }
 
-define( 'BOOKSTER_VERSION', '1.0.1' );
+define( 'BOOKSTER_VERSION', '1.0.2' );
 
 define( 'BOOKSTER_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_PLUGIN_PATH', plugin_dir_path( BOOKSTER_PLUGIN_FILE ) );
@@ -61,7 +61,7 @@ register_uninstall_hook( BOOKSTER_PLUGIN_FILE, 'bookster_uninstall' );
 /** Require Dependencies */
 $bookster_has_required_deps = true;
 define( 'BOOKSTER_MIN_PHP_VERSION', '7.4' );
-define( 'BOOKSTER_MIN_WP_VERSION', '6.0' );
+define( 'BOOKSTER_MIN_WP_VERSION', '6.2' );
 if ( version_compare( PHP_VERSION, BOOKSTER_MIN_PHP_VERSION, '<' ) ) {
     $bookster_has_required_deps = false;
 

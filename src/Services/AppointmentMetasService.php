@@ -153,4 +153,23 @@ class AppointmentMetasService extends BaseService {
         );
         $this->exec_wpdb_query( $query );
     }
+
+    /**
+     * Prepare payload. Make sure Frontend receive object instead of array.
+     *
+     * @param array $meta_models
+     * @return array
+     */
+    public function to_json_object( $meta_models ) {
+        if ( empty( $meta_models ) ) {
+            return [ 'emptyObj' => true ];
+        }
+
+        $metas = [];
+        foreach ( $meta_models as $meta_model ) {
+            $metas[ $meta_model->meta_key ] = $meta_model->meta_value;
+        }
+
+        return $metas;
+    }
 }

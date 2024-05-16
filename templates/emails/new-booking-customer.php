@@ -14,6 +14,10 @@ $transaction = $params['transaction'];
  * @var \Bookster\Models\CustomerModel $customer
  */
 
+$new_booking_customer_header  = '<p style="margin:0px"> ' . esc_html__( 'Hi', 'bookster' ) . ' ' . esc_attr( $customer->first_name ) . ',</p>';
+$new_booking_customer_header .= '<p style="margin:0px">' . esc_html__( 'Just to let you know — we have received your booking', 'bookster' ) . '#' . esc_attr( $appt->appointment_id ) . ',' . esc_html__( 'and it is now being processed', 'bookster' ) . ':</p>';
+$new_booking_customer_header  = apply_filters( 'bookster_new_booking_customer_header', $new_booking_customer_header, $customer, $appt );
+
 // Styles
 $mail_wrap   = 'font-size: 14px;max-width: 650px;color: #1f2937e0;position: relative;align-items: stretch;gap: 0px;overscroll-behavior: none;border-radius: 5px;border-style: solid;border-color: #E5E7EB;margin: auto;';
 $header_wrap = 'padding-left: 20px;padding-right: 20px;border-bottom: 1px solid #e5e5e5;font-weight: 500; font-size: 19px;color: #2563EB;';
@@ -57,10 +61,7 @@ $total_label = 'font-weight: 500;width: 50%;';
     <div style="<?php echo esc_attr( $body_wrap ); ?>">
         <div style="<?php echo esc_attr( $title_wrap ); ?>">
             <div style="<?php echo esc_attr( $title_des ); ?>">
-                <p style="margin:0px"><?php echo esc_html__( 'Hi', 'bookster' ); ?> <?php echo esc_attr( $customer->first_name ); ?>,</p>
-                <p style="margin:0px">
-                    <?php echo esc_html__( 'Just to let you know — we have received your booking', 'bookster' ); ?> #<?php echo esc_attr( $appt->appointment_id ); ?>, <?php echo esc_html__( 'and it is now being processed', 'bookster' ); ?>:
-                </p>
+                <?php echo wp_kses_post( $new_booking_customer_header ); ?>
             </div>
             <h3 style="<?php echo esc_attr( $title_el ); ?>">
                 <?php echo esc_html__( 'Booking', 'bookster' ); ?> #<?php echo esc_attr( $appt->appointment_id ); ?>
@@ -69,21 +70,28 @@ $total_label = 'font-weight: 500;width: 50%;';
 
         <div style="<?php echo esc_attr( $content_wrap ); ?>">
             <div>
-                <h4 style="<?php echo esc_attr( $service_name ); ?>"><?php echo esc_attr( $appt->service->name ); ?></h4>
+                <h4 style="<?php echo esc_attr( $service_name ); ?>"><?php echo esc_attr( $appt->service->name ); ?>
+                </h4>
                 <p style="<?php echo esc_attr( $service_time ); ?>">09-29-2023 - 12:15 PM</p>
                 <div style="<?php echo esc_attr( $divider ); ?>"></div>
                 <div style="<?php echo esc_attr( $customer_el ); ?>">
-                    <div style="<?php echo esc_attr( $customer_label ); ?>"><?php echo esc_html__( 'Customer', 'bookster' ); ?></div>
+                    <div style="<?php echo esc_attr( $customer_label ); ?>">
+                        <?php echo esc_html__( 'Customer', 'bookster' ); ?></div>
                     <div style="<?php echo esc_attr( $el_value ); ?>">
-                        <?php echo esc_attr( $customer->first_name ); ?> - <?php echo esc_attr( $customer->last_name ); ?>
+                        <?php echo esc_attr( $customer->first_name ); ?>
+                        <?php echo esc_attr( $customer->last_name ); ?>
                     </div>
                 </div>
                 <div style="<?php echo esc_attr( $customer_el ); ?>">
-                    <div style="<?php echo esc_attr( $customer_label ); ?>"><?php echo esc_html__( 'Agent', 'bookster' ); ?></div>
-                    <div style="<?php echo esc_attr( $el_value ); ?>"><?php echo esc_attr( $appt->agents[0]->first_name ); ?> <?php echo esc_attr( $appt->agents[0]->last_name ); ?></div>
+                    <div style="<?php echo esc_attr( $customer_label ); ?>">
+                        <?php echo esc_html__( 'Agent', 'bookster' ); ?></div>
+                    <div style="<?php echo esc_attr( $el_value ); ?>">
+                        <?php echo esc_attr( $appt->agents[0]->first_name ); ?>
+                        <?php echo esc_attr( $appt->agents[0]->last_name ); ?></div>
                 </div>
                 <div style="<?php echo esc_attr( $payment_wrap ); ?>">
-                    <div style="<?php echo esc_attr( $payment_label ); ?>"><?php echo esc_html__( 'Payment methods', 'bookster' ); ?>:</div>
+                    <div style="<?php echo esc_attr( $payment_label ); ?>">
+                        <?php echo esc_html__( 'Payment methods', 'bookster' ); ?>:</div>
                     <div style="<?php echo esc_attr( $el_value ); ?>">
                         <?php
                         if ( null === $transaction ) {
@@ -97,13 +105,13 @@ $total_label = 'font-weight: 500;width: 50%;';
             </div>
             <div style="<?php echo esc_attr( $cost_wrap ); ?>">
                 <div style="<?php echo esc_attr( $total_wrap ); ?>">
-                    <div style="<?php echo esc_attr( $total_label ); ?>"><?php echo esc_html__( 'Total', 'bookster' ); ?></div>
-                    <div style="<?php echo esc_attr( $el_value ); ?>">$<?php echo esc_attr( $appt->total_amount ); ?></div>
+                    <div style="<?php echo esc_attr( $total_label ); ?>">
+                        <?php echo esc_html__( 'Total', 'bookster' ); ?></div>
+                    <div style="<?php echo esc_attr( $el_value ); ?>">$<?php echo esc_attr( $appt->total_amount ); ?>
+                    </div>
                 </div>
                 <div><?php echo esc_html__( 'Thanks for using our service!', 'bookster' ); ?></div>
             </div>
         </div>
     </div>
 </div>
-
-

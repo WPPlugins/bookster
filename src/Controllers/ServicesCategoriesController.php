@@ -76,9 +76,10 @@ class ServicesCategoriesController extends BaseRestController {
             '/services_categories/(?P<service_category_id>\d+)/update_position',
             [
                 [
-                    'methods'  => 'PATCH',
-                    'callback' => [ $this, 'exec_patch_category_update_position' ],
-                    'args'     => $category_id_args,
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_category_update_position' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $category_id_args,
                 ],
             ]
         );
