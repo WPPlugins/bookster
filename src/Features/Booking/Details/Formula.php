@@ -2,6 +2,7 @@
 namespace Bookster\Features\Booking\Details;
 
 use Bookster\Features\Utils\Decimal;
+use Bookster\Features\Utils\DecimalOperation;
 
 /** Booking Calculating Formula */
 class Formula {
@@ -42,9 +43,19 @@ class Formula {
             case self::FIXED_FORMULA:
                 return Decimal::from_number( $this->payload );
             case self::RATE_FORMULA:
-                return $subtotal->multiply( Decimal::from_number( $this->payload / 100 ) );
+                return $subtotal->pipe(
+                    [
+                        new DecimalOperation( DecimalOperation::MULTIPLY, Decimal::from_number( $this->payload, 2 ) ),
+                        new DecimalOperation( DecimalOperation::DIVIDE, Decimal::from_number( 100 ) ),
+                    ]
+                );
             case self::COMPOUND_RATE_FORMULA:
-                return $current_amount->multiply( Decimal::from_number( $this->payload / 100 ) );
+                return $current_amount->pipe(
+                    [
+                        new DecimalOperation( DecimalOperation::MULTIPLY, Decimal::from_number( $this->payload, 2 ) ),
+                        new DecimalOperation( DecimalOperation::DIVIDE, Decimal::from_number( 100 ) ),
+                    ]
+                );
             default:
                 throw new \InvalidArgumentException( 'Invalid formula key' );
         }

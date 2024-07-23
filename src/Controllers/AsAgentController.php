@@ -163,7 +163,7 @@ class AsAgentController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::READABLE,
                     'callback'            => [ $this, 'exec_get_appointment_details' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
                     'args'                => array_merge( $agent_id_args, $appointment_id_args ),
                 ],
             ]

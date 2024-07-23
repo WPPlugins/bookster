@@ -52,7 +52,11 @@ class AnalyticsController extends BaseRestController {
     public function query_overview( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
 
-        if ( ! $args ) {
+        if ( ! empty( $args['forceRecalculate'] ) ) {
+            delete_transient( 'bookster_today_analytics_overview' );
+        }
+
+        if ( empty( $args['apptFilter'] ) ) {
             $is_today = true;
             $cached   = get_transient( 'bookster_today_analytics_overview' );
             if ( false !== $cached ) {
@@ -85,7 +89,12 @@ class AnalyticsController extends BaseRestController {
         $agent_id      = $request->get_param( 'agent_id' );
         $transient_key = 'today_analytics_overview_agent_' . $agent_id;
         $args          = $request->get_json_params();
-        if ( ! $args ) {
+
+        if ( ! empty( $args['forceRecalculate'] ) ) {
+            delete_transient( $transient_key );
+        }
+
+        if ( empty( $args['apptFilter'] ) ) {
             $is_today = true;
             $cached   = get_transient( $transient_key );
             if ( false !== $cached ) {

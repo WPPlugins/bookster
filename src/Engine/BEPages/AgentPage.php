@@ -66,12 +66,14 @@ class AgentPage {
                 'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-calendar' ),
             ]
         );
+        $today     = wp_date( 'Y-m-d' );
+        $next_week = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
         $wp_admin_bar->add_node(
             [
                 'parent' => 'bookster_agent_top_link',
                 'id'     => 'bookster_agent_appointments_link',
                 'title'  => __( 'My Appointments', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-appointments?book-status=pending&book-status=approved' ),
+                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-appointments?date-from=' . $today . '&date-to=' . $next_week ),
             ]
         );
         $wp_admin_bar->add_node(
@@ -121,7 +123,6 @@ class AgentPage {
             Caps::MANAGE_AGENT_RECORDS_CAP,
             Caps::MANAGE_AGENT_RECORDS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/my-dashboard',
             [ $this, 'render_agent_page' ],
-            3
         );
 
         add_submenu_page(
@@ -131,17 +132,17 @@ class AgentPage {
             Caps::MANAGE_AGENT_RECORDS_CAP,
             self::MENU_SLUG . '#/my-calendar',
             [ $this, 'render_agent_page' ],
-            6
         );
 
+        $today     = wp_date( 'Y-m-d' );
+        $next_week = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
         add_submenu_page(
             self::MENU_SLUG,
             __( 'My Bookster', 'bookster' ),
             __( 'My Appointments', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            self::MENU_SLUG . '#/my-appointments?book-status=pending&book-status=approved',
+            self::MENU_SLUG . '#/my-appointments?date-from=' . $today . '&date-to=' . $next_week,
             [ $this, 'render_agent_page' ],
-            9
         );
 
         add_submenu_page(
@@ -151,7 +152,6 @@ class AgentPage {
             Caps::MANAGE_AGENT_PROFILE_CAP,
             Caps::MANAGE_AGENT_PROFILE_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/my-profile',
             [ $this, 'render_agent_page' ],
-            50
         );
 
         add_submenu_page(
@@ -161,7 +161,6 @@ class AgentPage {
             Caps::MANAGE_AGENT_RECORDS_CAP,
             self::MENU_SLUG . '#/my-settings',
             [ $this, 'render_agent_page' ],
-            12
         );
     }
 

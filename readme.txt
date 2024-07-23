@@ -4,7 +4,7 @@ Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
 Tested up to: 6.5
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,19 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= May 16, 2024 - Version 1.1.0 =
+- New Feature: Booking Details Editing. Adjust Booking Amount.
+- New Feature: Appointment Payment Status
+- New Feature: Booking Button Block
+- New Feature: Secure Checkout Flow
+- New Feature: Currency Decimal and Better Formatting
+- New Feature: Appointment, Calendar Filters Improving
+- New Addons: Stripe Payment, Paypal Payment, Tax, Pricing
+- Improved: Overview Chart
+- Improved: Various UI
+- Optimized: File Size, Performance
+- Fixed: Bug with Setting Schedule
 
 = Apr 15, 2024 - Version 1.0.2 =
 - Added: Bookster booking button block in Gutenberg editor

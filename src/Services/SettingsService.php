@@ -8,6 +8,8 @@ use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\PaymentGatewayEnum;
 use Bookster\Services\EmailsService;
+use Bookster\Services\AuthService;
+
 
 /**
  * Settings Service
@@ -51,10 +53,6 @@ class SettingsService extends BaseService {
                 'later' => true === $payment_settings['payment-later']['enabled'] ? PaymentGatewayEnum::LATER : null,
                 'now'   => null,
             ],
-
-            'addons'              => [
-                'emptyObj' => true,
-            ],
         ];
 
         $this->manager_data = [
@@ -65,10 +63,6 @@ class SettingsService extends BaseService {
             'paymentSettings'     => $payment_settings,
             'noticeSettings'      => $notice_settings,
             'customizeSettings'   => $customize_settings,
-
-            'addons'              => [
-                'emptyObj' => true,
-            ],
         ];
 
         $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
@@ -154,9 +148,13 @@ class SettingsService extends BaseService {
     }
 
     private function get_schedule_settings() {
+        $schedule_settings_option = get_option( self::CORE_SETTINGS_SCHEDULE_OPTION, [] );
+        if ( count( $schedule_settings_option ) > 0 ) {
+            return $schedule_settings_option;
+        }
         return array_replace_recursive(
             [ 'weekly' => SettingsData::DEFAULT_WEEKLY_SETTINGS ],
-            get_option( self::CORE_SETTINGS_SCHEDULE_OPTION, [] )
+            $schedule_settings_option
         );
     }
 
@@ -182,9 +180,22 @@ class SettingsService extends BaseService {
     }
 
     private function get_notice_settings() {
+        $notice_option = get_option( self::CORE_NOTICE_OPTION, [] );
+
+        $email_test = get_bloginfo( 'admin_email' );
+        if ( is_user_logged_in() ) {
+            $current_user_email  = AuthService::get_instance()->get_wp_user_info()['email'];
+            $current_user_id     = get_current_user_id();
+            $bookster_email_test = get_user_meta( $current_user_id, 'bookster_email_test', true );
+
+            $email_test = '' !== $bookster_email_test && $bookster_email_test !== $current_user_email ? $bookster_email_test : $current_user_email;
+        }
+
+        $notice_option['notice_email_test'] = $email_test;
+
         return array_replace_recursive(
             SettingsData::get_default_notice_settings(),
-            get_option( self::CORE_NOTICE_OPTION, [] )
+            $notice_option
         );
     }
 

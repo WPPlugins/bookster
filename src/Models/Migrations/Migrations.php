@@ -4,6 +4,7 @@ namespace Bookster\Models\Migrations;
 use Bookster\Features\Logger;
 use Bookster\Services\ServicesCategoriesService;
 use Bookster\Models\AppointmentModel;
+use Bookster\Models\TransactionModel;
 
 /**
  * Core Migrations
@@ -34,6 +35,12 @@ class Migrations {
     public static function migrate_1_1() {
         global $wpdb;
         $result = $wpdb->query( $wpdb->prepare( 'UPDATE `' . $wpdb->prefix . AppointmentModel::TABLE . '` SET payment_status = %s WHERE payment_status = %s;', 'complete', 'paid' ) );
+
+        if ( false === $result ) {
+            throw new \Exception( 'Error Migrate Version 1.1: ' . $wpdb->last_error );
+        }
+
+        $result = $wpdb->query( 'ALTER TABLE `' . $wpdb->prefix . TransactionModel::TABLE . '` MODIFY appointment_id bigint(20) unsigned;' );
 
         if ( false === $result ) {
             throw new \Exception( 'Error Migrate Version 1.1: ' . $wpdb->last_error );

@@ -135,7 +135,7 @@ class LocalizeService extends BaseService {
             $handle,
             self::VAR_ADDONS,
             [
-                'addonInfos' => $this->addons_service->get_addons_infos(),
+                'addonInfos' => $this->addons_service->get_addon_infos(),
             ]
         );
     }

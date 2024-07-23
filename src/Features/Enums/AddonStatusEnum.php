@@ -6,8 +6,10 @@ namespace Bookster\Features\Enums;
  */
 class AddonStatusEnum {
 
-    const ACTIVATED     = 'activated';
-    const INSTALLED     = 'installed';
     const NOT_INSTALLED = 'not_installed';
-    const COMMING_SOON  = 'comming_soon';
+    const INSTALLED     = 'installed';
+    const ACTIVATED     = 'activated';
+
+    const COMING_SOON = 'coming_soon';
+    const RELEASED    = 'released';
 }

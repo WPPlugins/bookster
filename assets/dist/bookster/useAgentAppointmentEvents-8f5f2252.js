@@ -1,0 +1,1 @@
+import{q as t}from"./page-agent.js";const e=window.booksterModules.utils.useQuery;function n(n,s){return e({queryKey:["appointments","events",s],queryFn:async()=>(await t(n,s)).data.map((t=>({id:t.appointment_id.toString(),title:t.service.name,start:t.busy_datetime_start,end:t.busy_datetime_end,model:t,resourceIds:[n.toString()]})))})}export{n as u};

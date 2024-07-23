@@ -17,24 +17,24 @@ class BookingFormShortcode {
     protected function __construct() {
         $this->enqueue_logic = EnqueueLogic::get_instance();
 
-        add_shortcode( 'bookster_booking_form', [ $this, 'render_booking_form_block' ] );
+        add_shortcode( 'bookster_booking_form', [ $this, 'render_booking_form_shortcode' ] );
     }
 
     /**
-     * Render block.
+     * Render shortcode.
      *
-     * @param array $block_attributes
+     * @param array $shortcode_attributes
      */
-    public function render_booking_form_block( $block_attributes ) {
-        $block_attributes = shortcode_atts(
+    public function render_booking_form_shortcode( $shortcode_attributes ) {
+        $shortcode_attributes = shortcode_atts(
             $this->get_default_attributes(),
-            $this->cast_block_attributes( $block_attributes ),
+            $this->cast_block_attributes( $shortcode_attributes ),
             'bookster_booking_form'
         );
 
-        $content = '<div class="bookster-root bookster-mainfe-booking-form"
+        $content = '<div class="bookster-root shortcode-bookster-booking-form"
         data-id="' . esc_attr( uniqid( '', true ) ) . '"
-        data-attributes="' . esc_attr( wp_json_encode( $block_attributes ) ) . '">
+        data-attributes="' . esc_attr( wp_json_encode( $shortcode_attributes ) ) . '">
         </div>';
 
         $this->enqueue_scripts();

@@ -46,7 +46,8 @@ class RegisterFacade {
         wp_register_style( ScriptName::STYLE_ANIMXYZ, BOOKSTER_PLUGIN_URL . 'assets/css/animxyz.min.css', [], BOOKSTER_VERSION );
 
         wp_register_script( ScriptName::LIB_CORE, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/core.js', [ 'wp-hooks' ], BOOKSTER_VERSION, false );
-        wp_register_script( ScriptName::LIB_COMPONENTS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/booking.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, false );
-        wp_register_script( ScriptName::LIB_BOOKING, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/components.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, false );
+        wp_register_script( ScriptName::LIB_ICONS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/icons.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, false );
+        wp_register_script( ScriptName::LIB_COMPONENTS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/components.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, false );
+        wp_register_script( ScriptName::LIB_BOOKING, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/booking.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, false );
     }
 }

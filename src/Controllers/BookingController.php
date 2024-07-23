@@ -120,7 +120,6 @@ class BookingController extends BaseRestController {
                 'title'     => 'Payment ' . $transaction->transaction_status,
                 'timestamp' => $appointment->created_at,
             ];
-            $transaction                       = $transaction->toArray();
         }
 
         /**
@@ -137,7 +136,7 @@ class BookingController extends BaseRestController {
 
         return [
             'appointment' => $appointment->toArray(),
-            'transaction' => $transaction,
+            'transaction' => null === $transaction ? $transaction : $transaction->to_client_array(),
             'customer'    => $customer->to_array_for_customer_role(),
         ];
     }

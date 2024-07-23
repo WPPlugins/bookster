@@ -3,7 +3,6 @@ namespace Bookster\Features\Constants;
 
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Services\EmailsService;
-use Bookster\Services\AuthService;
 
 /**
  * Settings Data
@@ -141,12 +140,13 @@ class SettingsData {
     ];
 
     const DEFAULT_PAYMENT_SETTINGS = [
-        'currency'          => 'USD',
-        'currency_symbol'   => '$',
-        'currency_position' => 'before',
-        // 'enable_pay_deposit'          => false,
-        // 'deposit_percentage'          => 50,
-        'payment-later'     => [
+        'currency'           => 'USD',
+        'currency_symbol'    => '$',
+        'currency_position'  => 'before',
+        'thousand_separator' => ',',
+        'decimal_separator'  => '.',
+        'number_of_decimals' => 2,
+        'payment-later'      => [
             'enabled' => true,
         ],
     ];
@@ -204,7 +204,6 @@ class SettingsData {
 
     public static function get_default_notice_settings() {
         return [
-            'notice_email_test'      => AuthService::get_instance()->get_wp_user_info()['email'],
             'notice_templates_part'  => [
                 'footer'      => self::get_default_footer_template(),
                 'appt_detail' => EmailsService::get_instance()->get_template( 'parts/appointment-detail' ),

@@ -17,47 +17,42 @@ class AddonsService extends BaseService {
     /** @var SettingsService */
     private $settings_service;
 
-    private $addons_infos = null;
+    private $addon_infos = null;
 
     protected function __construct() {
         $this->settings_service = SettingsService::get_instance();
     }
 
-    public function get_addons_infos() {
-        if ( null !== $this->addons_infos ) {
-            return $this->addons_infos;
+    public function get_addon_infos() {
+        if ( null !== $this->addon_infos ) {
+            return $this->addon_infos;
         }
 
-        $addons_infos = AddonData::SUPPORTED_ADDONS;
+        $addon_infos = AddonData::SUPPORTED_ADDONS;
 
         $installed_plugins = [];
         if ( function_exists( 'get_plugins' ) ) {
             $installed_plugins = get_plugins();
         }
+        $addon_infos = array_map(
+            function( $addon_info ) use ( $installed_plugins ) {
+                // Initialize the Addon Info
+                $addon_info['link']           = null;
+                $addon_info['installStatus']  = AddonStatusEnum::NOT_INSTALLED;
+                $addon_info['currentVersion'] = null;
 
-        $activated_addons = [];
-        $activated_addons = apply_filters( 'bookster_activated_addons', $activated_addons );
-
-        $addons_infos = array_map(
-            function( $addons_info ) use ( $activated_addons, $installed_plugins ) {
-
-                if ( AddonStatusEnum::NOT_INSTALLED === $addons_info['status'] ) {
-                    $addon_id    = $addons_info['id'];
-                    $plugin_name = $addon_id . '/' . $addon_id . '.php';
-
-                    if ( in_array( $addon_id, $activated_addons, true ) ) {
-                        $addons_info['status'] = AddonStatusEnum::ACTIVATED;
-                    } elseif ( array_key_exists( $plugin_name, $installed_plugins ) ) {
-                        $addons_info['status'] = AddonStatusEnum::INSTALLED;
-                    }
+                $plugin_name = $addon_info['slug'] . '/' . $addon_info['slug'] . '.php';
+                if ( array_key_exists( $plugin_name, $installed_plugins ) ) {
+                    $addon_info['installStatus'] = AddonStatusEnum::INSTALLED;
                 }
 
-                return $addons_info;
+                return $addon_info;
             },
-            $addons_infos
+            $addon_infos
         );
 
-        $this->addons_infos = $addons_infos;
-        return $this->addons_infos;
+        $addon_infos       = apply_filters( 'bookster_addon_infos', $addon_infos );
+        $this->addon_infos = $addon_infos;
+        return $this->addon_infos;
     }
 }

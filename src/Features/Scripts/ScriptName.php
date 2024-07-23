@@ -14,8 +14,9 @@ class ScriptName {
     public const MODULE_PREFIX = 'bookster/module/';
 
     public const LIB_CORE       = 'bookster/module/core';
-    public const LIB_COMPONENTS = 'bookster/module/components';
     public const LIB_BOOKING    = 'bookster/module/booking';
+    public const LIB_ICONS      = 'bookster/module/icons';
+    public const LIB_COMPONENTS = 'bookster/module/components';
 
     public const PAGE_MANAGER = 'bookster/module/page-manager';
     public const PAGE_AGENT   = 'bookster/module/page-agent';

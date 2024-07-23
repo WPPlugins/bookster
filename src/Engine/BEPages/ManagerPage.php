@@ -67,12 +67,14 @@ class ManagerPage {
                 'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/calendar' ),
             ]
         );
+        $today     = wp_date( 'Y-m-d' );
+        $next_week = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
         $wp_admin_bar->add_node(
             [
                 'parent' => 'bookster_manager_top_link',
                 'id'     => 'bookster_manager_appointments_link',
                 'title'  => __( 'Appointments', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/appointments?book-status=pending&book-status=approved' ),
+                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/appointments?date-from=' . $today . '&date-to=' . $next_week ),
             ]
         );
     }
@@ -102,7 +104,6 @@ class ManagerPage {
             Caps::MANAGE_SHOP_RECORDS_CAP,
             Caps::MANAGE_SHOP_RECORDS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/dashboard',
             [ $this, 'render_manager_page' ],
-            3
         );
 
         add_submenu_page(
@@ -112,17 +113,17 @@ class ManagerPage {
             Caps::MANAGE_SHOP_RECORDS_CAP,
             self::MENU_SLUG . '#/calendar',
             [ $this, 'render_manager_page' ],
-            6
         );
 
+        $today     = wp_date( 'Y-m-d' );
+        $next_week = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
         add_submenu_page(
             self::MENU_SLUG,
             __( 'Bookster', 'bookster' ),
             __( 'Appointments', 'bookster' ),
             Caps::MANAGE_SHOP_RECORDS_CAP,
-            self::MENU_SLUG . '#/appointments?book-status=pending&book-status=approved',
+            self::MENU_SLUG . '#/appointments?date-from=' . $today . '&date-to=' . $next_week,
             [ $this, 'render_manager_page' ],
-            9
         );
 
         add_submenu_page(
@@ -132,7 +133,6 @@ class ManagerPage {
             Caps::MANAGE_SHOP_RECORDS_CAP,
             self::MENU_SLUG . '#/agents',
             [ $this, 'render_manager_page' ],
-            20
         );
 
         add_submenu_page(
@@ -142,7 +142,6 @@ class ManagerPage {
             Caps::MANAGE_SHOP_RECORDS_CAP,
             self::MENU_SLUG . '#/services',
             [ $this, 'render_manager_page' ],
-            25
         );
 
         add_submenu_page(
@@ -152,7 +151,6 @@ class ManagerPage {
             Caps::MANAGE_SHOP_RECORDS_CAP,
             self::MENU_SLUG . '#/customers',
             [ $this, 'render_manager_page' ],
-            30
         );
 
         add_submenu_page(
@@ -162,17 +160,24 @@ class ManagerPage {
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             Caps::MANAGE_SHOP_SETTINGS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/settings',
             [ $this, 'render_manager_page' ],
-            50
         );
 
         add_submenu_page(
             self::MENU_SLUG,
             __( 'Bookster', 'bookster' ),
             __( 'Customize', 'bookster' ),
-            Caps::MANAGE_SHOP_RECORDS_CAP,
+            Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/customize',
             [ $this, 'render_manager_page' ],
-            30
+        );
+
+        add_submenu_page(
+            self::MENU_SLUG,
+            __( 'Bookster', 'bookster' ),
+            __( 'Notifications', 'bookster' ),
+            Caps::MANAGE_SHOP_SETTINGS_CAP,
+            self::MENU_SLUG . '#/notifications',
+            [ $this, 'render_manager_page' ],
         );
 
         add_submenu_page(
@@ -182,7 +187,6 @@ class ManagerPage {
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/addons',
             [ $this, 'render_manager_page' ],
-            55
         );
     }
 

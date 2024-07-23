@@ -34,8 +34,8 @@ class AddonsController extends BaseRestController {
     public function activate_addon( $request ) {
         $arg = $request->get_json_params();
 
-        $addon_id    = $arg['id'];
-        $plugin_name = $addon_id . '/' . $addon_id . '.php';
+        $addon_slug  = $arg['slug'];
+        $plugin_name = $addon_slug . '/' . $addon_slug . '.php';
 
         if ( ! function_exists( 'is_plugin_active' ) ) {
             require_once ABSPATH . '/wp-admin/includes/plugin.php';

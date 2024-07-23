@@ -70,7 +70,7 @@ class Notification {
         ];
 
         foreach ( $apptnews as $apptnew ) {
-            $recipient = 'customer' === $apptnew['content'] ? $customer->email : $appt->agents[0]->email;
+            $recipient = 'customer' === $apptnew['to'] ? $customer->email : $appt->agents[0]->email;
             $message   = strtr( $apptnew['content'], $template_replacements );
             $message   = strtr( $message, $variable_replacements );
 

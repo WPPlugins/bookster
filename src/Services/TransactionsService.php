@@ -51,6 +51,20 @@ class TransactionsService extends BaseService {
         );
     }
 
+    /**
+     * @param string $transaction_secret_id
+     * @return TransactionModel[]
+     */
+    public function get_by_transaction_secret_id( $transaction_secret_id ) {
+        $transactions = TransactionModel::where( [ 'transaction_secret_id' => $transaction_secret_id ] );
+        return array_map(
+            function ( $transaction ) {
+                return BaseDataModel::cast_attributes( $transaction );
+            },
+            $transactions
+        );
+    }
+
     public function insert( array $attributes ): TransactionModel {
         $transaction = TransactionModel::insert( TransactionModel::prepare_saved_data( $attributes ) );
         if ( is_null( $transaction ) ) {

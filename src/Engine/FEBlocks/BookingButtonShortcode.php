@@ -21,20 +21,20 @@ class BookingButtonShortcode {
     }
 
     /**
-     * Render block.
+     * Render shortcode.
      *
-     * @param array $block_attributes
+     * @param array $shortcode_attributes
      */
-    public function render_booking_button_shortcode( $block_attributes ) {
-        $block_attributes = shortcode_atts(
+    public function render_booking_button_shortcode( $shortcode_attributes ) {
+        $shortcode_attributes = shortcode_atts(
             BookingFormShortcode::get_instance()->get_default_attributes(),
-            BookingFormShortcode::get_instance()->cast_block_attributes( $block_attributes ),
+            BookingFormShortcode::get_instance()->cast_block_attributes( $shortcode_attributes ),
             'bookster_booking_button'
         );
 
         $content = '<div class="bookster-root shortcode-bookster-booking-button"
         data-id="' . esc_attr( uniqid( '', true ) ) . '"
-        data-attributes="' . esc_attr( wp_json_encode( $block_attributes ) ) . '">
+        data-attributes="' . esc_attr( wp_json_encode( $shortcode_attributes ) ) . '">
         </div>';
 
         $this->enqueue_scripts();

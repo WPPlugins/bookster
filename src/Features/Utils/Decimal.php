@@ -1,20 +1,29 @@
 <?php
 namespace Bookster\Features\Utils;
 
+use Bookster\Services\SettingsService;
+
 /**
  * Make sure Price and Amount are calculated with the same precision as the frontend.
  */
 class Decimal {
-    const NUMBER_OF_DECIMALS = 2;
-    const INTEGER_MULTIPLIER = 100;
+
+    /** @return int */
+    private static function get_currency_number_of_decimals() {
+        return SettingsService::get_instance()->get_public_data()['paymentSettings']['number_of_decimals'];
+    }
 
     /** @var int save converted int value from decimal */
     private $int_value;
+    /** @var int Number of digit after Decimals Point */
+    private $number_of_decimals;
 
     /**
      * @param int|float $value
+     * @param int       $number_of_decimals
      */
-    private function __construct( $value ) {
+    private function __construct( $value, $number_of_decimals ) {
+        $this->number_of_decimals = $number_of_decimals;
         if ( is_int( $value ) ) {
             $this->int_value = $value;
         } else {
@@ -22,79 +31,106 @@ class Decimal {
         }
     }
 
-    public static function from_string( string $value ) {
-        return self::from_number( floatval( $value ) );
+    /**
+     * @param int|float $value
+     * @param int       $number_of_decimals
+     */
+    public static function from_number( $value, $number_of_decimals = null ) {
+        if ( is_null( $number_of_decimals ) ) {
+            $number_of_decimals = self::get_currency_number_of_decimals();
+        }
+        return new Decimal( $value * pow( 10, $number_of_decimals ), $number_of_decimals );
     }
 
     /**
-     * @param int|float $value
+     * @param string $value
+     * @param int    $number_of_decimals
      */
-    public static function from_number( $value ) {
-        return new Decimal( $value * self::INTEGER_MULTIPLIER );
+    public static function from_string( string $value, $number_of_decimals = null ) {
+        return self::from_number( floatval( $value ), $number_of_decimals );
     }
 
-    public function to_string() {
-        return number_format( $this->to_number(), self::NUMBER_OF_DECIMALS, '.', '' );
+    public function clone() {
+        return new Decimal( $this->int_value );
     }
 
     public function to_number() {
-        return $this->int_value / self::INTEGER_MULTIPLIER;
+        return $this->int_value / $this->get_integer_multiplier();
+    }
+
+    public function to_string() {
+        return number_format( $this->to_number(), $this->number_of_decimals, '.', '' );
+    }
+
+    public function get_integer_multiplier() {
+        return pow( 10, $this->number_of_decimals );
     }
 
     /**
      * @param Decimal|int|float|string $operand
      */
     public function add( $operand ) {
-        $operation = new DecimalOperation( DecimalOperation::ADD, self::parse_operand( $operand ) );
-        $result    = self::do_operation_to_number( $this->to_number(), $operation );
-        return self::from_number( $result );
+        $_operand = self::parse_operand( $operand );
+        return self::from_number( $this->to_number() + $_operand );
     }
 
     /**
      * @param Decimal|int|float|string $operand
      */
     public function subtract( $operand ) {
-        $operation = new DecimalOperation( DecimalOperation::SUBTRACT, self::parse_operand( $operand ) );
-        $result    = self::do_operation_to_number( $this->to_number(), $operation );
-        return self::from_number( $result );
+        $_operand = self::parse_operand( $operand );
+        return self::from_number( $this->to_number() - $_operand );
     }
 
     /**
      * @param Decimal|int|float|string $operand
      */
     public function multiply( $operand ) {
-        $operation = new DecimalOperation( DecimalOperation::MULTIPLY, self::parse_operand( $operand ) );
-        $result    = self::do_operation_to_number( $this->to_number(), $operation );
-        return self::from_number( $result );
+        $_operand = self::parse_operand( $operand );
+        return self::from_number( $this->to_number() * $_operand );
     }
 
     /**
      * @param Decimal|int|float|string $operand
      */
     public function divide( $operand ) {
-        $operation = new DecimalOperation( DecimalOperation::DIVIDE, self::parse_operand( $operand ) );
-        $result    = self::do_operation_to_number( $this->to_number(), $operation );
-        return self::from_number( $result );
+        $_operand = self::parse_operand( $operand );
+        return self::from_number( $this->to_number() / $_operand );
     }
 
     public function equals( Decimal $operand ) {
-        return $this->int_value === $operand->int_value;
+        if ( $this->number_of_decimals === $operand->number_of_decimals ) {
+            return $this->int_value === $operand->int_value;
+        }
+        return $this->int_value * $operand->get_integer_multiplier() === $operand->int_value * $this->get_integer_multiplier();
     }
 
     public function greater_than( Decimal $operand ) {
-        return $this->int_value > $operand->int_value;
+        if ( $this->number_of_decimals === $operand->number_of_decimals ) {
+            return $this->int_value > $operand->int_value;
+        }
+        return $this->int_value * $operand->get_integer_multiplier() > $operand->int_value * $this->get_integer_multiplier();
     }
 
     public function greater_than_or_equals( Decimal $operand ) {
-        return $this->int_value >= $operand->int_value;
+        if ( $this->number_of_decimals === $operand->number_of_decimals ) {
+            return $this->int_value >= $operand->int_value;
+        }
+        return $this->int_value * $operand->get_integer_multiplier() >= $operand->int_value * $this->get_integer_multiplier();
     }
 
     public function less_than( Decimal $operand ) {
-        return $this->int_value < $operand->int_value;
+        if ( $this->number_of_decimals === $operand->number_of_decimals ) {
+            return $this->int_value < $operand->int_value;
+        }
+        return $this->int_value * $operand->get_integer_multiplier() < $operand->int_value * $this->get_integer_multiplier();
     }
 
     public function less_than_or_equals( Decimal $operand ) {
-        return $this->int_value <= $operand->int_value;
+        if ( $this->number_of_decimals === $operand->number_of_decimals ) {
+            return $this->int_value <= $operand->int_value;
+        }
+        return $this->int_value * $operand->get_integer_multiplier() <= $operand->int_value * $this->get_integer_multiplier();
     }
 
     public function is_positive() {
@@ -107,10 +143,6 @@ class Decimal {
 
     public function is_zero() {
         return 0 === $this->int_value;
-    }
-
-    public function clone() {
-        return new Decimal( $this->int_value );
     }
 
     /**
@@ -152,15 +184,15 @@ class Decimal {
     /**
      * @param Decimal|int|float|string $operand
      *
-     * @return Decimal
+     * @return int|float
      */
     private static function parse_operand( $operand ) {
         if ( $operand instanceof Decimal ) {
-            return $operand;
+            return $operand->to_number();
         } elseif ( is_int( $operand ) || is_float( $operand ) ) {
-            return self::from_number( $operand );
+            return $operand;
         } elseif ( is_string( $operand ) ) {
-            return self::from_string( $operand );
+            return self::from_string( $operand )->to_number();
         } else {
             throw new \InvalidArgumentException( 'Invalid operand' );
         }
@@ -169,7 +201,7 @@ class Decimal {
     private static $zero;
     public static function zero() {
         if ( ! self::$zero ) {
-            self::$zero = new Decimal( 0 );
+            self::$zero = self::from_number( 0 );
         }
         return self::$zero;
     }

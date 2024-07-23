@@ -14,7 +14,7 @@ class RegisterProd {
     }
 
     public function register_all_scripts() {
-        $core_deps = [ ScriptName::LIB_CORE, ScriptName::LIB_COMPONENTS, ScriptName::LIB_BOOKING, 'react', 'react-dom', 'wp-hooks', 'wp-i18n' ];
+        $core_deps = [ 'react', 'react-dom', 'wp-hooks', 'wp-i18n', ScriptName::LIB_CORE, ScriptName::LIB_ICONS, ScriptName::LIB_COMPONENTS, ScriptName::LIB_BOOKING ];
 
         $deps = apply_filters( 'bookster_scripts_dependencies', $core_deps, ScriptName::PAGE_MANAGER );
         wp_register_script( ScriptName::PAGE_MANAGER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/page-manager.js', $deps, BOOKSTER_VERSION, false );

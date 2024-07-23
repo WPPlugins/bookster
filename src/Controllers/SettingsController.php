@@ -174,6 +174,16 @@ class SettingsController extends BaseRestController {
 
     public function patch_notice_send_test_mail( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
+
+        if ( is_user_logged_in() ) {
+            $current_user_id     = get_current_user_id();
+            $bookster_email_test = get_user_meta( $current_user_id, 'bookster_email_test', true );
+
+            if ( $json_params['email_to'] !== $bookster_email_test ) {
+                update_user_meta( $current_user_id, 'bookster_email_test', $json_params['email_to'] );
+            }
+        }
+
         return $this->emails_service->send_mail( $json_params['email_to'], $json_params['subject'], $json_params['content'] );
     }
 
