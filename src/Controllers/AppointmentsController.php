@@ -7,6 +7,7 @@ use Bookster\Services\TransactionsService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Enums\BookStatusEnum;
+use Bookster\Features\Enums\PaymentStatusEnum;
 use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
@@ -64,6 +65,18 @@ class AppointmentsController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_query_appointments' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/counter',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_counter_appointments' ],
                     'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                 ],
             ]
@@ -191,6 +204,36 @@ class AppointmentsController extends BaseRestController {
         return $count;
     }
 
+    public function counter_appointments( \WP_REST_Request $request ) {
+        $pending_args     = [
+            'in_args' => [
+                'book_status' => [
+                    'values'      => [
+                        BookStatusEnum::PENDING,
+                    ],
+                    'placeholder' => '%s',
+                ],
+            ],
+        ];
+        $incomplete_args  = [
+            'in_args' => [
+                'payment_status' => [
+                    'values'      => [
+                        PaymentStatusEnum::INCOMPLETE,
+                    ],
+                    'placeholder' => '%s',
+                ],
+            ],
+        ];
+        $pending_count    = $this->appointments_service->count_where_with_info( $pending_args );
+        $incomplete_count = $this->appointments_service->count_where_with_info( $incomplete_args );
+
+        return [
+            'book_status_pending'       => $pending_count,
+            'payment_status_incomplete' => $incomplete_count,
+        ];
+    }
+
     public function get_appointment( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
@@ -263,6 +306,10 @@ class AppointmentsController extends BaseRestController {
 
     public function exec_count_appointments( $request ) {
         return $this->exec_read( [ $this, 'count_appointments' ], $request );
+    }
+
+    public function exec_counter_appointments( $request ) {
+        return $this->exec_read( [ $this, 'counter_appointments' ], $request );
     }
 
     public function exec_get_appointment( $request ) {

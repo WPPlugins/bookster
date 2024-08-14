@@ -7,7 +7,6 @@ use Bookster\Features\Auth\AuthFns;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\PaymentGatewayEnum;
-use Bookster\Services\EmailsService;
 use Bookster\Services\AuthService;
 
 

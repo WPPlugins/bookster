@@ -10,7 +10,7 @@ class AddonData {
 
     const SUPPORTED_ADDONS = [
         [
-            'slug'          => 'bookster-payment-stripe',
+            'slug'          => 'bookster-stripe',
             'title'         => 'Payment Gateway Stripe',
             'description'   => 'Accept Payment with Stripe Gateway.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/payment.jpg',
@@ -18,7 +18,7 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
         ],
         [
-            'slug'          => 'bookster-payment-paypal',
+            'slug'          => 'bookster-paypal',
             'title'         => 'Payment Gateway Paypal',
             'description'   => 'Accept Payment with Paypal Gateway.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/payment.jpg',
@@ -74,6 +74,14 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
+            'slug'          => 'bookster-custom-fields',
+            'title'         => 'Booking Custom Fields',
+            'description'   => 'Gather Additional Information from your Customers with Custom Fields.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
+            'tags'          => [ 'Booking' ],
+            'releaseStatus' => AddonStatusEnum::COMING_SOON,
+        ],
+        [
             'slug'          => 'bookster-themes',
             'title'         => 'Themes',
             'description'   => 'Customize the Look and Feel of your Booking Page.',
@@ -84,7 +92,7 @@ class AddonData {
         [
             'slug'          => 'bookster-design-toolkit-block',
             'title'         => 'Design Toolkit Block Editor',
-            'description'   => 'Design Toolkit for Block Editor . Various Patterns, Blocks to Design your Booking Page . ',
+            'description'   => 'Design Toolkit for Block Editor . Various Patterns, Blocks to Design your Booking Page.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
             'tags'          => [ 'Design' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
@@ -92,9 +100,17 @@ class AddonData {
         [
             'slug'          => 'bookster-design-toolkit-elementor',
             'title'         => 'Design Toolkit Elementor',
-            'description'   => 'Design Toolkit for Elementor . Various Template, Widgets to Design your Booking Page . ',
+            'description'   => 'Design Toolkit for Elementor . Various Template, Widgets to Design your Booking Page.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
             'tags'          => [ 'Design' ],
+            'releaseStatus' => AddonStatusEnum::COMING_SOON,
+        ],
+        [
+            'slug'          => 'bookster-google',
+            'title'         => 'Google Calendar and Meet',
+            'description'   => 'Sync Agent Bookings with Google Calendar and Meet.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
+            'tags'          => [ 'Integration' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [

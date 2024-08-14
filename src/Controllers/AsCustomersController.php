@@ -125,7 +125,7 @@ class AsCustomersController extends BaseRestController {
 
         $data = array_map(
             function( $appointment ) {
-                return $appointment->toArray();
+                return $appointment->to_array_for_customer_role();
             },
             $appointments
         );

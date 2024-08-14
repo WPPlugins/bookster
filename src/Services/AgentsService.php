@@ -99,7 +99,7 @@ class AgentsService extends BaseService {
         $agent = AgentModel::insert( AgentModel::prepare_saved_data( $attributes ) );
         if ( is_null( $agent ) ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Agent: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Agent: ' . $wpdb->last_error ) );
         }
 
         if ( ! empty( $attributes['available_agent_services'] ) ) {
@@ -118,7 +118,7 @@ class AgentsService extends BaseService {
         $success = $agent->update( AgentModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Agent: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Agent: ' . $wpdb->last_error ) );
         }
 
         if ( ! empty( $data['available_agent_services'] ) ) {

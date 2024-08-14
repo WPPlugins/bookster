@@ -76,22 +76,6 @@ class AgentPage {
                 'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-appointments?date-from=' . $today . '&date-to=' . $next_week ),
             ]
         );
-        $wp_admin_bar->add_node(
-            [
-                'parent' => 'bookster_agent_top_link',
-                'id'     => 'bookster_agent_profile_link',
-                'title'  => __( 'My Profile', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-profile' ),
-            ]
-        );
-        $wp_admin_bar->add_node(
-            [
-                'parent' => 'bookster_agent_top_link',
-                'id'     => 'bookster_agent_settings_link',
-                'title'  => __( 'My Settings', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-settings' ),
-            ]
-        );
     }
 
     /**
@@ -159,7 +143,7 @@ class AgentPage {
             __( 'My Bookster', 'bookster' ),
             __( 'My Settings', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            self::MENU_SLUG . '#/my-settings',
+            self::MENU_SLUG . '#/my-settings/schedule',
             [ $this, 'render_agent_page' ],
         );
     }

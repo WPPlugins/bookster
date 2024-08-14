@@ -12,6 +12,8 @@ use Bookster\Models\AppointmentModel;
 use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Models\AgentModel;
 use Bookster\Features\Errors\InvalidArgumentException;
+use Bookster\Features\Enums\BookStatusEnum;
+use Bookster\Features\Enums\PaymentStatusEnum;
 
 /**
  * Agent Role Controller
@@ -101,6 +103,19 @@ class AsAgentController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_patch_available' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_settings_cap' ],
+                    'args'                => $agent_id_args,
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments/counter',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_counter_appointments' ],
                     'permission_callback' => [ RestAuth::class, 'require_manage_agent_settings_cap' ],
                     'args'                => $agent_id_args,
                 ],
@@ -217,6 +232,42 @@ class AsAgentController extends BaseRestController {
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
         return $agent->toArray();
+    }
+
+    public function counter_appointments( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $pending_args = [
+            'in_args'             => [
+                'book_status' => [
+                    'values'      => [
+                        BookStatusEnum::PENDING,
+                    ],
+                    'placeholder' => '%s',
+                ],
+            ],
+            'appt_agent.agent_id' => $agent_id,
+        ];
+
+        $incomplete_args  = [
+            'in_args'             => [
+                'payment_status' => [
+                    'values'      => [
+                        PaymentStatusEnum::INCOMPLETE,
+                    ],
+                    'placeholder' => '%s',
+                ],
+            ],
+            'appt_agent.agent_id' => $agent_id,
+        ];
+        $pending_count    = $this->appointments_service->count_where_with_info( $pending_args );
+        $incomplete_count = $this->appointments_service->count_where_with_info( $incomplete_args );
+
+        return [
+            'book_status_pending'       => $pending_count,
+            'payment_status_incomplete' => $incomplete_count,
+        ];
     }
 
     public function query_appointments( \WP_REST_Request $request ) {
@@ -359,6 +410,10 @@ class AsAgentController extends BaseRestController {
 
     public function exec_patch_available( $request ) {
         return $this->exec_write( [ $this, 'patch_available' ], $request );
+    }
+
+    public function exec_counter_appointments( $request ) {
+        return $this->exec_read( [ $this, 'counter_appointments' ], $request );
     }
 
     public function exec_query_appointments( $request ) {

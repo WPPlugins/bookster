@@ -54,7 +54,7 @@ class AppointmentMetasService extends BaseService {
 
         if ( false === $meta_model ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Appointment Meta: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Appointment Meta: ' . $wpdb->last_error ) );
         }
 
         return $meta_model;
@@ -71,7 +71,7 @@ class AppointmentMetasService extends BaseService {
 
         if ( false === $meta_model ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Appointment Meta: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Appointment Meta: ' . $wpdb->last_error ) );
         }
 
         return $meta_model;
@@ -87,7 +87,7 @@ class AppointmentMetasService extends BaseService {
 
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Deleting Appointment Meta: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Deleting Appointment Meta: ' . $wpdb->last_error ) );
         }
 
         return $success;
@@ -98,7 +98,7 @@ class AppointmentMetasService extends BaseService {
 
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Editing Data: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
         }
 
         return $success;

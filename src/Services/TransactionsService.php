@@ -69,7 +69,7 @@ class TransactionsService extends BaseService {
         $transaction = TransactionModel::insert( TransactionModel::prepare_saved_data( $attributes ) );
         if ( is_null( $transaction ) ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Transaction: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Transaction: ' . $wpdb->last_error ) );
         }
         return $transaction;
     }
@@ -83,7 +83,7 @@ class TransactionsService extends BaseService {
         $success = $transaction->update( TransactionModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Transaction: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Transaction: ' . $wpdb->last_error ) );
         }
         return $transaction;
     }
@@ -93,7 +93,7 @@ class TransactionsService extends BaseService {
 
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Editing Data: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
         }
 
         return $success;

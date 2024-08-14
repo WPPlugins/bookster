@@ -36,7 +36,7 @@ abstract class BaseService {
 
         if ( false === $result ) {
             global $wpdb;
-            throw new \Exception( 'Error ' . $action . ': ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error ' . $action . ': ' . $wpdb->last_error ) );
         }
         return $result;
     }
@@ -44,7 +44,7 @@ abstract class BaseService {
     public function validate_wpdb_query( string $action = 'Loading Data' ) {
         global $wpdb;
         if ( $wpdb->last_error ) {
-            throw new \Exception( 'Error ' . $action . ': ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error ' . $action . ': ' . $wpdb->last_error ) );
         }
     }
 }

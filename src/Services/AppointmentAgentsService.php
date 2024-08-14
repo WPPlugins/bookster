@@ -45,7 +45,7 @@ class AppointmentAgentsService extends BaseService {
 
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Editing Data: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
         }
     }
 }

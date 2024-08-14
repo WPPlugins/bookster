@@ -3,9 +3,7 @@ namespace Bookster\Engine\BEPages;
 
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Engine\Enqueue\EnqueueFacade;
 use Bookster\Features\Auth\RestAuth;
-use Bookster\Features\Scripts\ScriptName;
 use Bookster\Services\SettingsService;
 use Bookster\Features\Scripts\EnqueueLogic;
 

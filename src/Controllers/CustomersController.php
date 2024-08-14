@@ -182,7 +182,7 @@ class CustomersController extends BaseRestController {
             $count     = $this->customers_service->count_where( [ 'email' => $new_email ] );
 
             if ( $count > 0 ) {
-                throw new \Error( "Customer with email '$new_email' already existed!" );
+                throw new \Error( esc_html( "Customer with email $new_email' already existed!" ) );
             }
 
             if ( ! is_null( $customer->wp_user_id ) ) {
@@ -205,7 +205,7 @@ class CustomersController extends BaseRestController {
         $customer    = CustomerModel::find( $customer_id );
 
         if ( $email !== $customer->email ) {
-            throw new \Error( "Customer with email '$email' does not exist. Please reload page!" );
+            throw new \Error( "Email does not match customer's email!" );
         }
 
         $wp_user_id = $this->customers_service->connect( $email, $customer->first_name, $customer->last_name );

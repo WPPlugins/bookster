@@ -158,7 +158,7 @@ class ManagerPage {
             __( 'Bookster', 'bookster' ),
             __( 'Settings', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
-            Caps::MANAGE_SHOP_SETTINGS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/settings',
+            Caps::MANAGE_SHOP_SETTINGS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/settings/general',
             [ $this, 'render_manager_page' ],
         );
 
@@ -168,15 +168,6 @@ class ManagerPage {
             __( 'Customize', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/customize',
-            [ $this, 'render_manager_page' ],
-        );
-
-        add_submenu_page(
-            self::MENU_SLUG,
-            __( 'Bookster', 'bookster' ),
-            __( 'Notifications', 'bookster' ),
-            Caps::MANAGE_SHOP_SETTINGS_CAP,
-            self::MENU_SLUG . '#/notifications',
             [ $this, 'render_manager_page' ],
         );
 

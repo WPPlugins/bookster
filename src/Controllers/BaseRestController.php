@@ -68,15 +68,10 @@ abstract class BaseRestController {
         return rest_ensure_response( $response );
     }
 
-    public function validate_arguments(
-        $args = [],
-        $allow_args = [],
-        $error_msg = 'You do NOT have permission to edit this data !!'
-    ) {
-
+    public function validate_arguments( $args = [], $allow_args = [] ) {
         foreach ( $args as $arg ) {
             if ( ! in_array( $arg, $allow_args, true ) ) {
-                throw new InvalidArgumentException( $error_msg );
+                throw new InvalidArgumentException( 'You do NOT have permission to edit this data!' );
             }
         }
         return true;

@@ -33,9 +33,9 @@ class Logger {
         $log->save();
     }
 
-    public static function log_throwable( \Throwable $ex ) {
+    public static function log_throwable( \Throwable $ex, bool $force = false ) {
         if ( $ex instanceof LoggableException ) {
-            self::log( $ex->get_log_model() );
+            self::log( $ex->get_log_model(), $force );
 
         } else {
             $log                  = new LogModel();
@@ -47,7 +47,7 @@ class Logger {
                 'trace' => $ex->getTrace(),
             ];
 
-            self::log( $log );
+            self::log( $log, $force );
         }
     }
 

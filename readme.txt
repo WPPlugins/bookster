@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.5
-Stable tag: 1.1.0
+Tested up to: 6.6
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -27,7 +27,7 @@ This WordPress booking software offers advanced and effective features for free:
 
 - Easily create and manage appointments for your business.
 - Set working availability for different services or products.
-- Accept payments through cash or PayPal.
+- Accept payments through cash or [PayPal](https://wordpress.org/plugins/bookster-paypal/).
 - Send automatic booking confirmation and reminder emails to your customers.
 - Increase customer satisfaction by allowing customers to book appointments as well as cancel them as needed.
 - Get notifications when new appointments are booked on your WordPress site.
@@ -134,6 +134,16 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Jun 11, 2024 - Version 1.2.0 =
+- Added: Appointments List - Pending Counter, Preset Filter, Column Toggle
+- Added: More Robust Booking Validation
+- Added: Address WordPress Timezone Settings
+- Added New Addons: Service Extras
+- Improved: Manager Page Design, add more description
+- Improved: Search Command Keyboard Function
+- Improved: Various UI
+- Fixed: Security issue reported by WordPress Plugin Review Team
 
 = May 16, 2024 - Version 1.1.0 =
 - New Feature: Booking Details Editing. Adjust Booking Amount.

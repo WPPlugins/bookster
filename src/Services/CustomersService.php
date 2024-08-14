@@ -97,7 +97,7 @@ class CustomersService extends BaseService {
         $customer = CustomerModel::insert( CustomerModel::prepare_saved_data( $attributes ) );
         if ( is_null( $customer ) ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Customer: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Customer: ' . $wpdb->last_error ) );
         }
         return $this->find_by_id_with_info( $customer->customer_id );
     }
@@ -111,7 +111,7 @@ class CustomersService extends BaseService {
         $success = $customer->update( CustomerModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Customer: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Customer: ' . $wpdb->last_error ) );
         }
         return $this->find_by_id_with_info( $customer->customer_id );
     }

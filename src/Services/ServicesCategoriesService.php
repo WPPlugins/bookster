@@ -124,7 +124,7 @@ class ServicesCategoriesService extends BaseService {
         $success = $category->update( ServiceCategoryModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Category: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Category: ' . $wpdb->last_error ) );
         }
         return $this->find_by_id( $service_category_id );
     }
@@ -142,7 +142,7 @@ class ServicesCategoriesService extends BaseService {
         global $wpdb;
         $success = $category->delete();
         if ( false === $success ) {
-            throw new \Exception( 'Error Deleting Category: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Deleting Category: ' . $wpdb->last_error ) );
         }
 
         $category_table = ServiceCategoryModel::get_tablename();

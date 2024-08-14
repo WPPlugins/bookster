@@ -187,6 +187,12 @@ class AppointmentModel extends BaseDataModel {
         $this->attributes['customers'] = $customer_infos;
         return $this->attributes['customers'];
     }
+
+    public function to_array_for_customer_role() {
+        $arr = $this->toArray();
+        unset( $arr['staff_note'] );
+        return $arr;
+    }
 }
 
 add_filter(

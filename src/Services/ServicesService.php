@@ -210,7 +210,7 @@ class ServicesService extends BaseService {
         $success = $service->update( ServiceModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Service: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Service: ' . $wpdb->last_error ) );
         }
 
         if ( ! empty( $data['available_agent_services'] ) ) {

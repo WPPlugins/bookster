@@ -72,7 +72,8 @@ class AuthService extends BaseService {
         if ( ! is_user_logged_in() ) {
             return null;
         }
-        return $this->agents_service->find_one_with_info( [ 'wp_user_id' => get_current_user_id() ] );
+        $current_user = wp_get_current_user();
+        return $this->agents_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
     }
 
     /**
@@ -82,6 +83,7 @@ class AuthService extends BaseService {
         if ( ! is_user_logged_in() ) {
             return null;
         }
-        return $this->customers_service->find_one_with_info( [ 'wp_user_id' => get_current_user_id() ] );
+        $current_user = wp_get_current_user();
+        return $this->customers_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
     }
 }

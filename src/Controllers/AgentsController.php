@@ -210,7 +210,7 @@ class AgentsController extends BaseRestController {
             $count     = $this->agents_service->count_where( [ 'email' => $new_email ] );
 
             if ( $count > 0 ) {
-                throw new \Error( "Agent with email '$new_email' already existed!" );
+                throw new \Error( esc_html( "Agent with email $new_email' already existed!" ) );
             }
 
             if ( ! is_null( $agent->wp_user_id ) ) {
@@ -233,7 +233,7 @@ class AgentsController extends BaseRestController {
         $agent    = AgentModel::find( $agent_id );
 
         if ( $email !== $agent->email ) {
-            throw new \Error( "Agent with email '$email' already existed!" );
+            throw new \Error( "Email does not match agent's email!" );
         }
 
         $wp_user_id = $this->agents_service->connect( $email, $agent->first_name, $agent->last_name );

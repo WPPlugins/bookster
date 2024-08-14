@@ -95,7 +95,7 @@ class AppointmentsService extends BaseService {
         $appointment = AppointmentModel::insert( AppointmentModel::prepare_saved_data( $attributes ) );
         if ( is_null( $appointment ) ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Appointment: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Appointment: ' . $wpdb->last_error ) );
         }
 
         $this->appointment_agents_service->update( $appointment->appointment_id, $attributes['agent_ids'] );
@@ -112,7 +112,7 @@ class AppointmentsService extends BaseService {
         $success = $appointment->update( AppointmentModel::prepare_saved_data( $data ) );
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Saving Appointment: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Saving Appointment: ' . $wpdb->last_error ) );
         }
         if ( isset( $data['agent_ids'] ) ) {
             $this->appointment_agents_service->update( $appointment->appointment_id, $data['agent_ids'] );
@@ -138,7 +138,7 @@ class AppointmentsService extends BaseService {
 
         if ( false === $success ) {
             global $wpdb;
-            throw new \Exception( 'Error Deleting Appointment: ' . $wpdb->last_error );
+            throw new \Exception( esc_html( 'Error Deleting Appointment: ' . $wpdb->last_error ) );
         }
         return $success;
     }
