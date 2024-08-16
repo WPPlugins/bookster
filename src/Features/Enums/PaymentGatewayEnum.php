@@ -6,6 +6,7 @@ namespace Bookster\Features\Enums;
  */
 class PaymentGatewayEnum {
 
+    const FREE   = 'payment-free';
     const LATER  = 'payment-later';
     const STRIPE = 'payment-stripe';
     const PAYPAL = 'payment-paypal';

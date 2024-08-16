@@ -14,7 +14,7 @@ class RegisterTasks {
         add_filter( 'cron_schedules', [ $this, 'add_cron_schedules' ] );
 
         CleanTransactionTask::get_instance();
-        SendApptEmailsTask::get_instance();
+        SendApptNoticeEmailsTask::get_instance();
     }
 
     public function add_cron_schedules( $schedules ) {

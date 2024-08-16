@@ -381,13 +381,15 @@ class AsAgentController extends BaseRestController {
             ]
         );
 
-        $appointment = $this->appointments_service->update(
+        $this->appointments_service->update(
             $appointment_id,
             $appt_input
         );
         if ( isset( $meta_input ) ) {
-            $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
+            $this->appointment_metas_service->upsert_multiple( $appointment_id, $meta_input );
         }
+
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
 
         return $appointment->toArray();
     }

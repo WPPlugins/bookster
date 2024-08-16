@@ -47,14 +47,38 @@ class AddonData {
             'description'   => 'Offer Extra Products, Equipment, Variances to your Customers with Additional Fees.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
             'tags'          => [ 'Booking' ],
+            'releaseStatus' => AddonStatusEnum::RELEASED,
+        ],
+        [
+            'slug'          => 'bookster-custom-fields',
+            'title'         => 'Custom Fields',
+            'description'   => 'Gather Additional Information from your Customers with Custom Fields.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
+            'tags'          => [ 'Booking' ],
+            'releaseStatus' => AddonStatusEnum::RELEASED,
+        ],
+        [
+            'slug'          => 'bookster-themes',
+            'title'         => 'Themes',
+            'description'   => 'Customize the Look and Feel of your Booking Page.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
+            'tags'          => [ 'Design', 'Customize' ],
+            'releaseStatus' => AddonStatusEnum::RELEASED,
+        ],
+        [
+            'slug'          => 'bookster-location',
+            'title'         => 'Location',
+            'description'   => 'Offer Services at Multiple Locations with Maps Integration.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
+            'tags'          => [ 'Booking' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-variance',
-            'title'         => 'Service Variance',
-            'description'   => 'Offer Service Variances, with Different Prices and Durations.',
-            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
-            'tags'          => [ 'Booking' ],
+            'slug'          => 'bookster-quickstart',
+            'title'         => 'Quickstart',
+            'description'   => 'Import prebuilt templates to your Booking website, and get started in minutes.',
+            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
+            'tags'          => [ 'Design' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
@@ -74,25 +98,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-custom-fields',
-            'title'         => 'Booking Custom Fields',
-            'description'   => 'Gather Additional Information from your Customers with Custom Fields.',
-            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
-            'tags'          => [ 'Booking' ],
-            'releaseStatus' => AddonStatusEnum::COMING_SOON,
-        ],
-        [
-            'slug'          => 'bookster-themes',
-            'title'         => 'Themes',
-            'description'   => 'Customize the Look and Feel of your Booking Page.',
-            'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
-            'tags'          => [ 'Design', 'Customize' ],
-            'releaseStatus' => AddonStatusEnum::COMING_SOON,
-        ],
-        [
             'slug'          => 'bookster-design-toolkit-block',
             'title'         => 'Design Toolkit Block Editor',
-            'description'   => 'Design Toolkit for Block Editor . Various Patterns, Blocks to Design your Booking Page.',
+            'description'   => 'Design Toolkit for Block Editor. Various Patterns, Blocks to Design your Booking Page.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
             'tags'          => [ 'Design' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
@@ -100,7 +108,7 @@ class AddonData {
         [
             'slug'          => 'bookster-design-toolkit-elementor',
             'title'         => 'Design Toolkit Elementor',
-            'description'   => 'Design Toolkit for Elementor . Various Template, Widgets to Design your Booking Page.',
+            'description'   => 'Design Toolkit for Elementor. Various Template, Widgets to Design your Booking Page.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
             'tags'          => [ 'Design' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
@@ -121,7 +129,5 @@ class AddonData {
             'tags'          => [ 'Integration' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
-        // Google Calendar
-        // Webhooks
     ];
 }

@@ -4,7 +4,8 @@ namespace Bookster\Controllers;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SettingsService;
-use Bookster\Services\EmailsService;
+use Bookster\Services\EmailSettingsService;
+use Bookster\Services\EmailService;
 use Bookster\Engine\BEPages\IntroPage;
 
 /**
@@ -17,12 +18,15 @@ class SettingsController extends BaseRestController {
 
     /** @var SettingsService */
     private $settings_service;
-    /** @var EmailsService */
-    private $emails_service;
+    /** @var EmailSettingsService */
+    private $email_settings_service;
+    /** @var EmailService */
+    private $email_service;
 
     protected function __construct() {
-        $this->settings_service = SettingsService::get_instance();
-        $this->emails_service   = EmailsService::get_instance();
+        $this->settings_service       = SettingsService::get_instance();
+        $this->email_settings_service = EmailSettingsService::get_instance();
+        $this->email_service          = EmailService::get_instance();
         $this->init_hooks();
     }
 
@@ -89,30 +93,6 @@ class SettingsController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
-            '/settings/notice',
-            [
-                [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_notice_settings' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
-                ],
-            ]
-        );
-
-        register_rest_route(
-            self::REST_NAMESPACE,
-            '/settings/notice/send-test-mail',
-            [
-                [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_notice_send_test_mail' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
-                ],
-            ]
-        );
-
-        register_rest_route(
-            self::REST_NAMESPACE,
             '/settings/intro',
             [
                 [
@@ -130,6 +110,51 @@ class SettingsController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_patch_customize_settings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/settings/email-general-options',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_email_general_options' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/settings/email-notice-options',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_email_notice_options' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/settings/email-notice-options/enabled',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_email_notice_enabled' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/settings/send-preview-email',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_send_preview_email' ],
                     'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
                 ],
             ]
@@ -166,27 +191,6 @@ class SettingsController extends BaseRestController {
         do_action( 'bookster_update_payment_settings', $json_params );
     }
 
-    public function patch_notice_settings( \WP_REST_Request $request ) {
-        $json_params = $request->get_json_params();
-        $this->settings_service->update_notice_settings( $json_params );
-        do_action( 'bookster_update_notice_settings', $json_params );
-    }
-
-    public function patch_notice_send_test_mail( \WP_REST_Request $request ) {
-        $json_params = $request->get_json_params();
-
-        if ( is_user_logged_in() ) {
-            $current_user_id     = get_current_user_id();
-            $bookster_email_test = get_user_meta( $current_user_id, 'bookster_email_test', true );
-
-            if ( $json_params['email_to'] !== $bookster_email_test ) {
-                update_user_meta( $current_user_id, 'bookster_email_test', $json_params['email_to'] );
-            }
-        }
-
-        return $this->emails_service->send_mail( $json_params['email_to'], $json_params['subject'], $json_params['content'] );
-    }
-
     public function patch_intro_state( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         $this->settings_service->update_intro_state( $args );
@@ -194,8 +198,32 @@ class SettingsController extends BaseRestController {
 
     public function patch_customize_settings( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
-        $this->settings_service->update_customize_settings( $json_params );
+        $this->settings_service->update_customize_settings( $json_params['customize'] );
         do_action( 'bookster_update_customize_settings', $json_params );
+    }
+
+    public function patch_email_general_options( \WP_REST_Request $request ) {
+        $json_params = $request->get_json_params();
+        $this->email_settings_service->update_general_options( $json_params['general_options'] );
+        do_action( 'bookster_update_email_general_options', $json_params );
+    }
+
+    public function patch_email_notice_options( \WP_REST_Request $request ) {
+        $json_params   = $request->get_json_params();
+        $manager_email = isset( $json_params['manager_email'] ) ? $json_params['manager_email'] : null;
+        $this->email_settings_service->update_notice_options( $json_params['notice_event'], $json_params['notice_options'], $manager_email );
+        do_action( 'bookster_update_email_notice_options', $json_params );
+    }
+
+    public function patch_email_notice_enabled( \WP_REST_Request $request ) {
+        $json_params = $request->get_json_params();
+        $this->email_settings_service->update_notice_enabled( $json_params['notice_event'], $json_params['enabled'] );
+    }
+
+    public function send_preview_email( \WP_REST_Request $request ) {
+        $json_params     = $request->get_json_params();
+        $general_options = isset( $json_params['general_options'] ) ? $json_params['general_options'] : null;
+        return $this->email_service->send_preview_email( $json_params['recipient'], $json_params['template_options'], $general_options );
     }
 
     public function exec_patch_general_settings( $request ) {
@@ -218,20 +246,24 @@ class SettingsController extends BaseRestController {
         return $this->exec_write( [ $this, 'patch_holidays_settings' ], $request );
     }
 
-    public function exec_patch_notice_settings( $request ) {
-        return $this->exec_write( [ $this, 'patch_notice_settings' ], $request );
-    }
-
-    public function exec_patch_notice_send_test_mail( $request ) {
-        return $this->exec_write( [ $this, 'patch_notice_send_test_mail' ], $request );
-    }
-
-
     public function exec_patch_intro_state( $request ) {
         return $this->exec_write( [ $this, 'patch_intro_state' ], $request );
     }
 
     public function exec_patch_customize_settings( $request ) {
         return $this->exec_write( [ $this, 'patch_customize_settings' ], $request );
+    }
+
+    public function exec_patch_email_general_options( $request ) {
+        return $this->exec_write( [ $this, 'patch_email_general_options' ], $request );
+    }
+    public function exec_patch_email_notice_options( $request ) {
+        return $this->exec_write( [ $this, 'patch_email_notice_options' ], $request );
+    }
+    public function exec_patch_email_notice_enabled( $request ) {
+        return $this->exec_write( [ $this, 'patch_email_notice_enabled' ], $request );
+    }
+    public function exec_send_preview_email( $request ) {
+        return $this->exec_read( [ $this, 'send_preview_email' ], $request );
     }
 }

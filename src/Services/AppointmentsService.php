@@ -10,6 +10,7 @@ use Bookster\Models\CustomerModel;
 use Bookster\Models\AgentModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
+use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\BaseDataModel;
 use Bookster\Models\DTOs\BookedAppointmentDTO;
 use TenQuality\WP\Database\QueryBuilder;
@@ -41,7 +42,7 @@ class AppointmentsService extends BaseService {
 
     public function query_where_with_info( array $args ): array {
         $builder      = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
-        $builder      = $this->add_query_select_clause( $builder );
+        $builder      = $this->add_query_clauses( $builder );
         $appointments = $builder->get( ARRAY_A );
         $this->validate_wpdb_query();
 
@@ -55,7 +56,7 @@ class AppointmentsService extends BaseService {
      */
     public function query_booked_appts_with_info( array $args ): array {
         $builder      = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
-        $builder      = $this->add_booked_select_clause( $builder );
+        $builder      = $this->add_booked_clauses( $builder );
         $appointments = $builder->get( ARRAY_A );
         $this->validate_wpdb_query();
 
@@ -81,7 +82,7 @@ class AppointmentsService extends BaseService {
 
     public function find_by_id_with_info( int $appointment_id ): AppointmentModel {
         $builder    = $this->create_builder_find_where_with_info( [ AppointmentModel::TABLE . '.appointment_id' => $appointment_id ] );
-        $builder    = $this->add_query_select_clause( $builder );
+        $builder    = $this->add_query_clauses( $builder );
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 
@@ -103,7 +104,7 @@ class AppointmentsService extends BaseService {
         return $this->find_by_id_with_info( $appointment->appointment_id );
     }
 
-    public function update( int $appointment_id, array $data ): AppointmentModel {
+    public function update( int $appointment_id, array $data ) {
         $appointment = AppointmentModel::find( $appointment_id );
         if ( ! $appointment ) {
             throw new NotFoundException( 'Appointment Not Found', ObjectTypeEnum::APPOINTMENT, $appointment_id );
@@ -120,8 +121,6 @@ class AppointmentsService extends BaseService {
         if ( isset( $data['customer_ids'] ) ) {
             $this->appointment_customers_service->update( $appointment->appointment_id, $data['customer_ids'] );
         }
-
-        return $this->find_by_id_with_info( $appointment->appointment_id );
     }
 
     public function delete( int $appointment_id ): bool {
@@ -186,7 +185,7 @@ class AppointmentsService extends BaseService {
         return $builder;
     }
 
-    private function add_query_select_clause( $builder ) {
+    private function add_query_clauses( $builder ) {
         $builder->select( AppointmentModel::TABLE . '.*' )
         ->select(
             "CONCAT('{',
@@ -199,7 +198,7 @@ class AppointmentsService extends BaseService {
         )
 
         ->select(
-            "CONCAT('[', GROUP_CONCAT(
+            "CONCAT('[', GROUP_CONCAT( DISTINCT
                 CONCAT('{',
                     '\"agent_id\":', a.`agent_id`, ',',
                     '\"avatar_id\":', IFNULL( a.`avatar_id`, 'null' ), ',',
@@ -211,11 +210,11 @@ class AppointmentsService extends BaseService {
             ), ']') AS '_agents'"
         )
         ->select(
-            "CONCAT('[', GROUP_CONCAT( a.`agent_id` ), ']') AS 'agent_ids'"
+            "CONCAT('[', GROUP_CONCAT( DISTINCT a.`agent_id` ), ']') AS 'agent_ids'"
         )
 
         ->select(
-            "CONCAT('[', GROUP_CONCAT(
+            "CONCAT('[', GROUP_CONCAT( DISTINCT
                 CONCAT('{',
                     '\"customer_id\":', c.`customer_id`, ',',
                     '\"avatar_id\":', IFNULL( c.`avatar_id`, 'null' ), ',',
@@ -227,15 +226,24 @@ class AppointmentsService extends BaseService {
             ), ']') AS '_customers'"
         )
         ->select(
-            "CONCAT('[', GROUP_CONCAT( c.`customer_id` ), ']') AS 'customer_ids'"
+            "CONCAT('[', GROUP_CONCAT( DISTINCT c.`customer_id` ), ']') AS 'customer_ids'"
+        )
+        ->select( 'details_am.`meta_value` AS `bookingDetails`' )
+
+        ->join(
+            AppointmentMetaModel::TABLE . ' as `details_am`',
+            [ [ 'raw' => AppointmentModel::TABLE . ".appointment_id = details_am.appointment_id AND details_am.meta_key = 'bookingDetails'" ] ],
+            'LEFT'
         );
 
         $builder->group_by( AppointmentModel::TABLE . '.appointment_id' );
 
+        $builder = apply_filters( 'bookster_appointment_info_query_builder', $builder );
+
         return $builder;
     }
 
-    private function add_booked_select_clause( $builder ) {
+    private function add_booked_clauses( $builder ) {
 
         $builder->select( AppointmentModel::TABLE . '.appointment_id' )
         ->select( AppointmentModel::TABLE . '.service_id' )
@@ -255,20 +263,23 @@ class AppointmentsService extends BaseService {
         ->select( AppointmentModel::TABLE . '.busy_datetime_end' )
 
         ->select(
-            "CONCAT('[', GROUP_CONCAT( a.`agent_id` ), ']') AS 'agent_ids'"
+            "CONCAT('[', GROUP_CONCAT( DISTINCT a.`agent_id` ), ']') AS 'agent_ids'"
         )
         ->select(
-            "CONCAT('[', GROUP_CONCAT( c.`customer_id` ), ']') AS 'customer_ids'"
+            "CONCAT('[', GROUP_CONCAT( DISTINCT c.`customer_id` ), ']') AS 'customer_ids'"
         );
 
         $builder->group_by( AppointmentModel::TABLE . '.appointment_id' );
+
+        $builder = apply_filters( 'bookster_appointment_booked_query_builder', $builder );
 
         return $builder;
     }
 
     public function map_model_with_info( array $attributes ): AppointmentModel {
         $appt = new AppointmentModel( $attributes );
-        $appt = BaseDataModel::cast_attributes( $appt );
+
+        $appt = apply_filters( 'data_model_' . AppointmentModel::TABLE, $appt );
 
         return $appt;
     }

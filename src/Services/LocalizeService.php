@@ -6,6 +6,7 @@ use Bookster\Services\AgentsService;
 use Bookster\Services\CustomersService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Controllers\BaseRestController;
+use Bookster\Engine\BEPages\AgentPage;
 use Bookster\Engine\BEPages\ManagerPage;
 
 /**
@@ -94,6 +95,7 @@ class LocalizeService extends BaseService {
                 'logoutUrl'       => str_replace( '&amp;', '&', wp_logout_url() ),
                 'adminUrl'        => admin_url(),
                 'managerAppUrl'   => admin_url( 'admin.php?page=' . ManagerPage::MENU_SLUG ),
+                'agentAppUrl'     => admin_url( 'admin.php?page=' . AgentPage::MENU_SLUG ),
                 'userProfileUrl'  => admin_url( 'user-edit.php' ),
                 'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
                 'siteUrl'         => site_url(),
@@ -114,7 +116,8 @@ class LocalizeService extends BaseService {
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
             ],
             'meta'     => [
-                'isRtl' => is_rtl(),
+                'siteTitle' => get_bloginfo( 'name' ),
+                'isRtl'     => is_rtl(),
             ],
         ];
 

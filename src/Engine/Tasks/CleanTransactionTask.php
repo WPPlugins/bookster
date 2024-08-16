@@ -22,25 +22,10 @@ class CleanTransactionTask extends BaseTask {
     }
 
     public function task_callback( $args ) {
-        if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-            $blogs = get_sites();
-
-            foreach ( $blogs as $blog ) {
-                switch_to_blog( (int) $blog->blog_id );
-                $this->clean_transaction();
-                restore_current_blog();
-            }
-        } else {
-            $this->clean_transaction();
-        }
-    }
-
-    private function clean_transaction() {
         global $wpdb;
         $table = $wpdb->prefix . TransactionModel::TABLE;
         $wpdb->query( "DELETE FROM {$table} WHERE appointment_id IS NULL and transaction_status = 'created' AND created_at < DATE_SUB( NOW(), INTERVAL 1 MONTH )" ); // phpcs:ignore
     }
-
 
     protected function create_dispatcher() {
         return new IntervalDispatcher( $this->task_name, CronEnum::MONTHLY );

@@ -45,7 +45,7 @@ class AppointmentMetaModel extends BaseDataModel {
         'appointment_id',
     ];
 
-    protected static $json_attributes = [
+    protected static $jsonarr_attributes = [
         'meta_value',
     ];
 }

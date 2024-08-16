@@ -2,6 +2,7 @@
 namespace Bookster\Services;
 
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Enums\PaymentGatewayEnum;
 
 /**
  * Payment Service
@@ -45,6 +46,10 @@ class PaymentService extends BaseService {
     }
 
     public function is_payment_gateway_enabled( string $payment_gateway_key ) {
+        if ( PaymentGatewayEnum::FREE === $payment_gateway_key ) {
+            return true;
+        }
+
         $payment_gateway = $this->settings_service->get_public_data()['paymentGateway'];
 
         return $payment_gateway_key === $payment_gateway['now'] || $payment_gateway_key === $payment_gateway['later'];

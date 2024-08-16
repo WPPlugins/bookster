@@ -9,6 +9,7 @@ use TenQuality\WP\Database\Traits\DataModelTrait;
 class CustomerMetaModel extends BaseDataModel {
 
     use DataModelTrait;
+    use BooksterDataModelTrait;
 
     const TABLE      = 'bookster_customer_metas';
     protected $table = self::TABLE;

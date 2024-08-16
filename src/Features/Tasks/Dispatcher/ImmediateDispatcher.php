@@ -2,7 +2,7 @@
 namespace Bookster\Features\Tasks\Dispatcher;
 
 /**
- * Do the callback Immediately.
+ * Execute the callback Immediately.
  */
 class ImmediateDispatcher extends BaseDispatcher {
 

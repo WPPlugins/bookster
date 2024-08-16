@@ -4,10 +4,10 @@ namespace Bookster\Controllers;
 use Bookster\Services\CustomersService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Features\Errors\ForbiddenException;
-use Bookster\Models\CustomerModel;
+use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\ArrayUtils;
+use Bookster\Features\Errors\ForbiddenException;
 
 /**
  * As Customer Controller
@@ -21,10 +21,14 @@ class AsCustomersController extends BaseRestController {
     private $customers_service;
     /** @var AppointmentsService */
     private $appointments_service;
+    /** @var AppointmentMetasService */
+    private $appointment_metas_service;
 
     protected function __construct() {
-        $this->customers_service    = CustomersService::get_instance();
-        $this->appointments_service = AppointmentsService::get_instance();
+        $this->customers_service         = CustomersService::get_instance();
+        $this->appointments_service      = AppointmentsService::get_instance();
+        $this->appointment_metas_service = AppointmentMetasService::get_instance();
+
         $this->init_hooks();
     }
 
@@ -73,10 +77,43 @@ class AsCustomersController extends BaseRestController {
                 ],
             ]
         );
+
+        $appointment_id_args = [
+            'appointment_id' => [
+                'type'     => 'number',
+                'required' => true,
+            ],
+        ];
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-customer/(?P<customer_id>\d+)/appointments/(?P<appointment_id>\d+)/note',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment_note' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'args'                => array_merge( $customer_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-customer/(?P<customer_id>\d+)/appointments/(?P<appointment_id>\d+)/details',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_appointment_details' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'args'                => array_merge( $customer_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
     }
 
     public function get_profile( \WP_REST_Request $request ) {
-        $customer = $this->require_customer_is_current_user( $request->get_param( 'customer_id' ) );
+        $customer = $this->customers_service->require_customer_is_current_user( $request->get_param( 'customer_id' ) );
 
         return $customer->to_array_for_customer_role();
     }
@@ -88,13 +125,13 @@ class AsCustomersController extends BaseRestController {
 
         $update_args               = ArrayUtils::pick(
             $args,
-            [ 'first_name', 'last_name', 'phone', 'customer_note' ]
+            apply_filters( 'bookster_allowed_customer_profile_args', [ 'first_name', 'last_name', 'phone', 'customer_note' ] )
         );
         $update_args['wp_user_id'] = $current_user->ID;
 
         if ( null !== $customer_id ) {
             // update record with customer_id
-            $customer = $this->require_customer_is_current_user( $customer_id );
+            $customer = $this->customers_service->require_customer_is_current_user( $customer_id );
             $customer->update( $update_args );
 
             return $customer->to_array_for_customer_role();
@@ -116,7 +153,7 @@ class AsCustomersController extends BaseRestController {
 
     public function get_appointments_by_customer( \WP_REST_Request $request ) {
         $customer_id = $request->get_param( 'customer_id' );
-        $this->require_customer_is_current_user( $customer_id );
+        $this->customers_service->require_customer_is_current_user( $customer_id );
 
         $args         = $request->get_json_params();
         $args         = array_merge( $args, [ 'appt_customer.customer_id' => $customer_id ] );
@@ -136,6 +173,40 @@ class AsCustomersController extends BaseRestController {
         ];
     }
 
+    public function get_appointment_details( \WP_REST_Request $request ) {
+        $customer_id = $request->get_param( 'customer_id' );
+        $this->customers_service->require_customer_is_current_user( $customer_id );
+
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
+        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
+
+        return [
+            'appointment' => $appointment->toArray(),
+            'metas'       => $metas,
+        ];
+    }
+
+    public function patch_appointment_note( \WP_REST_Request $request ) {
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $customer_id    = $request->get_param( 'customer_id' );
+        $args           = $request->get_json_params();
+
+        $this->customers_service->require_customer_is_current_user( $customer_id );
+        $this->validate_arguments( array_keys( $args ), [ 'customer_note' ] );
+
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        if ( ! in_array( (int) $customer_id, $appointment->customer_ids, true ) ) {
+            throw new ForbiddenException( "You don't have Permisson to edit this Appointment !!" );
+        }
+
+        $this->appointments_service->update( $appointment_id, $args );
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        return $appointment->to_array_for_customer_role();
+    }
+
     public function exec_get_profile( $request ) {
         return $this->exec_read( [ $this, 'get_profile' ], $request );
     }
@@ -148,17 +219,11 @@ class AsCustomersController extends BaseRestController {
         return $this->exec_read( [ $this, 'get_appointments_by_customer' ], $request );
     }
 
-    private function require_customer_is_current_user( int $customer_id ): CustomerModel {
-        if ( ! is_user_logged_in() ) {
-            throw new ForbiddenException( 'Please Login !!' );
-        }
+    public function exec_get_appointment_details( $request ) {
+        return $this->exec_read( [ $this, 'get_appointment_details' ], $request );
+    }
 
-        $customer = $this->customers_service->find_by_id_with_info( $customer_id );
-
-        if ( get_current_user_id() !== $customer->wp_user_id ) {
-            throw new ForbiddenException( "You don't have Permisson to do this !!" );
-        }
-
-        return $customer;
+    public function exec_patch_appointment_note( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment_note' ], $request );
     }
 }

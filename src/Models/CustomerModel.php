@@ -36,10 +36,6 @@ class CustomerModel extends BaseDataModel {
         'updated_at',
     ];
 
-    protected function protected_properties() {
-        return [ $this->primary_key, 'created_at', 'updated_at', 'transient_avatar_url', 'wp_user_display_name' ];
-    }
-
     protected static $keywords = [ 'first_name', 'last_name', 'email', 'phone' ];
 
     public static function get_schema() {
@@ -92,4 +88,13 @@ class CustomerModel extends BaseDataModel {
 add_filter(
     'data_model_' . CustomerModel::TABLE,
     [ BaseDataModel::class, 'cast_attributes' ]
+);
+
+add_filter(
+    'data_model_' . CustomerModel::TABLE . '_excluded_save_fields',
+    function( $protected_properties ) {
+        $protected_properties[] = 'transient_avatar_url';
+        $protected_properties[] = 'wp_user_display_name';
+        return $protected_properties;
+    }
 );

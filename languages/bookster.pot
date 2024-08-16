@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bookster 1.2.0\n"
+"Project-Id-Version: Bookster 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-06-11T09:50:49+00:00\n"
+"POT-Creation-Date: 2024-08-13T03:27:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: bookster\n"
@@ -27,6 +27,7 @@ msgstr ""
 #: src/Engine/BEPages/ManagerPage.php:158
 #: src/Engine/BEPages/ManagerPage.php:167
 #: src/Engine/BEPages/ManagerPage.php:176
+#: src/Engine/BEPages/ManagerPage.php:185
 msgid "Bookster"
 msgstr ""
 
@@ -83,12 +84,10 @@ msgstr ""
 
 #: src/Engine/BEPages/AgentPage.php:75
 #: src/Engine/BEPages/AgentPage.php:126
-#: assets/dist/bookster/block-customer-dashboard.js:1
 msgid "My Appointments"
 msgstr ""
 
 #: src/Engine/BEPages/AgentPage.php:135
-#: assets/dist/bookster/block-customer-dashboard.js:1
 msgid "My Profile"
 msgstr ""
 
@@ -105,10 +104,6 @@ msgid "Bookster Tours"
 msgstr ""
 
 #: src/Engine/BEPages/IntroPage.php:93
-#: templates/emails/cancelled-booking-customer.php:53
-#: templates/emails/new-booking-agent.php:53
-#: templates/emails/new-booking-customer.php:67
-#: templates/emails/parts/appointment-detail.php:31
 msgid "Booking"
 msgstr ""
 
@@ -119,48 +114,62 @@ msgstr ""
 #: src/Engine/BEPages/ManagerPage.php:58
 #: src/Engine/BEPages/ManagerPage.php:103
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Dashboard"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:66
 #: src/Engine/BEPages/ManagerPage.php:112
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Calendar"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:76
 #: src/Engine/BEPages/ManagerPage.php:123
-#: assets/dist/bookster/OverviewSkeleton-3e89d9c4.js:1
+#: assets/dist/bookster/OverviewSkeleton-bbef608c.js:1
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Appointments"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:132
+#: assets/dist/bookster/page-manager.js:1
 msgid "Agents"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:141
+#: assets/dist/bookster/page-manager.js:1
 msgid "Services"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:150
+#: assets/dist/bookster/page-manager.js:1
 msgid "Customers"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:159
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Settings"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:168
+#: assets/dist/bookster/page-manager.js:1
 msgid "Customize"
 msgstr ""
 
 #: src/Engine/BEPages/ManagerPage.php:177
+#: assets/dist/bookster/page-manager.js:1
+msgid "Integrations"
+msgstr ""
+
+#: src/Engine/BEPages/ManagerPage.php:186
+#: assets/dist/bookster/page-manager.js:1
 msgid "Addons"
 msgstr ""
 
-#: src/Engine/BEPages/ManagerPage.php:202
+#: src/Engine/BEPages/ManagerPage.php:211
 msgid "Manage"
 msgstr ""
 
@@ -203,361 +212,890 @@ msgstr ""
 msgid "Sorry, you don't have Permission to do this!!!."
 msgstr ""
 
-#: src/Features/Constants/SettingsData.php:176
-#: templates/emails/new-booking-customer.php:58
-msgid "Thank you for your booking"
+#: src/Features/Constants/SettingsData.php:165
+msgid "Service Selection"
 msgstr ""
 
-#: src/Features/Constants/SettingsData.php:178
-#: templates/emails/new-booking-customer.php:17
-msgid "Hi"
+#: src/Features/Constants/SettingsData.php:166
+msgid "Please select a service for your appointment"
 msgstr ""
 
-#: src/Features/Constants/SettingsData.php:179
-msgid "You have a new appointment"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:181
-#: templates/emails/new-booking-customer.php:113
-msgid "Thanks for using our service!"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:189
-#: templates/emails/new-booking-agent.php:44
-msgid "New booking"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:191
-#: templates/emails/new-booking-agent.php:50
-msgid "You have received the following order from"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:193
-#: templates/emails/new-booking-agent.php:101
-msgid "Congratulations on the book service."
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:201
-msgid "Question? Contact "
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:215
-msgid "Send notice new appointment to customer"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:217
-msgid "Your booking has been received"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:222
-msgid "Send notice new appointment to agent"
-msgstr ""
-
-#: src/Features/Constants/SettingsData.php:224
-msgid "New Booking"
-msgstr ""
-
-#: src/Services/BookingService.php:59
-msgid "Sorry. The Service is not available for Booking!"
-msgstr ""
-
-#: src/Services/BookingService.php:62
-msgid "Sorry. The Agent is not available for Booking!"
-msgstr ""
-
-#: src/Services/BookingService.php:79
-msgid "Sorry. Invalid datetime format!"
-msgstr ""
-
-#: src/Services/BookingService.php:232
-#: src/Services/BookingService.php:243
-msgid "Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:44
-msgid "Booking Canceled"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:50
-msgid "Notification to let you know - order"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:50
-msgid "belonging to"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:50
-msgid "has been canceled"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:62
-#: templates/emails/new-booking-agent.php:62
-#: templates/emails/new-booking-customer.php:79
-#: templates/emails/parts/appointment-detail.php:40
-msgid "Customer"
-msgstr ""
-
-#: templates/emails/cancelled-booking-customer.php:68
-#: templates/emails/new-booking-agent.php:68
-#: templates/emails/new-booking-customer.php:87
-#: templates/emails/parts/appointment-detail.php:48
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
+#: src/Features/Constants/SettingsData.php:169
+#: templates/emails/appt-notification/appt-summary.php:50
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Agent"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:74
-#: templates/emails/new-booking-agent.php:74
-msgid "COST BREAKDOWN"
+#: src/Features/Constants/SettingsData.php:170
+msgid "Please select an agent for your appointment"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:80
-#: templates/emails/new-booking-agent.php:80
-msgid "Sales Tax"
+#: src/Features/Constants/SettingsData.php:173
+msgid "Date & Time"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:86
-#: templates/emails/new-booking-agent.php:86
-msgid "Payments and Credits"
+#: src/Features/Constants/SettingsData.php:174
+msgid "Please select a date and time for your appointment"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:93
-#: templates/emails/new-booking-agent.php:93
-#: templates/emails/new-booking-customer.php:94
-msgid "Payment methods"
+#: src/Features/Constants/SettingsData.php:177
+msgid "Contact"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:98
-#: templates/emails/new-booking-agent.php:98
-#: templates/emails/new-booking-customer.php:109
-#: templates/emails/parts/booking-details.php:62
+#: src/Features/Constants/SettingsData.php:178
+msgid "Please enter your contact information"
+msgstr ""
+
+#: src/Features/Constants/SettingsData.php:181
+msgid "Checkout"
+msgstr ""
+
+#: src/Features/Constants/SettingsData.php:182
+msgid "Please enter your payment information"
+msgstr ""
+
+#: src/Features/Constants/SettingsData.php:185
+msgid "Confimation"
+msgstr ""
+
+#: src/Features/Constants/SettingsData.php:186
+msgid "Your appointment has been booked"
+msgstr ""
+
+#: src/Features/Constants/SettingsData.php:190
+msgid "Need help? Call Us Now"
+msgstr ""
+
+#: src/Services/BookingService.php:60
+msgid "Sorry. The Service is not available for Booking!"
+msgstr ""
+
+#: src/Services/BookingService.php:63
+msgid "Sorry. The Agent is not available for Booking!"
+msgstr ""
+
+#: src/Services/BookingService.php:80
+msgid "Sorry. Invalid datetime format!"
+msgstr ""
+
+#: src/Services/BookingService.php:233
+#: src/Services/BookingService.php:244
+msgid "Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:62
+msgid "[{site_title}]: New booking #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:63
+msgid "New Booking: #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:64
+msgid ""
+"Hi <strong>Manager</strong>,\n"
+"You have received the following booking from {customer_name}."
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:69
+msgid "Your {site_title} booking has been received!"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:70
+msgid "Booking received #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:71
+msgid ""
+"Hi <strong>{customer_name}</strong>,\n"
+"Thank you for your booking. We are working on your schedule."
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:75
+msgid "Your {site_title} appointment has been confirmed!"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:76
+msgid "Appointment confirmed #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:77
+msgid ""
+"Hi <strong>{customer_name}</strong>,\n"
+"Your {service_name} appointment has been confirmed."
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:82
+msgid "[{site_title}]: Approved appointment #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:83
+msgid "Approved appointment: #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:84
+msgid ""
+"Hi <strong>{agent_name}</strong>,\n"
+"Congratulation on the {service_name} appointment with {customer_name}!"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:88
+msgid "[{site_title}]: Canceled appointment #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:89
+msgid "Canceled appointment: #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:90
+msgid ""
+"Hi <strong>{agent_name}</strong>,\n"
+"Your {service_name} appointment with {customer_name} has been canceled."
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:94
+msgid "Details for appointment #{appt_number} on {site_title}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:95
+#: src/Services/EmailSettingsService.php:100
+msgid "Details for appointment #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:96
+msgid ""
+"Hi <strong>{customer_name}</strong>,\n"
+"You have a {service_name} appointment with {agent_name}."
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:99
+msgid "[{site_title}]: Details for appointment #{appt_number}"
+msgstr ""
+
+#: src/Services/EmailSettingsService.php:101
+msgid ""
+"Hi <strong>{agent_name}</strong>,\n"
+"You have a {service_name} appointment with {customer_name}."
+msgstr ""
+
+#: templates/emails/appt-notification/appt-booking-details.php:23
+#: assets/dist/bookster/page-manager.js:1
+msgid "Booking Details"
+msgstr ""
+
+#: templates/emails/appt-notification/appt-booking-details.php:68
+msgid "Subtotal"
+msgstr ""
+
+#: templates/emails/appt-notification/appt-booking-details.php:98
+#: assets/dist/bookster/page-manager.js:1
 msgid "Total"
 msgstr ""
 
-#: templates/emails/cancelled-booking-customer.php:101
-msgid "Thanks for reading."
+#: templates/emails/appt-notification/appt-summary.php:23
+msgid "Appointment"
 msgstr ""
 
-#: templates/emails/new-booking-customer.php:18
-msgid "Just to let you know — we have received your booking"
+#: templates/emails/appt-notification/appt-summary.php:42
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Customer"
 msgstr ""
 
-#: templates/emails/new-booking-customer.php:18
-msgid "and it is now being processed"
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "From Date"
 msgstr ""
 
-#: templates/emails/new-booking-customer.php:98
-msgid "Will Pay locally"
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "To Date"
 msgstr ""
 
-#: templates/emails/new-booking-customer.php:100
-msgid "Paid online"
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Year"
 msgstr ""
 
-#: templates/emails/parts/appointment-detail.php:57
-msgid "Booking detail"
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Every Year"
 msgstr ""
 
-#: assets/dist/bookster/AgentScheduleTab-b2c52448.js:1
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Day Off Status"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Holiday Status"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Day Off"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Holiday"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Working"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Default"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Selected date"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Agent Working Day"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Agent Day Off"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
+msgid "Shop Holiday"
+msgstr ""
+
+#: assets/dist/bookster/AgentScheduleTab-9658f692.js:1
 msgid "Use Custom Weekly Schedule for this Agent"
 msgstr ""
 
-#: assets/dist/bookster/ApptsFilterService-403bf82f.js:1
-#: assets/dist/bookster/ApptsListContextProvider-1771b2d5.js:1
+#: assets/dist/bookster/ApptsFilterService-f35c9c6a.js:1
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Clear Filter"
 msgstr ""
 
-#: assets/dist/bookster/ApptsListContextProvider-1771b2d5.js:1
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Incomplete"
+msgstr ""
+
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Complete"
+msgstr ""
+
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Refunded"
+msgstr ""
+
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Voided"
+msgstr ""
+
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Approved"
 msgstr ""
 
-#: assets/dist/bookster/ApptsListContextProvider-1771b2d5.js:1
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Pending"
 msgstr ""
 
-#: assets/dist/bookster/ApptsListContextProvider-1771b2d5.js:1
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
+#: assets/dist/bookster/ApptsListContextProvider-23263391.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
 msgid "Canceled"
 msgstr ""
 
 #: assets/dist/bookster/block-customer-dashboard.js:1
-msgid "Welcome"
+#: assets/dist/bookster/page-manager.js:1
+msgid "Today"
 msgstr ""
 
 #: assets/dist/bookster/block-customer-dashboard.js:1
-msgid "History Appointments"
+msgid "Upcoming"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Currency Format"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "History"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Currency position:"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Sign in to your account"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Please select Currency Position"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Please input your Username or Email Address!"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Before"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Username or Email Address"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "After"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please input your password!"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Before With Space"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Password"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "After With Space"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Remember me"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Thousand separator:"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Forgot password?"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Please select Thousand Separator"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Log in"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "No Separator"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Or Register Now"
 msgstr ""
 
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Decimal separator:"
-msgstr ""
-
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Please select Decimal Separator"
-msgstr ""
-
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Number of decimals:"
-msgstr ""
-
-#: assets/dist/bookster/CurrencyFormatPopover-ef0eb5d3.js:1
-msgid "Please enter Number of Decimal"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Service"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Book Status"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Pending Approval"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Book Date"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Start Time"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "End Time"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Buffer Before"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Buffer After"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "New Customer"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Notes by Customer"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Please enter Note"
-msgstr ""
-
-#: assets/dist/bookster/DeleteAppointmentButton-5865b9a3.js:1
-msgid "Notes by Staff"
-msgstr ""
-
-#: assets/dist/bookster/getBookingConfig-2a6ed79a.js:1
-msgid "Day Off"
-msgstr ""
-
-#: assets/dist/bookster/getBookingConfig-2a6ed79a.js:1
-msgid "Fully Booked"
-msgstr ""
-
-#: assets/dist/bookster/getBookingConfig-2a6ed79a.js:1
-msgid "Available Time Slots"
-msgstr ""
-
-#: assets/dist/bookster/MyCalendarPage-7e989685.js:1
-msgid "Month View"
-msgstr ""
-
-#: assets/dist/bookster/MyCalendarPage-7e989685.js:1
-msgid "Week View"
-msgstr ""
-
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "First Name"
 msgstr ""
 
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
-msgid "Please enter First Name"
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please enter first name"
 msgstr ""
 
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Last Name"
 msgstr ""
 
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please enter last name"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Email Address"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please enter email"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Phone Number"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Comment Note"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Please enter note"
+msgstr ""
+
+#: assets/dist/bookster/block-customer-dashboard.js:1
+msgid "Save Changes"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Category"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Wordpress User :"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Not Created Yet"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Wordpress User"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Unlink Now"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Link Now"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Linked to the WP User"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Not Linked to any WP User."
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please enter First Name"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Please enter Last Name"
 msgstr ""
 
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
-msgid "Phone"
-msgstr ""
-
-#: assets/dist/bookster/MyProfilePage-19ed23e1.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Email"
 msgstr ""
 
-#: assets/dist/bookster/MySettingsPage-9169c34f.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please change Email from"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Wordpress Profile"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please enter Email"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/MyProfilePage-1520473d.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Phone"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Priority"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Active"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Visibility"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Public"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Private"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Edit Agent"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "New Agent"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Closing"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "General"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Available"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/MySettingsPage-f1f19c51.js:1
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Schedule"
 msgstr ""
 
-#: assets/dist/bookster/MySettingsPage-9169c34f.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/MySettingsPage-f1f19c51.js:1
 #: assets/dist/bookster/page-agent.js:1
 msgid "Days Off"
 msgstr ""
 
-#: assets/dist/bookster/OverviewSkeleton-3e89d9c4.js:1
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Cancel"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Save"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Edit service category"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "New service category"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Category Name"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please enter category name"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Category Description"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please enter category description"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Are You Sure to delete this category?"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Delete"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Service Name"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please enter Service Name"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Service Description"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please enter service description"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Service Category"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "New"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Theme Color"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Service Price"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Service Duration"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Buffer Before"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Buffer After"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Edit Service"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "New Service"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Items"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Currency Format"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Currency position:"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please select Currency Position"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Before"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "After"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Before With Space"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "After With Space"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Thousand separator:"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please select Thousand Separator"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "No Separator"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Decimal separator:"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please select Decimal Separator"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Number of decimals:"
+msgstr ""
+
+#: assets/dist/bookster/CurrencyFormatPopover-ca1188eb.js:1
+msgid "Please enter Number of Decimal"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Payment Status"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Recalculate"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Cancel Changes"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Paid"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Due"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Customer Contact"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Service"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Book Status"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Pending Approval"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Book Date"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "Start Time"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+msgid "End Time"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "New Customer"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Notes by Customer"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please enter Note"
+msgstr ""
+
+#: assets/dist/bookster/DeleteAppointmentButton-2b27969c.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Notes by Staff"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Free"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Payment"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Confirm free booking"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Pay Later"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Pay Now"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Booking your Appointment!"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "New Account Created. Please check your email to verify account."
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Book Another Appointment"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please input your email address!"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Your Email Address"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Forgot password"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Comments"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Add comments"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "First Name is required"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Your Last Name"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Last Name is required"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Your First Name"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Email Address is required"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Please enter valid email!"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Add Comments"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Already have an account?"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Login"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Submit"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Fully Booked"
+msgstr ""
+
+#: assets/dist/bookster/getBookingConfig-e9316b86.js:1
+msgid "Available Time Slots"
+msgstr ""
+
+#: assets/dist/bookster/MyCalendarPage-0850acf2.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Month View"
+msgstr ""
+
+#: assets/dist/bookster/MyCalendarPage-0850acf2.js:1
+#: assets/dist/bookster/page-manager.js:1
+msgid "Week View"
+msgstr ""
+
+#: assets/dist/bookster/OverviewSkeleton-bbef608c.js:1
 msgid "Revenue"
 msgstr ""
 
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Management"
 msgstr ""
 
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Records"
 msgstr ""
 
@@ -566,26 +1104,32 @@ msgid "Profile"
 msgstr ""
 
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Exit To Wordpress"
 msgstr ""
 
 #: assets/dist/bookster/page-agent.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "To WordPress"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Default Time Slot Step"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Default Appointment Status"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Default Phone Country"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Default Items Per Page"
 msgstr ""
 
@@ -594,10 +1138,12 @@ msgid "Formats"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Time Format"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Date Format"
 msgstr ""
 
@@ -606,31 +1152,129 @@ msgid "Restrictions"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Earliest Possible Booking Time"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Please select"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Latest Possible Booking Time"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Currency Options"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Currency"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
+#: assets/dist/bookster/page-manager.js:1
 msgid "Please select currency!"
 msgstr ""
 
 #: assets/dist/bookster/page-intro.js:1
 msgid "Continue"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "All Appointments"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Administration"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Permissions"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Overview"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Archived"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Transactions"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Email Notification has been Sent Successfully!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Book Time"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Status"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Day View"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Title"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please enter Title!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Description"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Please enter Description!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Help"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Steps Content"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Test Email has been Sent Successfully!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Email Options has been Saved Successfully!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Notification Configuration has been Saved Successfully!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Preview Email has been Sent Successfully!"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Booking Options"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Payment Gateways"
+msgstr ""
+
+#: assets/dist/bookster/page-manager.js:1
+msgid "Pay Later/Locally"
 msgstr ""
 
 #: assets/dist/bookster/page-manager.js:1

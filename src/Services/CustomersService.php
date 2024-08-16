@@ -9,9 +9,9 @@ use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\CustomerMetaModel;
 use Bookster\Models\TransactionModel;
-use Bookster\Models\BaseDataModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Errors\ForbiddenException;
 use TenQuality\WP\Database\QueryBuilder;
 
 /**
@@ -82,6 +82,7 @@ class CustomersService extends BaseService {
         if ( ! $attributes ) {
             throw new NotFoundException( 'Customer Not Found', ObjectTypeEnum::CUSTOMER, $customer_id );
         }
+
         return $this->map_model_with_info( (array) $attributes );
     }
 
@@ -99,6 +100,7 @@ class CustomersService extends BaseService {
             global $wpdb;
             throw new \Exception( esc_html( 'Error Saving Customer: ' . $wpdb->last_error ) );
         }
+
         return $this->find_by_id_with_info( $customer->customer_id );
     }
 
@@ -164,6 +166,29 @@ class CustomersService extends BaseService {
         return 'auto' === $permissions_settings['customers_link_wp_users'];
     }
 
+    public function require_customer_is_current_user( int $customer_id ): CustomerModel {
+        if ( ! is_user_logged_in() ) {
+            throw new ForbiddenException( 'Please Login !!' );
+        }
+
+        $customer = $this->find_by_id_with_info( $customer_id );
+
+        $wp_user = wp_get_current_user();
+        if ( isset( $customer->wp_user_id ) && $wp_user->ID !== $customer->wp_user_id ) {
+            throw new ForbiddenException( "You don't have Permisson to do this !!" );
+
+        } elseif ( ! isset( $customer->wp_user_id ) ) {
+            if ( $wp_user->user_email !== $customer->email ) {
+                throw new ForbiddenException( "You don't have Permisson to do this !!" );
+            } else {
+                // Link registered customer with the same email
+                $customer->update( [ 'wp_user_id' => $wp_user->ID ] );
+            }
+        }
+
+        return $customer;
+    }
+
     public function get_customer_meta( int $customer_id, string $meta_key ) {
         return CustomerMetaModel::find_where(
             [
@@ -208,6 +233,47 @@ class CustomersService extends BaseService {
         );
     }
 
+    public function update_multiple_customer_meta( int $customer_id, array $meta_input ) {
+        global $wpdb;
+        // Delete all meta input where value = null
+        foreach ( $meta_input as $key => $value ) {
+            if ( null === $value ) {
+                $this->delete_customer_meta( $customer_id, $key );
+            }
+        }
+        $upsert_input = array_filter(
+            $meta_input,
+            function( $value ) {
+                return null !== $value;
+            }
+        );
+
+        if ( empty( $upsert_input ) ) {
+            return;
+        }
+        $upsert_args = [];
+        foreach ( $upsert_input as $key => $value ) {
+            $upsert_args[] = [
+                $customer_id,
+                $key,
+                wp_json_encode( $value ),
+            ];
+        }
+
+        $query = call_user_func_array(
+            [ $wpdb, 'prepare' ],
+            array_merge(
+                [
+                    'INSERT INTO `' . $wpdb->prefix . CustomerMetaModel::TABLE . '` (customer_id, meta_key, meta_value) VALUES '
+                    . implode( ', ', array_fill( 0, count( $upsert_input ), '(%d, %s, %s)' ) )
+                    . ' ON DUPLICATE KEY UPDATE meta_value = VALUES( meta_value )',
+                ],
+                ...$upsert_args
+            )
+        );
+        $this->exec_wpdb_query( $query );
+    }
+
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
         global $wpdb;
         $builder = CustomerModel::create_where_builder( $this->prepare_where_args( $args ), 'c' );
@@ -220,13 +286,14 @@ class CustomersService extends BaseService {
                 'LEFT',
                 false
             );
-
+        $builder = apply_filters( 'bookster_customer_info_query_builder', $builder, $args );
         return $builder;
     }
 
     public function map_model_with_info( array $attributes ): CustomerModel {
         $customer = new CustomerModel( $attributes );
-        $customer = BaseDataModel::cast_attributes( $customer );
+
+        $customer = apply_filters( 'data_model_' . CustomerModel::TABLE, $customer );
 
         return $customer;
     }

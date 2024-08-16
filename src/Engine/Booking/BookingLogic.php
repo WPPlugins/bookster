@@ -5,6 +5,8 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\PaymentService;
 use Bookster\Services\ServicesService;
 use Bookster\Services\BookingService;
+use Bookster\Features\Enums\PaymentGatewayEnum;
+use Bookster\Features\Enums\PaymentStatusEnum;
 
 /**
  * Bookster Core Booking Logic Hooks
@@ -37,6 +39,14 @@ class BookingLogic {
 
         if ( ! $this->payment_service->is_payment_gateway_enabled( $payment_gateway ) ) {
             throw new \Exception( 'Payment Gateway is Not Enabled' );
+        }
+
+        if ( PaymentGatewayEnum::FREE === $payment_gateway ) {
+            if ( 0 === $booking_input['metaInput']['bookingDetails']['tax']['total'] ) {
+                $booking_input['apptInput']['payment_status'] = PaymentStatusEnum::COMPLETE;
+            } else {
+                throw new \Exception( 'Free Payment can only be selected when total amount is 0' );
+            }
         }
 
         return $booking_input;

@@ -7,8 +7,6 @@ use Bookster\Features\Auth\AuthFns;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\PaymentGatewayEnum;
-use Bookster\Services\AuthService;
-
 
 /**
  * Settings Service
@@ -25,11 +23,17 @@ class SettingsService extends BaseService {
     public const CORE_SETTINGS_PAYMENT_OPTION     = 'bookster_core_settings_payment';
     public const CORE_SETTINGS_CUSTOMIZE_OPTION   = 'bookster_core_settings_customize';
 
-    public const CORE_NOTICE_OPTION      = 'bookster_core_notice';
     public const CORE_INTRO_STATE_OPTION = 'bookster_core_intro_state';
 
     private $public_data;
     private $manager_data;
+
+    /** @var EmailSettingsService */
+    private $email_settings_service;
+
+    protected function __construct() {
+        $this->email_settings_service = EmailSettingsService::get_instance();
+    }
 
     private function load_data() {
         $general_settings     = $this->get_general_settings();
@@ -37,8 +41,8 @@ class SettingsService extends BaseService {
         $holidays_settings    = $this->get_holidays_settings();
         $permissions_settings = $this->get_permissions_settings();
         $payment_settings     = $this->get_payment_settings();
-        $notice_settings      = $this->get_notice_settings();
         $customize_settings   = $this->get_customize_settings();
+        $email_settings       = $this->email_settings_service->get_email_settings();
 
         $this->public_data = [
             'generalSettings'     => $general_settings,
@@ -60,8 +64,8 @@ class SettingsService extends BaseService {
             'holidaysSettings'    => $holidays_settings,
             'permissionsSettings' => $permissions_settings,
             'paymentSettings'     => $payment_settings,
-            'noticeSettings'      => $notice_settings,
             'customizeSettings'   => $customize_settings,
+            'emailSettings'       => $email_settings,
         ];
 
         $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
@@ -103,10 +107,6 @@ class SettingsService extends BaseService {
 
     public function update_holidays_settings( $settings ) {
         update_option( self::CORE_SETTINGS_HOLIDAYS_OPTION, $settings );
-    }
-
-    public function update_notice_settings( $notice_settings ) {
-        update_option( self::CORE_NOTICE_OPTION, $notice_settings );
     }
 
     public function update_customize_settings( $customize ) {
@@ -178,29 +178,9 @@ class SettingsService extends BaseService {
         );
     }
 
-    private function get_notice_settings() {
-        $notice_option = get_option( self::CORE_NOTICE_OPTION, [] );
-
-        $email_test = get_bloginfo( 'admin_email' );
-        if ( is_user_logged_in() ) {
-            $current_user_email  = AuthService::get_instance()->get_wp_user_info()['email'];
-            $current_user_id     = get_current_user_id();
-            $bookster_email_test = get_user_meta( $current_user_id, 'bookster_email_test', true );
-
-            $email_test = '' !== $bookster_email_test && $bookster_email_test !== $current_user_email ? $bookster_email_test : $current_user_email;
-        }
-
-        $notice_option['notice_email_test'] = $email_test;
-
-        return array_replace_recursive(
-            SettingsData::get_default_notice_settings(),
-            $notice_option
-        );
-    }
-
     private function get_customize_settings() {
         return array_replace_recursive(
-            SettingsData::DEFAULT_CUSTOMIZE_SETTINGS,
+            SettingsData::get_default_customize_settings(),
             get_option( self::CORE_SETTINGS_CUSTOMIZE_OPTION, [] )
         );
     }

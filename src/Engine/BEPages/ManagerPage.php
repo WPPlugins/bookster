@@ -174,6 +174,15 @@ class ManagerPage {
         add_submenu_page(
             self::MENU_SLUG,
             __( 'Bookster', 'bookster' ),
+            __( 'Integrations', 'bookster' ),
+            Caps::MANAGE_SHOP_SETTINGS_CAP,
+            self::MENU_SLUG . '#/integrations/overview',
+            [ $this, 'render_manager_page' ],
+        );
+
+        add_submenu_page(
+            self::MENU_SLUG,
+            __( 'Bookster', 'bookster' ),
             __( 'Addons', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/addons',

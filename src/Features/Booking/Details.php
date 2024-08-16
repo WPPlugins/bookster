@@ -46,18 +46,20 @@ class Details {
     }
 
     public function clean() {
-        $this->adjustment->items = array_filter(
-            $this->adjustment->items,
-            function( AdjustmentItem $item ) {
-                return ! $item->amount->is_zero();
+        $adjustment_items = [];
+        foreach ( $this->adjustment->items as $item ) {
+            if ( ! $item->amount->is_zero() ) {
+                $adjustment_items[] = $item;
             }
-        );
+        }
+        $this->adjustment->items = $adjustment_items;
 
-        $this->tax->items = array_filter(
-            $this->tax->items,
-            function( TaxItem $item ) {
-                return ! $item->amount->is_zero();
+        $tax_items = [];
+        foreach ( $this->tax->items as $item ) {
+            if ( ! $item->amount->is_zero() ) {
+                $tax_items[] = $item;
             }
-        );
+        }
+        $this->tax->items = $tax_items;
     }
 }

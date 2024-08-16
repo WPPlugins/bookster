@@ -6,7 +6,7 @@ use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Logger;
 
 /**
- * Save arguments to a queue and do the callback in Async Request.
+ * Save arguments to a queue and Execute the callback in Async Request.
  * Inspired by WP_Background_Process.
  * https://github.com/A5hleyRich/wp-background-processing
  */
@@ -151,17 +151,9 @@ class AsyncDispatcher extends BaseDispatcher {
     protected function is_queue_empty() {
         global $wpdb;
 
-        $key = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
-
-        if ( is_multisite() ) {
-            $table  = $wpdb->sitemeta;
-            $column = 'meta_key';
-        } else {
-            $table  = $wpdb->options;
-            $column = 'option_name';
-        }
-
-		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE {$column} LIKE %s", $key ) ); // @codingStandardsIgnoreLine
+        $key   = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
+        $table = $wpdb->options;
+		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE option_name LIKE %s", $key ) ); // @codingStandardsIgnoreLine
 
         return ! ( $count > 0 );
     }
@@ -169,23 +161,11 @@ class AsyncDispatcher extends BaseDispatcher {
     protected function get_first_queue() {
         global $wpdb;
 
-        $key = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
-
-        if ( is_multisite() ) {
-            $table        = $wpdb->sitemeta;
-            $id_column    = 'meta_id';
-            $key_column   = 'meta_key';
-            $value_column = 'meta_value';
-        } else {
-            $table        = $wpdb->options;
-            $id_column    = 'option_id';
-            $key_column   = 'option_name';
-            $value_column = 'option_value';
-        }
-
-        $row = $wpdb->get_row(
+        $key   = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
+        $table = $wpdb->options;
+        $row   = $wpdb->get_row(
             $wpdb->prepare(
-                "SELECT * FROM {$table} WHERE {$key_column} LIKE %s ORDER BY {$id_column} ASC LIMIT 1",
+                "SELECT * FROM {$table} WHERE option_name LIKE %s ORDER BY option_id ASC LIMIT 1",
                 $key
             )
         );
@@ -195,26 +175,18 @@ class AsyncDispatcher extends BaseDispatcher {
         }
 
         $queue              = new \stdClass();
-        $queue->key         = substr( $row->$key_column, strlen( $this->task_name . '_queue_' ) );
-        $queue->queue_items = maybe_unserialize( $row->$value_column );
+        $queue->key         = substr( $row->option_name, strlen( $this->task_name . '_queue_' ) );
+        $queue->queue_items = maybe_unserialize( $row->option_value );
 
         return $queue;
     }
 
     protected function update_queue( $queue_id, $queue ) {
-        if ( is_multisite() ) {
-            update_site_option( $this->task_name . '_queue_' . $queue_id, $queue );
-        } else {
-            update_option( $this->task_name . '_queue_' . $queue_id, $queue );
-        }
+        update_option( $this->task_name . '_queue_' . $queue_id, $queue );
     }
 
     protected function delete_queue( $queue_id ) {
-        if ( is_multisite() ) {
-            delete_site_option( $this->task_name . '_queue_' . $queue_id );
-        } else {
-            delete_option( $this->task_name . '_queue_' . $queue_id );
-        }
+        delete_option( $this->task_name . '_queue_' . $queue_id );
     }
 
     // Lock Region
@@ -223,7 +195,7 @@ class AsyncDispatcher extends BaseDispatcher {
     protected $lock_duration;
 
     protected function is_process_locked() {
-        if ( get_site_transient( $this->task_name . '_process_locked' ) ) {
+        if ( get_transient( $this->task_name . '_process_locked' ) ) {
             return true;
         }
         return false;
@@ -232,11 +204,11 @@ class AsyncDispatcher extends BaseDispatcher {
     protected function lock_process() {
         $this->start_time = time();
 
-        set_site_transient( $this->task_name . '_process_locked', microtime(), $this->lock_duration );
+        set_transient( $this->task_name . '_process_locked', microtime(), $this->lock_duration );
     }
 
     protected function unlock_process() {
-        delete_site_transient( $this->task_name . '_process_locked' );
+        delete_transient( $this->task_name . '_process_locked' );
     }
 
     // Dispatch Region

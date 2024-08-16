@@ -8,9 +8,7 @@ use Bookster\Services\BookingService;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Auth\RestAuth;
-use Bookster\Models\CustomerModel;
 use Bookster\Models\TransactionModel;
-use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Features\Utils\ArrayUtils;
 
 /**
@@ -105,13 +103,12 @@ class BookingController extends BaseRestController {
         /**
          * Additional meta data for appointment
          */
-        $meta_input = apply_filters( 'bookster_prepare_booking_meta_input', $meta_input, $appointment, $transaction, $customer );
         $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
 
         /**
          * Do something after new booking, blocking the response, e.g: save meta, validate ...
          */
-        do_action( 'bookster_after_new_booking', $appointment, $transaction, $customer );
+        do_action( 'bookster_after_new_booking', $appointment, $transaction, $customer, $booking_input );
 
         return [
             'appointment' => $appointment->toArray(),
@@ -119,10 +116,6 @@ class BookingController extends BaseRestController {
             'customer'    => $customer->to_array_for_customer_role(),
         ];
     }
-
-
-
-
 
     private function validate_payload_allowed_keys( $booking_input ) {
         $allowed_keys = [
@@ -178,6 +171,7 @@ class BookingController extends BaseRestController {
         $last_name  = $values['last_name'];
 
         $wp_user_id = $this->customers_service->connect( $email, $first_name, $last_name );
+        do_action( 'register_new_user', $wp_user_id );
 
         $update_args               = ArrayUtils::pick(
             $values,
@@ -211,7 +205,7 @@ class BookingController extends BaseRestController {
 
         if ( null !== $customer_id ) {
             // update record with customer_id
-            $customer = $this->require_customer_is_current_user( $customer_id );
+            $customer = $this->customers_service->require_customer_is_current_user( $customer_id );
             $customer->update( $update_args );
 
             return $customer;
@@ -226,20 +220,6 @@ class BookingController extends BaseRestController {
         } else {
             // customer record existed
             $customer->update( $update_args );
-        }
-
-        return $customer;
-    }
-
-    private function require_customer_is_current_user( int $customer_id ): CustomerModel {
-        if ( ! is_user_logged_in() ) {
-            throw new ForbiddenException( 'Please Login !!' );
-        }
-
-        $customer = $this->customers_service->find_by_id_with_info( $customer_id );
-
-        if ( get_current_user_id() !== $customer->wp_user_id ) {
-            throw new ForbiddenException( "You don't have Permisson to do this !!" );
         }
 
         return $customer;

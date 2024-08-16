@@ -5,6 +5,18 @@ use TenQuality\WP\Database\Traits\DataModelTrait;
 
 /**
  * Appointment Model
+ *
+ * @property int $appointment_id
+ * @property int $service_id
+ * @property string $total_amount
+ * @property string $paid_amount
+ * @property string $book_status
+ * @property string $payment_status
+ * @property string $datetime_start
+ * @property string $datetime_end
+ * @property object $service
+ * @property array $agents
+ * @property array $customers
  */
 class AppointmentModel extends BaseDataModel {
 
@@ -50,6 +62,7 @@ class AppointmentModel extends BaseDataModel {
         'agents',
         'customer_ids',
         'customers',
+        'bookingDetails',
         'created_at',
         'updated_at',
     ];
@@ -94,25 +107,6 @@ class AppointmentModel extends BaseDataModel {
         ) $charset_collate;";
     }
 
-    protected function protected_properties() {
-        return [
-            $this->primary_key,
-            'created_at',
-            'updated_at',
-
-            '_service',
-            'service',
-
-            'agent_ids',
-            '_agents',
-            'agents',
-
-            'customer_ids',
-            '_customers',
-            'customers',
-        ];
-    }
-
     protected static $integer_attributes = [
         'appointment_id',
         'service_id',
@@ -132,6 +126,7 @@ class AppointmentModel extends BaseDataModel {
         '_agents',
         'customer_ids',
         '_customers',
+        'bookingDetails',
     ];
 
     protected function getAgentsAlias() {
@@ -198,4 +193,28 @@ class AppointmentModel extends BaseDataModel {
 add_filter(
     'data_model_' . AppointmentModel::TABLE,
     [ BaseDataModel::class, 'cast_attributes' ]
+);
+
+add_filter(
+    'data_model_' . AppointmentModel::TABLE . '_excluded_save_fields',
+    function( $protected_properties ) {
+        $protected_properties = array_merge(
+            $protected_properties,
+            [
+                '_service',
+                'service',
+
+                'agent_ids',
+                '_agents',
+                'agents',
+
+                'customer_ids',
+                '_customers',
+                'customers',
+                'bookingDetails',
+            ]
+        );
+
+        return $protected_properties;
+    }
 );

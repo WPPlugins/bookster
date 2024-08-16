@@ -14,13 +14,16 @@ abstract class BaseTask {
     protected $dispatcher;
 
     protected function init_hooks() {
-        add_action( $this->task_name . '_callback', [ $this, 'task_callback' ] );
+        if ( $this->dispatcher ) {
+            return;
+        }
 
         $dispatcher = apply_filters( $this->task_name . '_dispatcher', null );
         if ( null === $dispatcher ) {
             $dispatcher = $this->create_dispatcher();
         }
         $this->dispatcher = $dispatcher;
+        $this->dispatcher->listen( [ $this, 'task_callback' ] );
     }
 
     /**

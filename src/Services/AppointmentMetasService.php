@@ -2,8 +2,10 @@
 namespace Bookster\Services;
 
 use Bookster\Models\AppointmentMetaModel;
-use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Models\AppointmentModel;
 use Bookster\Models\BaseDataModel;
+use Bookster\Features\Booking\Details;
+use Bookster\Features\Utils\SingletonTrait;
 
 /**
  * Appointment -> Meta Service
@@ -171,5 +173,58 @@ class AppointmentMetasService extends BaseService {
         }
 
         return $metas;
+    }
+
+
+    /**
+     * Get booking details
+     *
+     * @param  AppointmentModel $appointment
+     * @return Details
+     */
+    public function get_booking_details( $appointment ) {
+        $appointment_id = $appointment->appointment_id;
+
+        $booking_details_model = $this->get_by_meta_key( $appointment_id, 'bookingDetails' );
+        if ( null === $booking_details_model ) {
+            return $this->gen_default_details( $appointment->total_amount, $appointment->service->name );
+        }
+
+        return Details::from_json( $booking_details_model->meta_value );
+    }
+
+    /**
+     * Generate default booking details
+     *
+     * @param  string $total_amount
+     * @param  string $service_name
+     */
+    private function gen_default_details( $total_amount, $service_name ) {
+        $total_amount = (float) $total_amount;
+
+        return Details::from_json(
+            [
+                'booking'    => [
+                    'items'    => [
+                        [
+                            'id'        => 'aaa-bbb-ccc-ddd',
+                            'title'     => $service_name,
+                            'quantity'  => 1,
+                            'unitPrice' => $total_amount,
+                            'amount'    => $total_amount,
+                        ],
+                    ],
+                    'subtotal' => $total_amount,
+                ],
+                'adjustment' => [
+                    'items'    => [],
+                    'subtotal' => $total_amount,
+                ],
+                'tax'        => [
+                    'items' => [],
+                    'total' => $total_amount,
+                ],
+            ]
+        );
     }
 }

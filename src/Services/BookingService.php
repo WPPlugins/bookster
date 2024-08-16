@@ -13,6 +13,7 @@ use Bookster\Features\Utils\Decimal;
 use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Enums\VisibilityEnum;
 use Bookster\Features\Enums\BookStatusEnum;
+use Bookster\Features\Enums\PaymentStatusEnum;
 
 /**
  * Booking Logic Service
