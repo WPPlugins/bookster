@@ -30,9 +30,9 @@ abstract class BaseService {
         return $args;
     }
 
-    public function exec_wpdb_query( string $prepared_query, string $action = 'Editing Data' ) {
+    public function exec_wpdb_query( string $query, string $action = 'Editing Data' ) {
         global $wpdb;
-        $result = $wpdb->query( $prepared_query );
+        $result = $wpdb->query( $wpdb->prepare( $query ) );
 
         if ( false === $result ) {
             global $wpdb;
