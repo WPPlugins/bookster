@@ -79,7 +79,7 @@ class BookingController extends BaseRestController {
             $appt_input['customer_ids'] = [ $customer->customer_id ];
         } else {
             $customer                   = $this->update_contact_for_current_customer( $contact_input['values'] );
-            $appt_input['customer_ids'] = [ $contact_input['values']['customer_id'] ];
+            $appt_input['customer_ids'] = [ $customer->customer_id ];
         }
 
         $appointment                     = $this->appointments_service->insert( $appt_input );
