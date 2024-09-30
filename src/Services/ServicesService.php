@@ -12,6 +12,7 @@ use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Utils\DatabaseUtils;
 use Bookster\Models\BaseDataModel;
 use TenQuality\WP\Database\QueryBuilder;
 
@@ -38,7 +39,8 @@ class ServicesService extends BaseService {
     }
 
     public function find_where_with_info( array $args ): array {
-        $builder  = $this->create_builder_find_where_with_info( $args );
+        $builder = $this->create_builder_find_where_with_info( $args );
+        DatabaseUtils::extend_group_concat();
         $services = $builder->get( ARRAY_A );
         $this->validate_wpdb_query();
 
@@ -61,7 +63,8 @@ class ServicesService extends BaseService {
     }
 
     public function find_by_id_with_info( int $service_id ): ServiceModel {
-        $builder    = $this->create_builder_find_where_with_info( [ ServiceModel::TABLE . '.service_id' => $service_id ] );
+        $builder = $this->create_builder_find_where_with_info( [ ServiceModel::TABLE . '.service_id' => $service_id ] );
+        DatabaseUtils::extend_group_concat();
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 

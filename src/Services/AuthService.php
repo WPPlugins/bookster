@@ -51,7 +51,6 @@ class AuthService extends BaseService {
             ];
         }
 
-        global $wp_roles;
         $current_user = wp_get_current_user();
         return [
             'isLoggedIn'  => true,
@@ -60,9 +59,18 @@ class AuthService extends BaseService {
             'lastName'    => $current_user->last_name,
             'displayName' => $current_user->display_name,
             'email'       => $current_user->user_email,
-            'role'        => translate_user_role( $wp_roles->roles[ $current_user->roles[0] ]['name'] ),
+            'role'        => $this->get_user_role_name(),
             'caps'        => Caps::get_current_user_caps(),
         ];
+    }
+
+    private function get_user_role_name() {
+        $current_user = wp_get_current_user();
+        if ( empty( $current_user->roles ) ) {
+            return null;
+        }
+        global $wp_roles;
+        return translate_user_role( $wp_roles->roles[ $current_user->roles[0] ]['name'] );
     }
 
     /**

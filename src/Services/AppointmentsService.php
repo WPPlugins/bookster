@@ -10,6 +10,7 @@ use Bookster\Models\CustomerModel;
 use Bookster\Models\AgentModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Utils\DatabaseUtils;
 use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\BaseDataModel;
 use Bookster\Models\DTOs\BookedAppointmentDTO;
@@ -41,8 +42,9 @@ class AppointmentsService extends BaseService {
     }
 
     public function query_where_with_info( array $args ): array {
-        $builder      = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
-        $builder      = $this->add_query_clauses( $builder );
+        $builder = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
+        $builder = $this->add_query_clauses( $builder );
+        DatabaseUtils::extend_group_concat();
         $appointments = $builder->get( ARRAY_A );
         $this->validate_wpdb_query();
 
@@ -81,8 +83,9 @@ class AppointmentsService extends BaseService {
     }
 
     public function find_by_id_with_info( int $appointment_id ): AppointmentModel {
-        $builder    = $this->create_builder_find_where_with_info( [ AppointmentModel::TABLE . '.appointment_id' => $appointment_id ] );
-        $builder    = $this->add_query_clauses( $builder );
+        $builder = $this->create_builder_find_where_with_info( [ AppointmentModel::TABLE . '.appointment_id' => $appointment_id ] );
+        $builder = $this->add_query_clauses( $builder );
+        DatabaseUtils::extend_group_concat();
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 

@@ -13,4 +13,5 @@ class ObjectTypeEnum {
     const AGENT            = 'agent';
     const CUSTOMER         = 'customer';
     const TRANSACTION      = 'transaction';
+    const LOCATION         = 'location';
 }

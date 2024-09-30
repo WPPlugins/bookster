@@ -14,6 +14,7 @@ use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Utils\DatabaseUtils;
 use TenQuality\WP\Database\QueryBuilder;
 
 /**
@@ -53,7 +54,8 @@ class AgentsService extends BaseService {
 
     public function find_where_with_info( array $args ): array {
         $builder = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
-        $agents  = $builder->get( ARRAY_A );
+        DatabaseUtils::extend_group_concat();
+        $agents = $builder->get( ARRAY_A );
         $this->validate_wpdb_query();
 
         return array_map( [ $this, 'map_model_with_info' ], $agents );
@@ -77,7 +79,8 @@ class AgentsService extends BaseService {
     }
 
     public function find_by_id_with_info( int $agent_id ): AgentModel {
-        $builder    = $this->create_builder_find_where_with_info( [ 'a.agent_id' => $agent_id ] );
+        $builder = $this->create_builder_find_where_with_info( [ 'a.agent_id' => $agent_id ] );
+        DatabaseUtils::extend_group_concat();
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 

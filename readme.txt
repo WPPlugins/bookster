@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.6
-Stable tag: 1.3.2
+Tested up to: 6.6.2
+Stable tag: 1.3.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,9 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Sep 21, 2024 – Version 1.3.3 =
+- Fixed: Minor bugs
 
 = Aug 21, 2024 – Version 1.3.2 =
 - Fixed: Minor bugs
