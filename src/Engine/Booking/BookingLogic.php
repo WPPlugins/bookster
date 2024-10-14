@@ -4,7 +4,6 @@ namespace Bookster\Engine\Booking;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\PaymentService;
 use Bookster\Services\ServicesService;
-use Bookster\Services\BookingService;
 use Bookster\Features\Enums\PaymentGatewayEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
 
@@ -18,13 +17,10 @@ class BookingLogic {
     private $services_service;
     /** @var PaymentService */
     private $payment_service;
-    /** @var BookingService */
-    private $booking_service;
 
     protected function __construct() {
         $this->payment_service  = PaymentService::get_instance();
         $this->services_service = ServicesService::get_instance();
-        $this->booking_service  = BookingService::get_instance();
 
         add_filter( 'bookster_validate_booking_input', [ $this, 'validate_payment_gateway_enabled' ], 10, 1 );
     }
@@ -42,8 +38,8 @@ class BookingLogic {
         }
 
         if ( PaymentGatewayEnum::FREE === $payment_gateway ) {
-            if ( 0 === $booking_input['metaInput']['bookingDetails']['tax']['total'] ) {
-                $booking_input['apptInput']['payment_status'] = PaymentStatusEnum::COMPLETE;
+            if ( 0 === $booking_input['bookingInput']['booking_details']['tax']['total'] ) {
+                $booking_input['bookingInput']['payment_status'] = PaymentStatusEnum::COMPLETE;
             } else {
                 throw new \Exception( 'Free Payment can only be selected when total amount is 0' );
             }

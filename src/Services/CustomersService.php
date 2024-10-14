@@ -3,8 +3,10 @@ namespace Bookster\Services;
 
 use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Models\CustomerModel;
-use Bookster\Models\AppointmentAgentModel;
-use Bookster\Models\AppointmentCustomerModel;
+use Bookster\Models\AssignmentModel;
+use Bookster\Models\AssignmentMetaModel;
+use Bookster\Models\BookingModel;
+use Bookster\Models\BookingMetaModel;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\CustomerMetaModel;
@@ -12,7 +14,7 @@ use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
 use Bookster\Features\Errors\ForbiddenException;
-use TenQuality\WP\Database\QueryBuilder;
+use Bookster\Models\Database\QueryBuilder;
 
 /**
  * Customers Service
@@ -32,16 +34,6 @@ class CustomersService extends BaseService {
         $this->wp_users_service = WPUsersService::get_instance();
     }
 
-    public function find_where( array $args ): array {
-        $builder = CustomerModel::create_where_builder( $this->prepare_where_args( $args ), 'c' );
-        $builder->select( 'c.*' );
-
-        $customers = $builder->get( ARRAY_A );
-        $this->validate_wpdb_query();
-
-        return array_map( [ $this, 'map_model_with_info' ], $customers );
-    }
-
     public function count_where( array $args ): int {
         $count = CustomerModel::count( $this->prepare_count_args( $args ) );
         $this->validate_wpdb_query();
@@ -49,12 +41,16 @@ class CustomersService extends BaseService {
         return $count;
     }
 
+    /**
+     * @param array $args
+     * @return CustomerModel[]
+     */
     public function find_where_with_info( array $args ): array {
         $builder   = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
-        $customers = $builder->get( ARRAY_A );
+        $customers = $builder->get();
         $this->validate_wpdb_query();
 
-        return array_map( [ $this, 'map_model_with_info' ], $customers );
+        return array_map( [ CustomerModel::class, 'init_from_data' ], $customers );
     }
 
     /**
@@ -62,20 +58,21 @@ class CustomersService extends BaseService {
      * @return CustomerModel|null
      */
     public function find_one_with_info( array $args ) {
-        $customers = $this->find_where_with_info( $args );
-        return ! empty( $customers ) ? $customers[0] : null;
+        $builder    = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
+        $attributes = $builder->first();
+        $this->validate_wpdb_query();
+
+        return ! empty( $attributes ) ? CustomerModel::init_from_data( $attributes ) : null;
     }
 
-    public function find_by_id( int $customer_id ): CustomerModel {
-        $customer = CustomerModel::find( $customer_id );
-        if ( ! $customer ) {
-            throw new NotFoundException( 'Customer Not Found', ObjectTypeEnum::CUSTOMER, $customer_id );
-        }
-        return $customer;
-    }
-
+    /**
+     * Select Customer by ID with Included Info.
+     *
+     * @param int $customer_id
+     * @return CustomerModel
+     */
     public function find_by_id_with_info( int $customer_id ): CustomerModel {
-        $builder    = $this->create_builder_find_where_with_info( [ 'c.customer_id' => $customer_id ] );
+        $builder    = $this->create_builder_find_where_with_info( [ 'customer.customer_id' => $customer_id ] );
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 
@@ -83,7 +80,21 @@ class CustomersService extends BaseService {
             throw new NotFoundException( 'Customer Not Found', ObjectTypeEnum::CUSTOMER, $customer_id );
         }
 
-        return $this->map_model_with_info( (array) $attributes );
+        return CustomerModel::init_from_data( $attributes );
+    }
+
+    /**
+     * Select Customer by ID.
+     *
+     * @param int $customer_id
+     * @return CustomerModel
+     */
+    public function find_by_id( int $customer_id ): CustomerModel {
+        $customer = CustomerModel::find( $customer_id );
+        if ( ! $customer ) {
+            throw new NotFoundException( 'Customer Not Found', ObjectTypeEnum::CUSTOMER, $customer_id );
+        }
+        return $customer;
     }
 
     public function insert( array $attributes ): CustomerModel {
@@ -135,26 +146,32 @@ class CustomersService extends BaseService {
         $customer_table      = CustomerModel::get_tablename();
         $customer_meta_table = CustomerMetaModel::get_tablename();
 
-        $appointment_customer_table = AppointmentCustomerModel::get_tablename();
-        $appointment_table          = AppointmentModel::get_tablename();
-        $appointment_agent_table    = AppointmentAgentModel::get_tablename();
-        $appointment_meta_table     = AppointmentMetaModel::get_tablename();
-        $transaction_table          = TransactionModel::get_tablename();
+        $appointment_table      = AppointmentModel::get_tablename();
+        $appointment_meta_table = AppointmentMetaModel::get_tablename();
+        $assignment_table       = AssignmentModel::get_tablename();
+        $assignment_meta_table  = AssignmentMetaModel::get_tablename();
+        $booking_table          = BookingModel::get_tablename();
+        $booking_meta_table     = BookingMetaModel::get_tablename();
+        $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
         $query = $wpdb->prepare(
-            "DELETE customer, customer_meta,
-                appointment, appointment_customer_of_appointment, appointment_agent_of_appointment, appointment_meta_of_appointment, transaction_of_appointment
+            "DELETE customer, customer_meta, booking,
+                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
             FROM $customer_table as customer
             LEFT JOIN $customer_meta_table as customer_meta ON customer_meta.customer_id = customer.customer_id
 
-            LEFT JOIN $appointment_customer_table as appointment_customer ON appointment_customer.customer_id = customer.customer_id
-            LEFT JOIN $appointment_table as appointment ON appointment.appointment_id = appointment_customer.appointment_id
-
-            LEFT JOIN $appointment_customer_table as appointment_customer_of_appointment ON appointment_customer_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $appointment_agent_table as appointment_agent_of_appointment ON appointment_agent_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $booking_table as booking ON booking.customer_id = customer.customer_id
+            LEFT JOIN $appointment_table as appointment ON appointment.appointment_id = booking.appointment_id
             LEFT JOIN $appointment_meta_table as appointment_meta_of_appointment ON appointment_meta_of_appointment.appointment_id = appointment.appointment_id
+
+            LEFT JOIN $assignment_table as assignment_of_appointment ON assignment_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $assignment_meta_table as assignment_meta_of_appointment ON assignment_meta_of_appointment.appointment_id = assignment_of_appointment.appointment_id
+
+            LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id
+
             WHERE customer.customer_id=%d",
             $customer_id
         );
@@ -276,25 +293,18 @@ class CustomersService extends BaseService {
 
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
         global $wpdb;
-        $builder = CustomerModel::create_where_builder( $this->prepare_where_args( $args ), 'c' );
+        $builder = CustomerModel::create_where_builder( $this->prepare_where_args( $args ), 'customer' );
 
-        $builder->select( 'c.*' )
+        $builder->select( 'customer.*' )
             ->select( "users.`display_name` as 'wp_user_display_name'" )
             ->join(
                 "$wpdb->users as `users`",
-                [ [ 'raw' => 'c.wp_user_id = users.ID' ] ],
+                [ [ 'raw' => 'customer.wp_user_id = users.ID' ] ],
                 'LEFT',
                 false
             );
+
         $builder = apply_filters( 'bookster_customer_info_query_builder', $builder, $args );
         return $builder;
-    }
-
-    public function map_model_with_info( array $attributes ): CustomerModel {
-        $customer = new CustomerModel( $attributes );
-
-        $customer = apply_filters( 'data_model_' . CustomerModel::TABLE, $customer );
-
-        return $customer;
     }
 }

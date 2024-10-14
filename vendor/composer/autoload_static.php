@@ -6,16 +6,7 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit1ae2c66c975702c877a26c2292b5cdd5
 {
-    public static $files = array (
-        '11298418fac2d36d6d38c7c3efc5b206' => __DIR__ . '/..' . '/10quality/wp-query-builder/src/Lib/functions.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
-        'T' => 
-        array (
-            'TenQuality\\WP\\Database\\' => 23,
-            'TenQuality\\Data\\' => 16,
-        ),
         'B' => 
         array (
             'Bookster\\' => 9,
@@ -23,14 +14,6 @@ class ComposerStaticInit1ae2c66c975702c877a26c2292b5cdd5
     );
 
     public static $prefixDirsPsr4 = array (
-        'TenQuality\\WP\\Database\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/10quality/wp-query-builder/src',
-        ),
-        'TenQuality\\Data\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/10quality/php-data-model/src',
-        ),
         'Bookster\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',

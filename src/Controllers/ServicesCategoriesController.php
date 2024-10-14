@@ -6,7 +6,7 @@ use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
- * Services Categories Controller
+ * API Controller for Service Category Models
  *
  * @method static ServicesCategoriesController get_instance()
  */
@@ -89,7 +89,7 @@ class ServicesCategoriesController extends BaseRestController {
         $categories = $this->categories_service->find_where( [] );
         $data       = array_map(
             function( $categories ) {
-                return $categories->toArray();
+                return $categories->to_array();
             },
             $categories
         );
@@ -101,17 +101,17 @@ class ServicesCategoriesController extends BaseRestController {
 
     public function get_category( \WP_REST_Request $request ) {
         $category = $this->categories_service->find_by_id( $request->get_param( 'service_category_id' ) );
-        return $category->toArray();
+        return $category->to_array();
     }
 
     public function post_category( \WP_REST_Request $request ) {
         $category = $this->categories_service->insert( $request->get_json_params() );
-        return $category->toArray();
+        return $category->to_array();
     }
 
     public function patch_category( \WP_REST_Request $request ) {
         $category = $this->categories_service->update( $request->get_param( 'service_category_id' ), $request->get_json_params() );
-        return $category->toArray();
+        return $category->to_array();
     }
 
     public function delete_category( \WP_REST_Request $request ) {

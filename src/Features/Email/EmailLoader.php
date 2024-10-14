@@ -6,7 +6,8 @@ namespace Bookster\Features\Email;
  */
 interface EmailLoader {
 
-    public function get_recipients(): string;
+    /** @return string[] */
+    public function get_recipients(): array;
     public function get_subject(): string;
     public function get_message(): string;
     public function get_headers(): array;

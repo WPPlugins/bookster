@@ -5,24 +5,23 @@ use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Errors\NotFoundException;
-use Bookster\Models\BaseDataModel;
 
 /**
- * TransactionsService Service
+ * Logic for Transaction Models
  *
  * @method static TransactionsService get_instance()
  */
 class TransactionsService extends BaseService {
     use SingletonTrait;
 
-    /** @var AppointmentAgentsService */
-    private $appointment_agents_service;
-    /** @var AppointmentCustomersService */
-    private $appointment_customers_service;
+    /** @var AssignmentsService */
+    private $assignments_service;
+    /** @var BookingsService */
+    private $bookings_service;
 
     protected function __construct() {
-        $this->appointment_agents_service    = AppointmentAgentsService::get_instance();
-        $this->appointment_customers_service = AppointmentCustomersService::get_instance();
+        $this->assignments_service = AssignmentsService::get_instance();
+        $this->bookings_service    = BookingsService::get_instance();
     }
 
     /**
@@ -42,13 +41,7 @@ class TransactionsService extends BaseService {
      * @return TransactionModel[]
      */
     public function get_by_appt_id( $appointment_id ) {
-        $transactions = TransactionModel::where( [ 'appointment_id' => $appointment_id ] );
-        return array_map(
-            function ( $transaction ) {
-                return BaseDataModel::cast_attributes( $transaction );
-            },
-            $transactions
-        );
+        return TransactionModel::where( [ 'appointment_id' => $appointment_id ] );
     }
 
     /**
@@ -56,13 +49,7 @@ class TransactionsService extends BaseService {
      * @return TransactionModel[]
      */
     public function get_by_transaction_secret_id( $transaction_secret_id ) {
-        $transactions = TransactionModel::where( [ 'transaction_secret_id' => $transaction_secret_id ] );
-        return array_map(
-            function ( $transaction ) {
-                return BaseDataModel::cast_attributes( $transaction );
-            },
-            $transactions
-        );
+        return TransactionModel::where( [ 'transaction_secret_id' => $transaction_secret_id ] );
     }
 
     public function insert( array $attributes ): TransactionModel {

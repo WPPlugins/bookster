@@ -1,21 +1,24 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Agent Model
+ *
+ * @property int $agent_id
+ * @property int $wp_user_id
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $email
+ * @property string $phone
  */
-class AgentModel extends BaseDataModel {
+class AgentModel extends DataModel {
 
-    use DataModelTrait;
-    use BooksterDataModelTrait;
+    const TABLE = 'bookster_agents';
 
-    const TABLE      = 'bookster_agents';
-    protected $table = self::TABLE;
-
-    protected $primary_key = 'agent_id';
-    protected $properties  = [
+    protected $primary_key          = 'agent_id';
+    protected $properties           = [
         'agent_id',
         'wp_user_id',
         'first_name',
@@ -24,11 +27,6 @@ class AgentModel extends BaseDataModel {
         'phone',
         'activated',
         'visibility',
-
-        'avatar_id',
-        'cover_id',
-        'tags',
-        'bio',
         'priority',
 
         'weekly_schedule_enabled',
@@ -36,37 +34,41 @@ class AgentModel extends BaseDataModel {
         'dayoff_schedule_enabled',
         'dayoff_schedule',
 
+        'avatar_id',
+        'tagline',
+        'bio',
+        'tags',
+        'social_links',
+        'gallery_ids',
+
         'transient_avatar_url',
+        'transient_gallery_urls',
         'wp_user_display_name',
 
         'available_agent_services',
         'created_at',
         'updated_at',
     ];
+    protected $protected_properties = [
+        'agent_id',
+        'created_at',
+        'updated_at',
 
-    /** Properties used for keyword search */
+        'transient_avatar_url',
+        'transient_gallery_urls',
+        'wp_user_display_name',
+        '_available_agent_services',
+        'available_agent_services',
+    ];
+
     protected static $keywords = [ 'first_name', 'last_name', 'email', 'phone' ];
-
-    protected function protected_properties() {
-        return [
-            $this->primary_key,
-            'created_at',
-            'updated_at',
-
-            'transient_avatar_url',
-            'wp_user_display_name',
-
-            '_available_agent_services',
-            'available_agent_services',
-        ];
-    }
 
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             agent_id bigint(20) unsigned NOT NULL auto_increment,
             wp_user_id bigint(20) unsigned,
             first_name varchar(127) NOT NULL,
@@ -80,10 +82,12 @@ class AgentModel extends BaseDataModel {
             dayoff_schedule_enabled tinyint(1) NOT NULL default false,
             dayoff_schedule longtext,
             avatar_id bigint(20) unsigned,
-            cover_id bigint(20) unsigned,
             tags text,
             bio text,
             priority smallint(6) NOT NULL default 10,
+            tagline varchar(255) default '',
+            gallery_ids text,
+            social_links text,
             created_at timestamp NOT NULL default CURRENT_TIMESTAMP,
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (agent_id),
@@ -97,7 +101,6 @@ class AgentModel extends BaseDataModel {
         'agent_id',
         'wp_user_id',
         'avatar_id',
-        'cover_id',
         'priority',
     ];
 
@@ -107,10 +110,12 @@ class AgentModel extends BaseDataModel {
         'dayoff_schedule_enabled',
     ];
 
-    protected static $json_attributes = [
+    protected static $jsonarr_attributes = [
         'weekly_schedule',
         'dayoff_schedule',
         'tags',
+        'gallery_ids',
+        'social_links',
         '_available_agent_services',
     ];
 
@@ -125,6 +130,23 @@ class AgentModel extends BaseDataModel {
         return $this->attributes['transient_avatar_url'];
     }
 
+    protected function getTransient_gallery_urlsAlias() {
+        if ( isset( $this->attributes['transient_gallery_urls'] ) ) {
+            return $this->attributes['transient_gallery_urls'];
+        }
+        if ( ! $this->gallery_ids ) {
+            return [];
+        }
+
+        $transient_gallery_urls = [];
+        foreach ( $this->gallery_ids as $gallery_id ) {
+            $transient_gallery_urls[] = wp_get_attachment_image_url( $gallery_id, 'medium_large' );
+        }
+
+        $this->attributes['transient_gallery_urls'] = $transient_gallery_urls;
+        return $this->attributes['transient_gallery_urls'];
+    }
+
     protected function getAvailable_agent_servicesAlias() {
         if ( isset( $this->attributes['available_agent_services'] ) ) {
             return $this->attributes['available_agent_services'];
@@ -137,13 +159,13 @@ class AgentModel extends BaseDataModel {
         $available_agent_service_infos = array_filter(
             $available_agent_service_infos,
             function( $available_agent_service_info ) {
-                return null !== $available_agent_service_info->available_agent_service_id;
+                return null !== $available_agent_service_info['available_agent_service_id'];
             }
         );
 
         $available_agent_service_infos = array_map(
             function( $available_agent_service_info ) {
-                return BaseDataModel::cast_attributes( new AvailableAgentServiceModel( (array) $available_agent_service_info ) );
+                return AvailableAgentServiceModel::init_from_data( $available_agent_service_info );
             },
             $available_agent_service_infos
         );
@@ -152,8 +174,3 @@ class AgentModel extends BaseDataModel {
         return $this->attributes['available_agent_services'];
     }
 }
-
-add_filter(
-    'data_model_' . AgentModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

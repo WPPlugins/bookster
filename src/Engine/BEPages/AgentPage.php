@@ -54,16 +54,16 @@ class AgentPage {
             [
                 'parent' => 'bookster_agent_top_link',
                 'id'     => 'bookster_agent_dashboard_link',
-                'title'  => __( 'My Dashboard', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-dashboard' ),
+                'title'  => __( 'Dashboard', 'bookster' ),
+                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/dashboard' ),
             ]
         );
         $wp_admin_bar->add_node(
             [
                 'parent' => 'bookster_agent_top_link',
                 'id'     => 'bookster_agent_calendar_link',
-                'title'  => __( 'My Calendar', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-calendar' ),
+                'title'  => __( 'Calendar', 'bookster' ),
+                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/calendar' ),
             ]
         );
         $today     = wp_date( 'Y-m-d' );
@@ -73,7 +73,7 @@ class AgentPage {
                 'parent' => 'bookster_agent_top_link',
                 'id'     => 'bookster_agent_appointments_link',
                 'title'  => __( 'My Appointments', 'bookster' ),
-                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/my-appointments?date-from=' . $today . '&date-to=' . $next_week ),
+                'href'   => admin_url( 'admin.php?page=' . self::MENU_SLUG . '#/appointments?date-from=' . $today . '&date-to=' . $next_week ),
             ]
         );
     }
@@ -103,18 +103,18 @@ class AgentPage {
         add_submenu_page(
             self::MENU_SLUG,
             __( 'My Bookster', 'bookster' ),
-            __( 'My Dashboard', 'bookster' ),
+            __( 'Dashboard', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            Caps::MANAGE_AGENT_RECORDS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/my-dashboard',
+            Caps::MANAGE_AGENT_RECORDS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/dashboard',
             [ $this, 'render_agent_page' ],
         );
 
         add_submenu_page(
             self::MENU_SLUG,
             __( 'My Bookster', 'bookster' ),
-            __( 'My Calendar', 'bookster' ),
+            __( 'Calendar', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            self::MENU_SLUG . '#/my-calendar',
+            self::MENU_SLUG . '#/calendar',
             [ $this, 'render_agent_page' ],
         );
 
@@ -125,25 +125,25 @@ class AgentPage {
             __( 'My Bookster', 'bookster' ),
             __( 'My Appointments', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            self::MENU_SLUG . '#/my-appointments?date-from=' . $today . '&date-to=' . $next_week,
+            self::MENU_SLUG . '#/appointments?date-from=' . $today . '&date-to=' . $next_week,
             [ $this, 'render_agent_page' ],
         );
 
         add_submenu_page(
             self::MENU_SLUG,
             __( 'My Bookster', 'bookster' ),
-            __( 'My Profile', 'bookster' ),
+            __( 'Profile', 'bookster' ),
             Caps::MANAGE_AGENT_PROFILE_CAP,
-            Caps::MANAGE_AGENT_PROFILE_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/my-profile',
+            Caps::MANAGE_AGENT_PROFILE_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/profile',
             [ $this, 'render_agent_page' ],
         );
 
         add_submenu_page(
             self::MENU_SLUG,
             __( 'My Bookster', 'bookster' ),
-            __( 'My Settings', 'bookster' ),
+            __( 'Settings', 'bookster' ),
             Caps::MANAGE_AGENT_RECORDS_CAP,
-            self::MENU_SLUG . '#/my-settings/schedule',
+            self::MENU_SLUG . '#/settings/schedule',
             [ $this, 'render_agent_page' ],
         );
     }

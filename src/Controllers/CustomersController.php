@@ -8,7 +8,7 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\CustomerModel;
 
 /**
- * Customers Controller
+ * API Controller for Customer Models
  *
  * @method static CustomersController get_instance()
  */
@@ -110,13 +110,9 @@ class CustomersController extends BaseRestController {
         $customers = $this->customers_service->find_where_with_info( $args );
         $total     = $this->customers_service->count_where( $args );
 
-        if ( isset( $args['include'] ) ) {
-            $customers = $this->add_missing_customers( $customers, $args['include'] );
-        }
-
         $data = array_map(
             function( $customer ) {
-                return $customer->toArray();
+                return $customer->to_array();
             },
             $customers
         );
@@ -126,36 +122,6 @@ class CustomersController extends BaseRestController {
         ];
     }
 
-    private function add_missing_customers( $customers, $include_ids ) {
-        $missing_ids = array_filter(
-            $include_ids,
-            function( $id ) use ( $customers ) {
-                foreach ( $customers as $customer ) {
-                    if ( $customer->customer_id === $id ) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        );
-
-        if ( empty( $missing_ids ) ) {
-            return $customers;
-        }
-        $missing_customers = $this->customers_service->find_where(
-            [
-                'in_args' => [
-                    'customer_id' => [
-                        'values'      => $missing_ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
-            ]
-        );
-        $customers         = array_merge( $customers, $missing_customers );
-        return $customers;
-    }
-
     public function count_customers( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         return $this->customers_service->count_where( $args );
@@ -163,14 +129,14 @@ class CustomersController extends BaseRestController {
 
     public function get_customer( \WP_REST_Request $request ) {
         $customer = $this->customers_service->find_by_id_with_info( $request->get_param( 'customer_id' ) );
-        return $customer->toArray();
+        return $customer->to_array();
     }
 
     public function post_customer( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
 
         $customer = $this->customers_service->insert( $args );
-        return $customer->toArray();
+        return $customer->to_array();
     }
 
     public function patch_customer( \WP_REST_Request $request ) {
@@ -196,7 +162,7 @@ class CustomersController extends BaseRestController {
         }
 
         $customer = $this->customers_service->update( $request->get_param( 'customer_id' ), $args );
-        return $customer->toArray();
+        return $customer->to_array();
     }
 
     public function link_customer( \WP_REST_Request $request ) {
@@ -215,7 +181,7 @@ class CustomersController extends BaseRestController {
                 'wp_user_id' => $wp_user_id,
             ]
         );
-        return $customer->toArray();
+        return $customer->to_array();
     }
 
     public function delete_customer( \WP_REST_Request $request ) {

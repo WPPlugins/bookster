@@ -1,18 +1,19 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Customer Meta Model
+ *
+ * @property int $customer_meta_id
+ * @property int $customer_id
+ * @property string $meta_key
+ * @property mixed $meta_value
  */
-class CustomerMetaModel extends BaseDataModel {
+class CustomerMetaModel extends DataModel {
 
-    use DataModelTrait;
-    use BooksterDataModelTrait;
-
-    const TABLE      = 'bookster_customer_metas';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_customer_metas';
 
     protected $primary_key = 'customer_meta_id';
     protected $properties  = [
@@ -22,15 +23,12 @@ class CustomerMetaModel extends BaseDataModel {
         'meta_value',
     ];
 
-    /** Properties used for keyword search */
-    protected static $keywords = [];
-
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             customer_meta_id bigint(20) unsigned NOT NULL auto_increment,
             customer_id bigint(20) unsigned NOT NULL,
             meta_key varchar(127) NOT NULL,
@@ -49,8 +47,3 @@ class CustomerMetaModel extends BaseDataModel {
         'meta_value',
     ];
 }
-
-add_filter(
-    'data_model_' . CustomerMetaModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

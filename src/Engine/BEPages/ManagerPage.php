@@ -140,7 +140,7 @@ class ManagerPage {
             __( 'Bookster', 'bookster' ),
             __( 'Services', 'bookster' ),
             Caps::MANAGE_SHOP_RECORDS_CAP,
-            self::MENU_SLUG . '#/services',
+            self::MENU_SLUG . '#/services/list',
             [ $this, 'render_manager_page' ],
         );
 

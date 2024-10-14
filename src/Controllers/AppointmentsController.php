@@ -2,6 +2,7 @@
 namespace Bookster\Controllers;
 
 use Bookster\Services\AppointmentsService;
+use Bookster\Services\BookingsService;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Services\TransactionsService;
 use Bookster\Services\EmailService;
@@ -9,10 +10,9 @@ use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
-use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
- * Appointment Controller
+ * API Controller for Appointment Models
  *
  * @method static AppointmentsController get_instance()
  */
@@ -21,6 +21,8 @@ class AppointmentsController extends BaseRestController {
 
     /** @var AppointmentsService */
     private $appointments_service;
+    /** @var BookingsService */
+    private $bookings_service;
     /** @var AppointmentMetasService */
     private $appointment_metas_service;
     /** @var TransactionsService */
@@ -30,6 +32,7 @@ class AppointmentsController extends BaseRestController {
 
     protected function __construct() {
         $this->appointments_service      = AppointmentsService::get_instance();
+        $this->bookings_service          = BookingsService::get_instance();
         $this->appointment_metas_service = AppointmentMetasService::get_instance();
         $this->transactions_service      = TransactionsService::get_instance();
         $this->email_service             = EmailService::get_instance();
@@ -100,8 +103,9 @@ class AppointmentsController extends BaseRestController {
 
         $appointment_id_args = [
             'appointment_id' => [
-                'type'     => 'number',
-                'required' => true,
+                'type'              => 'number',
+                'required'          => true,
+                'sanitize_callback' => 'absint',
             ],
         ];
         register_rest_route(
@@ -135,6 +139,18 @@ class AppointmentsController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::READABLE,
                     'callback'            => [ $this, 'exec_get_appointment_details' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $appointment_id_args,
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/appointments/(?P<appointment_id>\d+)/bookings',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment_bookings' ],
                     'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                     'args'                => $appointment_id_args,
                 ],
@@ -180,7 +196,7 @@ class AppointmentsController extends BaseRestController {
                     'agent_id'    => [
                         'values'      => $args['agent_ids'],
                         'placeholder' => '%d',
-                        'alias'       => 'appt_agent',
+                        'alias'       => 'assignment',
                     ],
 
                     'book_status' => [
@@ -196,7 +212,7 @@ class AppointmentsController extends BaseRestController {
 
         $data = array_map(
             function( $appointment ) {
-                return $appointment->toArray();
+                return $appointment->to_array();
             },
             $appointments
         );
@@ -214,7 +230,7 @@ class AppointmentsController extends BaseRestController {
 
         $data = array_map(
             function( $appointment ) {
-                return $appointment->toArray();
+                return $appointment->to_array();
             },
             $appointments
         );
@@ -250,6 +266,7 @@ class AppointmentsController extends BaseRestController {
                         PaymentStatusEnum::INCOMPLETE,
                     ],
                     'placeholder' => '%s',
+                    'alias'       => 'booking',
                 ],
             ],
         ];
@@ -265,24 +282,20 @@ class AppointmentsController extends BaseRestController {
     public function get_appointment( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        return $appointment->toArray();
+        return $appointment->to_array();
     }
 
     public function get_appointment_details( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
 
-        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
-        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
-
         $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
 
         return [
-            'appointment'  => $appointment->toArray(),
-            'metas'        => $metas,
+            'appointment'  => $appointment->to_array(),
             'transactions' => array_map(
                 function( $transaction ) {
-                    return $transaction->toArray();
+                    return $transaction->to_array();
                 },
                 $transactions
             ),
@@ -290,26 +303,48 @@ class AppointmentsController extends BaseRestController {
     }
 
     public function post_appointment( \WP_REST_Request $request ) {
-        $payload    = $request->get_json_params();
-        $appt_input = $payload['apptInput'];
-        $meta_input = $payload['metaInput'];
-
-        if ( ! isset( $meta_input ) || ! isset( $meta_input['bookingDetails'] ) ) {
-            throw new InvalidArgumentException( 'Invalid Argument: Appointment Details' );
-        }
-
-        $appointment = $this->appointments_service->insert( $appt_input );
-        $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
-
-        do_action( 'bookster_manager_create_appointment', $appointment );
-
-        return $appointment->toArray();
-    }
-
-    public function patch_appointment( \WP_REST_Request $request ) {
         $payload        = $request->get_json_params();
         $appt_input     = $payload['apptInput'];
-        $meta_input     = $payload['metaInput'];
+        $booking_input  = $payload['bookingInput'];
+        $activity_input = $payload['activityInput'];
+
+        $appointment = $this->appointments_service->insert( $appt_input, $booking_input );
+
+        if ( isset( $activity_input ) ) {
+            $this->appointment_metas_service->upsert_multiple(
+                $appointment->appointment_id,
+                [
+                    'displayActivities' => $activity_input,
+                ]
+            );
+        }
+
+        do_action( 'bookster_manager_create_appointment', $appointment );
+        return $appointment->to_array();
+    }
+
+    // Update Appt and Bookings in a single transaction
+    public function patch_appointment_bookings( \WP_REST_Request $request ) {
+        $payload        = $request->get_json_params();
+        $appt_input     = $payload['apptInput'];
+        $booking_input  = $payload['bookingInput'];
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $customer_id    = $booking_input['customer_id'];
+
+        $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $this->appointments_service->update( $appointment_id, $appt_input );
+        $this->bookings_service->update_by_customer_id( $appointment_id, $customer_id, $booking_input );
+
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        do_action( 'bookster_manager_update_appointment', $appointment, $old_appointment );
+
+        return $appointment->to_array();
+    }
+
+    // Only Update Appt Model
+    public function patch_appointment( \WP_REST_Request $request ) {
+        $appt_input     = $request->get_json_params();
         $appointment_id = $request->get_param( 'appointment_id' );
 
         $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
@@ -318,15 +353,11 @@ class AppointmentsController extends BaseRestController {
             $appointment_id,
             $appt_input
         );
-        if ( isset( $meta_input ) ) {
-            $this->appointment_metas_service->upsert_multiple( $appointment_id, $meta_input );
-        }
 
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
-
         do_action( 'bookster_manager_update_appointment', $appointment, $old_appointment );
 
-        return $appointment->toArray();
+        return $appointment->to_array();
     }
 
     public function delete_appointment( \WP_REST_Request $request ) {
@@ -335,12 +366,17 @@ class AppointmentsController extends BaseRestController {
 
     public function send_appointment_details_to_customer( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
-        return $this->email_service->send_appt_notice_email( $appointment_id, 'manual_resend_appt_customer' );
+        $appt           = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        foreach ( $appt->bookings as $booking ) {
+            $this->email_service->send_appt_notice_customer( $appt, $booking, 'manual_resend_appt_customer' );
+        }
+        return true;
     }
 
     public function send_appointment_details_to_agent( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
-        return $this->email_service->send_appt_notice_email( $appointment_id, 'manual_resend_appt_agent' );
+        $appt           = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        return $this->email_service->send_appt_notice_agent( $appt, $appt->bookings[0], 'manual_resend_appt_agent' );
     }
 
     public function exec_query_booked_appointments( $request ) {
@@ -373,6 +409,10 @@ class AppointmentsController extends BaseRestController {
 
     public function exec_patch_appointment( $request ) {
         return $this->exec_write( [ $this, 'patch_appointment' ], $request );
+    }
+
+    public function exec_patch_appointment_bookings( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment_bookings' ], $request );
     }
 
     public function exec_delete_appointment( $request ) {

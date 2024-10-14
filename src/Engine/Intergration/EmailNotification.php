@@ -20,7 +20,7 @@ class EmailNotification {
     protected function __construct() {
         $this->settings_service = SettingsService::get_instance();
 
-        add_action( 'bookster_after_new_booking', [ $this, 'send_new_booking_email' ], 10, 1 );
+        add_action( 'bookster_request_booking_success', [ $this, 'send_new_booking_email' ], 10, 2 );
         add_action( 'bookster_manager_create_appointment', [ $this, 'send_create_appointment_email' ], 10, 1 );
         add_action( 'bookster_manager_update_appointment', [ $this, 'send_update_appointment_email' ], 10, 2 );
     }
@@ -29,8 +29,9 @@ class EmailNotification {
      * Send New Booking Email
      *
      * @param AppointmentModel $appt
+     * @param BookingModel     $booking
      */
-    public function send_new_booking_email( $appt ) {
+    public function send_new_booking_email( $appt, $booking ) {
         $book_status   = $appt->book_status;
         $notifications = $this->settings_service->get_manager_data()['emailSettings']['notifications'];
         $send_task     = SendApptNoticeEmailsTask::get_instance();
@@ -38,6 +39,7 @@ class EmailNotification {
         if ( true === $notifications['new_booking_manager']['enabled'] ) {
             $send_task->dispatch_email(
                 $appt->appointment_id,
+                $booking->booking_id,
                 'new_booking_manager'
             );
         }
@@ -46,6 +48,7 @@ class EmailNotification {
             if ( true === $notifications['new_pending_booking_customer']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $booking->booking_id,
                     'new_pending_booking_customer'
                 );
             }
@@ -55,6 +58,7 @@ class EmailNotification {
             if ( true === $notifications['approved_appt_customer']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $booking->booking_id,
                     'approved_appt_customer'
                 );
             }
@@ -62,6 +66,7 @@ class EmailNotification {
             if ( true === $notifications['approved_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $booking->booking_id,
                     'approved_appt_agent'
                 );
             }
@@ -80,15 +85,19 @@ class EmailNotification {
 
         if ( BookStatusEnum::APPROVED === $book_status ) {
             if ( true === $notifications['approved_appt_customer']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    'approved_appt_customer'
-                );
+                foreach ( $appt->bookings as $booking ) {
+                    $send_task->dispatch_email(
+                        $appt->appointment_id,
+                        $booking->booking_id,
+                        'approved_appt_customer'
+                    );
+                }
             }
 
             if ( true === $notifications['approved_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $appt->bookings[0]->booking_id,
                     'approved_appt_agent'
                 );
             }
@@ -98,6 +107,7 @@ class EmailNotification {
             if ( true === $notifications['canceled_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $appt->bookings[0]->booking_id,
                     'canceled_appt_agent'
                 );
             }
@@ -120,15 +130,19 @@ class EmailNotification {
 
         if ( BookStatusEnum::APPROVED === $book_status ) {
             if ( true === $notifications['approved_appt_customer']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    'approved_appt_customer'
-                );
+                foreach ( $appt->bookings as $booking ) {
+                    $send_task->dispatch_email(
+                        $appt->appointment_id,
+                        $booking->booking_id,
+                        'approved_appt_customer'
+                    );
+                }
             }
 
             if ( true === $notifications['approved_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $appt->bookings[0]->booking_id,
                     'approved_appt_agent'
                 );
             }
@@ -138,6 +152,7 @@ class EmailNotification {
             if ( true === $notifications['canceled_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,
+                    $appt->bookings[0]->booking_id,
                     'canceled_appt_agent'
                 );
             }

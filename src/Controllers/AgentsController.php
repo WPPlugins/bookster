@@ -7,7 +7,7 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\AgentModel;
 
 /**
- * Service Controller
+ * API Controller for Agent Models
  *
  * @method static AgentsController get_instance()
  */
@@ -122,7 +122,7 @@ class AgentsController extends BaseRestController {
         $this->agents_service->preload_transient_attachment_posts( $agents );
         $data = array_map(
             function( $agent ) {
-                return $agent->toArray();
+                return $agent->to_array();
             },
             $agents
         );
@@ -137,14 +137,10 @@ class AgentsController extends BaseRestController {
         $agents = $this->agents_service->find_where_with_info( $args );
         $total  = $this->agents_service->count_where( $args );
 
-        if ( isset( $args['include'] ) ) {
-            $agents = $this->add_missing_agents( $agents, $args['include'] );
-        }
-
         $this->agents_service->preload_transient_attachment_posts( $agents );
         $data = array_map(
             function( $agent ) {
-                return $agent->toArray();
+                return $agent->to_array();
             },
             $agents
         );
@@ -154,36 +150,6 @@ class AgentsController extends BaseRestController {
         ];
     }
 
-    private function add_missing_agents( $agents, $include_ids ) {
-        $missing_ids = array_filter(
-            $include_ids,
-            function( $id ) use ( $agents ) {
-                foreach ( $agents as $agent ) {
-                    if ( $agent->agent_id === $id ) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        );
-
-        if ( empty( $missing_ids ) ) {
-            return $agents;
-        }
-        $missing_agents = $this->agents_service->find_where(
-            [
-                'in_args' => [
-                    'agent_id' => [
-                        'values'      => $missing_ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
-            ]
-        );
-        $agents         = array_merge( $agents, $missing_agents );
-        return $agents;
-    }
-
     public function count_agents( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         return $this->agents_service->count_where( $args );
@@ -191,14 +157,14 @@ class AgentsController extends BaseRestController {
 
     public function get_agent( \WP_REST_Request $request ) {
         $agent = $this->agents_service->find_by_id_with_info( $request->get_param( 'agent_id' ) );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function post_agent( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
 
         $agent = $this->agents_service->insert( $args );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function patch_agent( \WP_REST_Request $request ) {
@@ -224,7 +190,7 @@ class AgentsController extends BaseRestController {
         }
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function link_agent( \WP_REST_Request $request ) {
@@ -243,7 +209,7 @@ class AgentsController extends BaseRestController {
                 'wp_user_id' => $wp_user_id,
             ]
         );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function delete_agent( \WP_REST_Request $request ) {

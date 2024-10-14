@@ -5,8 +5,11 @@ use Bookster\Services\PaymentService;
 use Bookster\Services\SettingsService;
 use Bookster\Services\FormatService;
 use Bookster\Features\Email\EmailLoader;
-use Bookster\Features\Booking\Details;
 use Bookster\Models\AppointmentModel;
+use Bookster\Models\BookingModel;
+use Bookster\Models\AgentModel;
+use Bookster\Models\CustomerModel;
+use Bookster\Features\Booking\Details;
 use Bookster\Features\Email\DTOs\GeneralOptions;
 use Bookster\Features\Email\DTOs\TemplateOptions;
 use Bookster\Engine\BEPages\ManagerPage;
@@ -22,15 +25,21 @@ class ApptNoticeEmailLoader implements EmailLoader {
 
     /** @var AppointmentModel */
     protected $appointment;
+    /** @var BookingModel */
+    protected $booking;
     /** @var Details */
-    protected $booking_details;
+    protected $details;
+    /** @var AgentModel */
+    protected $agent;
+    /** @var CustomerModel */
+    protected $customer;
 
     /** @var GeneralOptions */
     protected $general_options;
     /** @var TemplateOptions */
     protected $template_options;
 
-    /** @var string */
+    /** @var string[] */
     protected $recipients;
     /** @var array */
     protected $headers;
@@ -44,20 +53,24 @@ class ApptNoticeEmailLoader implements EmailLoader {
 
     /**
      * @param AppointmentModel $appointment
-     * @param Details          $booking_details
+     * @param BookingModel     $booking
      * @param GeneralOptions   $general_options
      * @param TemplateOptions  $template_options
-     * @param string           $recipients
+     * @param string[]         $recipients
      * @param array            $copy_recipients
      * @param array            $headers
      */
-    public function __construct( $appointment, $booking_details, $general_options, $template_options, $recipients, $copy_recipients = [], $headers = [] ) {
+    public function __construct( $appointment, $booking, $general_options, $template_options, $recipients, $copy_recipients = [], $headers = [] ) {
         $this->payment_service  = PaymentService::get_instance();
         $this->settings_service = SettingsService::get_instance();
         $this->format_service   = FormatService::get_instance();
 
-        $this->appointment      = $appointment;
-        $this->booking_details  = $booking_details;
+        $this->appointment = $appointment;
+        $this->booking     = $booking;
+        $this->details     = Details::from_json( $booking->booking_details );
+        $this->agent       = $this->appointment->agents[0];
+        $this->customer    = $this->booking->customer;
+
         $this->general_options  = $general_options;
         $this->template_options = $template_options;
         $this->recipients       = $recipients;
@@ -109,11 +122,11 @@ class ApptNoticeEmailLoader implements EmailLoader {
             '{appt_datetime}'  => $appt_datetime,
             '{service_name}'   => $this->appointment->service->name,
 
-            '{customer_name}'  => $this->appointment->customers[0]->first_name . ' ' . $this->appointment->customers[0]->last_name,
-            '{agent_name}'     => $this->appointment->agents[0]->first_name . ' ' . $this->appointment->agents[0]->last_name,
+            '{customer_name}'  => $this->customer->first_name . ' ' . $this->customer->last_name,
+            '{agent_name}'     => $this->agent->first_name . ' ' . $this->agent->last_name,
 
             '{book_status}'    => $this->appointment->book_status,
-            '{payment_status}' => $this->appointment->payment_status,
+            '{payment_status}' => $this->booking->payment_status,
         ];
     }
 
@@ -135,7 +148,7 @@ class ApptNoticeEmailLoader implements EmailLoader {
             case 'canceled_appt_agent':
             case 'manual_resend_appt_agent':
                 return admin_url(
-                    'admin.php?page=' . AgentPage::MENU_SLUG . '#/my-appointments?code=' . $this->appointment->appointment_id
+                    'admin.php?page=' . AgentPage::MENU_SLUG . '#/appointments?code=' . $this->appointment->appointment_id
                 );
 
             case 'new_pending_booking_customer':
@@ -149,7 +162,7 @@ class ApptNoticeEmailLoader implements EmailLoader {
         }//end switch
     }
 
-    public function get_recipients(): string {
+    public function get_recipients(): array {
         return $this->recipients;
     }
 

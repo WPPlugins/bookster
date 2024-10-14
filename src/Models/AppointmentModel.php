@@ -1,43 +1,33 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Appointment Model
  *
  * @property int $appointment_id
  * @property int $service_id
- * @property string $total_amount
- * @property string $paid_amount
+ * @property ServiceModel $service
+ * @property AgentModel[] $agents
+ * @property BookingModel[] $bookings
  * @property string $book_status
- * @property string $payment_status
  * @property string $datetime_start
  * @property string $datetime_end
- * @property object $service
- * @property array $agents
- * @property array $customers
+ * @property string $busy_datetime_start
+ * @property string $busy_datetime_end
  */
-class AppointmentModel extends BaseDataModel {
+class AppointmentModel extends DataModel {
 
-    use DataModelTrait;
-    use BooksterDataModelTrait;
+    const TABLE = 'bookster_appointments';
 
-    const TABLE      = 'bookster_appointments';
-    protected $table = self::TABLE;
-
-    protected $primary_key = 'appointment_id';
-    protected $properties  = [
+    protected $primary_key          = 'appointment_id';
+    protected $properties           = [
         'appointment_id',
         'service_id',
         'location_id',
 
-        'total_amount',
-        'paid_amount',
-
         'book_status',
-        'payment_status',
-
         'datetime_start',
         'abs_min_start',
         'utc_datetime_start',
@@ -54,36 +44,40 @@ class AppointmentModel extends BaseDataModel {
         'buffer_before',
         'buffer_after',
 
-        'customer_note',
         'staff_note',
 
         'service',
         'agent_ids',
         'agents',
-        'customer_ids',
-        'customers',
-        'bookingDetails',
+        'bookings',
         'created_at',
         'updated_at',
     ];
+    protected $protected_properties = [
+        'appointment_id',
+        'created_at',
+        'updated_at',
 
-    /** Properties used for keyword search */
-    protected static $keywords = [];
+        '_service',
+        'service',
+        'agent_ids',
+        '_agents',
+        'agents',
+        '_bookings',
+        'bookings',
+        'booking',
+    ];
 
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             appointment_id bigint(20) unsigned NOT NULL auto_increment,
             service_id bigint(20) unsigned NOT NULL,
             location_id bigint(20) unsigned default NULL,
-            total_amount decimal(13,2) NOT NULL default 0,
-            paid_amount decimal(13,2) NOT NULL default 0,
             book_status varchar(10) NOT NULL default 'pending',
-            payment_status varchar(10) NOT NULL default 'incomplete',
-            customer_note text,
             staff_note text,
             datetime_start datetime NOT NULL,
             datetime_end datetime NOT NULL,
@@ -102,8 +96,7 @@ class AppointmentModel extends BaseDataModel {
             KEY service_idx (service_id, datetime_start),
             KEY location_idx (location_id, datetime_start),
             KEY datetime_start_idx (datetime_start),
-            KEY book_status_idx (book_status),
-            KEY payment_status_idx (payment_status)
+            KEY book_status_idx (book_status)
         ) $charset_collate;";
     }
 
@@ -120,14 +113,24 @@ class AppointmentModel extends BaseDataModel {
         'busy_abs_min_end',
     ];
 
-    protected static $json_attributes = [
-        'service',
+    protected static $jsonarr_attributes = [
         'agent_ids',
+        '_service',
         '_agents',
-        'customer_ids',
-        '_customers',
-        'bookingDetails',
+        '_bookings',
     ];
+
+    protected function getServiceAlias() {
+        if ( isset( $this->attributes['service'] ) ) {
+            return $this->attributes['service'];
+        }
+        if ( ! $this->_service ) {
+            return null;
+        }
+
+        $this->attributes['service'] = ServiceModel::init_from_data( $this->_service );
+        return $this->attributes['service'];
+    }
 
     protected function getAgentsAlias() {
         if ( isset( $this->attributes['agents'] ) ) {
@@ -137,17 +140,17 @@ class AppointmentModel extends BaseDataModel {
             return [];
         }
 
-        $agent_infos = $this->attributes['_agents'];
+        $agent_infos = $this->_agents;
         $agent_infos = array_filter(
             $agent_infos,
             function( $agent_info ) {
-                return null !== $agent_info->agent_id;
+                return null !== $agent_info['agent_id'];
             }
         );
 
         $agent_infos = array_map(
             function( $agent_info ) {
-                return BaseDataModel::cast_attributes( new AgentModel( (array) $agent_info ) );
+                return AgentModel::init_from_data( $agent_info );
             },
             $agent_infos
         );
@@ -156,65 +159,52 @@ class AppointmentModel extends BaseDataModel {
         return $this->attributes['agents'];
     }
 
-    protected function getCustomersAlias() {
-        if ( isset( $this->attributes['customers'] ) ) {
-            return $this->attributes['customers'];
+    protected function getBookingsAlias() {
+        if ( isset( $this->attributes['bookings'] ) ) {
+            return $this->attributes['bookings'];
         }
-        if ( ! $this->_customers ) {
+        if ( ! $this->_bookings ) {
             return [];
         }
 
-        $customer_infos = $this->attributes['_customers'];
-        $customer_infos = array_filter(
-            $customer_infos,
-            function( $customer_info ) {
-                return null !== $customer_info->customer_id;
+        $booking_infos = $this->_bookings;
+        $booking_infos = array_filter(
+            $booking_infos,
+            function( $booking_info ) {
+                return null !== $booking_info['booking_id'];
             }
         );
 
-        $customer_infos = array_map(
-            function( $customer_info ) {
-                return BaseDataModel::cast_attributes( new CustomerModel( (array) $customer_info ) );
+        $booking_infos = array_map(
+            function( $booking_info ) {
+                return BookingModel::init_from_data( $booking_info );
             },
-            $customer_infos
+            $booking_infos
         );
 
-        $this->attributes['customers'] = $customer_infos;
-        return $this->attributes['customers'];
+        $this->attributes['bookings'] = $booking_infos;
+        return $this->attributes['bookings'];
     }
 
-    public function to_array_for_customer_role() {
-        $arr = $this->toArray();
+    /**
+     * Hidden staff_note and bookings.
+     * Only get the one booking with current customer_id.
+     *
+     * @param int $customer_id
+     */
+    public function to_array_for_customer_role( $customer_id ) {
+        $arr = $this->to_array();
+        if ( isset( $arr['bookings'] ) && ! empty( $arr['bookings'] ) ) {
+            foreach ( $arr['bookings'] as $booking ) {
+                if ( $booking['customer_id'] === $customer_id ) {
+                    $arr['booking'] = $booking;
+                    break;
+                }
+            }
+        }
+
         unset( $arr['staff_note'] );
+        unset( $arr['bookings'] );
         return $arr;
     }
 }
-
-add_filter(
-    'data_model_' . AppointmentModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);
-
-add_filter(
-    'data_model_' . AppointmentModel::TABLE . '_excluded_save_fields',
-    function( $protected_properties ) {
-        $protected_properties = array_merge(
-            $protected_properties,
-            [
-                '_service',
-                'service',
-
-                'agent_ids',
-                '_agents',
-                'agents',
-
-                'customer_ids',
-                '_customers',
-                'customers',
-                'bookingDetails',
-            ]
-        );
-
-        return $protected_properties;
-    }
-);

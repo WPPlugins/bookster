@@ -1,24 +1,24 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Customer Model
  *
  * @property int $customer_id
  * @property int $wp_user_id
+ * @property string $first_name
+ * @property string $last_name
+ * @property string $email
+ * @property string $phone
  */
-class CustomerModel extends BaseDataModel {
+class CustomerModel extends DataModel {
 
-    use DataModelTrait;
-    use BooksterDataModelTrait;
+    const TABLE = 'bookster_customers';
 
-    const TABLE      = 'bookster_customers';
-    protected $table = self::TABLE;
-
-    protected $primary_key = 'customer_id';
-    protected $properties  = [
+    protected $primary_key          = 'customer_id';
+    protected $properties           = [
         'customer_id',
         'wp_user_id',
         'first_name',
@@ -35,15 +35,23 @@ class CustomerModel extends BaseDataModel {
         'created_at',
         'updated_at',
     ];
+    protected $protected_properties = [
+        'customer_id',
+        'created_at',
+        'updated_at',
+
+        'transient_avatar_url',
+        'wp_user_display_name',
+    ];
 
     protected static $keywords = [ 'first_name', 'last_name', 'email', 'phone' ];
 
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             customer_id bigint(20) unsigned NOT NULL auto_increment,
             wp_user_id bigint(20) unsigned,
             first_name varchar(127) NOT NULL,
@@ -79,22 +87,8 @@ class CustomerModel extends BaseDataModel {
     }
 
     public function to_array_for_customer_role() {
-        $arr = $this->toArray();
+        $arr = $this->to_array();
         unset( $arr['admin_note'] );
         return $arr;
     }
 }
-
-add_filter(
-    'data_model_' . CustomerModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);
-
-add_filter(
-    'data_model_' . CustomerModel::TABLE . '_excluded_save_fields',
-    function( $protected_properties ) {
-        $protected_properties[] = 'transient_avatar_url';
-        $protected_properties[] = 'wp_user_display_name';
-        return $protected_properties;
-    }
-);

@@ -12,7 +12,7 @@ use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
 /** @var string $text40 */
 /** @var ApptNoticeEmailLoader $this */
 
-$details = $this->booking_details;
+$details = $this->details;
 $appt    = $this->appointment;
 ?>
 

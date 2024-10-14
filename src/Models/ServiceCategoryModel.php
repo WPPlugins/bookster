@@ -1,17 +1,17 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Service Category Model
+ *
+ * @property int $service_category_id
+ * @property string $name
  */
-class ServiceCategoryModel extends BaseDataModel {
+class ServiceCategoryModel extends DataModel {
 
-    use DataModelTrait;
-
-    const TABLE      = 'bookster_service_categories';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_service_categories';
 
     protected $primary_key = 'service_category_id';
     protected $properties  = [
@@ -28,9 +28,9 @@ class ServiceCategoryModel extends BaseDataModel {
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             service_category_id bigint(20) unsigned NOT NULL auto_increment,
             name varchar(255) NOT NULL default '',
             description text,
@@ -48,8 +48,3 @@ class ServiceCategoryModel extends BaseDataModel {
         'position',
     ];
 }
-
-add_filter(
-    'data_model_' . ServiceCategoryModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

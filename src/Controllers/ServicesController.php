@@ -7,7 +7,7 @@ use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
- * Service Controller
+ * API Controller for Service Models
  *
  * @method static ServicesController get_instance()
  */
@@ -134,7 +134,7 @@ class ServicesController extends BaseRestController {
         $services = $this->services_service->find_where_with_info( [] );
         $services = array_map(
             function( $service ) {
-                return $service->toArray();
+                return $service->to_array();
             },
             $services
         );
@@ -147,7 +147,7 @@ class ServicesController extends BaseRestController {
         );
         $categories = array_map(
             function( $category ) {
-                return $category->toArray();
+                return $category->to_array();
             },
             $categories
         );
@@ -177,13 +177,9 @@ class ServicesController extends BaseRestController {
         $services = $this->services_service->find_where_with_info( $args );
         $total    = $this->services_service->count_where( $args );
 
-        if ( isset( $args['include'] ) ) {
-            $services = $this->add_missing_services( $services, $args['include'] );
-        }
-
         $data = array_map(
             function( $service ) {
-                return $service->toArray();
+                return $service->to_array();
             },
             $services
         );
@@ -193,36 +189,6 @@ class ServicesController extends BaseRestController {
         ];
     }
 
-    private function add_missing_services( $services, $include_ids ) {
-        $missing_ids = array_filter(
-            $include_ids,
-            function( $id ) use ( $services ) {
-                foreach ( $services as $service ) {
-                    if ( $service->service_id === $id ) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        );
-
-        if ( empty( $missing_ids ) ) {
-            return $services;
-        }
-        $missing_services = $this->services_service->find_where(
-            [
-                'in_args' => [
-                    'service_id' => [
-                        'values'      => $missing_ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
-            ]
-        );
-        $services         = array_merge( $services, $missing_services );
-        return $services;
-    }
-
     public function count_services( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         return $this->services_service->count_where( $args );
@@ -230,12 +196,12 @@ class ServicesController extends BaseRestController {
 
     public function get_service( \WP_REST_Request $request ) {
         $data = $this->services_service->find_by_id_with_info( $request->get_param( 'service_id' ) );
-        return $data->toArray();
+        return $data->to_array();
     }
 
     public function post_service( \WP_REST_Request $request ) {
         $service = $this->services_service->insert( $request->get_json_params() );
-        return $service->toArray();
+        return $service->to_array();
     }
 
     public function patch_service( \WP_REST_Request $request ) {
@@ -243,7 +209,7 @@ class ServicesController extends BaseRestController {
             $request->get_param( 'service_id' ),
             $request->get_json_params()
         );
-        return $service->toArray();
+        return $service->to_array();
     }
 
     public function patch_service_update_position( \WP_REST_Request $request ) {
@@ -254,7 +220,7 @@ class ServicesController extends BaseRestController {
             $args['position']
         );
 
-        return $service_data->toArray();
+        return $service_data->to_array();
     }
 
     public function delete_service( \WP_REST_Request $request ) {

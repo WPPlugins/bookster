@@ -51,7 +51,7 @@ class Logger {
         }
     }
 
-    private static function log_msg( string $message, $log_level = LogLevelEnum::ERROR ) {
+    public static function log_msg( string $message, $log_level = LogLevelEnum::ERROR, bool $force = false ) {
         $log                  = new LogModel();
         $log->log_object_id   = null;
         $log->log_object_type = null;
@@ -59,7 +59,7 @@ class Logger {
         $log->log_message     = $message;
         $log->log_detail      = [];
 
-        self::log( $log );
+        self::log( $log, $force );
     }
 
     public static function log_error( string $message ) {

@@ -1,9 +1,7 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
-use Bookster\Features\Enums\LogLevelEnum;
-use Bookster\Features\Enums\ObjectTypeEnum;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Log Model
@@ -13,14 +11,11 @@ use Bookster\Features\Enums\ObjectTypeEnum;
  * @property string|null    $log_object_type
  * @property string         $log_level
  * @property string         $log_message
- * @property array          $log_detail
+ * @property mixed          $log_detail
  */
-class LogModel extends BaseDataModel {
+class LogModel extends DataModel {
 
-    use DataModelTrait;
-
-    const TABLE      = 'bookster_logs';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_logs';
 
     protected $primary_key = 'log_id';
     protected $properties  = [
@@ -35,14 +30,12 @@ class LogModel extends BaseDataModel {
         'updated_at',
     ];
 
-    protected static $keywords = [];
-
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             log_id bigint(20) unsigned NOT NULL auto_increment,
             log_object_id bigint(20) unsigned,
             log_object_type varchar(20) default 'general',
@@ -62,12 +55,7 @@ class LogModel extends BaseDataModel {
         'log_object_id',
     ];
 
-    protected static $json_attributes = [
+    protected static $jsonarr_attributes = [
         'log_detail',
     ];
 }
-
-add_filter(
-    'data_model_' . LogModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

@@ -1,39 +1,42 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Service Model
+ *
+ * @property int $service_id
+ * @property int $service_category_id
+ * @property string $name
+ * @property bool $activated
+ * @property string $visibility
  */
-class ServiceModel extends BaseDataModel {
+class ServiceModel extends DataModel {
 
-    use DataModelTrait;
-    use BooksterDataModelTrait;
+    const TABLE = 'bookster_services';
 
-    const TABLE      = 'bookster_services';
-    protected $table = self::TABLE;
-
-    protected $primary_key = 'service_id';
-    protected $properties  = [
+    protected $primary_key          = 'service_id';
+    protected $properties           = [
         'service_id',
         'service_category_id',
         'name',
         'activated',
         'visibility',
+        'position',
+        'theme_color',
 
         'price',
-
         'duration',
         'buffer_before',
         'buffer_after',
 
         'cover_id',
-        'gallery_ids',
-        'tags',
+        'tagline',
         'description',
-        'position',
-        'theme_color',
+        'display_price',
+        'tags',
+        'gallery_ids',
 
         'transient_cover_url',
         'transient_gallery_urls',
@@ -42,30 +45,25 @@ class ServiceModel extends BaseDataModel {
         'created_at',
         'updated_at',
     ];
+    protected $protected_properties = [
+        'service_id',
+        'created_at',
+        'updated_at',
 
-    /** Properties used for keyword search */
+        'transient_cover_url',
+        'transient_gallery_urls',
+        '_available_agent_services',
+        'available_agent_services',
+    ];
+
     protected static $keywords = [ 'name' ];
-
-    protected function protected_properties() {
-        return [
-            $this->primary_key,
-            'created_at',
-            'updated_at',
-
-            'transient_cover_url',
-            'transient_gallery_urls',
-
-            '_available_agent_services',
-            'available_agent_services',
-        ];
-    }
 
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             service_id bigint(20) unsigned NOT NULL auto_increment,
             service_category_id bigint(20) unsigned NOT NULL,
             name varchar(255) NOT NULL default '',
@@ -81,6 +79,8 @@ class ServiceModel extends BaseDataModel {
             description text,
             position smallint(6) NOT NULL default 1,
             theme_color varchar(10) NOT NULL default '#66cc8a',
+            tagline varchar(255) default '',
+            display_price text,
             created_at timestamp NOT NULL default CURRENT_TIMESTAMP,
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (service_id),
@@ -104,9 +104,10 @@ class ServiceModel extends BaseDataModel {
         'activated',
     ];
 
-    protected static $json_attributes = [
-        'gallery_ids',
+    protected static $jsonarr_attributes = [
         'tags',
+        'gallery_ids',
+        'display_price',
         '_available_agent_services',
     ];
 
@@ -129,17 +130,12 @@ class ServiceModel extends BaseDataModel {
             return [];
         }
 
-        $gallery_urls = array_map(
-            function( $gallery_id ) {
-                return [
-                    'id'  => $gallery_id,
-                    'url' => wp_get_attachment_image_url( $gallery_id, 'medium_large' ),
-                ];
-            },
-            $this->gallery_ids
-        );
+        $transient_gallery_urls = [];
+        foreach ( $this->gallery_ids as $gallery_id ) {
+            $transient_gallery_urls[] = wp_get_attachment_image_url( $gallery_id, 'medium_large' );
+        }
 
-        $this->attributes['transient_gallery_urls'] = $gallery_urls;
+        $this->attributes['transient_gallery_urls'] = $transient_gallery_urls;
         return $this->attributes['transient_gallery_urls'];
     }
 
@@ -155,13 +151,13 @@ class ServiceModel extends BaseDataModel {
         $available_agent_service_infos = array_filter(
             $available_agent_service_infos,
             function( $available_agent_service_info ) {
-                return null !== $available_agent_service_info->available_agent_service_id;
+                return null !== $available_agent_service_info['available_agent_service_id'];
             }
         );
 
         $available_agent_service_infos = array_map(
             function( $available_agent_service_info ) {
-                return BaseDataModel::cast_attributes( new AvailableAgentServiceModel( (array) $available_agent_service_info ) );
+                return AvailableAgentServiceModel::init_from_data( $available_agent_service_info );
             },
             $available_agent_service_infos
         );
@@ -170,8 +166,3 @@ class ServiceModel extends BaseDataModel {
         return $this->attributes['available_agent_services'];
     }
 }
-
-add_filter(
-    'data_model_' . ServiceModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

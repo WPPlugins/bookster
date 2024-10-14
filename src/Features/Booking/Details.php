@@ -4,9 +4,7 @@ namespace Bookster\Features\Booking;
 use Bookster\Features\Utils\Decimal;
 use Bookster\Features\Booking\Details\Booking;
 use Bookster\Features\Booking\Details\Adjustment;
-use Bookster\Features\Booking\Details\AdjustmentItem;
 use Bookster\Features\Booking\Details\Tax;
-use Bookster\Features\Booking\Details\TaxItem;
 
 /** Booking Details */
 class Details {

@@ -1,23 +1,32 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Transaction Model
+ *
+ * @property int $transaction_id
+ * @property string $transaction_secret_id
+ * @property int $appointment_id
+ * @property int $customer_id
+ * @property string $payment_gateway
+ * @property string $amount Decimal
+ * @property string $transaction_status
+ * @property string $transaction_message
+ * @property string $transaction_link
+ * @property object $transaction_meta
  */
-class TransactionModel extends BaseDataModel {
+class TransactionModel extends DataModel {
 
-    use DataModelTrait;
-
-    const TABLE      = 'bookster_transactions';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_transactions';
 
     protected $primary_key = 'transaction_id';
     protected $properties  = [
         'transaction_id',
         'transaction_secret_id',
         'appointment_id',
+        'customer_id',
 
         'payment_gateway',
         'amount',
@@ -35,12 +44,13 @@ class TransactionModel extends BaseDataModel {
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             transaction_id bigint(20) unsigned NOT NULL auto_increment,
             transaction_secret_id varchar(255),
             appointment_id bigint(20) unsigned,
+            customer_id bigint(20) unsigned,
             payment_gateway varchar(255) NOT NULL,
             amount decimal(13,2) NOT NULL,
             transaction_status varchar(10) NOT NULL default 'created',
@@ -51,13 +61,14 @@ class TransactionModel extends BaseDataModel {
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (transaction_id),
             KEY transaction_secret_idx (transaction_secret_id),
-            KEY appointment_idx (appointment_id)
+            KEY appt_customer_idx (appointment_id, customer_id)
         ) $charset_collate;";
     }
 
     protected static $integer_attributes = [
         'transaction_id',
         'appointment_id',
+        'customer_id',
     ];
 
     protected static $json_attributes = [
@@ -65,7 +76,7 @@ class TransactionModel extends BaseDataModel {
     ];
 
     public function to_client_array() {
-        $transaction_array = $this->toArray();
+        $transaction_array = $this->to_array();
 
         unset( $transaction_array['transaction_secret_id'] );
         unset( $transaction_array['transaction_message'] );
@@ -75,8 +86,3 @@ class TransactionModel extends BaseDataModel {
         return $transaction_array;
     }
 }
-
-add_filter(
-    'data_model_' . TransactionModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

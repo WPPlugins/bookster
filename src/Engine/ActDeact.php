@@ -154,8 +154,6 @@ class ActDeact {
     /** The plugin is uninstall single site. */
     private static function single_uninstall() {
         AuthFns::uninstall_roles();
-        // feature doing
-        // Schema::delete_tables();
         wp_cache_flush();
     }
 

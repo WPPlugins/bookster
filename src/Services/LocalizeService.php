@@ -21,7 +21,6 @@ class LocalizeService extends BaseService {
     const VAR_MANAGER_DATA = 'booksterManagerData';
     const VAR_META         = 'booksterMeta';
     const VAR_ADDONS       = 'booksterAddons';
-    const VAR_PRELOAD      = 'booksterPreload';
 
     /** @var array save js variable name */
     private $localized = [];
@@ -109,8 +108,8 @@ class LocalizeService extends BaseService {
 
             'auth'     => [
                 'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
-                'agentRecord'    => null !== $agent_model ? $agent_model->toArray() : null,
-                'customerRecord' => null !== $customer_model ? $customer_model->toArray() : null,
+                'agentRecord'    => null !== $agent_model ? $agent_model->to_array() : null,
+                'customerRecord' => null !== $customer_model ? $customer_model->to_array() : null,
             ],
             'pages'    => [
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
@@ -119,6 +118,7 @@ class LocalizeService extends BaseService {
                 'siteTitle' => get_bloginfo( 'name' ),
                 'isRtl'     => is_rtl(),
             ],
+            'features' => $this->settings_service->get_core_features(),
         ];
 
         wp_localize_script(
@@ -141,49 +141,5 @@ class LocalizeService extends BaseService {
                 'addonInfos' => $this->addons_service->get_addon_infos(),
             ]
         );
-    }
-
-    public function localize_preload( $handle ) {
-        if ( in_array( self::VAR_PRELOAD, $this->localized, true ) ) {
-            return;
-        }
-        $this->localized = array_merge( $this->localized, [ self::VAR_PRELOAD ] );
-
-        if ( ! is_admin() || ! isset( $_GET['appt-id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            return;
-        }
-
-        wp_localize_script(
-            $handle,
-            self::VAR_PRELOAD,
-            [
-                'appt' => $this->preload_appointment(),
-            ]
-        );
-    }
-
-    private function preload_appointment() {
-        // Secure data by validating int
-        $appointment_id = filter_var( $_GET['appt-id'], FILTER_VALIDATE_INT ); // phpcs:ignore WordPress.Security
-        if ( false === $appointment_id ) {
-            return [
-                'isSuccess' => false,
-                'errorMes'  => 'Invalid Appointment ID!',
-            ];
-        }
-
-        try {
-            $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
-            return [
-                'isSuccess' => true,
-                'model'     => $appointment->toArray(),
-            ];
-
-        } catch ( \Exception $ex ) {
-            return [
-                'isSuccess' => false,
-                'errorMes'  => $ex->getMessage(),
-            ];
-        }
     }
 }

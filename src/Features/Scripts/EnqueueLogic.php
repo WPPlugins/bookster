@@ -36,7 +36,6 @@ class EnqueueLogic {
         $this->localize_service->localize_manager_data( ScriptName::PAGE_MANAGER );
         $this->localize_service->localize_meta( ScriptName::PAGE_MANAGER );
         $this->localize_service->localize_addons( ScriptName::PAGE_MANAGER );
-        $this->localize_service->localize_preload( ScriptName::PAGE_MANAGER );
 
         remove_all_actions( 'admin_notices' );
 
@@ -117,6 +116,7 @@ class EnqueueLogic {
     public function enqueue_block_customer_dashboard() {
         wp_enqueue_script( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
+        wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
 
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );

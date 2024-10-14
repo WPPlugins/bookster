@@ -21,12 +21,15 @@ class Schema {
 
         $sql .= AppointmentModel::get_schema();
         $sql .= AppointmentMetaModel::get_schema();
-        $sql .= AppointmentAgentModel::get_schema();
-        $sql .= AppointmentCustomerModel::get_schema();
+
+        $sql .= BookingModel::get_schema();
+        $sql .= BookingMetaModel::get_schema();
         $sql .= TransactionModel::get_schema();
 
-        $sql .= AvailableAgentServiceModel::get_schema();
+        $sql .= AssignmentModel::get_schema();
+        $sql .= AssignmentMetaModel::get_schema();
 
+        $sql .= AvailableAgentServiceModel::get_schema();
         $sql .= LogModel::get_schema();
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -37,25 +40,28 @@ class Schema {
         global $wpdb;
 
         // phpcs:disable
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . ServiceCategoryModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . ServiceModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . ServiceMetaModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . ServiceCategoryModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . ServiceModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . ServiceMetaModel::get_tablename() . ';' ) );
 
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AgentModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AgentMetaModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AgentModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AgentMetaModel::get_tablename() . ';' ) );
 
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . CustomerModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . CustomerMetaModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . CustomerModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . CustomerMetaModel::get_tablename() . ';' ) );
 
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AppointmentModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AppointmentMetaModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AppointmentAgentModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AppointmentCustomerModel::TABLE . ';' ) );
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . TransactionModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AppointmentModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AppointmentMetaModel::get_tablename() . ';' ) );
 
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . AvailableAgentServiceModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . BookingModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . BookingMetaModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . TransactionModel::get_tablename() . ';' ) );
 
-        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . LogModel::TABLE . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AssignmentModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AssignmentMetaModel::get_tablename() . ';' ) );
+
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AvailableAgentServiceModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . LogModel::get_tablename() . ';' ) );
         // phpcs:enable
     }
 }

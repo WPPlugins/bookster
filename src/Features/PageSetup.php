@@ -21,7 +21,6 @@ class PageSetup {
         $this->maybe_create_customer_dashboard();
     }
 
-
     public function maybe_create_customer_dashboard() {
         global $wpdb;
 

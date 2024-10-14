@@ -1,17 +1,19 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Available: Agent => Service, One To One Model
+ *
+ * @property int $available_agent_service_id
+ * @property int $agent_id
+ * @property int $service_id
+ * @property bool $available
  */
-class AvailableAgentServiceModel extends BaseDataModel {
+class AvailableAgentServiceModel extends DataModel {
 
-    use DataModelTrait;
-
-    const TABLE      = 'bookster_available_agent_service';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_available_agent_service';
 
     protected $primary_key = 'available_agent_service_id';
     protected $properties  = [
@@ -19,18 +21,14 @@ class AvailableAgentServiceModel extends BaseDataModel {
         'agent_id',
         'service_id',
         'available',
-        'meta',
     ];
-
-    /** Properties used for keyword search */
-    protected static $keywords = [];
 
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             available_agent_service_id bigint(20) unsigned NOT NULL auto_increment,
             agent_id bigint(20) unsigned NOT NULL,
             service_id bigint(20) unsigned NOT NULL,
@@ -51,13 +49,4 @@ class AvailableAgentServiceModel extends BaseDataModel {
     protected static $boolean_attributes = [
         'available',
     ];
-
-    protected static $json_attributes = [
-        'meta',
-    ];
 }
-
-add_filter(
-    'data_model_' . AvailableAgentServiceModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);

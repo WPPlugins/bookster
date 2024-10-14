@@ -3,14 +3,13 @@ namespace Bookster\Services;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Logger;
-use Bookster\Features\Booking\Details;
 use Bookster\Features\Email\DTOs\TemplateOptions;
 use Bookster\Features\Email\DTOs\GeneralOptions;
 use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
 use Bookster\Models\AppointmentModel;
-use Bookster\Models\BaseDataModel;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
+use Bookster\Models\BookingModel;
 
 /**
  * Sending Email Service
@@ -50,36 +49,10 @@ class EmailService extends BaseService {
     }
 
     /**
-     * Send Appointment Notice Email
-     *
-     * @param int    $appt_id
-     * @param string $notice_event
-     *
+     * @param EmailLoader $mail_loader
      * @return bool
      */
-    public function send_appt_notice_email( $appt_id, $notice_event ) {
-        $appt            = $this->appointments_service->find_by_id_with_info( $appt_id );
-        $booking_details = $this->appointment_metas_service->get_booking_details( $appt );
-
-        $email_settings    = $this->settings_service->get_manager_data()['emailSettings'];
-        $manager_cc_emails = $email_settings['manager_email']['cc_emails'];
-
-        $recipient       = $this->get_appt_notice_recipient( $appt, $notice_event );
-        $copy_recipients = 'new_booking_manager' === $notice_event ? $manager_cc_emails : [];
-
-        if ( null === $recipient ) {
-            return false;
-        }
-
-        $mail_loader = new ApptNoticeEmailLoader(
-            $appt,
-            $booking_details,
-            GeneralOptions::from_json( $email_settings['general_options'] ),
-            TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
-            $recipient,
-            $copy_recipients
-        );
-
+    public function send_mail_loader( $mail_loader ) {
         return $this->send_mail(
             $mail_loader->get_recipients(),
             $mail_loader->get_subject(),
@@ -89,36 +62,67 @@ class EmailService extends BaseService {
     }
 
     /**
-     * Get Appointment Notice Recipient
-     *
      * @param AppointmentModel $appt
+     * @param BookingModel     $booking
      * @param string           $notice_event
-     *
-     * @return string|null
      */
-    private function get_appt_notice_recipient( $appt, $notice_event ) {
+    public function send_appt_notice_manager( $appt, $booking, $notice_event ) {
+        $email_settings    = $this->settings_service->get_manager_data()['emailSettings'];
+        $manager_email     = $email_settings['manager_email']['recipient'];
+        $manager_cc_emails = $email_settings['manager_email']['cc_emails'];
+
+        $mail_loader = new ApptNoticeEmailLoader(
+            $appt,
+            $booking,
+            GeneralOptions::from_json( $email_settings['general_options'] ),
+            TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
+            [ $manager_email ],
+            $manager_cc_emails
+        );
+        return $this->send_mail_loader( $mail_loader );
+    }
+
+    /**
+     * @param AppointmentModel $appt
+     * @param BookingModel     $booking
+     * @param string           $notice_event
+     */
+    public function send_appt_notice_customer( $appt, $booking, $notice_event ) {
         $email_settings = $this->settings_service->get_manager_data()['emailSettings'];
-        $manager_email  = $email_settings['manager_email']['recipient'];
-        $customer_email = $appt->customers[0]->email;
-        $agent_email    = $appt->agents[0]->email;
+        $customer_email = $booking->customer->email;
 
-        switch ( $notice_event ) {
-            case 'new_booking_manager':
-                return $manager_email;
+        $mail_loader = new ApptNoticeEmailLoader(
+            $appt,
+            $booking,
+            GeneralOptions::from_json( $email_settings['general_options'] ),
+            TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
+            [ $customer_email ]
+        );
+        return $this->send_mail_loader( $mail_loader );
+    }
 
-            case 'new_pending_booking_customer':
-            case 'approved_appt_customer':
-            case 'manual_resend_appt_customer':
-                return $customer_email;
+    /**
+     * @param AppointmentModel $appt
+     * @param BookingModel     $booking
+     * @param string           $notice_event
+     */
+    public function send_appt_notice_agent( $appt, $booking, $notice_event ) {
+        $email_settings = $this->settings_service->get_manager_data()['emailSettings'];
+        $agent_emails   = array_map(
+            function( $agent ) {
+                return $agent->email;
+            },
+            $appt->agents
+        );
 
-            case 'approved_appt_agent':
-            case 'canceled_appt_agent':
-            case 'manual_resend_appt_agent':
-                return $agent_email;
-
-            default:
-                return null;
-        }//end switch
+        $mail_loader = new ApptNoticeEmailLoader(
+            $appt,
+            $booking,
+            GeneralOptions::from_json( $email_settings['general_options'] ),
+            TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
+            $agent_emails
+        );
+        return $this->send_mail_loader( $mail_loader );
     }
 
     /**
@@ -136,18 +140,13 @@ class EmailService extends BaseService {
 
         $mail_loader = new ApptNoticeEmailLoader(
             $this->get_preview_appt(),
-            $this->get_preview_booking_details(),
+            $this->get_preview_booking(),
             GeneralOptions::from_json( $general_options ),
             TemplateOptions::from_json( $template_options ),
-            $recipient
+            [ $recipient ]
         );
 
-        return $this->send_mail(
-            $mail_loader->get_recipients(),
-            $mail_loader->get_subject(),
-            $mail_loader->get_message(),
-            $mail_loader->get_headers()
-        );
+        return $this->send_mail_loader( $mail_loader );
     }
 
     private function get_preview_appt() {
@@ -159,10 +158,6 @@ class EmailService extends BaseService {
                 'book_status'    => BookStatusEnum::APPROVED,
                 'datetime_start' => $next_week . ' 10:00:00',
                 'datetime_end'   => $next_week . ' 10:30:00',
-
-                'payment_status' => PaymentStatusEnum::COMPLETE,
-                'total_amount'   => 189,
-                'paid_amount'    => 189,
 
                 'service'        => wp_json_encode(
                     [
@@ -178,60 +173,72 @@ class EmailService extends BaseService {
                         ],
                     ]
                 ),
-                '_customers'     => wp_json_encode(
-                    [
-                        [
-                            'customer_id' => -1,
-                            'first_name'  => 'Grace',
-                            'last_name'   => 'Stone',
-                        ],
-                    ]
-                ),
+
             ]
         );
-        $appt = BaseDataModel::cast_attributes( $appt );
+        $appt->init_model();
 
         return $appt;
     }
 
-    private function get_preview_booking_details() {
-        return Details::from_json(
+    private function get_preview_booking() {
+        $booking = new BookingModel(
             [
-                'booking'    => [
-                    'items'    => [
-                        [
-                            'id'        => 'aaa-bbb-ccc-ddd',
-                            'title'     => 'Greatest Service Ever',
-                            'quantity'  => 1,
-                            'unitPrice' => 199,
-                            'amount'    => 199,
-                        ],
+                'booking_id'      => 123123,
+                'payment_status'  => PaymentStatusEnum::COMPLETE,
+                'total_amount'    => 189,
+                'paid_amount'     => 189,
+                'booking_details' => wp_json_encode( $this->get_preview_booking_details() ),
+                '_customer'       => wp_json_encode(
+                    [
+                        'customer_id' => -1,
+                        'first_name'  => 'Grace',
+                        'last_name'   => 'Stone',
                     ],
-                    'subtotal' => 199,
-                ],
-                'adjustment' => [
-                    'items'    => [
-                        [
-                            'id'      => 'aaa-ccc-bbb-ddd',
-                            'title'   => 'Discount',
-                            'formula' => [ 'fixed', -20 ],
-                            'amount'  => -20,
-                        ],
-                    ],
-                    'subtotal' => 179,
-                ],
-                'tax'        => [
-                    'items' => [
-                        [
-                            'id'      => 'ddd-ccc-bbb-aaa',
-                            'title'   => 'VAT',
-                            'formula' => [ 'fixed', 10 ],
-                            'amount'  => 10,
-                        ],
-                    ],
-                    'total' => 189,
-                ],
+                ),
             ]
         );
+        $booking->init_model();
+
+        return $booking;
+    }
+
+    private function get_preview_booking_details() {
+        return [
+            'booking'    => [
+                'items'    => [
+                    [
+                        'id'        => 'aaa-bbb-ccc-ddd',
+                        'title'     => 'Greatest Service Ever',
+                        'quantity'  => 1,
+                        'unitPrice' => 199,
+                        'amount'    => 199,
+                    ],
+                ],
+                'subtotal' => 199,
+            ],
+            'adjustment' => [
+                'items'    => [
+                    [
+                        'id'      => 'aaa-ccc-bbb-ddd',
+                        'title'   => 'Discount',
+                        'formula' => [ 'fixed', -20 ],
+                        'amount'  => -20,
+                    ],
+                ],
+                'subtotal' => 179,
+            ],
+            'tax'        => [
+                'items' => [
+                    [
+                        'id'      => 'ddd-ccc-bbb-aaa',
+                        'title'   => 'VAT',
+                        'formula' => [ 'fixed', 10 ],
+                        'amount'  => 10,
+                    ],
+                ],
+                'total' => 189,
+            ],
+        ];
     }
 }

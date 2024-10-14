@@ -70,8 +70,8 @@ class AuthController extends BaseRestController {
 
         return [
             'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
-            'customerRecord' => null !== $customer ? $customer->toArray() : null,
-            'agentRecord'    => null !== $agent ? $agent->toArray() : null,
+            'customerRecord' => null !== $customer ? $customer->to_array() : null,
+            'agentRecord'    => null !== $agent ? $agent->to_array() : null,
         ];
     }
 

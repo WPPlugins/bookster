@@ -102,7 +102,7 @@ class AnalyticsController extends BaseRestController {
             }
 
             $args = [
-                'appt_agent.agent_id' => $agent_id,
+                'assignment.agent_id' => $agent_id,
                 'datetime_start'      => [
                     'operator' => 'BETWEEN',
                     'min'      => gmdate( 'Y-m-d 00:00:00', strtotime( '-29 day' ) ),

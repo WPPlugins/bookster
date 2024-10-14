@@ -13,7 +13,7 @@ use Bookster\Controllers\ServicesCategoriesController;
 use Bookster\Controllers\AppointmentsController;
 use Bookster\Controllers\AnalyticsController;
 use Bookster\Controllers\AuthController;
-use Bookster\Controllers\BookingController;
+use Bookster\Controllers\BookingRequestController;
 
 /**
  * Bookster Rest API
@@ -30,17 +30,19 @@ class RestAPI {
      * Add Bookster Endpoints
      */
     public function add_bookster_endpoint() {
-        AuthController::get_instance();
-        AddonsController::get_instance();
         SettingsController::get_instance();
-        AgentsController::get_instance();
-        AsAgentController::get_instance();
-        CustomersController::get_instance();
-        AsCustomersController::get_instance();
         ServicesCategoriesController::get_instance();
         ServicesController::get_instance();
+        AgentsController::get_instance();
+        CustomersController::get_instance();
         AppointmentsController::get_instance();
+
+        BookingRequestController::get_instance();
         AnalyticsController::get_instance();
-        BookingController::get_instance();
+        AuthController::get_instance();
+        AddonsController::get_instance();
+
+        AsAgentController::get_instance();
+        AsCustomersController::get_instance();
     }
 }

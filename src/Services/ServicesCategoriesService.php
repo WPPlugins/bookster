@@ -5,7 +5,6 @@ use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Models\ServiceCategoryModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
-use Bookster\Models\BaseDataModel;
 
 /**
  * Service Service
@@ -25,7 +24,7 @@ class ServicesCategoriesService extends BaseService {
     public function find_where( array $args ): array {
         $categories = ServiceCategoryModel::where( $this->prepare_where_args( $args ) );
         $this->validate_wpdb_query();
-        return array_map( [ BaseDataModel::class, 'cast_attributes' ], $categories );
+        return $categories;
     }
 
     public function count_where( array $args ): int {

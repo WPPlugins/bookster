@@ -3,11 +3,11 @@ namespace Bookster\Controllers;
 
 use Bookster\Services\CustomersService;
 use Bookster\Services\AppointmentsService;
+use Bookster\Services\BookingsService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\ArrayUtils;
-use Bookster\Features\Errors\ForbiddenException;
 
 /**
  * As Customer Controller
@@ -21,12 +21,15 @@ class AsCustomersController extends BaseRestController {
     private $customers_service;
     /** @var AppointmentsService */
     private $appointments_service;
+    /** @var BookingsService */
+    private $bookings_service;
     /** @var AppointmentMetasService */
     private $appointment_metas_service;
 
     protected function __construct() {
         $this->customers_service         = CustomersService::get_instance();
         $this->appointments_service      = AppointmentsService::get_instance();
+        $this->bookings_service          = BookingsService::get_instance();
         $this->appointment_metas_service = AppointmentMetasService::get_instance();
 
         $this->init_hooks();
@@ -35,8 +38,9 @@ class AsCustomersController extends BaseRestController {
     protected function init_hooks() {
         $customer_id_args = [
             'customer_id' => [
-                'type'     => 'number',
-                'required' => true,
+                'type'              => 'number',
+                'required'          => true,
+                'sanitize_callback' => 'absint',
             ],
         ];
 
@@ -80,8 +84,9 @@ class AsCustomersController extends BaseRestController {
 
         $appointment_id_args = [
             'appointment_id' => [
-                'type'     => 'number',
-                'required' => true,
+                'type'              => 'number',
+                'required'          => true,
+                'sanitize_callback' => 'absint',
             ],
         ];
 
@@ -156,13 +161,13 @@ class AsCustomersController extends BaseRestController {
         $this->customers_service->require_customer_is_current_user( $customer_id );
 
         $args         = $request->get_json_params();
-        $args         = array_merge( $args, [ 'appt_customer.customer_id' => $customer_id ] );
+        $args         = array_merge( $args, [ 'booking.customer_id' => $customer_id ] );
         $appointments = $this->appointments_service->query_where_with_info( $args );
         $total        = $this->appointments_service->count_where_with_info( $args );
 
         $data = array_map(
-            function( $appointment ) {
-                return $appointment->to_array_for_customer_role();
+            function( $appointment ) use ( $customer_id ) {
+                return $appointment->to_array_for_customer_role( $customer_id );
             },
             $appointments
         );
@@ -180,12 +185,8 @@ class AsCustomersController extends BaseRestController {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
 
-        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
-        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
-
         return [
-            'appointment' => $appointment->toArray(),
-            'metas'       => $metas,
+            'appointment' => $appointment->to_array_for_customer_role( $customer_id ),
         ];
     }
 
@@ -197,14 +198,10 @@ class AsCustomersController extends BaseRestController {
         $this->customers_service->require_customer_is_current_user( $customer_id );
         $this->validate_arguments( array_keys( $args ), [ 'customer_note' ] );
 
-        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        if ( ! in_array( (int) $customer_id, $appointment->customer_ids, true ) ) {
-            throw new ForbiddenException( "You don't have Permisson to edit this Appointment !!" );
-        }
+        $this->bookings_service->update_by_customer_id( $appointment_id, $customer_id, $args );
 
-        $this->appointments_service->update( $appointment_id, $args );
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        return $appointment->to_array_for_customer_role();
+        return $appointment->to_array_for_customer_role( $customer_id );
     }
 
     public function exec_get_profile( $request ) {

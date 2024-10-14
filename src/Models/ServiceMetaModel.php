@@ -1,17 +1,19 @@
 <?php
 namespace Bookster\Models;
 
-use TenQuality\WP\Database\Traits\DataModelTrait;
+use Bookster\Models\Database\DataModel;
 
 /**
  * Service Meta Model
+ *
+ * @property int $service_meta_id
+ * @property int $service_id
+ * @property string $meta_key
+ * @property mixed $meta_value
  */
-class ServiceMetaModel extends BaseDataModel {
+class ServiceMetaModel extends DataModel {
 
-    use DataModelTrait;
-
-    const TABLE      = 'bookster_service_metas';
-    protected $table = self::TABLE;
+    const TABLE = 'bookster_service_metas';
 
     protected $primary_key = 'service_meta_id';
     protected $properties  = [
@@ -21,15 +23,12 @@ class ServiceMetaModel extends BaseDataModel {
         'meta_value',
     ];
 
-    /** Properties used for keyword search */
-    protected static $keywords = [];
-
     public static function get_schema() {
         global $wpdb;
         $charset_collate = $wpdb->get_charset_collate();
-        $table           = $wpdb->prefix . self::TABLE;
+        $tablename       = static::get_tablename();
 
-        return "CREATE TABLE $table (
+        return "CREATE TABLE $tablename (
             service_meta_id bigint(20) unsigned NOT NULL auto_increment,
             service_id bigint(20) unsigned NOT NULL,
             meta_key varchar(127) NOT NULL,
@@ -43,9 +42,8 @@ class ServiceMetaModel extends BaseDataModel {
         'service_meta_id',
         'service_id',
     ];
-}
 
-add_filter(
-    'data_model_' . ServiceMetaModel::TABLE,
-    [ BaseDataModel::class, 'cast_attributes' ]
-);
+    protected static $jsonarr_attributes = [
+        'meta_value',
+    ];
+}

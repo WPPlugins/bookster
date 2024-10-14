@@ -3,7 +3,8 @@ namespace Bookster\Controllers;
 
 use Bookster\Services\AgentsService;
 use Bookster\Services\AppointmentsService;
-use Bookster\Services\AppointmentAgentsService;
+use Bookster\Services\BookingsService;
+use Bookster\Services\AssignmentsService;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Services\TransactionsService;
 use Bookster\Features\Auth\RestAuth;
@@ -28,27 +29,31 @@ class AsAgentController extends BaseRestController {
     private $agents_service;
     /** @var AppointmentsService */
     private $appointments_service;
-    /** @var AppointmentAgentsService */
-    private $appointment_agents_service;
+    /** @var BookingsService */
+    private $bookings_service;
+    /** @var AssignmentsService */
+    private $assignments_service;
     /** @var AppointmentMetasService */
     private $appointment_metas_service;
     /** @var TransactionsService */
     private $transactions_service;
 
     protected function __construct() {
-        $this->agents_service             = AgentsService::get_instance();
-        $this->appointments_service       = AppointmentsService::get_instance();
-        $this->appointment_agents_service = AppointmentAgentsService::get_instance();
-        $this->appointment_metas_service  = AppointmentMetasService::get_instance();
-        $this->transactions_service       = TransactionsService::get_instance();
+        $this->agents_service            = AgentsService::get_instance();
+        $this->appointments_service      = AppointmentsService::get_instance();
+        $this->bookings_service          = BookingsService::get_instance();
+        $this->assignments_service       = AssignmentsService::get_instance();
+        $this->appointment_metas_service = AppointmentMetasService::get_instance();
+        $this->transactions_service      = TransactionsService::get_instance();
         $this->init_hooks();
     }
 
     protected function init_hooks() {
         $agent_id_args = [
             'agent_id' => [
-                'type'     => 'number',
-                'required' => true,
+                'type'              => 'number',
+                'required'          => true,
+                'sanitize_callback' => 'absint',
             ],
         ];
         register_rest_route(
@@ -66,8 +71,9 @@ class AsAgentController extends BaseRestController {
 
         $appointment_id_args = [
             'appointment_id' => [
-                'type'     => 'number',
-                'required' => true,
+                'type'              => 'number',
+                'required'          => true,
+                'sanitize_callback' => 'absint',
             ],
         ];
         register_rest_route(
@@ -116,7 +122,7 @@ class AsAgentController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_counter_appointments' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_settings_cap' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_agent_records_cap' ],
                     'args'                => $agent_id_args,
                 ],
             ]
@@ -183,13 +189,26 @@ class AsAgentController extends BaseRestController {
                 ],
             ]
         );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-agent/(?P<agent_id>\d+)/appointments/(?P<appointment_id>\d+)/bookings',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment_bookings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => array_merge( $agent_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
     }
 
     public function get_agent( \WP_REST_Request $request ) {
         $agent_id = $request->get_param( 'agent_id' );
         $agent    = $this->require_agent_is_current_user( $agent_id );
 
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function patch_profile( \WP_REST_Request $request ) {
@@ -203,7 +222,7 @@ class AsAgentController extends BaseRestController {
         );
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function patch_schedule( \WP_REST_Request $request ) {
@@ -217,7 +236,7 @@ class AsAgentController extends BaseRestController {
         );
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function patch_available( \WP_REST_Request $request ) {
@@ -231,7 +250,7 @@ class AsAgentController extends BaseRestController {
         );
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
-        return $agent->toArray();
+        return $agent->to_array();
     }
 
     public function counter_appointments( \WP_REST_Request $request ) {
@@ -247,7 +266,7 @@ class AsAgentController extends BaseRestController {
                     'placeholder' => '%s',
                 ],
             ],
-            'appt_agent.agent_id' => $agent_id,
+            'assignment.agent_id' => $agent_id,
         ];
 
         $incomplete_args  = [
@@ -257,9 +276,10 @@ class AsAgentController extends BaseRestController {
                         PaymentStatusEnum::INCOMPLETE,
                     ],
                     'placeholder' => '%s',
+                    'alias'       => 'booking',
                 ],
             ],
-            'appt_agent.agent_id' => $agent_id,
+            'assignment.agent_id' => $agent_id,
         ];
         $pending_count    = $this->appointments_service->count_where_with_info( $pending_args );
         $incomplete_count = $this->appointments_service->count_where_with_info( $incomplete_args );
@@ -275,14 +295,14 @@ class AsAgentController extends BaseRestController {
         $this->require_agent_is_current_user( $agent_id );
 
         $args = $request->get_json_params();
-        $args = array_merge( $args, [ 'appt_agent.agent_id' => $agent_id ] );
+        $args = array_merge( $args, [ 'assignment.agent_id' => $agent_id ] );
 
         $appointments = $this->appointments_service->query_where_with_info( $args );
         $total        = $this->appointments_service->count_where_with_info( $args );
 
         $data = array_map(
             function( $appointment ) {
-                return $appointment->toArray();
+                return $appointment->to_array();
             },
             $appointments
         );
@@ -301,7 +321,7 @@ class AsAgentController extends BaseRestController {
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
         $this->require_appointment_assign_to_agent( $appointment, $agent_id );
 
-        return $appointment->toArray();
+        return $appointment->to_array();
     }
 
     public function get_appointment_details( \WP_REST_Request $request ) {
@@ -311,17 +331,13 @@ class AsAgentController extends BaseRestController {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
 
-        $meta_models = $this->appointment_metas_service->get_by_appt_id( $appointment_id );
-        $metas       = $this->appointment_metas_service->to_json_object( $meta_models );
-
         $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
 
         return [
-            'appointment'  => $appointment->toArray(),
-            'metas'        => $metas,
+            'appointment'  => $appointment->to_array(),
             'transactions' => array_map(
                 function( $transaction ) {
-                    return $transaction->toArray();
+                    return $transaction->to_array();
                 },
                 $transactions
             ),
@@ -344,20 +360,66 @@ class AsAgentController extends BaseRestController {
         $appointment = $this->appointments_service->insert( $request->get_json_params() );
         $this->appointment_metas_service->upsert_multiple( $appointment->appointment_id, $meta_input );
 
-        return $appointment->toArray();
+        return $appointment->to_array();
     }
 
+    // Update Appt and Bookings in a single transaction
+    public function patch_appointment_bookings( \WP_REST_Request $request ) {
+        $agent_id = $request->get_param( 'agent_id' );
+        $this->require_agent_is_current_user( $agent_id );
+
+        $appointment_id  = $request->get_param( 'appointment_id' );
+        $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        $this->require_appointment_assign_to_agent( $old_appointment, $agent_id );
+
+        $payload       = $request->get_json_params();
+        $appt_input    = $payload['apptInput'];
+        $booking_input = $payload['bookingInput'];
+        $customer_id   = $booking_input['customer_id'];
+
+        $this->validate_arguments(
+            array_keys( $appt_input ),
+            [
+                'book_status',
+                'payment_status',
+                'total_amount',
+                'paid_amount',
+
+                'customer_note',
+                'staff_note',
+                'datetime_start',
+                'datetime_end',
+                'abs_min_start',
+                'abs_min_end',
+                'buffer_before',
+                'buffer_after',
+                'busy_abs_min_start',
+                'busy_abs_min_end',
+                'busy_datetime_start',
+                'busy_datetime_end',
+            ]
+        );
+
+        $this->appointments_service->update( $appointment_id, $appt_input );
+        $this->bookings_service->update_by_customer_id( $appointment_id, $customer_id, $booking_input );
+
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        do_action( 'bookster_agent_update_appointment', $appointment, $old_appointment );
+
+        return $appointment->to_array();
+    }
+
+    // Only Update Appt Model
     public function patch_appointment( \WP_REST_Request $request ) {
         $agent_id = $request->get_param( 'agent_id' );
         $this->require_agent_is_current_user( $agent_id );
 
         $appointment_id = $request->get_param( 'appointment_id' );
-        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        $this->require_appointment_assign_to_agent( $appointment, $agent_id );
+        $appt_input     = $request->get_json_params();
 
-        $payload    = $request->get_json_params();
-        $appt_input = $payload['apptInput'];
-        $meta_input = $payload['metaInput'];
+        $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        $this->require_appointment_assign_to_agent( $old_appointment, $agent_id );
+
         $this->validate_arguments(
             array_keys( $appt_input ),
             [
@@ -385,13 +447,11 @@ class AsAgentController extends BaseRestController {
             $appointment_id,
             $appt_input
         );
-        if ( isset( $meta_input ) ) {
-            $this->appointment_metas_service->upsert_multiple( $appointment_id, $meta_input );
-        }
 
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        do_action( 'bookster_agent_update_appointment', $appointment, $old_appointment );
 
-        return $appointment->toArray();
+        return $appointment->to_array();
     }
 
     public function delete_appointment( \WP_REST_Request $request ) {
@@ -436,6 +496,10 @@ class AsAgentController extends BaseRestController {
 
     public function exec_patch_appointment( $request ) {
         return $this->exec_write( [ $this, 'patch_appointment' ], $request );
+    }
+
+    public function exec_patch_appointment_bookings( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment_bookings' ], $request );
     }
 
     public function exec_delete_appointment( $request ) {

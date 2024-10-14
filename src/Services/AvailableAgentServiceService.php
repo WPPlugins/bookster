@@ -20,7 +20,7 @@ class AvailableAgentServiceService extends BaseService {
      * @param  array $available_agent_services
      * @return void
      */
-    public function updateByAgent( int $agent_id, array $available_agent_services = [] ) {
+    public function update_by_agent( int $agent_id, array $available_agent_services = [] ) {
         global $wpdb;
 
         if ( empty( $available_agent_services ) ) {
@@ -60,7 +60,7 @@ class AvailableAgentServiceService extends BaseService {
      * @param  array $available_agent_services
      * @return void
      */
-    public function updateByService( int $service_id, array $available_agent_services = [] ) {
+    public function update_by_service( int $service_id, array $available_agent_services = [] ) {
         global $wpdb;
 
         if ( empty( $available_agent_services ) ) {

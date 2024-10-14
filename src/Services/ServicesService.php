@@ -5,16 +5,16 @@ use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Models\ServiceModel;
 use Bookster\Models\ServiceMetaModel;
 use Bookster\Models\AvailableAgentServiceModel;
-use Bookster\Models\AppointmentAgentModel;
-use Bookster\Models\AppointmentCustomerModel;
+use Bookster\Models\AssignmentModel;
+use Bookster\Models\AssignmentMetaModel;
+use Bookster\Models\BookingModel;
+use Bookster\Models\BookingMetaModel;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
-use Bookster\Features\Utils\DatabaseUtils;
-use Bookster\Models\BaseDataModel;
-use TenQuality\WP\Database\QueryBuilder;
+use Bookster\Models\Database\QueryBuilder;
 
 /**
  * Service Service
@@ -35,16 +35,19 @@ class ServicesService extends BaseService {
         $services = ServiceModel::where( $this->prepare_where_args( $args ) );
         $this->validate_wpdb_query();
 
-        return array_map( [ BaseDataModel::class, 'cast_attributes' ], $services );
+        return $services;
     }
 
+    /**
+     * @param mixed[] $args
+     * @return ServiceModel[]
+     */
     public function find_where_with_info( array $args ): array {
-        $builder = $this->create_builder_find_where_with_info( $args );
-        DatabaseUtils::extend_group_concat();
-        $services = $builder->get( ARRAY_A );
+        $builder  = $this->create_builder_find_where_with_info( $args );
+        $services = $builder->get();
         $this->validate_wpdb_query();
 
-        return array_map( [ $this, 'map_model_with_info' ], $services );
+        return array_map( [ ServiceModel::class, 'init_from_data' ], $services );
     }
 
     public function count_where( array $args ): int {
@@ -63,15 +66,14 @@ class ServicesService extends BaseService {
     }
 
     public function find_by_id_with_info( int $service_id ): ServiceModel {
-        $builder = $this->create_builder_find_where_with_info( [ ServiceModel::TABLE . '.service_id' => $service_id ] );
-        DatabaseUtils::extend_group_concat();
+        $builder    = $this->create_builder_find_where_with_info( [ 'service.service_id' => $service_id ] );
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 
         if ( ! $attributes ) {
             throw new NotFoundException( 'Service Not Found', ObjectTypeEnum::SERVICE, $service_id );
         }
-        return $this->map_model_with_info( (array) $attributes );
+        return ServiceModel::init_from_data( $attributes );
     }
 
     public function insert( array $attributes ): ServiceModel {
@@ -120,7 +122,7 @@ class ServicesService extends BaseService {
         $service_id = $wpdb->insert_id;
 
         if ( ! empty( $attributes['available_agent_services'] ) ) {
-            $this->available_agent_service_service->updateByService( $service_id, $attributes['available_agent_services'] );
+            $this->available_agent_service_service->update_by_service( $service_id, $attributes['available_agent_services'] );
         }
 
         return $this->find_by_id_with_info( $service_id );
@@ -217,7 +219,7 @@ class ServicesService extends BaseService {
         }
 
         if ( ! empty( $data['available_agent_services'] ) ) {
-            $this->available_agent_service_service->updateByService( $service_id, $data['available_agent_services'] );
+            $this->available_agent_service_service->update_by_service( $service_id, $data['available_agent_services'] );
         }
 
         return $this->find_by_id_with_info( $service->service_id );
@@ -230,26 +232,32 @@ class ServicesService extends BaseService {
         $service_meta_table            = ServiceMetaModel::get_tablename();
         $available_agent_service_table = AvailableAgentServiceModel::get_tablename();
 
-        $appointment_table          = AppointmentModel::get_tablename();
-        $appointment_agent_table    = AppointmentAgentModel::get_tablename();
-        $appointment_customer_table = AppointmentCustomerModel::get_tablename();
-        $appointment_metas_table    = AppointmentMetaModel::get_tablename();
-        $transaction_table          = TransactionModel::get_tablename();
+        $appointment_table      = AppointmentModel::get_tablename();
+        $appointment_meta_table = AppointmentMetaModel::get_tablename();
+        $assignment_table       = AssignmentModel::get_tablename();
+        $assignment_meta_table  = AssignmentMetaModel::get_tablename();
+        $booking_table          = BookingModel::get_tablename();
+        $booking_meta_table     = BookingMetaModel::get_tablename();
+        $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
         $query  = $wpdb->prepare(
             "DELETE service, service_meta, available_agent_service,
-                appointment, appointment_agent_of_appointment, appointment_customer_of_appointment, appointment_meta_of_appointment, transaction_of_appointment
+                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
             FROM $service_table as service
             LEFT JOIN $service_meta_table as service_meta ON service_meta.service_id = service.service_id
             LEFT JOIN $available_agent_service_table as available_agent_service ON available_agent_service.service_id = service.service_id
 
             LEFT JOIN $appointment_table as appointment ON appointment.service_id = service.service_id
+            LEFT JOIN $appointment_meta_table as appointment_meta_of_appointment ON appointment_meta_of_appointment.appointment_id = appointment.appointment_id
 
-            LEFT JOIN $appointment_agent_table as appointment_agent_of_appointment ON appointment_agent_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $appointment_customer_table as appointment_customer_of_appointment ON appointment_customer_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $appointment_metas_table as appointment_meta_of_appointment ON appointment_meta_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $assignment_table as assignment_of_appointment ON assignment_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $assignment_meta_table as assignment_meta_of_appointment ON assignment_meta_of_appointment.appointment_id = assignment_of_appointment.appointment_id
+
+            LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id
+
             WHERE service.service_id=%d",
             $service_id
         );
@@ -270,44 +278,33 @@ class ServicesService extends BaseService {
         return $result;
     }
 
-
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
-        $builder = ServiceModel::create_where_builder( $this->prepare_where_args( $args ) );
+        $builder = ServiceModel::create_where_builder( $this->prepare_where_args( $args ), 'service' );
 
-        $builder->select( ServiceModel::TABLE . '.*' )
+        $builder->select( 'service.*' )
             ->select(
-                "CONCAT('[', GROUP_CONCAT(
-                    CONCAT('{',
-                        '\"available_agent_service_id\":', avai_agent_service.`available_agent_service_id`, ',',
-                        '\"agent_id\":', avai_agent_service.`agent_id`, ',',
-                        '\"service_id\":', avai_agent_service.`service_id`, ',',
-                        '\"available\":', avai_agent_service.`available`, ',',
-                        '\"meta\":', IF(
-                            ISNULL(avai_agent_service.`meta`), 'null',
-                            CONCAT ('\"', avai_agent_service.`meta`, '\"')
-                        ),
-                    '}')
-                ), ']') AS '_available_agent_services'"
+                "JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'available_agent_service_id', available.`available_agent_service_id`,
+                        'agent_id', available.`agent_id`,
+                        'service_id', available.`service_id`,
+                        'available', available.`available`
+                    )
+                ) AS '_available_agent_services'"
             )
             ->join(
-                AvailableAgentServiceModel::TABLE . ' as `avai_agent_service`',
-                [ [ 'raw' => ServiceModel::TABLE . '.service_id = avai_agent_service.service_id' ] ],
+                AvailableAgentServiceModel::TABLE . ' as `available`',
+                [ [ 'raw' => 'service.service_id = available.service_id' ] ],
                 'LEFT'
             )
-            ->group_by( ServiceModel::TABLE . '.service_id' );
+            ->group_by( 'service.service_id' );
 
         if ( ! isset( $args['order_by'] ) ) {
             $builder->order_by( 'service_category_id', 'ASC' );
             $builder->order_by( 'position', 'ASC' );
         }
 
+        $builder = apply_filters( 'bookster_service_info_query_builder', $builder );
         return $builder;
-    }
-
-    public function map_model_with_info( array $attributes ): ServiceModel {
-        $service = new ServiceModel( $attributes );
-        $service = BaseDataModel::cast_attributes( $service );
-
-        return $service;
     }
 }

@@ -2,9 +2,6 @@
 namespace Bookster\Services;
 
 use Bookster\Models\AppointmentMetaModel;
-use Bookster\Models\AppointmentModel;
-use Bookster\Models\BaseDataModel;
-use Bookster\Features\Booking\Details;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
@@ -20,13 +17,7 @@ class AppointmentMetasService extends BaseService {
      * @return AppointmentMetaModel[]
      */
     public function get_by_appt_id( int $appointment_id ) {
-        $metas = AppointmentMetaModel::where( [ 'appointment_id' => $appointment_id ] );
-        return array_map(
-            function ( $meta ) {
-                return BaseDataModel::cast_attributes( $meta );
-            },
-            $metas
-        );
+        return AppointmentMetaModel::where( [ 'appointment_id' => $appointment_id ] );
     }
 
     /**
@@ -63,7 +54,7 @@ class AppointmentMetasService extends BaseService {
     }
 
     public function update( int $appointment_id, string $meta_key, $meta_value = '' ) {
-        $meta_model = AppointmentMetaModel::update_all(
+        $meta_model = AppointmentMetaModel::update_where(
             AppointmentMetaModel::prepare_saved_data( [ 'meta_value' => $meta_value ] ),
             [
                 'appointment_id' => $appointment_id,
@@ -77,6 +68,21 @@ class AppointmentMetasService extends BaseService {
         }
 
         return $meta_model;
+    }
+
+    /**
+     * @param  int    $appointment_id
+     * @param  string $meta_key
+     * @param  mixed  $meta_value
+     */
+    public function upsert( int $appointment_id, string $meta_key, $meta_value = '' ) {
+        $meta_model = $this->get_by_meta_key( $appointment_id, $meta_key );
+
+        if ( $meta_model ) {
+            return $this->update( $appointment_id, $meta_key, $meta_value );
+        }
+
+        return $this->insert( $appointment_id, $meta_key, $meta_value );
     }
 
     public function delete( int $appointment_id, string $meta_key ) {
@@ -173,58 +179,5 @@ class AppointmentMetasService extends BaseService {
         }
 
         return $metas;
-    }
-
-
-    /**
-     * Get booking details
-     *
-     * @param  AppointmentModel $appointment
-     * @return Details
-     */
-    public function get_booking_details( $appointment ) {
-        $appointment_id = $appointment->appointment_id;
-
-        $booking_details_model = $this->get_by_meta_key( $appointment_id, 'bookingDetails' );
-        if ( null === $booking_details_model ) {
-            return $this->gen_default_details( $appointment->total_amount, $appointment->service->name );
-        }
-
-        return Details::from_json( $booking_details_model->meta_value );
-    }
-
-    /**
-     * Generate default booking details
-     *
-     * @param  string $total_amount
-     * @param  string $service_name
-     */
-    private function gen_default_details( $total_amount, $service_name ) {
-        $total_amount = (float) $total_amount;
-
-        return Details::from_json(
-            [
-                'booking'    => [
-                    'items'    => [
-                        [
-                            'id'        => 'aaa-bbb-ccc-ddd',
-                            'title'     => $service_name,
-                            'quantity'  => 1,
-                            'unitPrice' => $total_amount,
-                            'amount'    => $total_amount,
-                        ],
-                    ],
-                    'subtotal' => $total_amount,
-                ],
-                'adjustment' => [
-                    'items'    => [],
-                    'subtotal' => $total_amount,
-                ],
-                'tax'        => [
-                    'items' => [],
-                    'total' => $total_amount,
-                ],
-            ]
-        );
     }
 }
