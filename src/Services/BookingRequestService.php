@@ -134,7 +134,7 @@ class BookingRequestService extends BaseService {
         $blueprint_details = $this->make_blueprint_details( $service );
         $details           = $this->extend_booking_details( $blueprint_details, $booking_request_input );
 
-        $booking_input                    = $booking_request_input['bookingInput'];
+        $booking_input                    = [];
         $booking_input['booking_details'] = $details->to_json();
         $booking_input['total_amount']    = $details->tax->total->to_string();
         $booking_input['paid_amount']     = '0.00';

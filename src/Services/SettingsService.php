@@ -90,7 +90,7 @@ class SettingsService extends BaseService {
 
     /** Use filter, allow multiple addons to enable core features */
     public function get_core_features() {
-        $features = [ 'mediaFields' => false ];
+        $features = [ 'displayFields' => false ];
 
         return apply_filters( 'bookster_core_features', $features );
     }

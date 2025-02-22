@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.6.2
-Stable tag: 2.0.0
+Tested up to: 6.7
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,14 +12,15 @@ Advanced WordPress Appointment Booking System in a Simplified Interface
 
 == Description ==
 
-Bookster is a powerful and easy-to-use **WordPress appointment booking plugin** that allows you to schedule real-time appointments for your business. With Bookster for WordPress, you can easily create a booking form, add multiple services, set availability, and accept payments via various methods.
+Manage **real-time bookings** with ease. 
 
-[DOCUMENTATION](https://docs.yaycommerce.com/bookster) 
+Design custom booking forms, offer multiple services, define your availability, and accept payments—all within your WordPress dashboard.
+
+Whether you operate online or have a physical location, Bookster helps you quickly establish a robust **appointment scheduling system**, even if you're not a tech expert.
 
 [youtube https://youtu.be/w5-h34C686g]
 
-Whether you're running an online or an onsite business, Bookster can help you quickly set up and use an appointment scheduling calendar, even if you don't have any technical experience.
-
+[DOCUMENTATION](https://docs.yaycommerce.com/bookster) 
 
 ###⚡️ POWERFUL YET FREE FEATURES
 
@@ -27,9 +28,10 @@ This WordPress booking software offers advanced and effective features for free:
 
 - Easily create and manage appointments for your business.
 - Set working availability for different services or products.
-- Accept payments through cash or [PayPal](https://wordpress.org/plugins/bookster-paypal/).
+- [Add discounts, fees](https://wordpress.org/plugins/bookster-discounts-fees/) and [taxes](https://wordpress.org/plugins/bookster-taxation/) quickly.
 - Send automatic booking confirmation and reminder emails to your customers.
-- Increase customer satisfaction by allowing customers to book appointments as well as cancel them as needed.
+- Increase customer satisfaction by allowing customers to book and cancel appointments as needed.
+- Accept payments through cash or [PayPal](https://wordpress.org/plugins/bookster-paypal/).
 - Get notifications when new appointments are booked on your WordPress site.
 - Track your bookings, agent performance, revenue, and more!
 
@@ -100,9 +102,10 @@ Have a question? Just shoot it. Bookster is backed by a team of experienced deve
 
 The WPBookster plugin relies on some 3rd party services to provide front-end booking calendars and process payments. These external integrations include:
 
-- [stripe.com](https://stripe.com/docs/payments) to provide payment methods like bank debits or transfers.
-- [fullcalendar.io](https://fullcalendar.io/docs/plugin-index) to render event calendar. [Check policy](https://fullcalendar.io/docs/content-security-policy)
+- [stripe.com](https://stripe.com/docs/payments): provide payment methods like bank debits or transfers.
+- [fullcalendar.io](https://fullcalendar.io/docs/plugin-index): render event calendar. 
 
+**Enjoy Bookster?** Show us some love with a [quick rating](https://wordpress.org/support/plugin/bookster/reviews/?filter=5)❣️
 
 == Installation ==
 Manual installation is easy and takes less than one minute.
@@ -134,6 +137,12 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Oct 14, 2024 - Version 2.0.1 =
+- Fixed: Dashboard Revenue
+- Fixed: Permission Customer Cancel Appointment
+- Fixed: Approve/Cancel Button Indication
+- Fixed: Booking Request Arguments Notice
 
 = Sep 30, 2024 – Version 2.0.0 =
 - Improved: Data Table structure

@@ -7,6 +7,8 @@ use Bookster\Services\BookingsService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Errors\ForbiddenException;
+use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Utils\ArrayUtils;
 
 /**
@@ -97,6 +99,19 @@ class AsCustomersController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_patch_appointment_note' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'args'                => array_merge( $customer_id_args, $appointment_id_args ),
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/as-customer/(?P<customer_id>\d+)/appointments/(?P<appointment_id>\d+)/cancel',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_appointment_cancel' ],
                     'permission_callback' => [ RestAuth::class, 'require_login' ],
                     'args'                => array_merge( $customer_id_args, $appointment_id_args ),
                 ],
@@ -204,6 +219,32 @@ class AsCustomersController extends BaseRestController {
         return $appointment->to_array_for_customer_role( $customer_id );
     }
 
+    public function patch_appointment_cancel( \WP_REST_Request $request ) {
+        $appointment_id = $request->get_param( 'appointment_id' );
+        $customer_id    = $request->get_param( 'customer_id' );
+
+        $this->customers_service->require_customer_is_current_user( $customer_id );
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        // if appointment passed in wp timezone then throw error
+        if ( $appointment->datetime_start < wp_date( 'Y-m-d H:i:s' ) ) {
+            throw new ForbiddenException( 'The appointment is in the passed.' );
+        }
+
+        $customer_has_booking = false;
+        foreach ( $appointment->bookings as $booking ) {
+            if ( $booking->customer_id === $customer_id ) {
+                $customer_has_booking = true;
+                break;
+            }
+        }
+        if ( count( $appointment->bookings ) > 1 || ! $customer_has_booking ) {
+            throw new ForbiddenException( 'You are not allowed to cancel this appointment.' );
+        }
+
+        $appointment->update( [ 'book_status' => BookStatusEnum::CANCELED ] );
+        return $appointment->to_array_for_customer_role( $customer_id );
+    }
+
     public function exec_get_profile( $request ) {
         return $this->exec_read( [ $this, 'get_profile' ], $request );
     }
@@ -222,5 +263,9 @@ class AsCustomersController extends BaseRestController {
 
     public function exec_patch_appointment_note( $request ) {
         return $this->exec_write( [ $this, 'patch_appointment_note' ], $request );
+    }
+
+    public function exec_patch_appointment_cancel( $request ) {
+        return $this->exec_write( [ $this, 'patch_appointment_cancel' ], $request );
     }
 }

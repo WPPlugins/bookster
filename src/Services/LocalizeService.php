@@ -83,12 +83,12 @@ class LocalizeService extends BaseService {
 
         $customer_dashboard_page_id = $this->settings_service->get_permissions_settings()['customer_dashboard_page_id'];
         $bookster_meta              = [
-            'restPath' => [
+            'restPath'     => [
                 'root'  => esc_url_raw( rest_url() ),
                 'base'  => BaseRestController::REST_NAMESPACE,
                 'nonce' => wp_create_nonce( 'wp_rest' ),
             ],
-            'wpPath'   => [
+            'wpPath'       => [
                 'lossPasswordUrl' => wp_lostpassword_url(),
                 'registerUrl'     => get_option( 'users_can_register' ) ? wp_registration_url() : null,
                 'logoutUrl'       => str_replace( '&amp;', '&', wp_logout_url() ),
@@ -99,26 +99,27 @@ class LocalizeService extends BaseService {
                 'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
                 'siteUrl'         => site_url(),
             ],
-            'appPath'  => [
+            'appPath'      => [
                 'bookster' => [
                     'base'   => BOOKSTER_PLUGIN_URL . 'assets/dist/bookster',
                     'assets' => BOOKSTER_PLUGIN_URL . 'assets',
                 ],
             ],
 
-            'auth'     => [
+            'auth'         => [
                 'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
                 'agentRecord'    => null !== $agent_model ? $agent_model->to_array() : null,
                 'customerRecord' => null !== $customer_model ? $customer_model->to_array() : null,
             ],
-            'pages'    => [
+            'pages'        => [
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
             ],
-            'meta'     => [
+            'meta'         => [
                 'siteTitle' => get_bloginfo( 'name' ),
                 'isRtl'     => is_rtl(),
             ],
-            'features' => $this->settings_service->get_core_features(),
+            'recordLabels' => $this->get_record_labels(),
+            'features'     => $this->settings_service->get_core_features(),
         ];
 
         wp_localize_script(
@@ -126,6 +127,20 @@ class LocalizeService extends BaseService {
             self::VAR_META,
             apply_filters( 'bookster_meta', $bookster_meta )
         );
+    }
+    public function get_record_labels() {
+        $labels = [
+            'service'   => __( 'Service', 'bookster' ),
+            'services'  => __( 'Services', 'bookster' ),
+            'agent'     => __( 'Agent', 'bookster' ),
+            'agents'    => __( 'Agents', 'bookster' ),
+            'customer'  => __( 'Customer', 'bookster' ),
+            'customers' => __( 'Customers', 'bookster' ),
+            'location'  => __( 'Location', 'bookster' ),
+            'locations' => __( 'Locations', 'bookster' ),
+        ];
+
+        return apply_filters( 'bookster_record_labels', $labels );
     }
 
     public function localize_addons( $handle ) {

@@ -21,6 +21,7 @@ class BookingButtonBlock {
 
         add_action( 'init', [ $this, 'register_custom_button_block' ] );
         add_action( 'wp_footer', [ $this, 'enqueue_booking_button_block_scripts' ] );
+        add_filter( 'bookster_module_handles', [ $this, 'add_editor_script_as_module' ] );
     }
 
     public function register_custom_button_block() {
@@ -32,17 +33,22 @@ class BookingButtonBlock {
         );
     }
 
-    public function render_callback( $attributes, $content ) {
+    public function render_callback( $attributes, $content, $block ) {
         if ( ! $this->rendered ) {
             $this->rendered = true;
         }
 
-        return $content;
+        return apply_filters( 'bookster_booking_button_block_content', $content, $attributes, $block );
     }
 
     public function enqueue_booking_button_block_scripts() {
         if ( $this->rendered ) {
             $this->enqueue_logic->enqueue_block_booking_button();
         }
+    }
+
+    public function add_editor_script_as_module( $module_handles ) {
+        $module_handles[] = 'bookster-booking-button-editor-script';
+        return $module_handles;
     }
 }

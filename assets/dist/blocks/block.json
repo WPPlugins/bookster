@@ -13,6 +13,11 @@
   "icon": "button",
   "description": "Bookster Booking Button.",
   "example": {},
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/agentId",
+    "bookster/locationId"
+  ],
   "attributes": {
     "tagName": {
       "type": "string",

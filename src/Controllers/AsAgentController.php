@@ -381,12 +381,8 @@ class AsAgentController extends BaseRestController {
             array_keys( $appt_input ),
             [
                 'book_status',
-                'payment_status',
-                'total_amount',
-                'paid_amount',
-
-                'customer_note',
                 'staff_note',
+
                 'datetime_start',
                 'datetime_end',
                 'abs_min_start',
@@ -424,12 +420,8 @@ class AsAgentController extends BaseRestController {
             array_keys( $appt_input ),
             [
                 'book_status',
-                'payment_status',
-                'total_amount',
-                'paid_amount',
-
-                'customer_note',
                 'staff_note',
+
                 'datetime_start',
                 'datetime_end',
                 'abs_min_start',

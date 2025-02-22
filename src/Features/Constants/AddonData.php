@@ -26,7 +26,7 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
         ],
         [
-            'slug'          => 'bookster-tax',
+            'slug'          => 'bookster-taxation',
             'title'         => 'Tax',
             'description'   => 'Calculate Tax Rates for Services and Appointments.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/pricing.jpg',
@@ -42,8 +42,8 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
         ],
         [
-            'slug'          => 'bookster-extra',
-            'title'         => 'Service Extra',
+            'slug'          => 'bookster-extra-options',
+            'title'         => 'Bookster Extra Options',
             'description'   => 'Offer Extra Products, Equipment, Variances to your Customers with Additional Fees.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
             'tags'          => [ 'Booking' ],
@@ -82,7 +82,7 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-booking-process',
+            'slug'          => 'bookster-process',
             'title'         => 'Booking Process',
             'description'   => 'Change the Steps Order, Auto select specific Services, Agents, and Locations.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/addon.jpg',
@@ -90,7 +90,7 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-booking-template',
+            'slug'          => 'bookster-template',
             'title'         => 'Booking Template',
             'description'   => 'Customize each booking form step Layout, and Design.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',
@@ -130,7 +130,7 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-design-toolkit-block',
+            'slug'          => 'bookster-toolkit-block',
             'title'         => 'Design Toolkit Block Editor',
             'description'   => 'Design Toolkit for Block Editor. Various Patterns, Blocks to Design your Booking Page.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/design.jpg',

@@ -29,7 +29,9 @@ class RegisterFacade {
     }
 
     public function add_entry_as_module( $tag, $handle ) {
-        if ( strpos( $handle, ScriptName::MODULE_PREFIX ) !== false ) {
+        $module_handles = apply_filters( 'bookster_module_handles', [] );
+
+        if ( strpos( $handle, ScriptName::MODULE_PREFIX ) !== false || in_array( $handle, $module_handles, true ) ) {
             if ( strpos( $tag, 'type="' ) !== false ) {
                 return preg_replace( '/\stype="\S+\s/', ' type="module" ', $tag, 1 );
             } else {

@@ -203,8 +203,9 @@ class AppointmentModel extends DataModel {
             }
         }
 
-        unset( $arr['staff_note'] );
+        $arr['booking_count'] = count( $arr['bookings'] );
         unset( $arr['bookings'] );
+        unset( $arr['staff_note'] );
         return $arr;
     }
 }

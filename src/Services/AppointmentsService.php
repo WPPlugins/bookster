@@ -213,6 +213,7 @@ class AppointmentsService extends BaseService {
         ->select( 'appt.busy_datetime_start' )
         ->select( 'appt.busy_datetime_end' )
         ->select( 'appt.staff_note' )
+        ->select( 'appt.updated_at' )
         ->select(
             '(SELECT JSON_ARRAYAGG( _assg.`agent_id`)
             FROM ' . AssignmentModel::get_tablename() . " AS _assg

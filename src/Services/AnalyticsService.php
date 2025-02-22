@@ -41,7 +41,10 @@ class AnalyticsService extends BaseService {
                 $total['cancelCase'] += 1;
 
             } else {
-                $revenue = floatval( $appointment->paid_amount );
+                $revenue = 0;
+                foreach ( $appointment->bookings as $booking ) {
+                    $revenue += floatval( $booking->total_amount );
+                }
 
                 $total['revenue']             += $revenue;
                 $data[ $date_key ]['revenue'] += $revenue;
