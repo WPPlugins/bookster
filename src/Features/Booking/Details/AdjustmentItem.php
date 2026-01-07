@@ -14,18 +14,22 @@ class AdjustmentItem {
     public $formula;
     /** @var Decimal */
     public $amount;
+    /** @var array|null */
+    public $meta;
 
     /**
-     * @param string  $id
-     * @param string  $title
-     * @param Formula $formula
-     * @param Decimal $amount
+     * @param string     $id
+     * @param string     $title
+     * @param Formula    $formula
+     * @param Decimal    $amount
+     * @param array|null $meta
      */
-    public function __construct( $id, $title, $formula, $amount ) {
+    public function __construct( $id, $title, $formula, $amount, $meta = null ) {
         $this->id      = $id;
         $this->title   = $title;
         $this->formula = $formula;
         $this->amount  = $amount;
+        $this->meta    = $meta;
     }
 
     public static function from_json( array $item_json ): AdjustmentItem {
@@ -38,6 +42,7 @@ class AdjustmentItem {
             'title'   => $this->title,
             'formula' => $this->formula->to_json(),
             'amount'  => $this->amount->to_number(),
+            'meta'    => $this->meta,
         ];
     }
 

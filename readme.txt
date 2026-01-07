@@ -3,127 +3,428 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.8
-Stable tag: 2.1.1
+Tested up to: 6.9
+Stable tag: 2.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Advanced WordPress Appointment Booking System in a Simplified Interface
+Manage real-time bookings with ease. Multi-step booking form, multiple services and locations, built-in customer dashboard. Accept online or in-person payments seamlessly on your WordPress site.
 
-== Description ==
+## Description
 
-Manage **real-time bookings** with ease. 
+Managing appointments through phone calls, texts, and emails is chaotic.
 
-Multi-step booking form. Multiple services and locations. Built-in customer dashboard. Accept online or in-person payments. All seamlessly on your WordPress site.
+You lose track of bookings, double-book appointments, and spend hours on scheduling instead of serving customers.
 
-Whether you operate online or have a physical location, Bookster helps you quickly establish a robust **appointment scheduling system**, even if you're not a tech expert.
+**Bookster turns your WordPress site into a 24/7 booking system.** 
 
-[youtube https://youtu.be/Lw7BumJNmcw]
+Customers book appointments themselves, see real-time availability, and receive automatic confirmations. 
 
-[DOCUMENTATION](https://docs.yaycommerce.com/bookster) 
+You manage everything from one dashboard.
 
-###⚡️ POWERFUL YET FREE FEATURES
+### 💫 Perfect For
 
-This WordPress booking software offers advanced and effective features for free:
+* Hair salons and barbershops
+* Spas and beauty clinics
+* Massage therapists and wellness centers
+* Personal trainers and fitness coaches
+* Consultants and coaches
+* Tutors and education services
+* Medical and dental practices
+* Any service business that takes appointments
 
-- Easily create and manage appointments for your business.
-- Set working availability for different services or products.
-- [Add discounts, fees](https://wordpress.org/plugins/bookster-discounts-fees/) and [taxes](https://wordpress.org/plugins/bookster-taxation/) quickly.
-- Send automatic booking confirmation and reminder emails to your customers.
-- Increase customer satisfaction by allowing customers to book and cancel appointments as needed.
-- Accept payments through cash or [PayPal](https://wordpress.org/plugins/bookster-paypal/).
-- Get notifications when new appointments are booked on your WordPress site.
-- Track your bookings, agent performance, revenue, and more!
+### 💙 How It Works
 
-###🙌 INTUITIVE ADMIN DASHBOARD
+Customers visit your booking page, choose a service, pick their preferred staff member, select an available time slot, and **book instantly**. 
 
-Enjoy a smooth workflow and ideal user interface in your administrator view:
+You receive an **email notification** and can view all appointments in your calendar dashboard. No more back-and-forth scheduling.
 
-↕️ Drag and drop to reorder the booking steps (available in the [Booking Process addon](https://wpbookster.com/downloads/booking-process-enhancer/)).
-⌚️ Determining the hours of operation for each service and the availability of certain products on specific days.
-🏪 Save time by automating the appointment booking process.
-🧭 Filter appointments by status, time, and date range.
-💫 Quickly update the appointment booking information in a built-in drawer without the need to reload the page.
-🔎 Navigate the admin's booking calendar using multi-select dropdown, date jump, and agent search box effectively.
-🗓️ Easily switch between the calendar's day, week, and month views. This helps you access a comprehensive calendar overview for better organization and planning.
-📊 Get insights into your bookings, cancelation cases, service reports, and performance analytics to make data-driven decisions.
+## 🔥 Key Features (100% Free)
 
+### Unlimited Bookings & Services
 
-###🍒 4 STEPS TO SCHEDULE APPOINTMENTS ON WORDPRESS
+* Create unlimited services with custom names, descriptions, and photos
+* Organize services into categories (e.g., Haircuts, Coloring, Spa Treatments)
+* Set individual duration and pricing for each service
+* [Add taxes](https://wordpress.org/plugins/bookster-taxation/), [fees and discounts](https://wordpress.org/plugins/bookster-discounts-fees/) to bookings
+* No limits on number of appointments per month
+* Offer [service add-ons and upsell options](https://wordpress.org/plugins/bookster-extra-options/)
 
-With its intuitive setup wizard and powerful features, Bookster for WordPress makes scheduling appointments a breeze for both you and your clients. 
+### Smart Scheduling
 
-Let's dive into the 4-step installation process:
+* Set your working hours for each day of the week
+* Configure different availability for different services
+* Add buffer time between appointments (e.g., 15-minute cleanup)
+* Block off days for vacations or holidays
+* Set minimum advance notice for bookings (e.g., require 24-hour notice)
 
-**Step 1: Setting Up Your Schedule**
+### Staff Management
 
-* If you haven't already, start by **installing the Bookster plugin**: Navigate to "Plugins" and click "Add New." Search for "Bookster" and install the plugin.
-* Then, launch the Setup Wizard: Upon activation, the wizard will automatically appear. Click "Start Setup" to begin.
-* On the setup screen, please define your time: Specify your **working hours**, available **time slots**, days off, and buffer intervals between appointments. Customize this to perfectly match your schedule.
+* Add unlimited team members from **Bookster → Agents** menu
+* Set individual working hours for each staff member
+* Assign specific services to specific team members
+* Let customers choose their preferred agent or assign automatically
+* Track performance and bookings per agent
 
-**Step 2: Creating Services and Pricing**
+### Customer Booking Experience
 
-* With the free version, you're allowed to create **unlimited services and categories**. Feel free to define categories for your services (e.g., massages, consultations, lessons).
-* Next, craft compelling descriptions: For each service, create detailed descriptions and upload images highlighting its benefits and duration.
-* Also, set your rates: Define service pricing in your preferred currency. You can even offer discounts or packages thanks to Bookster's Addons.
+* Clean, mobile-friendly booking form that works on all devices
+* Multi-step process: choose service → select staff → pick time → enter details → confirm
+* Customers see only available time slots (no double-booking)
+* Optional customer account dashboard to view and manage their bookings
+* Customers can cancel or reschedule appointments themselves
 
-**Step 3: Add Team Members** 
+### Payment Options
 
-* List your staff members who will be providing the booked services.
-* Define each agent's individual working hours and days off.
-* Associate staff members with specific service categories based on their skills.
+* Accept cash/check for in-person payment
+* Accept PayPal payments online (customers pay when booking)
+* Stripe integration available via addon for credit card payments
+* Mark bookings as paid or unpaid manually
+* Track revenue in the analytics dashboard
 
-**Step 4: Grab the Shortcode to Output Your Booking Calendar**
- 
-* Copy the unique shortcode provided by the wizard.
-* Paste the shortcode into any WordPress page or post where you want the booking calendar to appear.
-* Voila! Your responsive appointment calendar is now **ready to accept bookings**! Clients can choose services, select available staff, and schedule appointments directly through your website.
+### Automatic Notifications
 
-###🚀 WATCH YOUR BUSINESS GROW
+* Email confirmation sent to customers immediately after booking
+* Reminder emails sent before appointment
+* Email notifications sent to admin when new bookings arrive
+* Customize email templates with your branding
+* All emails sent automatically - no manual work required
 
-**Is Bookster the right WordPress plugin for salons?**
+### Admin Dashboard
 
-If you need a free online booking system for salons and spas, Bookster offers these straightforward features to get you started:
+* View all appointments in **Bookster → Calendar** menu
+* Switch between day, week, and month calendar views
+* Click any appointment to view or edit details instantly
+* Filter appointments by status (confirmed, pending, cancelled)
+* Search for specific customers or appointments
+* Drag appointments to different dates to reschedule
+* Color-coded by service or staff member for quick overview
 
-- Easily create a customizable WordPress booking page to display your services, fees, and available agents online.
-- It supports manual bookings and also customer self-books online.
-- Responsive scheduling calendar allows for a super smooth booking experience on any device.
-- Display your beauty services with stunning photos and custom text to attract your salon customers.
-- You can prioritize therapists and staff members in each service based on their skillset and availability.
-- To upgrade your salon business, explore the Bookster addons and equip your online front desk with top-notch features!
+### Analytics & Reports
 
+* Track total bookings and revenue right from dashboard
+* View performance by service (which services are most popular)
+* Monitor individual agent performance
+* Make data-driven decisions about staffing and services
 
-### COMPATIBILITY
+## Premium Addons (Optional)
 
-Firstly, Bookster is compatible with all major WordPress themes. Also, it offers a variety of [customization options](https://wpbookster.com/downloads/themes/) so you can create a booking form that fits your needs.
+Upgrade your booking system with these customizable options:
 
-Have a question? Just shoot it. Bookster is backed by a team of experienced developers who are committed to providing excellent support. 🤗
+**Booking Form**
 
-### THIRD-PARTY INTEGRATIONS
+* Customize booking form steps (reorder, add, or remove steps)
+* Add custom fields to collect specific information
+* Enable recaptcha, brand logo, timezone selector, and more for your booking system.
 
-The WPBookster plugin relies on some 3rd party services to provide front-end booking calendars and process payments. These external integrations include:
+**Advanced Features** (coming in future addons)
 
-- [stripe.com](https://stripe.com/docs/payments): provide payment methods like bank debits or transfers.
-- [fullcalendar.io](https://fullcalendar.io/docs/plugin-index): render event calendar. 
+* Group bookings and classes
+* Recurring appointments
+* Multiple locations management
+* SMS notifications via Twilio
+* Design Toolkit for Block Editor and Elementor
 
-**Enjoy Bookster?** Show us some love with a [quick rating](https://wordpress.org/support/plugin/bookster/reviews/?filter=5)❣️
+## Installation
 
-== Installation ==
-Manual installation is easy and takes less than one minute.
+### Quick Install (Recommended)
 
-1. Download the plugin from wordpress.org, unpack it, and upload the **[Bookster]** folder to your **wp-content/plugins/** directory.
-2. Activate the plugin through the ‘Plugins‘ menu in WordPress.
-3. Go to the **Bookster** menu to start creating your booking scheduling system.
+1. Go to **Plugins → Add New** in your WordPress dashboard
+2. Search for "Bookster"
+3. Click **Install Now** next to Bookster – WordPress Appointment Booking Plugin
+4. Click **Activate** when installation completes
+5. The Setup Wizard will appear automatically
 
-You’re done. Enjoy.
+### Upload ZIP File
 
-== Frequently Asked Questions ==
+1. Download the Bookster plugin ZIP file
+2. Go to **Plugins → Add New**
+3. Click **Upload Plugin** button
+4. Click **Choose File** and select the ZIP file
+5. Click **Install Now**, then **Activate Plugin**
 
-= Is there a premium version of this plugin? =
-Yes, if you're looking for more advanced features, check out [Bookster - All Access](https://wpbookster.com/downloads/all-access/). The Bookster core pro version will come with timezone conversion, multi-currency, and third-party compatibility. We're gathering feedback to refine these potential features. If you want to add feature requests, feel free to visit [Bookster's roadmap](https://feedbo.io/board/bookster/).
+### After Activation: 4-Step Setup Wizard
 
-= How can I get support for Bookster? =
-Simply [create a new topic](https://wordpress.org/support/plugin/bookster/#new-topic-0), and our team will respond promptly to assist you with a quick resolution. For direct assistance, feel free to [contact us](https://wpbookster.com/support)—we’re always happy to help! 🥳
+The setup wizard walks you through configuration in about 5 minutes:
+
+**Step 1: Set Your Schedule**
+* Click **Start Setup** when the wizard appears
+* Enter your business hours (when you're available for appointments)
+* Set your time slot intervals (e.g., 30-minute appointments)
+* Add buffer time between appointments if needed
+* Mark days off (weekends, holidays)
+
+**Step 2: Create Your Services**
+* Click **Add Service** to create your first service
+* Enter service name, description, and duration
+* Upload a photo (optional but recommended)
+* Set the price
+* Assign to a category if using multiple service types
+* Repeat for all services you offer
+
+**Step 3: Add Staff Members**
+* Click **Add Agent** to add your first team member
+* Enter their name and email address
+* Set their working hours (can be different from business hours)
+* Assign which services they can provide
+* Add more team members as needed
+
+**Step 4: Add Booking Form to Your Website**
+* Copy the shortcode shown in the wizard: `[bookster_booking_form]`
+* Go to **Pages → Add New** to create a new page
+* Title it "Book Appointment" or "Schedule Now"
+* Paste the shortcode into the page content
+* Click **Publish**
+* Visit the page to see your live booking calendar
+
+Done! Your booking system is now live and ready to accept appointments.
+
+## Getting Started
+
+### Adding the Booking Calendar to Your Site
+
+**Method 1: Shortcode (Works Anywhere)**
+Add `[bookster_booking_form]` to any page, post, or widget area.
+
+**Method 2: Block Editor**
+1. Edit the page where you want the booking form
+2. Click the **+** button to add a block
+3. Search for "Bookster"
+4. Select the **Bookster Booking Form** block
+5. Publish the page
+
+**Method 3: Classic Editor**
+Paste `[bookster_booking_form]` directly into your content.
+
+### Viewing and Managing Appointments
+
+1. Go to **Bookster → Calendar** in your WordPress dashboard
+2. You'll see all appointments in calendar format
+3. Click any appointment to view details or make changes
+4. Use the view buttons at top to switch between day/week/month views
+5. Use filters to show appointments based on agents or booking status
+
+### Creating a Manual Booking (For Walk-Ins or Phone Bookings)
+
+1. Go to **Bookster → Calendar**
+2. Click the **+ New Appointment** button (or click an empty time slot)
+3. Select the service and staff member
+4. Choose date and time
+5. Enter customer information (name, email, phone)
+6. Select payment method
+7. Click **Create Appointment**
+8. Customer automatically receives confirmation email
+
+## Frequently Asked Questions
+
+### How do customers book appointments?
+
+Customers visit the page where you added the booking calendar (using the shortcode or Gutenberg block). 
+They follow these steps:
+1. Choose a service from the list
+2. Select their preferred staff member (or any available)
+3. Pick a date and available time slot
+4. Enter their name, email, and phone number
+5. Choose payment method and complete booking
+6. Receive instant confirmation email
+
+### Can I accept payments online?
+
+Yes. Bookster includes [PayPal integration](https://wordpress.org/plugins/bookster-paypal/) for free. Go to **Bookster → Settings → Payments tab** to connect your PayPal account. For credit card payments through Stripe, you'll need the [Stripe addon](https://wpbookster.com/addons/).
+
+### How do I set up email notifications?
+
+Email notifications work automatically after activation. To customize them:
+1. Go to **Bookster → Integrations → Email tab**
+2. You'll see templates for confirmation emails and reminders
+3. Edit the subject line and message content
+4. Use placeholder tags like `{appt_number}`, `{customer_name}` and `{service_name}`
+5. Set when reminder emails send (e.g., 24 hours before appointment) - this feature is COMING SOON
+6. Click **Save Changes**
+
+### Can customers cancel or reschedule their own appointments?
+
+Yes, if you enable the [customer dashboard](https://docs.yaycommerce.com/bookster/management/customer-dashboard), then the customers can log in and manage their appointments. 
+
+### How do I block off time for lunch or breaks?
+
+It's easy to adjust opening hours. Go to **Bookster → Settings → Schedule** and add work periods (e.g., 9am-12pm, 1pm-5pm).
+
+### Can different staff members have different schedules?
+
+Yes. When adding or editing an agent:
+1. Go to **Bookster → Agents**
+2. Click on a staff member's name
+3. Choose **Work Schedule** section
+4. Set custom hours for that agent
+5. Click **Save**
+
+Their availability will only show during their working hours.
+
+### How do I add a booking button to my navigation menu?
+
+1. Go to **Appearance → Menus**
+2. Create your booking page first (with the shortcode)
+3. Find that page in the "Pages" section
+4. Click **Add to Menu**
+5. Drag it to your desired position
+6. Click **Save Menu**
+
+Alternatively, you can also add the class `bookster-booking-button` to any button.
+
+### Does it work on mobile phones?
+
+Yes, the booking calendar is fully responsive. Customers can book appointments from smartphones, tablets, or computers. The calendar automatically adjusts to screen size.
+
+### Can I see which services are most popular?
+
+Yes, go to **Bookster → Dashboard → Top Services** in your WP dashboard. You'll see:
+
+* Total bookings per service
+* Revenue by service
+* Busiest times and days
+* Staff performance metrics
+
+### How many services can I create?
+
+Unlimited. The free version has no restrictions on the number of services, staff members, or bookings.
+
+### Is there a limit on monthly bookings?
+
+No. You can receive unlimited appointments every month at no additional cost.
+
+## Troubleshooting
+
+### Booking calendar not showing on my page
+
+**Check 1: Verify the shortcode**
+Make sure you added `[bookster_booking_form]` exactly (with square brackets).
+
+**Check 2: Clear cache**
+If using a caching plugin, clear your cache: **WP Rocket → Clear Cache** or similar.
+
+**Check 3: Theme conflict**
+Temporarily switch to a default WordPress theme (Twenty Twenty-Five) to test. If it works, there's a theme conflict.
+
+### Customers not receiving email confirmations
+
+**Check 1: Email settings**
+Go to **Bookster → Integrations → Email tab** and confirm email notifications are enabled.
+
+**Check 2: Check spam folders**
+Ask customers to check spam/junk folders. Add your domain to their contacts.
+
+**Check 3: WordPress email issues**
+WordPress email can be unreliable. Install an SMTP plugin like **YaySMTP** to improve email delivery:
+1. Install YaySMTP plugin
+2. Connect it to Gmail, SendGrid, or Mailgun
+3. Send a test email to verify
+
+**Check 4: Test with yourself**
+Create a test booking using your own email to confirm emails are sending.
+
+### Time slots not showing as available
+
+**Check 1: Working hours configured**
+Go to **Bookster → Settings → Schedule** and verify hours are set for the day in question.
+
+**Check 2: Agent availability**
+If using staff members, check **Bookster → Agents** and verify the agent works on that day.
+
+**Check 3: Minimum advance notice**
+Check **Bookster → Settings → General → Restrictions**, if you require 24-hour notice, today's appointments won't show.
+
+**Check 4: Service duration**
+If your service is 2 hours but only 1 hour remains before closing time, that slot won't appear.
+
+### Double bookings happening
+
+This shouldn't happen with Bookster. If it does:
+
+**Check 1: Multiple admin users**
+If multiple people manage bookings, ensure everyone refreshes the calendar before creating appointments.
+
+**Check 2: Contact support**
+If this persists, contact Bookster support with specific examples.
+
+### PayPal payments not working
+
+1. Go to **Bookster → Settings → Payments tab**
+2. Verify your PayPal email address is correct
+3. Confirm PayPal is enabled (toggle should be blue/on)
+4. Test in PayPal sandbox mode first
+5. Check if PayPal account is verified and can accept payments
+6. Review PayPal transaction logs for error messages
+
+### Calendar showing wrong timezone
+
+1. Go to **Settings → General** in WordPress
+2. Set your city timezone correctly (e.g., "New York" or "Berlin")
+3. Save changes
+4. Go to **Bookster → Settings** and verify timezone matches
+5. Clear browser cache and reload
+
+## Third-Party Services
+
+Bookster uses these external services to provide full functionality:
+
+**FullCalendar.io**
+
+* Purpose: Renders the interactive booking calendar
+* Privacy: No personal data sent to FullCalendar
+* Terms: https://fullcalendar.io/license
+
+**Stripe.com** (Optional - only if using Stripe addon)
+
+* Purpose: Process credit card payments
+* Data shared: Customer name, email, payment amount
+* Privacy: https://stripe.com/privacy
+
+**PayPal.com**
+
+* Purpose: Process PayPal payments
+* Data shared: Customer name, email, payment amount  
+* Privacy: https://www.paypal.com/privacy
+
+When customers make payments, they're redirected to Stripe or PayPal's secure servers. Bookster does not store credit card numbers.
+
+## Support
+
+Need help? We're here for you:
+
+* **Documentation**: Visit Bookster's [detailed guides](https://docs.yaycommerce.com/bookster/management/dashboard)
+* **Support Forum**: Post questions in the [WordPress.org support forum](https://wordpress.org/support/plugin/bookster/)
+* **Email & Live Chat Support**: Contact us through the [Bookster website](https://wpbookster.com/support/)
+* **Video Tutorials**: Watch setup videos on our [YouTube channel](https://www.youtube.com/@wpbookster)
+
+Response time: We typically respond within 4 hours on business days and 12 hours on weekends.
+
+## We'd Love Your Feedback ❣️
+
+If Bookster helps your business, please leave us a review on WordPress.org! It takes 60 seconds and brightens our day. [Click here ⭐⭐⭐⭐⭐ to share your experience](https://wordpress.org/support/plugin/bookster/reviews/?filter=5).
+
+**Have a feature request?** We're actively developing new features based on user feedback. [Submit your ideas here](https://feedbo.io/board/bookster/).
+
+## Compatibility
+
+**Works With All Major WordPress Themes:**
+
+* Brandy
+* WP Shadcn
+* GeneratePress
+* OceanWP
+* Divi
+* Avada
+* And thousands more
+
+**Page Builders:**
+
+* Elementor
+* Gutenberg (Block Editor)
+* Classic Editor
+* Beaver Builder
+* WPBakery
+
 
 
 == Screenshots ==
@@ -138,6 +439,14 @@ Simply [create a new topic](https://wordpress.org/support/plugin/bookster/#new-t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Jan 07, 2026 - Version 2.2.0 =
+- New: Add on Page, with Go Pro button
+- New: Add a custom opening calendar to service schedule
+- New: Booking Form now has better design, and various features
+- Improved: Optimize Booking Form performance overall
+- Fixed: Several UI issues
+- Fixed: Several Bugs
 
 = Mar 20, 2025 - Version 2.1.1 =
 - Fixed: get_datetime_latest number_of parameter
@@ -249,4 +558,17 @@ Simply [create a new topic](https://wordpress.org/support/plugin/bookster/#new-t
 - Improved: Various UIs
 
 = Jan 11, 2024 – Version 1.0 =
-- Initial Releas
+- Initial Release
+
+## What's Next?
+
+After installing Bookster:
+
+1. Run the 5-step setup wizard
+2. Add the booking calendar to a page
+3. Create a test booking to see the customer experience
+4. Customize email templates with your branding
+5. Share your booking page link with customers
+6. Start accepting appointments 24/7!
+
+Your new booking system is ready to help you grow your business. Welcome to Bookster! 🚀

@@ -7,7 +7,7 @@ use Bookster\Features\Auth\AuthFns;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\PaymentGatewayEnum;
-
+use Bookster\Features\License\LicenseHelper;
 /**
  * Settings Service
  *
@@ -31,6 +31,7 @@ class SettingsService extends BaseService {
     /** @var EmailSettingsService */
     private $email_settings_service;
 
+
     protected function __construct() {
         $this->email_settings_service = EmailSettingsService::get_instance();
     }
@@ -41,9 +42,11 @@ class SettingsService extends BaseService {
         $holidays_settings                     = $this->get_holidays_settings();
         $permissions_settings                  = $this->get_permissions_settings();
         $payment_settings                      = $this->get_payment_settings();
+        $account_settings                      = $this->get_account_settings();
         $customize_settings                    = $this->get_customize_settings();
         $customize_settings['content']['help'] = wp_kses_post( $customize_settings['content']['help'] );
         $email_settings                        = $this->email_settings_service->get_email_settings();
+        $license_info                          = LicenseHelper::get_license_info();
 
         $this->public_data = [
             'generalSettings'     => $general_settings,
@@ -51,6 +54,7 @@ class SettingsService extends BaseService {
             'holidaysSettings'    => $holidays_settings,
             'permissionsSettings' => $permissions_settings,
             'paymentSettings'     => $payment_settings,
+            'accountSettings'     => $account_settings,
             'customizeSettings'   => $customize_settings,
 
             'paymentGateway'      => [
@@ -65,8 +69,10 @@ class SettingsService extends BaseService {
             'holidaysSettings'    => $holidays_settings,
             'permissionsSettings' => $permissions_settings,
             'paymentSettings'     => $payment_settings,
+            'accountSettings'     => $account_settings,
             'customizeSettings'   => $customize_settings,
             'emailSettings'       => $email_settings,
+            'licenseInfo'         => $license_info,
         ];
 
         $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
@@ -177,6 +183,13 @@ class SettingsService extends BaseService {
             SettingsData::DEFAULT_PAYMENT_SETTINGS,
             get_option( self::CORE_SETTINGS_PAYMENT_OPTION, [] )
         );
+    }
+
+    private function get_account_settings() {
+        $account_settings                                       = SettingsData::DEFAULT_ACCOUNT_SETTINGS;
+        $account_settings['enable_guest_booking']               = apply_filters( 'bookster_enable_guest_booking', $account_settings['enable_guest_booking'] );
+        $account_settings['allow_account_create_after_booking'] = apply_filters( 'bookster_allow_account_create_after_booking', $account_settings['allow_account_create_after_booking'] );
+        return $account_settings;
     }
 
     private function get_holidays_settings() {

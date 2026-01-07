@@ -5,6 +5,7 @@ use Bookster\Features\Logger;
 use Bookster\Services\ServicesCategoriesService;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\TransactionModel;
+use Bookster\Models\BookingModel;
 
 /**
  * Core Migrations
@@ -20,6 +21,9 @@ class Migrations {
         }
         if ( '0.0.0' !== $previous_version && version_compare( $previous_version, '2.0', '<' ) ) {
             self::exec_migration( [ self::class, 'migrate_v2_0' ] );
+        }
+        if ( '0.0.0' !== $previous_version && version_compare( $previous_version, '2.2', '<' ) ) {
+            self::exec_migration( [ self::class, 'migrate_v2_2' ] );
         }
     }
 
@@ -61,11 +65,28 @@ class Migrations {
             throw new \Exception( esc_html( 'Error Migrate Version 1.1: ' . $wpdb->last_error ) );
         }
     }
+
     // phpcs:enable
 
     public static function migrate_v2_0() {
         BookingModelMigration::do_migration_v2_0();
     }
+
+    // phpcs:disable
+    public static function migrate_v2_2() {
+        global $wpdb;
+        $booking_table = BookingModel::get_tablename();
+
+        $result = $wpdb->query(
+            "ALTER TABLE $booking_table MODIFY COLUMN customer_id bigint(20) unsigned NULL;"
+        );
+
+        if ( false === $result ) {
+            throw new \Exception( esc_html( 'Error Migrate Version 2.2: ' . $wpdb->last_error ) );
+        }
+    }
+
+    // phpcs:enable
 
     public static function exec_migration( $callback ) {
         try {

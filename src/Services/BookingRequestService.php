@@ -11,8 +11,8 @@ use Bookster\Services\ServicesService;
 use Bookster\Features\Utils\Decimal;
 use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Enums\VisibilityEnum;
-use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
+use Bookster\Models\CustomerModel;
 
 /**
  * Logic for Booking Request from Customer
@@ -142,6 +142,20 @@ class BookingRequestService extends BaseService {
     }
 
     /**
+     * Additional validation for contact information.
+     * Call when guest customer enter contact information after browse the booking steps.
+     *
+     * @param array              $booking_request_input
+     * @param string             $email
+     * @param CustomerModel|null $customer
+     * @return bool|string
+     */
+    public function validate_contact( $booking_request_input, $email, $customer ) {
+        $valid = true;
+        return apply_filters( 'bookster_booking_request_validate_contact', $valid, $booking_request_input, $email, $customer );
+    }
+
+    /**
      * Generate Booking Details when Customer is making a booking
      *
      * @param array $booking_request_input
@@ -165,7 +179,11 @@ class BookingRequestService extends BaseService {
             $service->name,
             1,
             Decimal::from_string( $service->price ),
-            Decimal::zero()
+            Decimal::zero(),
+            [
+                'code' => 'service',
+                'id'   => $service->service_id,
+            ]
         );
 
         $booking    = new Booking( [ $service_item ], Decimal::zero() );

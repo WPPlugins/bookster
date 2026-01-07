@@ -8,6 +8,7 @@ abstract class BaseService {
     protected function prepare_where_args( array $args, array $excluded = [] ): array {
         unset( $args['rest_route'] );
         unset( $args['include'] );
+        unset( $args['raw'] );
 
         foreach ( $excluded as $excluded_key ) {
             unset( $args[ $excluded_key ] );
@@ -18,6 +19,7 @@ abstract class BaseService {
     protected function prepare_count_args( array $args, array $excluded = [] ): array {
         unset( $args['rest_route'] );
         unset( $args['include'] );
+        unset( $args['raw'] );
         unset( $args['limit'] );
         unset( $args['offset'] );
         unset( $args['keywords_separator'] );

@@ -149,6 +149,16 @@ class EmailNotification {
         }
 
         if ( BookStatusEnum::CANCELED === $book_status ) {
+            if ( true === $notifications['canceled_appt_customer']['enabled'] ) {
+                foreach ( $appt->bookings as $booking ) {
+                    $send_task->dispatch_email(
+                        $appt->appointment_id,
+                        $booking->booking_id,
+                        'canceled_appt_customer'
+                    );
+                }
+            }
+
             if ( true === $notifications['canceled_appt_agent']['enabled'] ) {
                 $send_task->dispatch_email(
                     $appt->appointment_id,

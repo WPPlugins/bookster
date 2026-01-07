@@ -305,7 +305,8 @@ class AppointmentsController extends BaseRestController {
         $appointments = $this->appointments_service->query_where_with_info( $args );
         $total        = $this->appointments_service->count_where_with_info( $args );
 
-        $data = array_map(
+        $appointments = apply_filters( 'bookster_query_appointments_models', $appointments );
+        $data         = array_map(
             function( $appointment ) {
                 return $appointment->to_array();
             },
@@ -359,6 +360,8 @@ class AppointmentsController extends BaseRestController {
     public function get_appointment( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
         $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $appointment = apply_filters( 'bookster_get_appointment_model', $appointment );
         return $appointment->to_array();
     }
 
@@ -368,6 +371,7 @@ class AppointmentsController extends BaseRestController {
 
         $transactions = $this->transactions_service->get_by_appt_id( $appointment_id );
 
+        $appointment = apply_filters( 'bookster_get_appointment_model', $appointment );
         return [
             'appointment'  => $appointment->to_array(),
             'transactions' => array_map(

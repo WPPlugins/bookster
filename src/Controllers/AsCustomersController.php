@@ -1,15 +1,15 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\CustomersService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\BookingsService;
-use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Services\AppointmentMetasService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Utils\ArrayUtils;
+
 
 /**
  * As Customer Controller
@@ -25,14 +25,11 @@ class AsCustomersController extends BaseRestController {
     private $appointments_service;
     /** @var BookingsService */
     private $bookings_service;
-    /** @var AppointmentMetasService */
-    private $appointment_metas_service;
 
     protected function __construct() {
-        $this->customers_service         = CustomersService::get_instance();
-        $this->appointments_service      = AppointmentsService::get_instance();
-        $this->bookings_service          = BookingsService::get_instance();
-        $this->appointment_metas_service = AppointmentMetasService::get_instance();
+        $this->customers_service    = CustomersService::get_instance();
+        $this->appointments_service = AppointmentsService::get_instance();
+        $this->bookings_service     = BookingsService::get_instance();
 
         $this->init_hooks();
     }
@@ -216,6 +213,7 @@ class AsCustomersController extends BaseRestController {
         $this->bookings_service->update_by_customer_id( $appointment_id, $customer_id, $args );
 
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        do_action( 'bookster_customer_update_note', $appointment, $appointment_id, $args );
         return $appointment->to_array_for_customer_role( $customer_id );
     }
 

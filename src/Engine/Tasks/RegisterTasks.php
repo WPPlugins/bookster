@@ -15,6 +15,7 @@ class RegisterTasks {
 
         CleanTransactionTask::get_instance();
         SendApptNoticeEmailsTask::get_instance();
+        CheckLicenseStatusTask::get_instance();
     }
 
     public function add_cron_schedules( $schedules ) {

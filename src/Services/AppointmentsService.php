@@ -206,7 +206,7 @@ class AppointmentsService extends BaseService {
     }
 
     private function add_query_select_count_clause( $builder ) {
-        $builder->select( 'COUNT(appt.appointment_id)' );
+        $builder->select( 'COUNT(DISTINCT appt.appointment_id)' );
         return $builder;
     }
 
@@ -258,10 +258,10 @@ class AppointmentsService extends BaseService {
         ->select(
             "(SELECT JSON_OBJECT(
                 'service_id', _serv.`service_id`,
+                'description', _serv.`description`,
                 'service_category_id', _serv.`service_category_id`,
                 'name', _serv.`name`,
-                'price', _serv.`price`,
-                'theme_color', _serv.`theme_color`
+                'price', _serv.`price`
             )
             FROM " . ServiceModel::get_tablename() . " AS _serv
             WHERE _serv.service_id = appt.service_id
@@ -320,7 +320,7 @@ class AppointmentsService extends BaseService {
         ->join(
             CustomerModel::TABLE . ' as `_cust`',
             [ [ 'raw' => '_booking.customer_id = _cust.customer_id' ] ],
-            'INNER'
+            'LEFT'
         )
         ->where( [ 'raw' => '_booking.appointment_id = appt.appointment_id' ] );
         if ( ! is_null( $customer_id ) ) {
@@ -343,9 +343,13 @@ class AppointmentsService extends BaseService {
             '_booking.`booking_details`',
             "'customer_note'",
             '_booking.`customer_note`',
+            "'guest_info'",
+            '_booking.`guest_info`',
             "'_customer'",
             "JSON_OBJECT(
                 'customer_id', _cust.`customer_id`,
+                'avatar_id', _cust.`avatar_id`,
+                'wp_user_id', _cust.`wp_user_id`,
                 'first_name', _cust.`first_name`,
                 'last_name', _cust.`last_name`,
                 'email', _cust.`email`,

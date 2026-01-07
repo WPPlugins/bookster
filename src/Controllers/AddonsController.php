@@ -2,6 +2,8 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Services\AddonsService;
+use Bookster\Features\License\LicenseHelper;
 
 /**
  * AddonsControllser
@@ -11,7 +13,11 @@ use Bookster\Features\Utils\SingletonTrait;
 class AddonsController extends BaseRestController {
     use SingletonTrait;
 
+    /** @var AddonsService */
+    protected $addons_service;
+
     protected function __construct() {
+        $this->addons_service = AddonsService::get_instance();
         $this->init_hooks();
     }
 
@@ -25,6 +31,72 @@ class AddonsController extends BaseRestController {
                     'callback'            => [ $this, 'exec_activate_addon' ],
                     'permission_callback' => function () {
                         return current_user_can( 'activate_plugins' );
+                    },
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addon/deactivate',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_deactivate_addon' ],
+                    'permission_callback' => function () {
+                        return current_user_can( 'activate_plugins' );
+                    },
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addon/install',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_install_addon' ],
+                    'permission_callback' => function () {
+                        return current_user_can( 'install_plugins' );
+                    },
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addon/update',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_update_addon' ],
+                    'permission_callback' => function () {
+                        return current_user_can( 'update_plugins' );
+                    },
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/license/activate',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_activate_license' ],
+                    'permission_callback' => function () {
+                        return current_user_can( 'manage_options' );
+                    },
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/license/deactivate',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_deactivate_license' ],
+                    'permission_callback' => function () {
+                        return current_user_can( 'manage_options' );
                     },
                 ],
             ]
@@ -48,7 +120,84 @@ class AddonsController extends BaseRestController {
         return activate_plugin( $plugin_name );
     }
 
+    public function deactivate_addon( $request ) {
+        $arg = $request->get_json_params();
+
+        $addon_slug  = $arg['slug'];
+        $plugin_name = $addon_slug . '/' . $addon_slug . '.php';
+
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . '/wp-admin/includes/plugin.php';
+        }
+
+        if ( ! is_plugin_active( $plugin_name ) ) {
+            return;
+        }
+
+        return deactivate_plugins( $plugin_name );
+    }
+
+    public function install_addon( $request ) {
+        $arg = $request->get_json_params();
+
+        $addon_slug = $arg['slug'];
+        $item_id    = LicenseHelper::get_edd_item_id_from_slug( $addon_slug );
+        if ( isset( $item_id ) ) {
+            $result = $this->addons_service->process_edd_plugin_installer( $item_id );
+        }
+        $result = $this->addons_service->process_plugin_installer( $addon_slug );
+
+        if ( true === $result ) {
+            $this->activate_addon( $request );
+        }
+
+        return $result;
+    }
+
+    public function update_addon( $request ) {
+        $arg = $request->get_json_params();
+
+        $addon_slug = $arg['slug'];
+        $item_id    = LicenseHelper::get_edd_item_id_from_slug( $addon_slug );
+        if ( isset( $item_id ) ) {
+            return $this->addons_service->process_edd_plugin_updater( $addon_slug, $item_id );
+        }
+        return $this->addons_service->process_plugin_updater( $addon_slug );
+    }
+
+    public function activate_license( $request ) {
+        $arg = $request->get_json_params();
+
+        $license = $arg['license'];
+
+        return $this->addons_service->activate_license( $license );
+    }
+
+    public function deactivate_license() {
+        return $this->addons_service->deactivate_license();
+    }
+
     public function exec_activate_addon( $request ) {
         return $this->exec_write( [ $this, 'activate_addon' ], $request );
+    }
+
+    public function exec_deactivate_addon( $request ) {
+        return $this->exec_write( [ $this, 'deactivate_addon' ], $request );
+    }
+
+    public function exec_install_addon( $request ) {
+        return $this->exec_write( [ $this, 'install_addon' ], $request );
+    }
+
+    public function exec_update_addon( $request ) {
+        return $this->exec_write( [ $this, 'update_addon' ], $request );
+    }
+
+    public function exec_activate_license( $request ) {
+        return $this->exec_write( [ $this, 'activate_license' ], $request );
+    }
+
+    public function exec_deactivate_license( $request ) {
+        return $this->exec_write( [ $this, 'deactivate_license' ], $request );
     }
 }

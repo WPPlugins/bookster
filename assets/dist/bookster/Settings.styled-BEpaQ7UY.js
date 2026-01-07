@@ -1,0 +1,1 @@
+import{_ as e}from"./prefetch.helper-BMyiprig.js";e.styled.div("bw:mb-6 bw:mt-2 bw:flex bw:items-center bw:gap-3");const t=()=>React.createElement("div",{className:"bw:flex"},React.createElement(e.Button,{size:"large",className:"bw:px-5 bw:py-2",type:"submit"},"Save Changes"));export{t as S};

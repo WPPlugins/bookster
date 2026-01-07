@@ -45,6 +45,20 @@ class TransactionsService extends BaseService {
     }
 
     /**
+     * @param int $appointment_id
+     * @param int $customer_id
+     * @return TransactionModel[]
+     */
+    public function get_by_customer_id( $appointment_id, $customer_id ) {
+        return TransactionModel::where(
+            [
+                'appointment_id' => $appointment_id,
+                'customer_id'    => $customer_id,
+            ]
+        );
+    }
+
+    /**
      * @param string $transaction_secret_id
      * @return TransactionModel[]
      */

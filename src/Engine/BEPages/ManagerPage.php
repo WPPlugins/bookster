@@ -220,7 +220,11 @@ class ManagerPage {
         }
     }
 
-    public static function is_manager_page( \WP_Screen $current_screen = null ) {
+    /**
+     * @param \WP_Screen $current_screen
+     * @return bool
+     */
+    public static function is_manager_page( $current_screen = null ) {
         if ( ! $current_screen ) {
             $current_screen = get_current_screen();
         }

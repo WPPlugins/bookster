@@ -53,6 +53,7 @@ class SendApptNoticeEmailsTask extends BaseTask {
 
             case 'new_pending_booking_customer':
             case 'approved_appt_customer':
+            case 'canceled_appt_customer':
             case 'manual_resend_appt_customer':
                 return $this->email_service->send_appt_notice_customer( $appt, $booking, $notice_event );
 

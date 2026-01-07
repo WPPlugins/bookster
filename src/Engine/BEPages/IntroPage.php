@@ -70,18 +70,12 @@ class IntroPage {
         $preset_page = $this->get_preset_page();
 
         if ( 'booking-form' === $preset_page ) {
-            return $this->is_block_editor_page()
-            ? '<!-- wp:shortcode -->
-                [bookster_booking_form]
-            <!-- /wp:shortcode -->'
-            : '[bookster_booking_form]';
-        }
-        if ( 'customer-dashboard' === $preset_page ) {
-            return $this->is_block_editor_page()
-            ? '<!-- wp:shortcode -->
-                [bookster_customer_dashboard]
-            <!-- /wp:shortcode -->'
-            : '[bookster_customer_dashboard]';
+            if ( $this->is_block_editor_page() ) {
+                $default_button_text = __( 'Book an Appointment', 'bookster' );
+                return '<!-- wp:bookster/booking-button {"text":"' . $default_button_text . '"} --><div class="wp-block-buttons"><div class="wp-block-bookster-booking-button wp-block-button" data-button-props="{&quot;className&quot;:&quot;wp-block-button__link wp-element-button&quot;,&quot;style&quot;:{},&quot;children&quot;:&quot;' . $default_button_text . '&quot;}"><button type="button" class="wp-block-button__link wp-element-button">' . $default_button_text . '</button></div></div><!-- /wp:bookster/booking-button -->';
+            } else {
+                return '[bookster_booking_button]';
+            }
         }
         return $content;
     }
@@ -91,9 +85,6 @@ class IntroPage {
 
         if ( 'booking-form' === $preset_page ) {
             return __( 'Booking', 'bookster' );
-        }
-        if ( 'customer-dashboard' === $preset_page ) {
-            return __( 'Customer Dashboard', 'bookster' );
         }
         return $title;
     }

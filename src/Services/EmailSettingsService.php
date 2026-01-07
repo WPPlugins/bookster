@@ -76,6 +76,12 @@ class EmailSettingsService extends BaseService {
                     'heading' => __( 'Appointment confirmed #{appt_number}', 'bookster' ),
                     'message' => __( "Hi <strong>{customer_name}</strong>,\nYour {service_name} appointment has been confirmed.", 'bookster' ),
                 ],
+                'canceled_appt_customer'       => [
+                    'enabled' => false,
+                    'subject' => __( 'Your {site_title} appointment has been canceled!', 'bookster' ),
+                    'heading' => __( 'Appointment canceled #{appt_number}', 'bookster' ),
+                    'message' => __( "Hi <strong>{customer_name}</strong>,\nYour {service_name} appointment has been canceled.", 'bookster' ),
+                ],
 
                 'approved_appt_agent'          => [
                     'enabled' => true,

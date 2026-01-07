@@ -17,6 +17,9 @@ use Bookster\Features\Errors\NotFoundException;
 class BookingsService extends BaseService {
     use SingletonTrait;
 
+    protected function __construct() {
+    }
+
     /**
      * Get Model with Customer Info
      *
@@ -44,6 +47,24 @@ class BookingsService extends BaseService {
         $this->validate_wpdb_query();
 
         return array_map( [ BookingModel::class, 'init_from_data' ], $bookings );
+    }
+
+    /**
+     * @param int $appointment_id
+     * @param int $customer_id
+     * @return BookingModel|null
+     */
+    public function get_booking_by_customer_id( $appointment_id, $customer_id ) {
+        $builder = $this->create_builder_find_where_with_info(
+            [
+                'appointment_id'      => $appointment_id,
+                'booking.customer_id' => $customer_id,
+            ]
+        );
+        $booking = $builder->first();
+        $this->validate_wpdb_query();
+
+        return null === $booking ? null : BookingModel::init_from_data( $booking );
     }
 
     /**
@@ -112,29 +133,46 @@ class BookingsService extends BaseService {
      * @param array $bookings_input
      */
     public function update_by_bookings_input( $appt_id, $bookings_input ) {
-        $bookings = $this->get_bookings( $appt_id );
+        $bookings              = $this->get_bookings( $appt_id );
+        $existing_customer_ids = array_map(
+            function( $booking ) {
+                return $booking->customer_id;
+            },
+            $bookings
+        );
 
+        $input_customer_ids = array_map(
+            function( $input ) {
+                return $input['customer_id'];
+            },
+            $bookings_input
+        );
+
+        // Delete bookings that are no longer in the input
         foreach ( $bookings as $booking ) {
-            $booking_input = null;
-
-            foreach ( $bookings_input as $booking_input ) {
-                if ( $booking_input['customer_id'] === $booking->customer_id ) {
-                    $booking_input = $booking_input;
-                    break;
-                }
-            }
-
-            if ( null === $booking_input ) {
+            if ( ! in_array( $booking->customer_id, $input_customer_ids, true ) ) {
                 $booking->delete();
-
-            } else {
-                $success = $booking->update( BookingModel::prepare_saved_data( $booking_input ) );
-                if ( false === $success ) {
-                    global $wpdb;
-                    throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
-                }
             }
-        }//end foreach
+        }
+
+        // Update existing bookings and create new ones
+        foreach ( $bookings_input as $input ) {
+            if ( in_array( $input['customer_id'], $existing_customer_ids, true ) ) {
+                // Update existing booking
+                $booking = $this->get_booking_by_customer_id( $appt_id, $input['customer_id'] );
+                if ( $booking ) {
+                    $success = $booking->update( BookingModel::prepare_saved_data( $input ) );
+                    if ( false === $success ) {
+                        global $wpdb;
+                        throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
+                    }
+                }
+            } else {
+                // Create new booking
+                $input['appointment_id'] = $appt_id;
+                $this->insert( $input );
+            }
+        }
     }
 
     public function delete_by_appt_id( $appointment_id ) {

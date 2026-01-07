@@ -51,30 +51,30 @@ class Logger {
         }
     }
 
-    public static function log_msg( string $message, $log_level = LogLevelEnum::ERROR, bool $force = false ) {
+    public static function log_msg( string $message, $log_level = LogLevelEnum::ERROR, $detail = [], bool $force = false ) {
         $log                  = new LogModel();
         $log->log_object_id   = null;
         $log->log_object_type = null;
         $log->log_level       = $log_level;
         $log->log_message     = $message;
-        $log->log_detail      = [];
+        $log->log_detail      = $detail;
 
         self::log( $log, $force );
     }
 
-    public static function log_error( string $message ) {
-        self::log_msg( $message, LogLevelEnum::ERROR );
+    public static function log_error( string $message, $detail = [], bool $force = false ) {
+        self::log_msg( $message, LogLevelEnum::ERROR, $detail, $force );
     }
 
-    public static function log_warning( string $message ) {
-        self::log_msg( $message, LogLevelEnum::WARNING );
+    public static function log_warning( string $message, $detail = [], bool $force = false ) {
+        self::log_msg( $message, LogLevelEnum::WARNING, $detail, $force );
     }
 
-    public static function log_info( string $message ) {
-        self::log_msg( $message, LogLevelEnum::INFO );
+    public static function log_info( string $message, $detail = [], bool $force = false ) {
+        self::log_msg( $message, LogLevelEnum::INFO, $detail, $force );
     }
 
-    public static function log_debug( string $message ) {
-        self::log_msg( $message, LogLevelEnum::DEBUG );
+    public static function log_debug( string $message, $detail = [], bool $force = false ) {
+        self::log_msg( $message, LogLevelEnum::DEBUG, $detail, $force );
     }
 }

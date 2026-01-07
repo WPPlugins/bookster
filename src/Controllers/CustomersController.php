@@ -115,6 +115,18 @@ class CustomersController extends BaseRestController {
                 ],
             ]
         );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/customers/import-csv',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_import_customers_from_csv' ],
+                    'permission_callback' => [ $this, 'require_any_records_caps' ],
+                ],
+            ]
+        );
     }
 
     public function query_customers( \WP_REST_Request $request ) {
@@ -196,6 +208,45 @@ class CustomersController extends BaseRestController {
         return $customer->to_array();
     }
 
+    public function import_customers_from_csv( \WP_REST_Request $request ) {
+        $files = $request->get_file_params();
+        if ( empty( $files['file'] ) ) {
+            return [
+                'success' => false,
+                'error'   => 'No file uploaded.',
+            ];
+        }
+
+        $file = $files['file'];
+        if ( UPLOAD_ERR_OK !== $file['error'] ) {
+            return [
+                'success' => false,
+                'error'   => 'File upload failed.',
+            ];
+        }
+
+        $file_type = wp_check_filetype( $file['name'] );
+        if ( 'csv' !== $file_type['ext'] ) {
+            return [
+                'success' => false,
+                'error'   => 'Invalid file type. Only CSV files are allowed.',
+            ];
+        }
+
+        $mapping = json_decode( $request->get_param( 'mapping' ), true );
+        if ( ! $mapping ) {
+            return [
+                'success' => false,
+                'error'   => 'Invalid mapping data.',
+            ];
+        }
+
+        $position   = (int) $request->get_param( 'position' );
+        $batch_size = max( (int) $request->get_param( 'batch_size' ), 100 );
+
+        return $this->customers_service->import_from_csv( $file['tmp_name'], $mapping, $position, $batch_size );
+    }
+
     public function delete_customer( \WP_REST_Request $request ) {
         return $this->customers_service->delete( $request->get_param( 'customer_id' ) );
     }
@@ -238,6 +289,10 @@ class CustomersController extends BaseRestController {
 
     public function exec_link_customer( $request ) {
         return $this->exec_write( [ $this, 'link_customer' ], $request );
+    }
+
+    public function exec_import_customers_from_csv( $request ) {
+        return $this->exec_write( [ $this, 'import_customers_from_csv' ], $request );
     }
 
     public function require_any_records_caps() {

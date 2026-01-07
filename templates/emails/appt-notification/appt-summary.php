@@ -29,9 +29,13 @@ $appt_datetime = $this->placeholders['{appt_datetime}'];
     <?php echo esc_html( $appt->service->name ); ?>
 </p>
 
+<?php do_action( 'bookster_appt_notice_email_after_service', $this ); ?>
+
 <p style="margin: 0; font-size: inherit; font-weight: inherit; color: <?php echo esc_attr( $primary_color ); ?>;">
     <?php echo esc_html( $appt_datetime ); ?>
 </p>
+
+<?php do_action( 'bookster_appt_notice_email_after_datetime', $this ); ?>
 
 <div>
     <table style="border: 0; border-spacing: 0; width: 100%; margin: 16px 0;">

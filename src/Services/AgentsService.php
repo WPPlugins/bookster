@@ -38,6 +38,10 @@ class AgentsService extends BaseService {
         $this->available_agent_service_service = AvailableAgentServiceService::get_instance();
     }
 
+    /**
+     * @param array $args
+     * @return AgentModel[]
+     */
     public function find_where( array $args ): array {
         $agents = AgentModel::where( $this->prepare_where_args( $args ) );
         $this->validate_wpdb_query();
@@ -45,6 +49,10 @@ class AgentsService extends BaseService {
         return $agents;
     }
 
+    /**
+     * @param array $args
+     * @return int
+     */
     public function count_where( array $args ): int {
         $count = AgentModel::count( $this->prepare_count_args( $args ) );
         $this->validate_wpdb_query();
@@ -52,6 +60,10 @@ class AgentsService extends BaseService {
         return $count;
     }
 
+    /**
+     * @param array $args
+     * @return AgentModel[]
+     */
     public function find_where_with_info( array $args ): array {
         $builder = $this->create_builder_find_where_with_info( $this->prepare_where_args( $args ) );
         $agents  = $builder->get();
@@ -88,8 +100,8 @@ class AgentsService extends BaseService {
         return AgentModel::init_from_data( $attributes );
     }
 
-    public function insert( array $attributes ): AgentModel {
-        if ( $this->is_auto_link_wp_users() ) {
+    public function insert( array $attributes, bool $skip_wp_user_connection = false ): AgentModel {
+        if ( ! $skip_wp_user_connection && $this->is_auto_link_wp_users() ) {
             $attributes['wp_user_id'] = $this->connect(
                 $attributes['email'],
                 $attributes['first_name'],

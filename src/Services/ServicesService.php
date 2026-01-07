@@ -96,23 +96,23 @@ class ServicesService extends BaseService {
                 name,
                 description,
                 service_category_id,
-                theme_color,
                 price,
-                duration,
+                duration, 
                 buffer_before,
                 buffer_after,
                 cover_id,
                 gallery_ids,
                 activated,
                 visibility,
+                weekly_schedule_enabled,
+                weekly_schedule,
                 position 
                 ) VALUES (
-                    %s,%s,%d,%s,%f,%d,%d,%d,%d,%s,%s,%s,1
+                    %s,%s,%d,%f,%d,%d,%d,%d,%s,%d,%s,%d,%s,1
                 )",
             $attributes['name'],
             $attributes['description'],
             $attributes['service_category_id'],
-            $attributes['theme_color'],
             $attributes['price'],
             $attributes['duration'],
             $attributes['buffer_before'],
@@ -120,7 +120,9 @@ class ServicesService extends BaseService {
             $attributes['cover_id'],
             $attributes['gallery_ids'],
             $attributes['activated'],
-            $attributes['visibility']
+            $attributes['visibility'],
+            $attributes['weekly_schedule_enabled'],
+            $attributes['weekly_schedule'],
         );
 
         $this->exec_wpdb_query(

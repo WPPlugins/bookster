@@ -32,6 +32,7 @@ class BookingModel extends DataModel {
 
         'customer_note',
         'customer',
+        'guest_info',
     ];
     protected $protected_properties = [
         'booking_id',
@@ -50,12 +51,13 @@ class BookingModel extends DataModel {
         return "CREATE TABLE $tablename (
             booking_id bigint(20) unsigned NOT NULL auto_increment,
             appointment_id bigint(20) unsigned NOT NULL,
-            customer_id bigint(20) unsigned NOT NULL,
+            customer_id bigint(20) unsigned,
             total_amount decimal(13,2) NOT NULL default 0,
             paid_amount decimal(13,2) NOT NULL default 0,
             payment_status varchar(10),
             booking_details text,
             customer_note text,
+            guest_info text,
             created_at timestamp NOT NULL default CURRENT_TIMESTAMP,
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (booking_id),
@@ -73,17 +75,45 @@ class BookingModel extends DataModel {
     protected static $jsonarr_attributes = [
         'booking_details',
         '_customer',
+        'guest_info',
     ];
 
     protected function getCustomerAlias() {
         if ( isset( $this->attributes['customer'] ) ) {
             return $this->attributes['customer'];
         }
-        if ( ! $this->_customer ) {
-            return null;
+
+        if ( $this->_customer && isset( $this->_customer['customer_id'] ) ) {
+            $this->attributes['customer'] = CustomerModel::init_from_data( $this->_customer );
+            return $this->attributes['customer'];
         }
 
-        $this->attributes['customer'] = CustomerModel::init_from_data( $this->_customer );
-        return $this->attributes['customer'];
+        if ( empty( $this->attributes['customer_id'] ) && ! empty( $this->attributes['guest_info'] ) ) {
+            $guest_info = $this->attributes['guest_info'];
+            $first_name = $guest_info['first_name'] ?? '';
+            $last_name  = $guest_info['last_name'] ?? '';
+            $email      = $guest_info['email'] ?? '';
+            $phone      = $guest_info['phone'] ?? '';
+
+            if ( '' === $first_name && '' === $last_name ) {
+                $first_name = __( 'Guest', 'bookster' );
+            }
+
+            $guest_data = [
+                'customer_id' => null,
+
+                'wp_user_id'  => null,
+                'avatar_id'   => null,
+
+                'first_name'  => $first_name,
+                'last_name'   => $last_name,
+                'email'       => $email,
+                'phone'       => $phone,
+            ];
+
+            $this->attributes['customer'] = CustomerModel::init_from_data( $guest_data );
+            return $this->attributes['customer'];
+        }//end if
+        return null;
     }
 }

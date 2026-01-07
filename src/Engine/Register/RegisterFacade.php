@@ -20,7 +20,6 @@ class RegisterFacade {
         add_filter( 'script_loader_tag', [ $this, 'add_entry_as_module' ], 10, 3 );
 
         add_action( 'init', [ $this, 'register_all_assets' ] );
-
         add_filter( 'pre_load_script_translations', [ $this, 'use_mo_file_for_script_translations' ], 10, 4 );
 
         if ( $is_prod && class_exists( '\Bookster\Engine\Register\RegisterProd' ) ) {
@@ -33,13 +32,28 @@ class RegisterFacade {
     public function add_entry_as_module( $tag, $handle ) {
         $module_handles = apply_filters( 'bookster_module_handles', [] );
 
-        if ( strpos( $handle, ScriptName::MODULE_PREFIX ) !== false || in_array( $handle, $module_handles, true ) ) {
-            if ( strpos( $tag, 'type="' ) !== false ) {
-                return preg_replace( '/\stype="\S+\s/', ' type="module" ', $tag, 1 );
-            } else {
-                return str_replace( ' src=', ' type="module" src=', $tag );
-            }
+        if ( strpos( $handle, ScriptName::MODULE_PREFIX ) === false && ! in_array( $handle, $module_handles, true ) ) {
+            return $tag;
         }
+
+        // $handle could has special characters bookster/module/block-booking-button
+        $handle_regex = str_replace( '/', '\/', $handle );
+        // find the string begin with '<script' and end with '</script>' between having 'id="' . $handle . '-js"'
+        $pattern = '/<script[^>]*id="' . $handle_regex . '-js"[^>]*>.*?<\/script>/';
+        preg_match( $pattern, $tag, $matches );
+
+        if ( null !== $matches && count( $matches ) > 0 ) {
+            $script_tag = $matches[0];
+
+            if ( strpos( $script_tag, 'type="' ) !== false ) {
+                $module_tag = preg_replace( '/\stype="\S+\s/', ' type="module" ', $script_tag, 1 );
+            } else {
+                $module_tag = str_replace( ' src=', ' type="module" src=', $script_tag );
+            }
+
+            return str_replace( $script_tag, $module_tag, $tag );
+        }
+
         return $tag;
     }
 
@@ -75,14 +89,8 @@ class RegisterFacade {
             ScriptName::BLOCK_CUSTOMER_DASHBOARD,
         ];
 
-        if ( 'bookster' !== $domain || ! in_array( $handle, $all_handles, true ) || ! is_textdomain_loaded( 'bookster' ) ) {
+        if ( 'bookster' !== $domain || ! in_array( $handle, $all_handles, true ) ) {
             return $json_translations;
-        }
-
-        $mimic_json_translations = get_transient( 'bookster_mimic_json_translations' . BOOKSTER_VERSION );
-
-        if ( false !== $mimic_json_translations ) {
-            return $mimic_json_translations;
         }
 
         $translations = get_translations_for_domain( 'bookster' );
@@ -96,7 +104,7 @@ class RegisterFacade {
             $messages[ $entry->singular ] = $entry->translations;
         }
 
-        $mimic_json_translations = wp_json_encode(
+        return wp_json_encode(
             [
                 'domain'      => 'messages',
                 'locale_data' => [
@@ -104,7 +112,5 @@ class RegisterFacade {
                 ],
             ]
         );
-        set_transient( 'bookster_mimic_json_translations' . BOOKSTER_VERSION, $mimic_json_translations, 30 * DAY_IN_SECONDS );
-        return $mimic_json_translations;
     }
 }

@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Services\SettingsService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\BookingsService;
 use Bookster\Services\CustomersService;
@@ -12,6 +13,9 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\ArrayUtils;
+use Bookster\Features\Utils\RandomUtils;
+use Bookster\Features\Errors\ForbiddenException;
+use Bookster\Features\Constants\DataKey;
 
 /**
  * API Controller for Booking Request from Customer
@@ -21,6 +25,8 @@ use Bookster\Features\Utils\ArrayUtils;
 class BookingRequestController extends BaseRestController {
     use SingletonTrait;
 
+    /** @var SettingsService */
+    private $settings_service;
     /** @var AppointmentsService */
     private $appointments_service;
     /** @var BookingsService */
@@ -37,6 +43,7 @@ class BookingRequestController extends BaseRestController {
     private $booking_request_service;
 
     protected function __construct() {
+        $this->settings_service          = SettingsService::get_instance();
         $this->appointments_service      = AppointmentsService::get_instance();
         $this->bookings_service          = BookingsService::get_instance();
         $this->customers_service         = CustomersService::get_instance();
@@ -82,10 +89,13 @@ class BookingRequestController extends BaseRestController {
         $contact_input      = $booking_request_input['contactInput'];
         $booking_meta_input = $booking_request_input['bookingMetaInput'];
 
-        if ( true === $contact_input['isNewCustomer'] ) {
+        if ( true === $contact_input['isGuest'] ) {
+            $this->guest_can_book_appointment( $contact_input['values']['email'] );
+
             // check customer exist with email -> create new customer
-            $customer                     = $this->update_contact_for_new_customer( $contact_input['values'] );
+            $customer                     = $this->update_contact_for_guest_customer( $contact_input['values'] );
             $booking_input['customer_id'] = $customer->customer_id;
+            $booking_meta_input[ DataKey::BOOKING_META_PREVIEW_CODE ] = RandomUtils::gen_random_string( 8 );
         } else {
             $customer                     = $this->update_contact_for_current_customer( $contact_input['values'] );
             $booking_input['customer_id'] = $customer->customer_id;
@@ -130,11 +140,17 @@ class BookingRequestController extends BaseRestController {
          */
         do_action( 'bookster_request_booking_success', $appointment, $booking, $transaction, $customer, $booking_request_input );
 
-        return [
+        $response = [
             'appointment' => $appointment->to_array_for_customer_role( $customer->customer_id ),
             'transaction' => null === $transaction ? $transaction : $transaction->to_client_array(),
             'customer'    => $customer->to_array_for_customer_role(),
         ];
+        if ( isset( $booking_meta_input['preview_code'] ) ) {
+            $response['preview_code'] = $booking_meta_input['preview_code'];
+        }
+
+        $response = apply_filters( 'bookster_request_booking_response', $response, $appointment, $booking, $transaction, $customer, $booking_request_input );
+        return $response;
     }
 
     private function validate_payload_allowed_keys( $booking_input ) {
@@ -147,7 +163,7 @@ class BookingRequestController extends BaseRestController {
             ],
             'bookingMetaInput' => [],
             'transactionInput' => [ 'transactionId', 'payment_gateway' ],
-            'contactInput'     => [ 'isNewCustomer', 'values' ],
+            'contactInput'     => [ 'isNewCustomer', 'isGuest', 'values' ],
         ];
         $allowed_keys = apply_filters( 'bookster_booking_payload_allowed_keys', $allowed_keys );
 
@@ -182,22 +198,28 @@ class BookingRequestController extends BaseRestController {
         $args         = $request->get_json_params();
         $contact_data = $args['contactInput'];
 
-        return $contact_data['isNewCustomer'] ? true : RestAuth::require_login();
+        return $contact_data['isGuest'] ? true : RestAuth::require_login();
     }
 
-    private function update_contact_for_new_customer( $values ) {
-        $email      = $values['email'];
-        $first_name = $values['first_name'];
-        $last_name  = $values['last_name'];
+    public function guest_can_book_appointment( string $guest_email ) {
+        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
+        if ( true !== $account_settings['enable_guest_booking'] ) {
+            throw new ForbiddenException( 'Please login to book appointment!' );
+        }
 
-        $wp_user_id = $this->customers_service->connect( $email, $first_name, $last_name );
-        do_action( 'register_new_user', $wp_user_id );
+        $user = get_user_by( 'email', $guest_email );
+        if ( false !== $user ) {
+            throw new ForbiddenException( 'Please login to book appointment!' );
+        }
+    }
 
-        $update_args               = ArrayUtils::pick(
+    private function update_contact_for_guest_customer( $values ) {
+        $email = $values['email'];
+
+        $update_args = ArrayUtils::pick(
             $values,
             [ 'first_name', 'last_name', 'phone' ]
         );
-        $update_args['wp_user_id'] = $wp_user_id;
 
         $customer = $this->customers_service->find_one_with_info( [ 'email' => $email ] );
 

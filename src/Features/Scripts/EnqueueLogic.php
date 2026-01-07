@@ -3,6 +3,8 @@ namespace Bookster\Features\Scripts;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\LocalizeService;
+use Bookster\Services\SettingsService;
+use Bookster\Services\AppointmentPreviewService;
 use Bookster\Features\Scripts\ScriptName;
 
 /**
@@ -11,14 +13,23 @@ use Bookster\Features\Scripts\ScriptName;
 class EnqueueLogic {
     use SingletonTrait;
 
+    const VAR_PREVIEW_APPT = 'booksterPreviewAppt';
+
     /** @var LocalizeService */
     private $localize_service;
+    /** @var SettingsService */
+    private $settings_service;
+    /** @var AppointmentPreviewService */
+    private $appointment_preview_service;
 
     private $is_prod = true;
 
     protected function __construct() {
-        $this->localize_service = LocalizeService::get_instance();
-        $this->is_prod          = ! defined( 'BOOKSTER_IS_DEVELOPMENT' ) || BOOKSTER_IS_DEVELOPMENT !== true;
+        $this->localize_service            = LocalizeService::get_instance();
+        $this->settings_service            = SettingsService::get_instance();
+        $this->appointment_preview_service = AppointmentPreviewService::get_instance();
+
+        $this->is_prod = ! defined( 'BOOKSTER_IS_DEVELOPMENT' ) || BOOKSTER_IS_DEVELOPMENT !== true;
     }
 
     public function enqueue_page_manager() {
@@ -128,8 +139,43 @@ class EnqueueLogic {
         $this->localize_service->localize_public_data( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
         $this->localize_service->localize_meta( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
         $this->localize_service->localize_addons( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
+        $this->check_customer_dashboard_preview_appt();
 
         do_action( 'bookster_after_enqueue_script', ScriptName::BLOCK_CUSTOMER_DASHBOARD, $this->is_prod );
+    }
+
+    private function check_customer_dashboard_preview_appt() {
+        if ( is_user_logged_in() ) {
+            return;
+        }
+
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        $customer_id    = isset( $_GET['customerId'] ) ? intval( $_GET['customerId'] ) : 0;
+        $appointment_id = isset( $_GET['apptId'] ) ? intval( $_GET['apptId'] ) : 0;
+        $preview_code   = isset( $_GET['previewCode'] ) ? sanitize_text_field( wp_unslash( $_GET['previewCode'] ) ) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+        if ( 0 === $customer_id || 0 === $appointment_id || '' === $preview_code ) {
+            return;
+        }
+
+        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
+        if ( true !== $account_settings['enable_guest_booking'] ) {
+            return;
+        }
+
+        $appointment = $this->appointment_preview_service->get_preview_appt_booking( $appointment_id, $customer_id, $preview_code );
+        if ( false === $appointment ) {
+            return;
+        }
+
+        wp_localize_script(
+            ScriptName::BLOCK_CUSTOMER_DASHBOARD,
+            self::VAR_PREVIEW_APPT,
+            [
+                'previewAppt' => $appointment->to_array_for_customer_role( $customer_id ),
+            ]
+        );
     }
 
     public function is_prod() {

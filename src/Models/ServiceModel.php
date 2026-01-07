@@ -31,6 +31,9 @@ class ServiceModel extends DataModel {
         'buffer_before',
         'buffer_after',
 
+        'weekly_schedule_enabled',
+        'weekly_schedule',
+
         'cover_id',
         'tagline',
         'description',
@@ -74,6 +77,8 @@ class ServiceModel extends DataModel {
             buffer_before smallint(6) NOT NULL default 0,
             buffer_after smallint(6) NOT NULL default 0,
             gallery_ids text,
+            weekly_schedule_enabled tinyint(1) NOT NULL default false,
+            weekly_schedule longtext,
             cover_id bigint(20) unsigned,
             tags text,
             description text,
@@ -102,9 +107,11 @@ class ServiceModel extends DataModel {
 
     protected static $boolean_attributes = [
         'activated',
+        'weekly_schedule_enabled',
     ];
 
     protected static $jsonarr_attributes = [
+        'weekly_schedule',
         'tags',
         'gallery_ids',
         'display_price',

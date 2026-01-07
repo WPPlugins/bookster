@@ -13,6 +13,12 @@ div#wpcontent {
 #wpbody-content .notice {
   display: none;
 }
+#wpbody-content #screen-meta {
+  display: none;
+}
+#wpbody-content #screen-meta-links {
+  display: none;
+}
 
 #wpfooter {
   display: none;

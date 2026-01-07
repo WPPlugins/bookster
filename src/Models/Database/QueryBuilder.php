@@ -756,7 +756,7 @@ class QueryBuilder {
                     )
                 );
         }
-        if ( strpos( $callback, 'bookster_builder_esc' ) !== false ) {
+        if ( null !== $callback && strpos( $callback, 'bookster_builder_esc' ) !== false ) {
             // private methods
             $callback = [ &$this, $callback ];
         }

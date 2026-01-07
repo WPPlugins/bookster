@@ -48,7 +48,7 @@ class PageSetup {
             return $valid_page_found;
         }
 
-        $post_content = '<!-- wp:bookster/customer-dashboard --><div class="' . $customer_dashboard_block . ' bookster-root" style="height:640px;width:auto;min-width: 820px;margin-left:auto;margin-right:auto"><div></div></div><!-- /wp:bookster/customer-dashboard -->';
+        $post_content = '<!-- wp:bookster/customer-dashboard --><div class="' . $customer_dashboard_block . ' bookster-root" style="height:640px;width:auto;min-width: 315px;margin-left:auto;margin-right:auto"><div></div></div><!-- /wp:bookster/customer-dashboard -->';
         // create new page
         $page_data = [
             'post_status'    => 'publish',

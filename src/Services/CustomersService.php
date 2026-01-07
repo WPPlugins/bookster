@@ -291,6 +291,153 @@ class CustomersService extends BaseService {
         $this->exec_wpdb_query( $query );
     }
 
+    public function import_from_csv( $file, $mapping, $position = 0, $batch_size = 100 ) {
+        if ( ! file_exists( $file ) ) {
+            throw new \Exception( 'CSV file not found or not readable.' );
+        }
+
+        try {
+            $csv = new \SplFileObject( $file, 'r' );
+            // Configure CSV file handling flags:
+            // READ_CSV: Parse lines as CSV records, handling quotes and field separation
+            // SKIP_EMPTY: Ignore empty lines in the file
+            // DROP_NEW_LINE: Remove line endings (\n, \r, \r\n) from the end of each line
+            $csv->setFlags( \SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE );
+        } catch ( \Exception $e ) {
+            throw new \Exception( 'Failed to open CSV file: ' . $e->getMessage() );
+        }
+
+        // Read and validate header
+        $csv->rewind();
+        $header = $csv->current();
+        if ( empty( $header ) || ! is_array( $header ) ) {
+            throw new \Exception( 'CSV header is missing or invalid.' );
+        }
+
+        $column_map = array_map( 'trim', $header );
+        $imported   = 0;
+        $skipped    = 0;
+        $errors     = [];
+        $current    = $position;
+
+        // Skip to the correct position (add 1 to skip header)
+        if ( $position > 0 ) {
+            $csv->seek( $current + 1 );
+        } else {
+            $csv->next();
+            // Skip header
+        }
+
+        // Process batch
+        $batch_count = 0;
+        while ( $batch_count < $batch_size && ! $csv->eof() ) {
+            $row = $csv->current();
+            ++$current;
+            ++$batch_count;
+
+            if ( empty( $row ) || count( $row ) !== count( $column_map ) ) {
+                $csv->next();
+                continue;
+            }
+
+            $row_data = array_combine( $column_map, $row );
+
+            // Map the data using the provided mapping
+            $email = $row_data[ $mapping['emailColumn'] ] ?? '';
+            if ( empty( $email ) ) {
+                ++$skipped;
+                $csv->next();
+                continue;
+            }
+
+            if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+                $errors[] = [
+                    'email'   => $email,
+                    'message' => 'Invalid email format',
+                ];
+                ++$skipped;
+                $csv->next();
+                continue;
+            }
+
+            // Skip if customer already exists
+            $existing = CustomerModel::find_where( [ 'email' => $email ] );
+            if ( $existing ) {
+                ++$skipped;
+                $csv->next();
+                continue;
+            }
+
+            try {
+                $customer             = new CustomerModel();
+                $customer->first_name = $row_data[ $mapping['firstNameColumn'] ] ?? '';
+                $customer->last_name  = $row_data[ $mapping['lastNameColumn'] ] ?? '';
+                $customer->email      = $email;
+
+                // Validate phone number
+                $phone = $row_data[ $mapping['phoneColumn'] ] ?? '';
+                if ( ! empty( $phone ) ) {
+                    // Remove spaces, hyphens, dots, and parentheses
+                    $phone = preg_replace( '/[\s\-\.\(\)]/', '', $phone );
+                    // Must have at least 8 digits, + is optional
+                    if ( ! preg_match( '/^\+?[0-9]{8,}$/', $phone ) ) {
+                        $phone = '';
+                        // Invalid phone number, set to empty
+                    }
+                }
+                $customer->phone      = $phone;
+                $customer->wp_user_id = null;
+
+                $customer = apply_filters( 'bookster_customer_import_before_save', $customer, $row_data );
+                $customer->save();
+                ++$imported;
+            } catch ( \Exception $e ) {
+                $errors[] = [
+                    'email'   => $email,
+                    'message' => $e->getMessage(),
+                ];
+            }//end try
+
+            $csv->next();
+        }//end while
+
+        $has_more = ! $csv->eof();
+
+        // Get total rows for progress tracking. Only run on first batch.
+        $total_rows = 0 === $position ? $this->count_csv_rows( $file ) : -1;
+
+        return [
+            'success'    => true,
+            'total_rows' => $total_rows,
+            'imported'   => $imported,
+            'skipped'    => $skipped,
+            'errors'     => $errors,
+            'position'   => $current,
+            'has_more'   => $has_more,
+            'batch_size' => $batch_size,
+        ];
+    }
+
+    /**
+     * Count total rows in a CSV file efficiently using SplFileObject.
+     *
+     * @param string $file Path to the CSV file.
+     * @return int Number of rows (excluding header).
+     */
+    private function count_csv_rows( $file ) {
+        $csv = new \SplFileObject( $file, 'r' );
+        $csv->setFlags( \SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE );
+
+        // Go to the end of file
+        $csv->seek( PHP_INT_MAX );
+
+        // Get last line number
+        $count = $csv->key();
+
+        // Subtract 1 for header row
+        return max( 0, $count - 1 );
+    }
+
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
         global $wpdb;
         $builder = CustomerModel::create_where_builder( $this->prepare_where_args( $args ), 'customer' );

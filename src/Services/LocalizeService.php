@@ -117,6 +117,7 @@ class LocalizeService extends BaseService {
             'meta'         => [
                 'siteTitle' => get_bloginfo( 'name' ),
                 'isRtl'     => is_rtl(),
+                'logoUrl'   => null,
             ],
             'recordLabels' => $this->get_record_labels(),
             'features'     => $this->settings_service->get_core_features(),

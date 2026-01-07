@@ -1,9 +1,11 @@
 <?php
 namespace Bookster\Features\Email\EmailLoader;
 
+use Bookster\Services\BookingsService;
 use Bookster\Services\PaymentService;
 use Bookster\Services\SettingsService;
 use Bookster\Services\FormatService;
+use Bookster\Services\AppointmentPreviewService;
 use Bookster\Features\Email\EmailLoader;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\BookingModel;
@@ -21,7 +23,7 @@ use Bookster\Engine\BEPages\AgentPage;
 class ApptNoticeEmailLoader implements EmailLoader {
 
     /** @var array */
-    protected $placeholders;
+    public $placeholders;
 
     /** @var AppointmentModel */
     protected $appointment;
@@ -35,21 +37,25 @@ class ApptNoticeEmailLoader implements EmailLoader {
     protected $customer;
 
     /** @var GeneralOptions */
-    protected $general_options;
+    public $general_options;
     /** @var TemplateOptions */
-    protected $template_options;
+    public $template_options;
 
     /** @var string[] */
     protected $recipients;
     /** @var array */
     protected $headers;
 
+    /** @var BookingsService */
+    protected $bookings_service;
     /** @var PaymentService */
     protected $payment_service;
     /** @var SettingsService */
     protected $settings_service;
     /** @var FormatService */
     protected $format_service;
+    /** @var AppointmentPreviewService */
+    protected $appointment_preview_service;
 
     /**
      * @param AppointmentModel $appointment
@@ -61,9 +67,11 @@ class ApptNoticeEmailLoader implements EmailLoader {
      * @param array            $headers
      */
     public function __construct( $appointment, $booking, $general_options, $template_options, $recipients, $copy_recipients = [], $headers = [] ) {
-        $this->payment_service  = PaymentService::get_instance();
-        $this->settings_service = SettingsService::get_instance();
-        $this->format_service   = FormatService::get_instance();
+        $this->bookings_service            = BookingsService::get_instance();
+        $this->payment_service             = PaymentService::get_instance();
+        $this->settings_service            = SettingsService::get_instance();
+        $this->format_service              = FormatService::get_instance();
+        $this->appointment_preview_service = AppointmentPreviewService::get_instance();
 
         $this->appointment = $appointment;
         $this->booking     = $booking;
@@ -88,7 +96,9 @@ class ApptNoticeEmailLoader implements EmailLoader {
     }
 
     protected function load_placeholders() {
-        $this->placeholders               = array_merge( $this->get_site_placeholders(), $this->get_appointment_placeholders() );
+        $placeholders       = array_merge( $this->get_site_placeholders(), $this->get_appointment_placeholders() );
+        $this->placeholders = apply_filters( 'bookster_appt_notice_email_loader_placeholders', $placeholders, $this );
+
         $text_placeholders                = $this->placeholders;
         $text_placeholders['{site_link}'] = $this->placeholders['{site_title}'];
         $text_placeholders['{Bookster}']  = 'Bookster';
@@ -122,8 +132,13 @@ class ApptNoticeEmailLoader implements EmailLoader {
             '{appt_datetime}'  => $appt_datetime,
             '{service_name}'   => $this->appointment->service->name,
 
-            '{customer_name}'  => $this->customer->first_name . ' ' . $this->customer->last_name,
+            '{customer_name}'  => trim( $this->customer->first_name . ' ' . $this->customer->last_name ),
+            '{customer_email}' => $this->customer->email,
+            '{customer_phone}' => $this->customer->phone,
+
             '{agent_name}'     => $this->agent->first_name . ' ' . $this->agent->last_name,
+            '{agent_email}'    => $this->agent->email,
+            '{agent_phone}'    => $this->agent->phone,
 
             '{book_status}'    => $this->appointment->book_status,
             '{payment_status}' => $this->booking->payment_status,
@@ -136,8 +151,6 @@ class ApptNoticeEmailLoader implements EmailLoader {
      * @return string
      */
     protected function get_appt_url() {
-        $customer_dashboard_page_id = $this->settings_service->get_permissions_settings()['customer_dashboard_page_id'];
-
         switch ( $this->template_options->notice_event ) {
             case 'new_booking_manager':
                 return admin_url(
@@ -153,12 +166,10 @@ class ApptNoticeEmailLoader implements EmailLoader {
 
             case 'new_pending_booking_customer':
             case 'approved_appt_customer':
+            case 'canceled_appt_customer':
             case 'manual_resend_appt_customer':
             default:
-                return ( null !== $customer_dashboard_page_id
-                    ? get_permalink( $customer_dashboard_page_id ) . '#/?apptId=' . $this->appointment->appointment_id
-                    : home_url() );
-
+                return $this->appointment_preview_service->get_appt_url_for_customer( $this->appointment, $this->booking );
         }//end switch
     }
 
@@ -202,5 +213,50 @@ class ApptNoticeEmailLoader implements EmailLoader {
         $input = wpautop( wptexturize( $input ) );
         $input = str_replace( '<p>', '<p style="margin: 0 0 16px; color: inherit; font-size: inherit; font-weight: inherit;">', $input );
         echo wp_kses_post( $input );
+    }
+
+    /**
+     * Get the appointment model
+     *
+     * @return AppointmentModel
+     */
+    public function get_appointment(): AppointmentModel {
+        return $this->appointment;
+    }
+
+    /**
+     * Get the booking model
+     *
+     * @return BookingModel
+     */
+    public function get_booking(): BookingModel {
+        return $this->booking;
+    }
+
+    /**
+     * Get the agent model
+     *
+     * @return AgentModel
+     */
+    public function get_agent(): AgentModel {
+        return $this->agent;
+    }
+
+    /**
+     * Get the customer model
+     *
+     * @return CustomerModel
+     */
+    public function get_customer(): CustomerModel {
+        return $this->customer;
+    }
+
+    /**
+     * Get the general email options
+     *
+     * @return GeneralOptions
+     */
+    public function get_general_options(): GeneralOptions {
+        return $this->general_options;
     }
 }

@@ -150,6 +150,11 @@ class SettingsData {
         ],
     ];
 
+    const DEFAULT_ACCOUNT_SETTINGS = [
+        'enable_guest_booking'               => true,
+        'allow_account_create_after_booking' => true,
+    ];
+
     public static function get_default_holidays_settings() {
         return [
             'every_year'    => null,
@@ -182,11 +187,11 @@ class SettingsData {
                         'description' => __( 'Please enter your payment information', 'bookster' ),
                     ],
                     'confirmation' => [
-                        'title'       => __( 'Confimation', 'bookster' ),
-                        'description' => __( 'Your appointment has been booked', 'bookster' ),
+                        'title'       => __( 'Booking Confirmed.', 'bookster' ),
+                        'description' => __( 'Your yoga appointment has been successfully book.', 'bookster' ),
                     ],
                 ],
-                'help'  => __( 'Need help? Call Us Now', 'bookster' ),
+                'help'  => __( 'Call Us Now', 'bookster' ),
             ],
         ];
     }

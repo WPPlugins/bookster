@@ -12,14 +12,23 @@ use Bookster\Features\Enums\LogLevelEnum;
 class NotFoundException extends \Exception implements ResponsableException, LoggableException {
     use LoggableExceptionTrait;
 
+    /**
+     * @param string          $message
+     * @param string          $log_object_type
+     * @param int|null        $log_object_id
+     * @param LogLevelEnum    $log_level
+     * @param array           $log_detail
+     * @param int             $code
+     * @param \Throwable|null $previous
+     */
     public function __construct(
-        string $message,
-        string $log_object_type,
-        int $log_object_id = null,
+        $message,
+        $log_object_type,
+        $log_object_id = null,
         $log_level = LogLevelEnum::INFO,
         $log_detail = [],
         $code = 0,
-        \Throwable $previous = null
+        $previous = null
     ) {
 
         parent::__construct( $message, $code, $previous );

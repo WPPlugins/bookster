@@ -26,17 +26,23 @@ use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
                     ?>
                 </div>
 
+                <?php do_action( 'bookster_appt_notice_email_after_message', $this ); ?>
+
                 <?php
                 $appt_notice_summary_template_file = BOOKSTER_PLUGIN_PATH . 'templates/emails/appt-notification/appt-summary.php';
                 $appt_notice_summary_template_file = apply_filters( 'bookster_appt_notice_summary_template_file', $appt_notice_summary_template_file );
                 require $appt_notice_summary_template_file;
                 ?>
 
+                <?php do_action( 'bookster_appt_notice_email_after_summary', $this ); ?>
+
                 <?php
                 $appt_notice_booking_details_template_file = BOOKSTER_PLUGIN_PATH . 'templates/emails/appt-notification/appt-booking-details.php';
                 $appt_notice_booking_details_template_file = apply_filters( 'bookster_appt_notice_booking_details_template_file', $appt_notice_booking_details_template_file );
                 require $appt_notice_booking_details_template_file;
                 ?>
+
+                <?php do_action( 'bookster_appt_notice_email_after_booking_details', $this ); ?>
             </td>
         </tr>
     </tbody>

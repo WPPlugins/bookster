@@ -162,4 +162,18 @@ class AgentPage {
             $this->enqueue_logic->enqueue_page_agent();
         }
     }
+
+    /**
+     * @param \WP_Screen $current_screen
+     * @return bool
+     */
+    public static function is_agent_page( $current_screen = null ) {
+        if ( ! $current_screen ) {
+            $current_screen = get_current_screen();
+        }
+        if ( ! $current_screen ) {
+            return false;
+        }
+        return 'toplevel_page_' . self::MENU_SLUG === $current_screen->base;
+    }
 }
