@@ -60,6 +60,18 @@ class CustomersController extends BaseRestController {
             ]
         );
 
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/customers/bulk-action',
+            [
+                [
+                    'methods'             => \WP_REST_Server::DELETABLE,
+                    'callback'            => [ $this, 'exec_delete_customers_bulk' ],
+                    'permission_callback' => [ $this, 'require_any_records_caps' ],
+                ],
+            ]
+        );
+
         $customer_id_args = [
             'customer_id' => [
                 'type'     => 'number',
@@ -188,6 +200,14 @@ class CustomersController extends BaseRestController {
         return $this->customers_service->delete( $request->get_param( 'customer_id' ) );
     }
 
+    public function delete_customers_bulk( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        foreach ( $args['ids'] as $id ) {
+            $this->customers_service->delete( $id );
+        }
+        return count( $args['ids'] );
+    }
+
     public function exec_query_customers( $request ) {
         return $this->exec_read( [ $this, 'query_customers' ], $request );
     }
@@ -210,6 +230,10 @@ class CustomersController extends BaseRestController {
 
     public function exec_delete_customer( $request ) {
         return $this->exec_write( [ $this, 'delete_customer' ], $request );
+    }
+
+    public function exec_delete_customers_bulk( $request ) {
+        return $this->exec_write( [ $this, 'delete_customers_bulk' ], $request );
     }
 
     public function exec_link_customer( $request ) {

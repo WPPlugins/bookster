@@ -32,6 +32,8 @@ class Initialize {
         \Bookster\Engine\FEBlocks\BookingButtonShortcode::get_instance();
         \Bookster\Engine\FEBlocks\BookingFormShortcode::get_instance();
         \Bookster\Engine\FEBlocks\BookingButtonBlock::get_instance();
+        \Bookster\Engine\FEBlocks\CustomerDashboardBlock::get_instance();
+        \Bookster\Engine\FEBlocks\BookingFormBlock::get_instance();
 
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
     }

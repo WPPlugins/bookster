@@ -34,8 +34,8 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
         ],
         [
-            'slug'          => 'bookster-pricing',
-            'title'         => 'Pricing',
+            'slug'          => 'bookster-discounts-fees',
+            'title'         => 'Discounts and Fees',
             'description'   => 'Add Discounts, Fees, Happy Hours, and more to your Customers.',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/pricing.jpg',
             'tags'          => [ 'Booking' ],
@@ -154,9 +154,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::COMING_SOON,
         ],
         [
-            'slug'          => 'bookster-notice-sms-twillio',
-            'title'         => 'SMS Notifications via Twillio',
-            'description'   => 'Support SMS Notifications with Twillio',
+            'slug'          => 'bookster-twilio',
+            'title'         => 'SMS Notifications via Twilio',
+            'description'   => 'Support SMS Notifications with Twilio',
             'cover'         => BOOKSTER_PLUGIN_URL . 'assets/images/addons-cover/notification.jpg',
             'tags'          => [ 'Integration' ],
             'releaseStatus' => AddonStatusEnum::COMING_SOON,

@@ -107,6 +107,36 @@ class BookingsService extends BaseService {
         }
     }
 
+    /**
+     * @param int   $appt_id
+     * @param array $bookings_input
+     */
+    public function update_by_bookings_input( $appt_id, $bookings_input ) {
+        $bookings = $this->get_bookings( $appt_id );
+
+        foreach ( $bookings as $booking ) {
+            $booking_input = null;
+
+            foreach ( $bookings_input as $booking_input ) {
+                if ( $booking_input['customer_id'] === $booking->customer_id ) {
+                    $booking_input = $booking_input;
+                    break;
+                }
+            }
+
+            if ( null === $booking_input ) {
+                $booking->delete();
+
+            } else {
+                $success = $booking->update( BookingModel::prepare_saved_data( $booking_input ) );
+                if ( false === $success ) {
+                    global $wpdb;
+                    throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
+                }
+            }
+        }//end foreach
+    }
+
     public function delete_by_appt_id( $appointment_id ) {
         $success = BookingModel::delete_where( [ 'appointment_id' => $appointment_id ] );
 
@@ -138,6 +168,8 @@ class BookingsService extends BaseService {
         $builder = apply_filters( 'bookster_booking_info_query_builder', $builder );
         return $builder;
     }
+
+
 
     /**
      * Generate default booking details

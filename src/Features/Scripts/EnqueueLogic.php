@@ -26,8 +26,8 @@ class EnqueueLogic {
         wp_enqueue_media();
         wp_enqueue_editor();
 
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -46,8 +46,8 @@ class EnqueueLogic {
         wp_enqueue_script( ScriptName::PAGE_AGENT );
         wp_enqueue_media();
 
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -65,8 +65,8 @@ class EnqueueLogic {
         wp_enqueue_script( ScriptName::PAGE_INTRO );
         wp_enqueue_media();
 
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -83,9 +83,10 @@ class EnqueueLogic {
 
     public function enqueue_block_booking_button() {
         wp_enqueue_script( ScriptName::BLOCK_BOOKING_BUTTON );
+
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
         wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -99,9 +100,10 @@ class EnqueueLogic {
 
     public function enqueue_block_booking_form() {
         wp_enqueue_script( ScriptName::BLOCK_BOOKING_FORM );
+
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
         wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -115,9 +117,10 @@ class EnqueueLogic {
 
     public function enqueue_block_customer_dashboard() {
         wp_enqueue_script( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
+
+        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
         wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
-
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }

@@ -181,6 +181,26 @@ class AgentsService extends BaseService {
         return $this->exec_wpdb_query( $query, 'Deleting Agent' );
     }
 
+    public function update_many( array $ids, array $data ) {
+        $affected_rows = AgentModel::update_where(
+            AgentModel::prepare_saved_data( $data ),
+            [
+                'in_args' => [
+                    'agent_id' => [
+                        'values'      => $ids,
+                        'placeholder' => '%d',
+                    ],
+                ],
+            ]
+        );
+
+        if ( false === $affected_rows ) {
+            global $wpdb;
+            throw new \Exception( esc_html( 'Error Saving Agent: ' . $wpdb->last_error ) );
+        }
+        return $affected_rows;
+    }
+
     public function is_auto_link_wp_users(): bool {
         $permissions_settings = $this->settings_service->get_manager_data()['permissionsSettings'];
         return 'auto' === $permissions_settings['agents_link_wp_users'];

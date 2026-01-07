@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
-Tested up to: 6.7
-Stable tag: 2.0.1
+Tested up to: 6.8
+Stable tag: 2.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,11 +14,11 @@ Advanced WordPress Appointment Booking System in a Simplified Interface
 
 Manage **real-time bookings** with ease. 
 
-Design custom booking forms, offer multiple services, define your availability, and accept payments—all within your WordPress dashboard.
+Multi-step booking form. Multiple services and locations. Built-in customer dashboard. Accept online or in-person payments. All seamlessly on your WordPress site.
 
 Whether you operate online or have a physical location, Bookster helps you quickly establish a robust **appointment scheduling system**, even if you're not a tech expert.
 
-[youtube https://youtu.be/w5-h34C686g]
+[youtube https://youtu.be/Lw7BumJNmcw]
 
 [DOCUMENTATION](https://docs.yaycommerce.com/bookster) 
 
@@ -39,14 +39,15 @@ This WordPress booking software offers advanced and effective features for free:
 
 Enjoy a smooth workflow and ideal user interface in your administrator view:
 
-- Determining the hours of operation for each service and the availability of certain products on specific days.
-- Save time by automating the appointment booking process.
-- Filter appointments by status, time, and date range.
-- Quickly update the appointment booking information in a built-in drawer without the need to reload the page.
-- Navigate the admin's booking calendar using multi-select dropdown, date jump, and agent search box effectively.
-- Easily switch between the calendar's day, week, and month views. This helps you access a comprehensive calendar overview for better organization and planning.
-- Get insights into your bookings, cancelation cases, service reports, and performance analytics to make data-driven decisions.
-- Enhance your automation via [Add-ons and extra modules](https://docs.yaycommerce.com/bookster/addons).
+↕️ Drag and drop to reorder the booking steps (available in the [Booking Process addon](https://wpbookster.com/downloads/booking-process-enhancer/)).
+⌚️ Determining the hours of operation for each service and the availability of certain products on specific days.
+🏪 Save time by automating the appointment booking process.
+🧭 Filter appointments by status, time, and date range.
+💫 Quickly update the appointment booking information in a built-in drawer without the need to reload the page.
+🔎 Navigate the admin's booking calendar using multi-select dropdown, date jump, and agent search box effectively.
+🗓️ Easily switch between the calendar's day, week, and month views. This helps you access a comprehensive calendar overview for better organization and planning.
+📊 Get insights into your bookings, cancelation cases, service reports, and performance analytics to make data-driven decisions.
+
 
 ###🍒 4 STEPS TO SCHEDULE APPOINTMENTS ON WORDPRESS
 
@@ -121,8 +122,8 @@ You’re done. Enjoy.
 = Is there a premium version of this plugin? =
 Yes, if you're looking for more advanced features, check out [Bookster - All Access](https://wpbookster.com/downloads/all-access/). The Bookster core pro version will come with timezone conversion, multi-currency, and third-party compatibility. We're gathering feedback to refine these potential features. If you want to add feature requests, feel free to visit [Bookster's roadmap](https://feedbo.io/board/bookster/).
 
-= How can I get support if I got issues with Bookster? =
-You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-topic-0), and we'll come back shortly for a quick fix. Otherwise, feel free to [contact us](https://wpbookster.com/support).
+= How can I get support for Bookster? =
+Simply [create a new topic](https://wordpress.org/support/plugin/bookster/#new-topic-0), and our team will respond promptly to assist you with a quick resolution. For direct assistance, feel free to [contact us](https://wpbookster.com/support)—we’re always happy to help! 🥳
 
 
 == Screenshots ==
@@ -137,6 +138,31 @@ You can [create a new topic](https://wordpress.org/support/plugin/bookster/#new-
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Mar 20, 2025 - Version 2.1.1 =
+- Fixed: get_datetime_latest number_of parameter
+
+= Feb 21, 2025 - Version 2.1.0 =
+- Various UI/UX improvements
+- Record Table Row Bulk Actions
+- Dashboard Service/Agent Top/Leaderboard Report
+- Appointment Filter, Calendar Filter
+- Admin Header New Appointment Button now show in various pages
+- Settings Holiday: Select day/day-range checkbox, improve Holiday Repeat Option
+- Improve Phone Input, Money Input, Image Picker
+- Block Booking Form: add height settings
+- Booking Button now works with class "bookster-booking-button"
+
+= Addons =
+- Released: Bookster Stripe Payments addon v2.1.0
+- Released: Themes addon v2.1.0
+- Released: Multiple Locations addon v2.1.0
+- Released: Custom Fields addon v2.1.0
+- Released: Tax addon v2.1.0
+- Released: Discounts and fees addon v2.1.0
+- Released: Extra Options addon v2.1.0
+- Released: Bookster PayPal Payments addon v2.1.0
+- Released: Bookster Process addon v2.1.0
 
 = Oct 14, 2024 - Version 2.0.1 =
 - Fixed: Dashboard Revenue

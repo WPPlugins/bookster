@@ -80,7 +80,18 @@ class ServicesService extends BaseService {
         global $wpdb;
         $tablename  = ServiceModel::get_tablename();
         $attributes = ServiceModel::prepare_saved_data( $attributes );
-        $query      = $wpdb->prepare(
+
+        $this->exec_wpdb_query(
+            $wpdb->prepare(
+                "UPDATE $tablename 
+                SET position = position + 1
+                WHERE service_category_id = %d
+                ORDER BY position DESC",
+                $attributes['service_category_id']
+            )
+        );
+
+        $query = $wpdb->prepare(
             "INSERT INTO $tablename (
                 name,
                 description,
@@ -96,8 +107,7 @@ class ServicesService extends BaseService {
                 visibility,
                 position 
                 ) VALUES (
-                    %s,%s,%d,%s,%f,%d,%d,%d,%d,%s,%s,%s,
-                    (SELECT IFNULL(MAX( position ), 0) + 1 FROM $tablename name WHERE service_category_id = %d )
+                    %s,%s,%d,%s,%f,%d,%d,%d,%d,%s,%s,%s,1
                 )",
             $attributes['name'],
             $attributes['description'],
@@ -110,8 +120,7 @@ class ServicesService extends BaseService {
             $attributes['cover_id'],
             $attributes['gallery_ids'],
             $attributes['activated'],
-            $attributes['visibility'],
-            $attributes['service_category_id']
+            $attributes['visibility']
         );
 
         $this->exec_wpdb_query(

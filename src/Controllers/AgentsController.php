@@ -71,6 +71,23 @@ class AgentsController extends BaseRestController {
             ]
         );
 
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/agents/bulk-action',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_agents_bulk' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+                [
+                    'methods'             => \WP_REST_Server::DELETABLE,
+                    'callback'            => [ $this, 'exec_delete_agents_bulk' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                ],
+            ]
+        );
+
         $agent_id_args = [
             'agent_id' => [
                 'type'     => 'number',
@@ -216,6 +233,24 @@ class AgentsController extends BaseRestController {
         return $this->agents_service->delete( $request->get_param( 'agent_id' ) );
     }
 
+    public function patch_agents_bulk( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        $this->validate_arguments(
+            array_keys( $args['values'] ),
+            [ 'activated', 'visibility' ]
+        );
+        $affected_rows = $this->agents_service->update_many( $args['ids'], $args['values'] );
+        return $affected_rows;
+    }
+
+    public function delete_agents_bulk( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        foreach ( $args['ids'] as $id ) {
+            $this->agents_service->delete( $id );
+        }
+        return count( $args['ids'] );
+    }
+
     public function exec_get_all_agents( $request ) {
         return $this->exec_read( [ $this, 'get_all_agents' ], $request );
     }
@@ -242,6 +277,14 @@ class AgentsController extends BaseRestController {
 
     public function exec_delete_agent( $request ) {
         return $this->exec_write( [ $this, 'delete_agent' ], $request );
+    }
+
+    public function exec_patch_agents_bulk( $request ) {
+        return $this->exec_write( [ $this, 'patch_agents_bulk' ], $request );
+    }
+
+    public function exec_delete_agents_bulk( $request ) {
+        return $this->exec_write( [ $this, 'delete_agents_bulk' ], $request );
     }
 
     public function exec_link_agent( $request ) {

@@ -27,7 +27,6 @@ class CustomerModel extends DataModel {
         'phone',
 
         'avatar_id',
-        'customer_note',
         'admin_note',
 
         'transient_avatar_url',

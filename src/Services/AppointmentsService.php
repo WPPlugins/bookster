@@ -110,10 +110,10 @@ class AppointmentsService extends BaseService {
 
     /**
      * @param array $appt_attrs
-     * @param array $booking_attrs
+     * @param array $bookings_attrs
      * @return AppointmentModel
      */
-    public function insert( $appt_attrs, $booking_attrs = null ): AppointmentModel {
+    public function insert( $appt_attrs, $bookings_attrs = null ): AppointmentModel {
         $appointment = AppointmentModel::insert( AppointmentModel::prepare_saved_data( $appt_attrs ) );
         if ( is_null( $appointment ) ) {
             global $wpdb;
@@ -121,9 +121,12 @@ class AppointmentsService extends BaseService {
         }
 
         $this->assignments_service->update( $appointment->appointment_id, $appt_attrs['agent_ids'] );
-        if ( $booking_attrs ) {
-            $booking_attrs['appointment_id'] = $appointment->appointment_id;
-            $this->bookings_service->insert( $booking_attrs );
+
+        if ( $bookings_attrs ) {
+            foreach ( $bookings_attrs as $booking_attrs ) {
+                $booking_attrs['appointment_id'] = $appointment->appointment_id;
+                $this->bookings_service->insert( $booking_attrs );
+            }
         }
         return $this->find_by_id_with_info( $appointment->appointment_id );
     }
@@ -162,6 +165,21 @@ class AppointmentsService extends BaseService {
             throw new \Exception( esc_html( 'Error Deleting Appointment: ' . $wpdb->last_error ) );
         }
         return $success;
+    }
+
+    public function update_many( array $ids, array $data ) {
+        $affected_rows = AppointmentModel::update_where(
+            AppointmentModel::prepare_saved_data( $data ),
+            [
+                'raw' => AppointmentModel::build_in_query( $ids, '%d', 'appointment_id' ),
+            ]
+        );
+
+        if ( false === $affected_rows ) {
+            global $wpdb;
+            throw new \Exception( esc_html( 'Error Saving Appointment: ' . $wpdb->last_error ) );
+        }
+        return $affected_rows;
     }
 
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
@@ -316,9 +334,9 @@ class AppointmentsService extends BaseService {
             "'customer_id'",
             '_booking.`customer_id`',
             "'total_amount'",
-            'FORMAT(_booking.`total_amount`, 2)',
+            'CAST(_booking.`total_amount` AS CHAR)',
             "'paid_amount'",
-            'FORMAT(_booking.`paid_amount`, 2)',
+            'CAST(_booking.`paid_amount` AS CHAR)',
             "'payment_status'",
             '_booking.`payment_status`',
             "'booking_details'",

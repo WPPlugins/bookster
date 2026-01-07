@@ -393,22 +393,30 @@ abstract class DataModel {
             ->offset( $offset );
 
         foreach ( $in_args as $column => $in_arg ) {
-            global $wpdb;
-            $values      = $in_arg['values'];
-            $placeholder = $in_arg['placeholder'];
-            $alias_arg   = $in_arg['alias'] ?? $alias;
-
-            $in_query = call_user_func_array(
-                [ $wpdb, 'prepare' ],
-                array_merge(
-                    [ "$alias_arg.$column IN (" . implode( ', ', array_fill( 0, count( $values ), $placeholder ) ) . ')' ],
-                    $values
-                )
-            );
+            $in_query = static::build_in_query( $in_arg['values'], $in_arg['placeholder'], $column, $in_arg['alias'] ?? $alias );
 
             $builder->where( [ 'raw' => $in_query ] );
         }
 
         return $builder;
+    }
+
+    public static function build_in_query( $values, $placeholder, $column, $table_alias = false ) {
+        global $wpdb;
+        if ( false === $table_alias ) {
+            $table_column = $column;
+        } else {
+            $table_column = "$table_alias.$column";
+        }
+
+        $in_query = call_user_func_array(
+            [ $wpdb, 'prepare' ],
+            array_merge(
+                [ "$table_column IN (" . implode( ', ', array_fill( 0, count( $values ), $placeholder ) ) . ')' ],
+                $values
+            )
+        );
+
+        return $in_query;
     }
 }

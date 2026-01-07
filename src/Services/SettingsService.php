@@ -36,13 +36,14 @@ class SettingsService extends BaseService {
     }
 
     private function load_data() {
-        $general_settings     = $this->get_general_settings();
-        $schedule_settings    = $this->get_schedule_settings();
-        $holidays_settings    = $this->get_holidays_settings();
-        $permissions_settings = $this->get_permissions_settings();
-        $payment_settings     = $this->get_payment_settings();
-        $customize_settings   = $this->get_customize_settings();
-        $email_settings       = $this->email_settings_service->get_email_settings();
+        $general_settings                      = $this->get_general_settings();
+        $schedule_settings                     = $this->get_schedule_settings();
+        $holidays_settings                     = $this->get_holidays_settings();
+        $permissions_settings                  = $this->get_permissions_settings();
+        $payment_settings                      = $this->get_payment_settings();
+        $customize_settings                    = $this->get_customize_settings();
+        $customize_settings['content']['help'] = wp_kses_post( $customize_settings['content']['help'] );
+        $email_settings                        = $this->email_settings_service->get_email_settings();
 
         $this->public_data = [
             'generalSettings'     => $general_settings,

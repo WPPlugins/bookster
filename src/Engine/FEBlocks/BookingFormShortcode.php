@@ -33,6 +33,7 @@ class BookingFormShortcode {
         );
 
         $content = '<div class="bookster-root shortcode-bookster-booking-form"
+        style="min-height: 42rem; height: 42rem; margin-left: auto; margin-right: auto;"
         data-id="' . esc_attr( uniqid( '', true ) ) . '"
         data-attributes="' . esc_attr( wp_json_encode( $shortcode_attributes ) ) . '">
         </div>';

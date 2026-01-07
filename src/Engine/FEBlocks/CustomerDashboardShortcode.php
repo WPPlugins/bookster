@@ -32,9 +32,10 @@ class CustomerDashboardShortcode {
             'bookster_customer_dashboard'
         );
 
-        $content = '<div class="bookster-root bookster-mainfe-customer-dashboard"
-        data-id="' . esc_attr( uniqid( '', true ) ) . '"
-        data-attributes="' . esc_attr( wp_json_encode( $block_attributes ) ) . '">
+        $content = '<div class="bookster-root shortcode-bookster-customer-dashboard"
+            style="min-height: 640px; min-width: 800px; max-width: 1152px; margin-left: auto; margin-right: auto;"
+            data-id="' . esc_attr( uniqid( '', true ) ) . '"
+            data-attributes="' . esc_attr( wp_json_encode( $block_attributes ) ) . '">
         </div>';
 
         $this->enqueue_scripts();

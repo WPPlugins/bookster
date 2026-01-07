@@ -9,7 +9,7 @@ use Bookster\Features\Enums\BookStatusEnum;
 class SettingsData {
 
     const DEFAULT_GENERAL_SETTINGS = [
-        'time_slot_step'             => 30,
+        'time_slot_step'             => 60,
         'default_appointment_status' => BookStatusEnum::PENDING,
         'items_per_page'             => 20,
         'phone_country_code'         => 'us',
@@ -186,8 +186,8 @@ class SettingsData {
                         'description' => __( 'Your appointment has been booked', 'bookster' ),
                     ],
                 ],
+                'help'  => __( 'Need help? Call Us Now', 'bookster' ),
             ],
-            'help'    => __( 'Need help? Call Us Now', 'bookster' ),
         ];
     }
 }

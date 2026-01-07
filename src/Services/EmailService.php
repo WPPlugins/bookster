@@ -21,18 +21,12 @@ class EmailService extends BaseService {
 
     /** @var AppointmentsService */
     private $appointments_service;
-    /** @var AppointmentMetasService */
-    private $appointment_metas_service;
     /** @var SettingsService */
     private $settings_service;
-    /** @var PaymentService */
-    private $payment_service;
 
     protected function __construct() {
-        $this->appointments_service      = AppointmentsService::get_instance();
-        $this->appointment_metas_service = AppointmentMetasService::get_instance();
-        $this->settings_service          = SettingsService::get_instance();
-        $this->payment_service           = PaymentService::get_instance();
+        $this->appointments_service = AppointmentsService::get_instance();
+        $this->settings_service     = SettingsService::get_instance();
     }
 
     public function send_mail( $to, $subject, $message, $headers = [] ) {

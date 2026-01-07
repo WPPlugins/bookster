@@ -50,7 +50,7 @@ class BookingRequestService extends BaseService {
         $contact_input = $booking_request_input['contactInput'];
 
         $service_id = $appt_input['service_id'];
-        $service    = $this->services_service->find_by_id( $service_id );
+        $service    = $this->services_service->find_by_id_with_info( $service_id );
         $agent_id   = $appt_input['agent_ids'][0];
         $agent      = $this->agents_service->find_by_id( $agent_id );
 
@@ -68,7 +68,7 @@ class BookingRequestService extends BaseService {
             'buffer_before' => $service->buffer_before,
             'buffer_after'  => $service->buffer_after,
         ];
-        $booking_duration            = apply_filters( 'bookster_booking_duration', $booking_duration, $booking_request_input );
+        $booking_duration            = apply_filters( 'bookster_booking_duration', $booking_duration, $booking_request_input, $service );
         $appt_input['buffer_before'] = $booking_duration['buffer_before'];
         $appt_input['buffer_after']  = $booking_duration['buffer_after'];
 
@@ -119,13 +119,6 @@ class BookingRequestService extends BaseService {
 
         // Validate datetime restrictions and customer booked appointments
         $this->validate_book_restrictions( $php_datetime_start );
-        if ( isset( $contact_input['values']['customer_id'] ) ) {
-            $count = $this->count_conflict_schedule_appointment( $contact_input['values']['customer_id'], $appt_input['busy_datetime_start'], $appt_input['busy_datetime_end'] );
-
-            if ( $count > 0 ) {
-                throw new \InvalidArgumentException( 'Sorry. You already book an appointment at this time!' );
-            }
-        }
 
         $book_status               = $this->settings_service->get_public_data()['generalSettings']['default_appointment_status'];
         $appt_input['book_status'] = $book_status;
@@ -192,29 +185,6 @@ class BookingRequestService extends BaseService {
         return $details;
     }
 
-    private function count_conflict_schedule_appointment( int $customer_id, string $busy_datetime_start, string $busy_datetime_end ) {
-        global $wpdb;
-
-        $conflict_clause = $wpdb->prepare(
-            '((appt.busy_datetime_start BETWEEN %s AND %s) OR (appt.busy_datetime_end BETWEEN %s AND %s))
-            AND (appt.book_status IN (%s, %s))
-            AND booking.customer_id = %d',
-            $busy_datetime_start,
-            $busy_datetime_end,
-            $busy_datetime_start,
-            $busy_datetime_end,
-            BookStatusEnum::PENDING,
-            BookStatusEnum::APPROVED,
-            $customer_id
-        );
-
-        $count = $this->appointments_service->count_where_with_info(
-            [ 'raw' => $conflict_clause ]
-        );
-
-        return $count;
-    }
-
     /**
      * Validate datetime_start is between booking restrictions
      *
@@ -239,7 +209,7 @@ class BookingRequestService extends BaseService {
 
         if ( 'no_restriction' !== $book_restriction_latest[0] ) {
             $restriction_unit = $book_restriction_latest[0];
-            $number_of        = $book_restriction_earliest[1];
+            $number_of        = $book_restriction_latest[1];
 
             $datetime_latest = $this->get_datetime_latest( $now, $restriction_unit, $number_of );
 

@@ -91,7 +91,14 @@ class BookingRequestController extends BaseRestController {
             $booking_input['customer_id'] = $customer->customer_id;
         }
 
-        $appointment                     = $this->appointments_service->insert( $appt_input );
+        /**
+         * Which appointment to add the new booking
+         */
+        $appointment = apply_filters( 'bookster_booking_appointment', null, $appt_input, $booking_input );
+        if ( null === $appointment ) {
+            $appointment = $this->appointments_service->insert( $appt_input );
+        }
+
         $booking_input['appointment_id'] = $appointment->appointment_id;
         $booking                         = $this->bookings_service->insert( $booking_input );
 
@@ -117,6 +124,7 @@ class BookingRequestController extends BaseRestController {
         /** Load Model with Joined Property */
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment->appointment_id );
         $booking     = $this->bookings_service->get_booking( $booking->booking_id );
+
         /**
          * Do something after new booking, blocking the response, e.g: save meta, validate ...
          */

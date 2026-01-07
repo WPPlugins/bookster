@@ -46,7 +46,7 @@ class AgentPage {
         $wp_admin_bar->add_node(
             [
                 'id'    => 'bookster_agent_top_link',
-                'title' => $icon . $title,
+                'title' => '<span style="display: flex; align-items: center;">' . $icon . $title . '</span>',
                 'href'  => admin_url( 'admin.php?page=' . self::MENU_SLUG ),
             ]
         );

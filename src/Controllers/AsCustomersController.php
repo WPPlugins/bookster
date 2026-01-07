@@ -145,7 +145,7 @@ class AsCustomersController extends BaseRestController {
 
         $update_args               = ArrayUtils::pick(
             $args,
-            apply_filters( 'bookster_allowed_customer_profile_args', [ 'first_name', 'last_name', 'phone', 'customer_note' ] )
+            apply_filters( 'bookster_allowed_customer_profile_args', [ 'first_name', 'last_name', 'phone' ] )
         );
         $update_args['wp_user_id'] = $current_user->ID;
 

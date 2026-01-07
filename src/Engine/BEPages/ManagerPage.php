@@ -47,7 +47,7 @@ class ManagerPage {
         $wp_admin_bar->add_node(
             [
                 'id'    => 'bookster_manager_top_link',
-                'title' => $icon . $title,
+                'title' => '<span style="display: flex; align-items: center;">' . $icon . $title . '</span>',
                 'href'  => admin_url( 'admin.php?page=' . self::MENU_SLUG ),
             ]
         );
@@ -183,7 +183,7 @@ class ManagerPage {
         add_submenu_page(
             self::MENU_SLUG,
             __( 'Bookster', 'bookster' ),
-            __( 'Addons', 'bookster' ),
+            __( 'Add-ons', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/addons',
             [ $this, 'render_manager_page' ],

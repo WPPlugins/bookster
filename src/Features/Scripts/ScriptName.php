@@ -6,10 +6,11 @@ namespace Bookster\Features\Scripts;
  */
 class ScriptName {
 
-    public const STYLE_BOOKSTER     = 'bookster/style/bookster';
-    public const STYLE_ADMIN_HIDDEN = 'bookster/style/admin-hidden';
-    public const STYLE_RESET_THEME  = 'bookster/style/reset-theme';
-    public const STYLE_ANIMXYZ      = 'bookster/style/animxyz';
+    public const STYLE_BOOKSTER      = 'bookster/style/bookster';
+    public const STYLE_BOOKSTER_FONT = 'bookster/style/bookster-font';
+    public const STYLE_ADMIN_HIDDEN  = 'bookster/style/admin-hidden';
+    public const STYLE_RESET_THEME   = 'bookster/style/reset-theme';
+    public const STYLE_ANIMXYZ       = 'bookster/style/animxyz';
 
     public const MODULE_PREFIX = 'bookster/module/';
 
