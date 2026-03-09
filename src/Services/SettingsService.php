@@ -23,7 +23,8 @@ class SettingsService extends BaseService {
     public const CORE_SETTINGS_PAYMENT_OPTION     = 'bookster_core_settings_payment';
     public const CORE_SETTINGS_CUSTOMIZE_OPTION   = 'bookster_core_settings_customize';
 
-    public const CORE_INTRO_STATE_OPTION = 'bookster_core_intro_state';
+    public const SETUP_WIZARD_COMPLETED_OPTION = 'bookster_setup_wizard_completed';
+    public const SETUP_WIZARD_SKIPPED_OPTION   = 'bookster_setup_wizard_skipped';
 
     private $public_data;
     private $manager_data;
@@ -47,6 +48,7 @@ class SettingsService extends BaseService {
         $customize_settings['content']['help'] = wp_kses_post( $customize_settings['content']['help'] );
         $email_settings                        = $this->email_settings_service->get_email_settings();
         $license_info                          = LicenseHelper::get_license_info();
+        $public_license_info                   = LicenseHelper::get_public_license_info( $license_info );
 
         $this->public_data = [
             'generalSettings'     => $general_settings,
@@ -56,6 +58,7 @@ class SettingsService extends BaseService {
             'paymentSettings'     => $payment_settings,
             'accountSettings'     => $account_settings,
             'customizeSettings'   => $customize_settings,
+            'licenseInfo'         => $public_license_info,
 
             'paymentGateway'      => [
                 'later' => true === $payment_settings['payment-later']['enabled'] ? PaymentGatewayEnum::LATER : null,
@@ -73,6 +76,8 @@ class SettingsService extends BaseService {
             'customizeSettings'   => $customize_settings,
             'emailSettings'       => $email_settings,
             'licenseInfo'         => $license_info,
+            'timezoneOptions'     => $this->get_timezone_options(),
+            'wpTimezone'          => $this->get_current_wp_timezone(),
         ];
 
         $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
@@ -127,30 +132,100 @@ class SettingsService extends BaseService {
         update_option( self::CORE_SETTINGS_CUSTOMIZE_OPTION, $customize );
     }
 
-    public function get_intro_state() {
-        return get_option(
-            self::CORE_INTRO_STATE_OPTION,
-            [
-                'skipped'   => false,
-                'completed' => false,
-            ]
-        );
+    public function is_setup_wizard_completed() {
+        return (bool) get_option( self::SETUP_WIZARD_COMPLETED_OPTION, false );
     }
 
-    public function need_to_run_intro() {
-        $intro_state = $this->get_intro_state();
-
-        return ! $intro_state['skipped'] && ! $intro_state['completed'];
+    public function mark_setup_wizard_completed( $skipped = false ) {
+        update_option( self::SETUP_WIZARD_COMPLETED_OPTION, true );
+        update_option( self::SETUP_WIZARD_SKIPPED_OPTION, $skipped );
     }
 
-    public function update_intro_state( $args ) {
-        update_option(
-            self::CORE_INTRO_STATE_OPTION,
-            [
-                'skipped'   => $args['skipped'] ?? false,
-                'completed' => $args['completed'] ?? false,
-            ]
-        );
+    public function is_setup_wizard_skipped() {
+        return (bool) get_option( self::SETUP_WIZARD_SKIPPED_OPTION, false );
+    }
+
+
+    private function get_timezone_options() {
+        $groups = [];
+
+        // ---- IANA timezone identifiers grouped by region ----
+        $by_region = [];
+        foreach ( timezone_identifiers_list() as $tz_id ) {
+            $parts  = explode( '/', $tz_id, 2 );
+            $region = $parts[0];
+            $label  = str_replace( '_', ' ', $parts[1] ?? $tz_id );
+
+            $by_region[ $region ][] = [
+                'value' => $tz_id,
+                'label' => $label,
+            ];
+        }
+
+        $region_order = [
+            'Africa',
+            'America',
+            'Antarctica',
+            'Arctic',
+            'Asia',
+            'Atlantic',
+            'Australia',
+            'Europe',
+            'Indian',
+            'Pacific',
+        ];
+
+        foreach ( $region_order as $region ) {
+            if ( ! empty( $by_region[ $region ] ) ) {
+                $groups[] = [
+                    'group'   => $region,
+                    'options' => $by_region[ $region ],
+                ];
+            }
+        }
+
+        // Single GMT entry (matching WordPress behavior)
+        $groups[] = [
+            'group'   => 'UTC',
+            'options' => [
+                [
+                    'value' => 'UTC',
+                    'label' => 'UTC',
+                ],
+            ],
+        ];
+
+        // ---- Manual UTC offsets ----
+        $manual = [];
+        for ( $i = -12; $i <= 14; $i++ ) {
+            $manual[] = [
+                'value' => (string) $i,
+                'label' => sprintf( 'UTC%+d', $i ),
+            ];
+
+            if ( $i > -12 && $i < 14 ) {
+                $manual[] = [
+                    'value' => (string) ( $i + 0.5 ),
+                    'label' => sprintf( 'UTC%+d:30', $i ),
+                ];
+            }
+        }
+        $groups[] = [
+            'group'   => 'Manual Offsets',
+            'options' => $manual,
+        ];
+
+        return $groups;
+    }
+
+    private function get_current_wp_timezone() {
+        $current = get_option( 'timezone_string' );
+
+        if ( empty( $current ) ) {
+            $current = (string) get_option( 'gmt_offset' );
+        }
+
+        return $current;
     }
 
     private function get_general_settings() {

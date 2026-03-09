@@ -18,7 +18,7 @@ class LicenseHandler {
     protected $slug;
 
     /**
-     * @var number
+     * @var int
      */
     protected $edd_item_id;
 
@@ -81,13 +81,10 @@ class LicenseHandler {
     }
 
     public function is_license_valid() {
-        $is_prod = ! defined( 'BOOKSTER_IS_DEVELOPMENT' ) || BOOKSTER_IS_DEVELOPMENT !== true;
-        if ( ! $is_prod ) {
+
+        if ( ! isset( $this->edd_item_id ) ) {
             return true;
         }
-
-        $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
-
-        return ! empty( $license_key );
+        return LicenseHelper::is_license_valid( $this->edd_item_id );
     }
 }

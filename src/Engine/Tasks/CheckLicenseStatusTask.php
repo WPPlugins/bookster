@@ -8,7 +8,6 @@ use Bookster\Features\Enums\CronEnum;
 use Bookster\Services\AddonsService;
 
 /**
- * Clean Orphaned Transactions Task
  *
  * @method static CheckLicenseStatusTask get_instance()
  */
@@ -30,6 +29,6 @@ class CheckLicenseStatusTask extends BaseTask {
     }
 
     protected function create_dispatcher() {
-        return new IntervalDispatcher( $this->task_name, CronEnum::EVERY_5_MINS );
+        return new IntervalDispatcher( $this->task_name, CronEnum::DAILY );
     }
 }

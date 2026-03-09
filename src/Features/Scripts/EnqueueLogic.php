@@ -72,8 +72,8 @@ class EnqueueLogic {
         do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_AGENT, $this->is_prod );
     }
 
-    public function enqueue_page_intro() {
-        wp_enqueue_script( ScriptName::PAGE_INTRO );
+    public function enqueue_page_setup_wizard() {
+        wp_enqueue_script( ScriptName::PAGE_SETUP_WIZARD );
         wp_enqueue_media();
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
@@ -82,14 +82,14 @@ class EnqueueLogic {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
 
-        $this->localize_service->localize_public_data( ScriptName::PAGE_INTRO );
-        $this->localize_service->localize_manager_data( ScriptName::PAGE_INTRO );
-        $this->localize_service->localize_meta( ScriptName::PAGE_INTRO );
-        $this->localize_service->localize_addons( ScriptName::PAGE_INTRO );
+        $this->localize_service->localize_public_data( ScriptName::PAGE_SETUP_WIZARD );
+        $this->localize_service->localize_manager_data( ScriptName::PAGE_SETUP_WIZARD );
+        $this->localize_service->localize_meta( ScriptName::PAGE_SETUP_WIZARD );
+        $this->localize_service->localize_addons( ScriptName::PAGE_SETUP_WIZARD );
 
         remove_all_actions( 'admin_notices' );
 
-        do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_INTRO, $this->is_prod );
+        do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_SETUP_WIZARD, $this->is_prod );
     }
 
     public function enqueue_block_booking_button() {

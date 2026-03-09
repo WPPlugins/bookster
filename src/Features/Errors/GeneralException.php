@@ -12,7 +12,7 @@ class GeneralException extends \Exception implements ResponsableException, Logga
 
     private $status_code;
 
-    public function __construct( $message, $code = 'general_error', $status_code = 500 ) {
+    public function __construct( $message, $code = 0, $status_code = 500 ) {
         parent::__construct( $message, $code );
         $this->status_code = $status_code;
     }

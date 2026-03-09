@@ -19,9 +19,9 @@ class ScriptName {
     public const LIB_ICONS      = 'bookster/module/icons';
     public const LIB_COMPONENTS = 'bookster/module/components';
 
-    public const PAGE_MANAGER = 'bookster/module/page-manager';
-    public const PAGE_AGENT   = 'bookster/module/page-agent';
-    public const PAGE_INTRO   = 'bookster/module/page-intro';
+    public const PAGE_MANAGER      = 'bookster/module/page-manager';
+    public const PAGE_AGENT        = 'bookster/module/page-agent';
+    public const PAGE_SETUP_WIZARD = 'bookster/module/page-setup-wizard';
 
     public const BLOCK_BOOKING_BUTTON     = 'bookster/module/block-booking-button';
     public const BLOCK_BOOKING_FORM       = 'bookster/module/block-booking-form';

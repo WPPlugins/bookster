@@ -19,6 +19,7 @@ class Initialize {
         \Bookster\Engine\Ajax::get_instance();
         \Bookster\Engine\Auth::get_instance();
         \Bookster\Engine\Admin::get_instance();
+        \Bookster\Engine\AdminNotice::get_instance();
 
         \Bookster\Engine\Booking\BookingLogic::get_instance();
         \Bookster\Engine\Tasks\RegisterTasks::get_instance();
@@ -26,7 +27,7 @@ class Initialize {
 
         \Bookster\Engine\BEPages\ManagerPage::get_instance();
         \Bookster\Engine\BEPages\AgentPage::get_instance();
-        \Bookster\Engine\BEPages\IntroPage::get_instance();
+        \Bookster\Engine\BEPages\SetupWizardPage::get_instance();
 
         \Bookster\Engine\FEBlocks\CustomerDashboardShortcode::get_instance();
         \Bookster\Engine\FEBlocks\BookingButtonShortcode::get_instance();
@@ -36,5 +37,6 @@ class Initialize {
         \Bookster\Engine\FEBlocks\BookingFormBlock::get_instance();
 
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
+        \Bookster\Engine\Intergration\InAppNotification::get_instance();
     }
 }

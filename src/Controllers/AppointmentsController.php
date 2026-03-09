@@ -431,7 +431,16 @@ class AppointmentsController extends BaseRestController {
     }
 
     public function delete_appointment( \WP_REST_Request $request ) {
-        return $this->appointments_service->delete( $request->get_param( 'appointment_id' ) );
+        $appointment_id = $request->get_param( 'appointment_id' );
+
+        // Get appointment with agents before deletion
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        // Fire delete hook
+        do_action( 'bookster_manager_delete_appointment', $appointment );
+
+        // Proceed with deletion
+        return $this->appointments_service->delete( $appointment_id );
     }
 
     public function patch_appointments_bulk( \WP_REST_Request $request ) {
@@ -440,13 +449,36 @@ class AppointmentsController extends BaseRestController {
             array_keys( $args['values'] ),
             [ 'book_status' ]
         );
+
+        // Fetch appointments BEFORE updating to preserve old state
+        $old_appointments = $this->appointments_service->query_where_with_info(
+            [ 'appointment_id' => $args['ids'] ]
+        );
+
+        // Perform bulk update
         $affected_rows = $this->appointments_service->update_many( $args['ids'], $args['values'] );
+
+        // Fire hooks for each updated appointment
+        foreach ( $old_appointments as $old_appointment ) {
+            $new_appointment = $this->appointments_service->find_by_id_with_info(
+                $old_appointment->appointment_id
+            );
+            do_action( 'bookster_manager_update_appointment', $new_appointment, $old_appointment );
+        }
+
         return $affected_rows;
     }
 
     public function delete_appointments_bulk( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
         foreach ( $args['ids'] as $id ) {
+            // Get appointment with agents before deletion
+            $appointment = $this->appointments_service->find_by_id_with_info( $id );
+
+            // Fire delete hook
+            do_action( 'bookster_manager_delete_appointment', $appointment );
+
+            // Proceed with deletion
             $this->appointments_service->delete( $id );
         }
         return count( $args['ids'] );

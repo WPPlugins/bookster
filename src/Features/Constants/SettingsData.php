@@ -191,7 +191,7 @@ class SettingsData {
                         'description' => __( 'Your yoga appointment has been successfully book.', 'bookster' ),
                     ],
                 ],
-                'help'  => __( 'Call Us Now', 'bookster' ),
+                'help'  => __( 'Call Us: +123-456-789', 'bookster' ),
             ],
         ];
     }

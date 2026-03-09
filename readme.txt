@@ -4,7 +4,7 @@ Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
 Tested up to: 6.9
-Stable tag: 2.2.0
+Stable tag: 3.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -425,8 +425,6 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 * Beaver Builder
 * WPBakery
 
-
-
 == Screenshots ==
 1. User-friendly booking form 
 2. Approve and update an appointment in the salon booking system
@@ -439,6 +437,13 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Mar 9, 2026 - Version 3.0.0 =
+- New: Setup Wizard with 4 steps
+- New: Notice Panel, Show notice in Bookter Admin when new Booking need Approve
+- Improved: Addon Pages with Update All button
+- Improved: Optimize & update several libraries
+
 
 = Jan 07, 2026 - Version 2.2.0 =
 - New: Add on Page, with Go Pro button
@@ -564,7 +569,7 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 
 After installing Bookster:
 
-1. Run the 5-step setup wizard
+1. Run the setup wizard
 2. Add the booking calendar to a page
 3. Create a test booking to see the customer experience
 4. Customize email templates with your branding

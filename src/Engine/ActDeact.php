@@ -139,6 +139,12 @@ class ActDeact {
     private static function single_activate() {
         self::upgrade_procedure();
         PageSetup::get_instance()->maybe_create_pages();
+
+        // Initialize setup wizard completion status on first activation
+        if ( false === get_option( SettingsService::SETUP_WIZARD_COMPLETED_OPTION ) ) {
+            add_option( SettingsService::SETUP_WIZARD_COMPLETED_OPTION, false );
+        }
+
         // Clear the permalinks
         flush_rewrite_rules();
     }

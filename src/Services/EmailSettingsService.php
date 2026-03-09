@@ -47,7 +47,7 @@ class EmailSettingsService extends BaseService {
     private function get_default_email_settings() {
         return [
             'general_options' => [
-                'sender_name'     => get_bloginfo( 'name' ),
+                'sender_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
                 'sender_email'    => get_bloginfo( 'admin_email' ),
                 'mail_footer'     => '{site_link} - Powered by {Bookster}',
 

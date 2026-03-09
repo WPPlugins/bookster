@@ -168,13 +168,18 @@ class AddonsController extends BaseRestController {
     public function activate_license( $request ) {
         $arg = $request->get_json_params();
 
-        $license = $arg['license'];
+        $license     = $arg['license'];
+        $edd_item_id = isset( $arg['edd_item_id'] ) ? intval( $arg['edd_item_id'] ) : null;
 
-        return $this->addons_service->activate_license( $license );
+        return $this->addons_service->activate_license( $license, $edd_item_id );
     }
 
-    public function deactivate_license() {
-        return $this->addons_service->deactivate_license();
+    public function deactivate_license( $request ) {
+        $arg = $request->get_json_params();
+
+        $edd_item_id = isset( $arg['edd_item_id'] ) ? intval( $arg['edd_item_id'] ) : null;
+
+        return $this->addons_service->deactivate_license( $edd_item_id );
     }
 
     public function exec_activate_addon( $request ) {

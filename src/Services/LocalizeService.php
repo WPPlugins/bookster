@@ -8,6 +8,7 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Controllers\BaseRestController;
 use Bookster\Engine\BEPages\AgentPage;
 use Bookster\Engine\BEPages\ManagerPage;
+use Bookster\Services\AdminNoticeService;
 
 /**
  * Localize Service
@@ -37,6 +38,8 @@ class LocalizeService extends BaseService {
     private $customers_service;
     /** @var AppointmentsService */
     private $appointments_service;
+    /** @var AdminNoticeService */
+    private $admin_notice_service;
 
     protected function __construct() {
         $this->auth_service         = AuthService::get_instance();
@@ -45,6 +48,7 @@ class LocalizeService extends BaseService {
         $this->agents_service       = AgentsService::get_instance();
         $this->customers_service    = CustomersService::get_instance();
         $this->appointments_service = AppointmentsService::get_instance();
+        $this->admin_notice_service = AdminNoticeService::get_instance();
     }
 
     public function localize_public_data( $handle ) {
@@ -115,9 +119,11 @@ class LocalizeService extends BaseService {
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
             ],
             'meta'         => [
-                'siteTitle' => get_bloginfo( 'name' ),
-                'isRtl'     => is_rtl(),
-                'logoUrl'   => null,
+                'siteTitle'          => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+                'isRtl'              => is_rtl(),
+                'logoUrl'            => null,
+                'setupWizardSkipped' => $this->settings_service->is_setup_wizard_skipped(),
+                'licenseIssues'      => $this->admin_notice_service->get_license_issues(),
             ],
             'recordLabels' => $this->get_record_labels(),
             'features'     => $this->settings_service->get_core_features(),

@@ -6,7 +6,6 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SettingsService;
 use Bookster\Services\EmailSettingsService;
 use Bookster\Services\EmailService;
-use Bookster\Engine\BEPages\IntroPage;
 
 /**
  * Settings Controller
@@ -87,18 +86,6 @@ class SettingsController extends BaseRestController {
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_patch_payment_settings' ],
                     'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
-                ],
-            ]
-        );
-
-        register_rest_route(
-            self::REST_NAMESPACE,
-            '/settings/intro',
-            [
-                [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_intro_state' ],
-                    'permission_callback' => [ IntroPage::class, 'require_caps_for_intro' ],
                 ],
             ]
         );
@@ -191,11 +178,6 @@ class SettingsController extends BaseRestController {
         do_action( 'bookster_update_payment_settings', $json_params );
     }
 
-    public function patch_intro_state( \WP_REST_Request $request ) {
-        $args = $request->get_json_params();
-        $this->settings_service->update_intro_state( $args );
-    }
-
     public function patch_customize_settings( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
         $this->settings_service->update_customize_settings( $json_params['customize'] );
@@ -244,10 +226,6 @@ class SettingsController extends BaseRestController {
 
     public function exec_patch_holidays_settings( $request ) {
         return $this->exec_write( [ $this, 'patch_holidays_settings' ], $request );
-    }
-
-    public function exec_patch_intro_state( $request ) {
-        return $this->exec_write( [ $this, 'patch_intro_state' ], $request );
     }
 
     public function exec_patch_customize_settings( $request ) {

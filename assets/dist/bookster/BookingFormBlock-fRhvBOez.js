@@ -1,1 +1,0 @@
-import{f as e,_ as a}from"./prefetch.helper-BMyiprig.js";function t(){const{layout:t}=e.useBookingParts();return React.createElement("div",{"data-element":"layout-wrapper","data-variant":"default",className:"bw:h-full bw:w-full"},React.createElement(a.Slot,{key:t.key,className:"bw:border bw:mx-auto bw:box-content bw:shadow-sm bw:hover:shadow-base"},t.node))}export{t as B};

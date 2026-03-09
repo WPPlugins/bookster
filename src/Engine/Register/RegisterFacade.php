@@ -46,7 +46,7 @@ class RegisterFacade {
             $script_tag = $matches[0];
 
             if ( strpos( $script_tag, 'type="' ) !== false ) {
-                $module_tag = preg_replace( '/\stype="\S+\s/', ' type="module" ', $script_tag, 1 );
+                $module_tag = preg_replace( '/\stype="\S+\s/', ' type="module" ', $script_tag, -1 );
             } else {
                 $module_tag = str_replace( ' src=', ' type="module" src=', $script_tag );
             }
@@ -59,7 +59,7 @@ class RegisterFacade {
 
     public function register_all_assets() {
         wp_register_style( ScriptName::STYLE_BOOKSTER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/style.css', [], BOOKSTER_VERSION );
-        wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700', [], BOOKSTER_VERSION );
+        wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400..700', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ADMIN_HIDDEN, BOOKSTER_PLUGIN_URL . 'assets/css/admin-hidden.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_RESET_THEME, BOOKSTER_PLUGIN_URL . 'assets/css/reset-theme.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ANIMXYZ, BOOKSTER_PLUGIN_URL . 'assets/css/animxyz.min.css', [], BOOKSTER_VERSION );
@@ -83,7 +83,6 @@ class RegisterFacade {
         $all_handles = [
             ScriptName::PAGE_MANAGER,
             ScriptName::PAGE_AGENT,
-            ScriptName::PAGE_INTRO,
             ScriptName::BLOCK_BOOKING_BUTTON,
             ScriptName::BLOCK_BOOKING_FORM,
             ScriptName::BLOCK_CUSTOMER_DASHBOARD,

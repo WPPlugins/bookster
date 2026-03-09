@@ -36,7 +36,7 @@ class AddonsService extends BaseService {
                 continue;
             }
             $addon['newVersion']     = $update_cache->response[ $addon['slug'] . '/' . $addon['slug'] . '.php' ]->new_version ?? null;
-            $addon['currentVersion'] = $update_cache->checked[ $addon['slug'] . '/' . $addon['slug'] . '.php' ] ?? $addon['currentVersion'];
+            $addon['currentVersion'] = $update_cache->checked[ $addon['slug'] . '/' . $addon['slug'] . '.php' ] ?? null;
         }
 
         $installed_plugins = [];
@@ -45,7 +45,6 @@ class AddonsService extends BaseService {
         }
         $addon_infos = array_map(
             function( $addon_info ) use ( $installed_plugins ) {
-                // Initialize the Addon Info
                 $addon_info['link']          = null;
                 $addon_info['installStatus'] = AddonStatusEnum::NOT_INSTALLED;
 
@@ -145,20 +144,27 @@ class AddonsService extends BaseService {
     /**
      * Activates the license key.
      *
-     * @param string $license The license key.
+     * @param string   $license The license key.
+     * @param int|null $edd_item_id Optional. EDD item ID for addon-specific license.
      *
      * @return \WP_Error|string
      */
-    public function activate_license( $license ) {
+    public function activate_license( $license, $edd_item_id = null ) {
         if ( empty( $license ) ) {
             return new \WP_Error( 'invalid_argument', __( 'Invalid arguments', 'bookster' ) );
         }
 
+        // If no edd_item_id provided, treat as all-access license
+        $item_id   = $edd_item_id ?? LicenseHelper::ALL_ACCESS_ITEM_ID;
+        $item_name = $edd_item_id
+            ? LicenseHelper::get_addon_name_from_edd_item_id( $edd_item_id )
+            : LicenseHelper::ALL_ACCESS_ITEM_NAME;
+
         $api_params = [
             'edd_action'  => 'activate_license',
             'license'     => $license,
-            'item_id'     => LicenseHelper::ALL_ACCESS_ITEM_ID,
-            'item_name'   => rawurlencode( LicenseHelper::ALL_ACCESS_ITEM_NAME ),
+            'item_id'     => $item_id,
+            'item_name'   => rawurlencode( $item_name ),
             'url'         => home_url(),
             'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
         ];
@@ -180,7 +186,8 @@ class AddonsService extends BaseService {
             }
         } else {
 
-            $license_data = json_decode( wp_remote_retrieve_body( $response ) );
+            $license_data  = json_decode( wp_remote_retrieve_body( $response ) );
+            $is_all_access = (bool) $license_data->is_all_access;
 
             if ( false === $license_data->success ) {
                 switch ( $license_data->error ) {
@@ -224,14 +231,27 @@ class AddonsService extends BaseService {
         }//end if
 
         if ( 'valid' === $license_data->license ) {
-            update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
-        }
-        update_option(
-            LicenseHelper::LICENSE_STATUS_OPTION_NAME,
-            [
+            $status_data = [
+                'status'  => $license_data->license,
                 'expires' => $license_data->expires,
-            ]
-        );
+            ];
+
+            if ( $is_all_access ) {
+                update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
+                update_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME, $status_data );
+            } elseif ( $edd_item_id ) {
+                LicenseHelper::store_addon_license(
+                    $edd_item_id,
+                    [
+                        'license_key' => $license,
+                        ...$status_data,
+                    ]
+                );
+            } else {
+                update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
+                update_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME, $status_data );
+            }
+        }//end if
 
         if ( ! empty( $message ) ) {
             return new \WP_Error( 'license_activation_failed', $message );
@@ -244,20 +264,33 @@ class AddonsService extends BaseService {
      * Deactivates the license key.
      * This will decrease the site count.
      *
+     * @param int|null $edd_item_id Optional. EDD item ID for addon-specific license.
      * @return void
      */
-    public function deactivate_license() {
-        $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, null );
+    public function deactivate_license( $edd_item_id = null ) {
+        $license = null;
+
+        if ( $edd_item_id ) {
+            $addon_license = LicenseHelper::get_addon_license( $edd_item_id );
+            $license       = $addon_license['masked_license_key'] ?? null;
+        } else {
+            $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, null );
+        }
 
         if ( empty( $license ) ) {
             return;
         }
 
+        $item_id   = $edd_item_id ?? LicenseHelper::ALL_ACCESS_ITEM_ID;
+        $item_name = $edd_item_id
+            ? LicenseHelper::get_addon_name_from_edd_item_id( $edd_item_id )
+            : LicenseHelper::ALL_ACCESS_ITEM_NAME;
+
         $api_params = [
             'edd_action'  => 'deactivate_license',
             'license'     => $license,
-            'item_id'     => LicenseHelper::ALL_ACCESS_ITEM_ID,
-            'item_name'   => rawurlencode( LicenseHelper::ALL_ACCESS_ITEM_NAME ),
+            'item_id'     => $item_id,
+            'item_name'   => rawurlencode( $item_name ),
             'url'         => home_url(),
             'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
         ];
@@ -282,8 +315,13 @@ class AddonsService extends BaseService {
         $license_data = json_decode( wp_remote_retrieve_body( $response ) );
 
         if ( isset( $license_data->item_id ) ) {
-            delete_option( LicenseHelper::LICENSE_KEY_OPTION_NAME );
-            delete_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME );
+            // Remove from appropriate location
+            if ( $edd_item_id ) {
+                LicenseHelper::remove_addon_license( $edd_item_id );
+            } else {
+                delete_option( LicenseHelper::LICENSE_KEY_OPTION_NAME );
+                delete_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME );
+            }
         }
 
         return LicenseHelper::get_license_info();
@@ -297,17 +335,36 @@ class AddonsService extends BaseService {
      * @return void
      */
     public function check_license() {
+        // Check all-access license
+        $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
 
-        $license = $license ?? get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
-
-        if ( empty( $license ) ) {
-            return;
+        if ( ! empty( $license ) ) {
+            $this->check_single_license( $license, LicenseHelper::ALL_ACCESS_ITEM_ID, null );
         }
 
+        // Check all addon-specific licenses
+        $addon_licenses = LicenseHelper::get_addon_licenses();
+        foreach ( $addon_licenses as $edd_item_id => $license_data ) {
+            $addon_license_key = $license_data['license_key'] ?? null;
+            if ( ! empty( $addon_license_key ) ) {
+                $this->check_single_license( $addon_license_key, $edd_item_id, $edd_item_id );
+            }
+        }
+    }
+
+    /**
+     * Check a single license key.
+     *
+     * @param string   $license License key to check.
+     * @param int      $item_id EDD item ID.
+     * @param int|null $edd_item_id EDD item ID for addon (null for all-access).
+     * @return string Status message.
+     */
+    private function check_single_license( $license, $item_id, $edd_item_id = null ) {
         $api_params = [
             'edd_action'  => 'check_license',
             'license'     => $license,
-            'item_id'     => LicenseHelper::ALL_ACCESS_ITEM_ID,
+            'item_id'     => $item_id,
             'item_name'   => rawurlencode( LicenseHelper::ALL_ACCESS_ITEM_NAME ),
             'url'         => home_url(),
             'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
@@ -324,17 +381,40 @@ class AddonsService extends BaseService {
         );
 
         if ( is_wp_error( $response ) ) {
-            return false;
+            return 'Error checking license';
         }
 
         $license_data = json_decode( wp_remote_retrieve_body( $response ) );
 
-        $this->set_license_status(
-            [
-                'status'  => $license_data->license,
-                'expires' => $license_data->expires,
-            ]
-        );
+        $is_all_access = (bool) $license_data->is_all_access;
+
+        if ( $is_all_access || empty( $edd_item_id ) ) {
+            // Update as all-access license
+            $this->set_license_status(
+                [
+                    'status'  => $license_data->license,
+                    'expires' => $license_data->expires,
+                ]
+            );
+        } elseif ( $edd_item_id ) {
+            // Update addon-specific license
+            LicenseHelper::store_addon_license(
+                $edd_item_id,
+                [
+                    'license_key' => $license,
+                    'status'      => $license_data->license,
+                    'expires'     => $license_data->expires,
+                ]
+            );
+        } else {
+            // Fallback: update all-access
+            $this->set_license_status(
+                [
+                    'status'  => $license_data->license,
+                    'expires' => $license_data->expires,
+                ]
+            );
+        }//end if
 
         switch ( $license_data->license ) {
             case 'valid':
@@ -358,7 +438,14 @@ class AddonsService extends BaseService {
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
+        // Try addon-specific license first
+        $addon_license = LicenseHelper::get_addon_license( $item_id );
+        $license_key   = $addon_license['license_key'] ?? null;
+
+        // Fall back to all-access license
+        if ( empty( $license_key ) ) {
+            $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
+        }
 
         if ( empty( $license_key ) ) {
             return new \WP_Error( 'license_key_missing', __( 'License key is missing', 'bookster' ) );
@@ -425,7 +512,14 @@ class AddonsService extends BaseService {
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
+        // Try addon-specific license first
+        $addon_license = LicenseHelper::get_addon_license( $item_id );
+        $license_key   = $addon_license['license_key'] ?? null;
+
+        // Fall back to all-access license
+        if ( empty( $license_key ) ) {
+            $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
+        }
 
         if ( empty( $license_key ) ) {
             return new \WP_Error( 'license_key_missing', __( 'License key is missing', 'bookster' ) );
