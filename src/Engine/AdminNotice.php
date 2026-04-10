@@ -8,18 +8,17 @@ use Bookster\Services\AdminNoticeService;
 /**
  * Admin Notice Engine
  *
- * Renders and handles dismissable global admin notices for license issues.
- *
  * @method static AdminNotice get_instance()
  */
 class AdminNotice {
     use SingletonTrait;
 
-    /** @var string User meta key for storing dismissed notice hash. */
     public const DISMISS_META_KEY = 'bookster_admin_notice_dismissed';
 
-    /** @var string AJAX action name for dismissing notice. */
     public const AJAX_DISMISS_ACTION = 'bookster_dismiss_admin_notice';
+
+    private const SCHEDULED_CAMPAIGN_ID  = 'early_user_offer_80_2026';
+    private const SCHEDULED_CAMPAIGN_END = '2026-04-30';
 
     /** @var AdminNoticeService */
     private $admin_notice_service;
@@ -31,25 +30,26 @@ class AdminNotice {
         add_action( 'wp_ajax_' . self::AJAX_DISMISS_ACTION, [ $this, 'ajax_dismiss_notice' ] );
     }
 
+    public function marketing_notice_for_free_version() {
+        add_action( 'admin_notices', [ $this, 'render_scheduled_notice' ] );
+    }
+
     /**
      * Render the admin notice if there are items and not dismissed.
      *
      * @return void
      */
     public function render_notice() {
-        // Only show to users with proper capability
         if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
             return;
         }
 
-        // Get notice items
         $items = $this->get_notice_items();
 
         if ( empty( $items ) ) {
             return;
         }
 
-        // Check if dismissed
         $current_hash   = $this->get_issues_hash( $items );
         $dismissed_hash = get_user_meta( get_current_user_id(), self::DISMISS_META_KEY, true );
 
@@ -57,7 +57,6 @@ class AdminNotice {
             return;
         }
 
-        // Render the notice
         $this->output_notice_html( $items, $current_hash );
     }
 
@@ -67,27 +66,117 @@ class AdminNotice {
      * @return void
      */
     public function ajax_dismiss_notice() {
-        // Verify nonce
         if ( ! check_ajax_referer( self::AJAX_DISMISS_ACTION, 'nonce', false ) ) {
             wp_send_json_error( [ 'message' => __( 'Invalid nonce', 'bookster' ) ], 403 );
         }
 
-        // Check capability
         if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
             wp_send_json_error( [ 'message' => __( 'Permission denied', 'bookster' ) ], 403 );
         }
 
-        // Get hash from request
         $hash = isset( $_POST['hash'] ) ? sanitize_text_field( wp_unslash( $_POST['hash'] ) ) : '';
 
         if ( empty( $hash ) ) {
             wp_send_json_error( [ 'message' => __( 'Missing hash', 'bookster' ) ], 400 );
         }
 
-        // Save dismissed hash to user meta
         update_user_meta( get_current_user_id(), self::DISMISS_META_KEY, $hash );
 
         wp_send_json_success( [ 'message' => __( 'Notice dismissed', 'bookster' ) ] );
+    }
+
+    public function render_scheduled_notice() {
+        if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
+            return;
+        }
+
+        if ( current_time( 'Y-m-d' ) > self::SCHEDULED_CAMPAIGN_END ) {
+            return;
+        }
+
+        if ( $this->admin_notice_service->has_valid_all_access_license() ) {
+            return;
+        }
+
+        $user_id = get_current_user_id();
+
+        $dismissed = array_filter( explode( ',', (string) get_user_meta( $user_id, 'dismissed_wp_pointers', true ) ) );
+        if ( in_array( self::SCHEDULED_CAMPAIGN_ID, $dismissed, true ) ) {
+            return;
+        }
+
+        ob_start();
+        ?>
+            <p>
+                <strong>
+                    <?php esc_html_e( '🎁 Early User Offer – 80% OFF Bookster Pro', 'bookster' ); ?>
+                </strong>
+            </p>
+
+            <p>
+                <?php
+                echo wp_kses(
+                    sprintf(
+                        /* translators: %s: link to Bookster Core Pro */
+                        __( 'Thanks for being an early Bookster user! Upgrade to %s and get 80%% OFF your first year and renewals.', 'bookster' ),
+                        '<a href="https://wpbookster.com/downloads/bookster-core-pro/" target="_blank" rel="noopener noreferrer">Bookster Core Pro</a>'
+                    ),
+                    [
+                        'a' => [
+                            'href'   => [],
+                            'target' => [],
+                            'rel'    => [],
+                        ],
+                    ]
+                );
+                ?>
+            </p>
+
+            <p>
+                    <?php esc_html_e( 'Use coupon:', 'bookster' ); ?>
+                <strong>
+                    EARLYBOOKSTER80
+                </strong>
+            </p>
+
+            <p>
+                ⏳ <?php esc_html_e( 'Offer valid until', 'bookster' ); ?>
+                <strong><?php echo esc_html( date_i18n( 'F j, Y', strtotime( self::SCHEDULED_CAMPAIGN_END ) ) ); ?></strong>.
+            </p>
+        <?php
+
+        $message = ob_get_clean();
+
+        wp_admin_notice(
+            $message,
+            [
+                'type'               => 'info',
+                'dismissible'        => true,
+                'additional_classes' => [ 'bookster-scheduled-notice' ],
+            ]
+        );
+        ?>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var notice = document.querySelector('.bookster-scheduled-notice');
+            if (!notice) return;
+
+            notice.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('notice-dismiss')) return;
+
+                var formData = new FormData();
+                formData.append('action', 'dismiss-wp-pointer');
+                formData.append('pointer', '<?php echo esc_js( self::SCHEDULED_CAMPAIGN_ID ); ?>');
+
+                fetch(ajaxurl, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: formData
+                });
+            });
+        });
+        </script>
+        <?php
     }
 
     /**
@@ -96,7 +185,6 @@ class AdminNotice {
      * @return array Array of notice items.
      */
     public function get_notice_items(): array {
-        // Get license issues from service
         $items = $this->admin_notice_service->get_license_issues();
 
         /**
@@ -165,14 +253,13 @@ class AdminNotice {
             </p>
         </div>
         <script>
-        (function() {
+        document.addEventListener('DOMContentLoaded', function() {
             var notice = document.querySelector('.bookster-admin-notice');
             if (!notice) return;
 
-            var dismissButton = notice.querySelector('.notice-dismiss');
-            if (!dismissButton) return;
+            notice.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('notice-dismiss')) return;
 
-            dismissButton.addEventListener('click', function(e) {
                 var hash = notice.getAttribute('data-hash');
                 var formData = new FormData();
                 formData.append('action', '<?php echo esc_js( self::AJAX_DISMISS_ACTION ); ?>');
@@ -185,7 +272,7 @@ class AdminNotice {
                     body: formData
                 });
             });
-        })();
+        });
         </script>
         <?php
     }

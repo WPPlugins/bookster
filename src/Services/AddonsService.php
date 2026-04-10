@@ -15,6 +15,9 @@ use Bookster\Features\License\LicenseHelper;
 class AddonsService extends BaseService {
     use SingletonTrait;
 
+    const ADDON_VERSIONS_TRANSIENT = 'bookster_addon_versions';
+    const ADDON_VERSIONS_TTL       = 12 * HOUR_IN_SECONDS;
+
     /** @var SettingsService */
     private $settings_service;
 
@@ -29,15 +32,50 @@ class AddonsService extends BaseService {
             return $this->addon_infos;
         }
 
-        $addon_infos  = AddonData::SUPPORTED_ADDONS;
-        $update_cache = get_site_transient( 'update_plugins' );
+        $addon_infos   = AddonData::SUPPORTED_ADDONS;
+        $update_cache  = get_site_transient( 'update_plugins' );
+        $version_cache = get_site_transient( self::ADDON_VERSIONS_TRANSIENT );
+        if ( ! is_array( $version_cache ) ) {
+            $version_cache = [];
+        }
+
         foreach ( $addon_infos as &$addon ) {
             if ( AddonStatusEnum::COMING_SOON === $addon['releaseStatus'] ) {
                 continue;
             }
-            $addon['newVersion']     = $update_cache->response[ $addon['slug'] . '/' . $addon['slug'] . '.php' ]->new_version ?? null;
-            $addon['currentVersion'] = $update_cache->checked[ $addon['slug'] . '/' . $addon['slug'] . '.php' ] ?? null;
+            $plugin_file             = $addon['slug'] . '/' . $addon['slug'] . '.php';
+            $addon['newVersion']     = $update_cache->response[ $plugin_file ]->new_version ?? null;
+            $addon['currentVersion'] = $update_cache->checked[ $plugin_file ] ?? null;
+
+            if ( null !== $addon['currentVersion'] ) {
+                $version_cache[ $addon['slug'] ] = $addon['currentVersion'];
+            } elseif ( isset( $version_cache[ $addon['slug'] ] ) ) {
+                $addon['currentVersion'] = $version_cache[ $addon['slug'] ];
+            }
         }
+        unset( $addon );
+
+        // Fetch versions for any addon still missing currentVersion.
+        foreach ( $addon_infos as &$addon ) {
+            if ( AddonStatusEnum::COMING_SOON === $addon['releaseStatus'] ) {
+                continue;
+            }
+            if ( null !== $addon['currentVersion'] ) {
+                continue;
+            }
+
+            $version = isset( $addon['eddItemId'] )
+                ? $this->fetch_edd_version( $addon['eddItemId'] )
+                : $this->fetch_wp_version( $addon['slug'] );
+
+            if ( null !== $version ) {
+                $addon['currentVersion']         = $version;
+                $version_cache[ $addon['slug'] ] = $version;
+            }
+        }
+        unset( $addon );
+
+        set_site_transient( self::ADDON_VERSIONS_TRANSIENT, $version_cache, self::ADDON_VERSIONS_TTL );
 
         $installed_plugins = [];
         if ( function_exists( 'get_plugins' ) ) {
@@ -45,7 +83,7 @@ class AddonsService extends BaseService {
         }
         $addon_infos = array_map(
             function( $addon_info ) use ( $installed_plugins ) {
-                $addon_info['link']          = null;
+                $addon_info['link']          = $addon_info['link'] ?? null;
                 $addon_info['installStatus'] = AddonStatusEnum::NOT_INSTALLED;
 
                 $plugin_name = $addon_info['slug'] . '/' . $addon_info['slug'] . '.php';
@@ -154,7 +192,6 @@ class AddonsService extends BaseService {
             return new \WP_Error( 'invalid_argument', __( 'Invalid arguments', 'bookster' ) );
         }
 
-        // If no edd_item_id provided, treat as all-access license
         $item_id   = $edd_item_id ?? LicenseHelper::ALL_ACCESS_ITEM_ID;
         $item_name = $edd_item_id
             ? LicenseHelper::get_addon_name_from_edd_item_id( $edd_item_id )
@@ -262,9 +299,8 @@ class AddonsService extends BaseService {
 
     /**
      * Deactivates the license key.
-     * This will decrease the site count.
      *
-     * @param int|null $edd_item_id Optional. EDD item ID for addon-specific license.
+     * @param int|null $edd_item_id Optional.
      * @return void
      */
     public function deactivate_license( $edd_item_id = null ) {
@@ -315,7 +351,6 @@ class AddonsService extends BaseService {
         $license_data = json_decode( wp_remote_retrieve_body( $response ) );
 
         if ( isset( $license_data->item_id ) ) {
-            // Remove from appropriate location
             if ( $edd_item_id ) {
                 LicenseHelper::remove_addon_license( $edd_item_id );
             } else {
@@ -329,8 +364,6 @@ class AddonsService extends BaseService {
 
     /**
      * Checks if a license key is still valid.
-     * The updater does this for you, so this is only needed if you want
-     * to do something custom.
      *
      * @return void
      */
@@ -370,7 +403,6 @@ class AddonsService extends BaseService {
             'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
         ];
 
-        // Call the custom API.
         $response = wp_remote_post(
             LicenseHelper::STORE_URL,
             [
@@ -584,6 +616,76 @@ class AddonsService extends BaseService {
         } catch ( \Exception $e ) {
             return new \WP_Error( 'upgrade_exception', $e->getMessage() );
         }//end try
+    }
+
+    /**
+     * Fetch the latest version for an EDD-licensed addon from the store API.
+     *
+     * @param int $edd_item_id
+     * @return string|null
+     */
+    private function fetch_edd_version( $edd_item_id ) {
+
+        $response = wp_remote_post(
+            LicenseHelper::STORE_URL,
+            [
+                'timeout'   => 15,
+                'sslverify' => false,
+                'body'      => [
+                    'edd_action'  => 'get_version',
+                    'item_id'     => $edd_item_id,
+                    'url'         => home_url(),
+                    'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
+                ],
+                'headers'   => [ 'Accept' => 'application/json' ],
+            ]
+        );
+
+        if ( is_wp_error( $response ) ) {
+            return null;
+        }
+
+        $data = json_decode( wp_remote_retrieve_body( $response ) );
+        return $data->new_version ?? null;
+    }
+
+    /**
+     * Fetch the latest version for a WP-hosted addon via plugins_api.
+     *
+     * @param string $slug
+     * @return string|null
+     */
+    private function fetch_wp_version( $slug ) {
+        if ( ! function_exists( 'plugins_api' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+        }
+
+        $api = plugins_api(
+            'plugin_information',
+            [
+                'slug'   => $slug,
+                'fields' => [
+                    'short_description' => false,
+                    'sections'          => false,
+                    'requires'          => false,
+                    'rating'            => false,
+                    'ratings'           => false,
+                    'downloaded'        => false,
+                    'last_updated'      => false,
+                    'added'             => false,
+                    'tags'              => false,
+                    'compatibility'     => false,
+                    'homepage'          => false,
+                    'donate_link'       => false,
+                ],
+            ]
+        );
+
+        if ( is_wp_error( $api ) || ! isset( $api->version ) ) {
+            return null;
+        }
+
+        return $api->version;
     }
 
     private function set_license_status( $license_status ) {

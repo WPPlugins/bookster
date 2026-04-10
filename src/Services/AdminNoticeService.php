@@ -82,18 +82,6 @@ class AdminNoticeService extends BaseService {
         }
 
         switch ( $status ) {
-            case 'expired':
-                $issues[] = [
-                    'type'    => 'license_expired',
-                    'message' => sprintf(
-                        /* translators: %s: expiry date */
-                        __( 'Your Bookster All Access license expired on %s.', 'bookster' ),
-                        $license['expiry_date'] ?? __( 'unknown date', 'bookster' )
-                    ),
-                    'link'    => $manage_link,
-                ];
-                break;
-
             case 'invalid':
                 $issues[] = [
                     'type'    => 'license_invalid',
@@ -182,20 +170,6 @@ class AdminNoticeService extends BaseService {
             }
 
             switch ( $status ) {
-                case 'expired':
-                    $issues[] = [
-                        'type'       => 'addon_license_expired',
-                        'addon_slug' => $addon_slug,
-                        'message'    => sprintf(
-                            /* translators: 1: addon name, 2: expiry date */
-                            __( '%1$s license expired on %2$s.', 'bookster' ),
-                            $addon_title,
-                            $addon_license['expiry_date'] ?? __( 'unknown date', 'bookster' )
-                        ),
-                        'link'       => $manage_link,
-                    ];
-                    break;
-
                 case 'invalid':
                     $issues[] = [
                         'type'       => 'addon_license_invalid',

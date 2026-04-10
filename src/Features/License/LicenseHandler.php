@@ -80,8 +80,9 @@ class LicenseHandler {
         );
     }
 
-    public function is_license_valid() {
 
+
+    public function is_license_valid() {
         if ( ! isset( $this->edd_item_id ) ) {
             return true;
         }

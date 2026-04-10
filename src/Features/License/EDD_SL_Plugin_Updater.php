@@ -48,8 +48,6 @@ class EDD_SL_Plugin_Updater {
         /**
          * Fires after the $edd_plugin_data is setup.
          *
-         * @since x.x.x
-         *
          * @param array $edd_plugin_data Array of EDD SL plugin data.
          */
         do_action( 'post_edd_sl_plugin_updater_setup', $edd_plugin_data );
@@ -153,7 +151,6 @@ class EDD_SL_Plugin_Updater {
      * Gets a limited set of data from the API response.
      * This is used for the update_plugins transient.
      *
-     * @since 3.8.12
      * @return \stdClass|false
      */
     private function get_update_transient_data() {
@@ -181,7 +178,6 @@ class EDD_SL_Plugin_Updater {
     /**
      * Gets the plugin's tested version.
      *
-     * @since 1.9.2
      * @param object $version_info
      * @return null|string
      */
@@ -424,8 +420,6 @@ class EDD_SL_Plugin_Updater {
      * Some data like sections, banners, and icons are expected to be an associative array, however due to the JSON
      * decoding, they are objects. This method allows us to pass in the object and return an associative array.
      *
-     * @since 3.6.5
-     *
      * @param stdClass $data
      *
      * @return array
@@ -490,8 +484,6 @@ class EDD_SL_Plugin_Updater {
     /**
      * Determines if a request has recently failed.
      *
-     * @since 1.9.1
-     *
      * @return bool
      */
     private function request_recently_failed() {
@@ -523,8 +515,6 @@ class EDD_SL_Plugin_Updater {
      * it with failed API requests.
      *
      * @see EDD_SL_Plugin_Updater::request_recently_failed
-     *
-     * @since 1.9.1
      */
     private function log_failed_request() {
         update_option( $this->failed_request_cache_key, strtotime( '+1 hour' ) );
@@ -686,7 +676,6 @@ class EDD_SL_Plugin_Updater {
     /**
      * Returns if the SSL of the store should be verified.
      *
-     * @since  1.6.13
      * @return bool
      */
     private function verify_ssl() {
@@ -696,7 +685,6 @@ class EDD_SL_Plugin_Updater {
     /**
      * Gets the unique key (option name) for a plugin.
      *
-     * @since 1.9.0
      * @return string
      */
     private function get_cache_key() {

@@ -264,19 +264,22 @@ class LicenseHelper {
             'addon_licenses' => $addon_licenses,
         ];
     }
-
     /**
+     * Check if an addon can run. Returns true for both active and expired licenses.
+     *
      * @param int $edd_item_id
      * @return bool
      */
     public static function is_license_valid( $edd_item_id ) {
         $license_info = self::get_license_info();
 
-        if ( isset( $license_info['all_access'] ) && 'active' === $license_info['all_access']['status'] ) {
+        $all_access_status = $license_info['all_access']['status'] ?? null;
+        if ( in_array( $all_access_status, [ 'active', 'expired' ], true ) ) {
             return true;
         }
 
-        if ( isset( $license_info['addon_licenses'][ $edd_item_id ] ) && 'active' === $license_info['addon_licenses'][ $edd_item_id ]['status'] ) {
+        $addon_status = $license_info['addon_licenses'][ $edd_item_id ]['status'] ?? null;
+        if ( in_array( $addon_status, [ 'active', 'expired' ], true ) ) {
             return true;
         }
 

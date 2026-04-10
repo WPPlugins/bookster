@@ -18,6 +18,9 @@ class AddonData {
             'tags'          => [ 'Design', 'Customize' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-template.svg',
+            'link'          => 'https://wpbookster.com/downloads/bookster-template/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/booking-template',
+            'settingsPath'  => '/customize/template/templates',
         ],
         [
             'slug'          => 'bookster-discounts-fees',
@@ -26,6 +29,9 @@ class AddonData {
             'tags'          => [ 'Booking', 'Marketing' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-discounts-fees.svg',
+            'link'          => 'https://wpbookster.com/downloads/discounts-fees/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/discounts',
+            'settingsPath'  => '/settings/discounts-fees',
         ],
         [
             'slug'          => 'bookster-extra-options',
@@ -34,6 +40,9 @@ class AddonData {
             'tags'          => [ 'Booking' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-extra-options.svg',
+            'link'          => 'https://wpbookster.com/downloads/extra-options/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/extra-options',
+            'settingsPath'  => '/services/extras',
         ],
         [
             'slug'          => 'bookster-stripe',
@@ -43,6 +52,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => LicenseHelper::IS_LOCAL ? 71 : 15389,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-stripe.svg',
+            'link'          => 'https://wpbookster.com/downloads/stripe-payments/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/stripe',
+            'settingsPath'  => '/settings/payment',
         ],
         [
             'slug'          => 'bookster-paypal',
@@ -51,6 +63,9 @@ class AddonData {
             'tags'          => [ 'Payment', 'Integration' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-paypal.svg',
+            'link'          => 'https://wpbookster.com/downloads/paypal-payments/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/paypal',
+            'settingsPath'  => '/settings/payment',
         ],
         [
             'slug'          => 'bookster-process',
@@ -60,6 +75,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => LicenseHelper::IS_LOCAL ? 75 : 17007,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-process.svg',
+            'link'          => 'https://wpbookster.com/downloads/booking-process-enhancer/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/booking-process',
+            'settingsPath'  => '/customize/template/templates',
         ],
         [
             'slug'          => 'bookster-taxation',
@@ -68,6 +86,9 @@ class AddonData {
             'tags'          => [ 'Booking' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-taxation.svg',
+            'link'          => 'https://wpbookster.com/downloads/taxation/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/taxation',
+            'settingsPath'  => '/settings/tax',
         ],
         [
             'slug'          => 'bookster-custom-fields',
@@ -77,6 +98,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 16091,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-custom-fields.svg',
+            'link'          => 'https://wpbookster.com/downloads/custom-fields/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/custom-fields',
+            'settingsPath'  => '/settings/custom-fields',
         ],
         [
             'slug'          => 'bookster-location',
@@ -86,6 +110,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 16113,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-location.svg',
+            'link'          => 'https://wpbookster.com/downloads/multiple-locations/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/location',
+            'settingsPath'  => '/locations',
         ],
         [
             'slug'          => 'bookster-reminder',
@@ -95,6 +122,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 17208,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-reminder.svg',
+            'link'          => 'https://wpbookster.com/downloads/reminder/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/reminder',
+            'settingsPath'  => '/integrations/email/reminder',
         ],
         [
             'slug'          => 'bookster-group',
@@ -104,6 +134,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 17190,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-group.svg',
+            'link'          => 'https://wpbookster.com/downloads/group-booking/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/group-booking',
+            'settingsPath'  => '/services/list',
         ],
         [
             'slug'          => 'bookster-google',
@@ -113,6 +146,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 17168,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-google.svg',
+            'link'          => 'https://wpbookster.com/downloads/google-calendar-and-meet/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/google-calendar-and-meet',
+            'settingsPath'  => '/integrations/google',
         ],
         [
             'slug'          => 'bookster-twilio',
@@ -122,14 +158,9 @@ class AddonData {
             'releaseStatus' => AddonStatusEnum::RELEASED,
             'eddItemId'     => 17231,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-twilio.svg',
-        ],
-        [
-            'slug'          => 'bookster-features',
-            'title'         => 'Advanced Features',
-            'description'   => 'Enable recaptcha, brand logo, timezone selector, and more for your booking system.',
-            'tags'          => [ 'Booking', 'Customize' ],
-            'releaseStatus' => AddonStatusEnum::RELEASED,
-            'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-quickstart.svg',
+            'link'          => 'https://wpbookster.com/downloads/sms-with-twilio/',
+            'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/twilio-sms',
+            'settingsPath'  => '/integrations/twilio',
         ],
 
     ];

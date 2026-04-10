@@ -4,11 +4,11 @@ Donate link: https://wpbookster.com/
 Tags: appointment scheduling, calendar, booking, appointment, appointment booking
 Requires at least: 5.2
 Tested up to: 6.9
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Manage real-time bookings with ease. Multi-step booking form, multiple services and locations, built-in customer dashboard. Accept online or in-person payments seamlessly on your WordPress site.
+Manage real-time bookings with ease. Accept online or in-person payments seamlessly on your WordPress site.
 
 ## Description
 
@@ -17,6 +17,8 @@ Managing appointments through phone calls, texts, and emails is chaotic.
 You lose track of bookings, double-book appointments, and spend hours on scheduling instead of serving customers.
 
 **Bookster turns your WordPress site into a 24/7 booking system.** 
+
+📌 [Documentation](https://docs.yaycommerce.com/bookster/price-plans) | [Quick Demo](https://demo.wpbookster.com/pet-care/)
 
 Customers book appointments themselves, see real-time availability, and receive automatic confirmations. 
 
@@ -437,6 +439,17 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Mar 16, 2026 - Version 3.0.1 =
+- Added: Addon links & documentation
+- Added: Coupon notice for Bookster Core Pro version -- Eligible early users will now see a coupon notice in the admin
+- Updated: Services can now be set to a price of zero
+- Improved: Addons remain fully usable even after a license expires
+- Improved: The Update Addon button is disabled on an expired license, prompting renewal before updating
+- Improved: Admins will no longer receive notices about expired licenses
+- Fixed: 404 error when clicking the Customize button on the Setup Wizard's Complete screen
+- Fixed: A bug where the current version was missing for addons that had not yet been installed
+- Fixed: Other minor bugs
 
 = Mar 9, 2026 - Version 3.0.0 =
 - New: Setup Wizard with 4 steps

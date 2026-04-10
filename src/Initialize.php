@@ -38,5 +38,26 @@ class Initialize {
 
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
         \Bookster\Engine\Intergration\InAppNotification::get_instance();
+
+        $this->load_pro_engine();
+    }
+
+    /**
+     * Engine that only run in the free version
+     *
+     * @return void
+     */
+    private function load_pro_engine() {
+        $is_pro = class_exists( 'Bookster\Pro\InitializePro' );
+        if ( defined( 'BOOKSTER_FREE_MODE' ) && BOOKSTER_FREE_MODE === true ) {
+            $is_pro = false;
+        }
+        if ( $is_pro ) {
+            \Bookster\Pro\InitializePro::get_instance();
+            return;
+        }
+
+        /** Only run in the free version */
+        \Bookster\Engine\AdminNotice::get_instance()->marketing_notice_for_free_version();
     }
 }
