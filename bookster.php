@@ -11,7 +11,7 @@
  * Plugin Name:       Bookster
  * Plugin URI:        https://wpbookster.com/
  * Description:       An awesome Booking system for WordPress.
- * Version:           3.0.1
+ * Version:           3.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            WPBookster
@@ -33,10 +33,20 @@ if ( defined( 'BOOKSTER_VERSION' ) ) {
             deactivate_plugins( plugin_basename( __FILE__ ) );
         }
     );
-    return;
-}
+    add_action(
+        'admin_notices',
+        function() {
+            wp_admin_notice(
+                'Only one instance of the Bookster plugin can be active at a time.',
+                [ 'type' => 'error' ]
+            );
+        }
+    );
 
-define( 'BOOKSTER_VERSION', '3.0.1' );
+    return;
+}//end if
+
+define( 'BOOKSTER_VERSION', '3.2.0' );
 
 define( 'BOOKSTER_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_PLUGIN_PATH', plugin_dir_path( BOOKSTER_PLUGIN_FILE ) );

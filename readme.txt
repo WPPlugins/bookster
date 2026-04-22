@@ -1,14 +1,14 @@
 === Bookster - WordPress Appointment Booking Plugin ===
 Contributors: bookster
 Donate link: https://wpbookster.com/
-Tags: appointment scheduling, calendar, booking, appointment, appointment booking
+Tags: appointment scheduling, appointment calendar, contact form, appointments, appointment booking
 Requires at least: 5.2
 Tested up to: 6.9
-Stable tag: 3.0.1
+Stable tag: 3.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Manage real-time bookings with ease. Accept online or in-person payments seamlessly on your WordPress site.
+Manage real-time bookings with ease. Multi-step booking form, multiple services and locations, built-in customer dashboard. Accept online or in-person payments seamlessly on your WordPress site.
 
 ## Description
 
@@ -18,11 +18,13 @@ You lose track of bookings, double-book appointments, and spend hours on schedul
 
 **Bookster turns your WordPress site into a 24/7 booking system.** 
 
-📌 [Documentation](https://docs.yaycommerce.com/bookster/price-plans) | [Quick Demo](https://demo.wpbookster.com/pet-care/)
+🌐 **[View All Demos](https://demo.wpbookster.com/)**
 
 Customers book appointments themselves, see real-time availability, and receive automatic confirmations. 
 
 You manage everything from one dashboard.
+
+📌 [Documentation](https://docs.yaycommerce.com/bookster/management/admin-dashboard) | [**Core Pro** vs **All Access**](https://docs.yaycommerce.com/bookster/price-plans)
 
 ### 💫 Perfect For
 
@@ -46,7 +48,6 @@ You receive an **email notification** and can view all appointments in your cale
 ### Unlimited Bookings & Services
 
 * Create unlimited services with custom names, descriptions, and photos
-* Organize services into categories (e.g., Haircuts, Coloring, Spa Treatments)
 * Set individual duration and pricing for each service
 * [Add taxes](https://wordpress.org/plugins/bookster-taxation/), [fees and discounts](https://wordpress.org/plugins/bookster-discounts-fees/) to bookings
 * No limits on number of appointments per month
@@ -60,14 +61,6 @@ You receive an **email notification** and can view all appointments in your cale
 * Block off days for vacations or holidays
 * Set minimum advance notice for bookings (e.g., require 24-hour notice)
 
-### Staff Management
-
-* Add unlimited team members from **Bookster → Agents** menu
-* Set individual working hours for each staff member
-* Assign specific services to specific team members
-* Let customers choose their preferred agent or assign automatically
-* Track performance and bookings per agent
-
 ### Customer Booking Experience
 
 * Clean, mobile-friendly booking form that works on all devices
@@ -80,7 +73,7 @@ You receive an **email notification** and can view all appointments in your cale
 
 * Accept cash/check for in-person payment
 * Accept PayPal payments online (customers pay when booking)
-* Stripe integration available via addon for credit card payments
+* Stripe integration available via premium addon for credit card payments
 * Mark bookings as paid or unpaid manually
 * Track revenue in the analytics dashboard
 
@@ -112,6 +105,14 @@ You receive an **email notification** and can view all appointments in your cale
 ## Premium Addons (Optional)
 
 Upgrade your booking system with these customizable options:
+
+**Staff Management**
+
+* Add unlimited team members from **Bookster → Agents** menu
+* Set individual working hours for each staff member
+* Assign specific services to specific team members
+* Let customers choose their preferred agent or assign automatically
+* Track performance and bookings per agent
 
 **Booking Form**
 
@@ -254,7 +255,7 @@ It's easy to adjust opening hours. Go to **Bookster → Settings → Schedule** 
 
 ### Can different staff members have different schedules?
 
-Yes. When adding or editing an agent:
+Yes. When adding or editing an agent using the Bookster Core Pro version:
 1. Go to **Bookster → Agents**
 2. Click on a staff member's name
 3. Choose **Work Schedule** section
@@ -289,7 +290,7 @@ Yes, go to **Bookster → Dashboard → Top Services** in your WP dashboard. You
 
 ### How many services can I create?
 
-Unlimited. The free version has no restrictions on the number of services, staff members, or bookings.
+Unlimited. The free version has no restrictions on the number of services or bookings.
 
 ### Is there a limit on monthly bookings?
 
@@ -440,6 +441,14 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 
 == Changelog ==
 
+= Apr 22, 2026 - Version 3.2.0 =
+- Added: Easily add the license and Upgrade
+- Updated: Import landing page in setup wizard
+- Updated: Booking permission for guest customer (Allow or Disable guest to book, login, create account)
+- Improved: Various UI elements
+- Fixed: Bugs with timezone issues for UTC
+- Fixed: Several minor bugs
+
 = Mar 16, 2026 - Version 3.0.1 =
 - Added: Addon links & documentation
 - Added: Coupon notice for Bookster Core Pro version -- Eligible early users will now see a coupon notice in the admin
@@ -452,11 +461,10 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 - Fixed: Other minor bugs
 
 = Mar 9, 2026 - Version 3.0.0 =
-- New: Setup Wizard with 4 steps
-- New: Notice Panel, Show notice in Bookter Admin when new Booking need Approve
+- New: Setup Wizard with 4-step onboarding
+- New: Notice Panel in Bookster admin for pending booking approvals
 - Improved: Addon Pages with Update All button
 - Improved: Optimize & update several libraries
-
 
 = Jan 07, 2026 - Version 2.2.0 =
 - New: Add on Page, with Go Pro button

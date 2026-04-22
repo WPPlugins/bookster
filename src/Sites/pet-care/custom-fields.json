@@ -1,0 +1,98 @@
+{
+  "customer": [
+    {
+      "id": "bcf_petsize",
+      "label": "Pet size",
+      "inputType": "select",
+      "enabled": true,
+      "columnWidth": "100%",
+      "options": [
+        {
+          "value": "small___10_kg_",
+          "label": "Small (≤10 kg)"
+        },
+        {
+          "value": "medium__10_25_kg_",
+          "label": "Medium (10–25 kg)"
+        },
+        {
+          "value": "large__25__kg_",
+          "label": "Large (25+ kg)"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "bcf_allergiesormedicalnotes",
+      "label": "Allergies or Medical Notes",
+      "inputType": "text",
+      "enabled": true,
+      "columnWidth": "50%",
+      "options": [],
+      "required": false
+    },
+    {
+      "id": "bcf_pettemperament",
+      "label": "Pet Temperament",
+      "inputType": "select",
+      "enabled": true,
+      "columnWidth": "50%",
+      "options": [
+        {
+          "value": "calm",
+          "label": "Calm"
+        },
+        {
+          "value": "energetic",
+          "label": "Energetic"
+        },
+        {
+          "value": "reactive",
+          "label": "Reactive"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "bcf_vaccinationsuptodate",
+      "label": "Vaccinations Up to Date?",
+      "inputType": "radio",
+      "enabled": true,
+      "columnWidth": "50%",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "bcf_knownissues",
+      "label": "Known Issues",
+      "inputType": "checkbox",
+      "enabled": true,
+      "columnWidth": "50%",
+      "options": [
+        {
+          "value": "barking",
+          "label": "Barking"
+        },
+        {
+          "value": "aggression",
+          "label": "Aggression"
+        },
+        {
+          "value": "anxiety",
+          "label": "Anxiety"
+        }
+      ],
+      "required": false
+    }
+  ],
+  "appointment": []
+}

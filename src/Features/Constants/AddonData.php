@@ -2,7 +2,6 @@
 namespace Bookster\Features\Constants;
 
 use Bookster\Features\Enums\AddonStatusEnum;
-use Bookster\Features\License\LicenseHelper;
 
 /**
  * Addon Data
@@ -50,7 +49,7 @@ class AddonData {
             'description'   => 'Accept Payment with Stripe Gateway.',
             'tags'          => [ 'Payment', 'Integration' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
-            'eddItemId'     => LicenseHelper::IS_LOCAL ? 71 : 15389,
+            'eddItemId'     => 15389,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-stripe.svg',
             'link'          => 'https://wpbookster.com/downloads/stripe-payments/',
             'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/stripe',
@@ -73,7 +72,7 @@ class AddonData {
             'description'   => 'Change the Steps Order, Auto select specific Services, Agents, and Locations.',
             'tags'          => [ 'Booking' ],
             'releaseStatus' => AddonStatusEnum::RELEASED,
-            'eddItemId'     => LicenseHelper::IS_LOCAL ? 75 : 17007,
+            'eddItemId'     => 17007,
             'logo'          => BOOKSTER_PLUGIN_URL . 'assets/images/logos/addons/bookster-process.svg',
             'link'          => 'https://wpbookster.com/downloads/booking-process-enhancer/',
             'docsLink'      => 'https://docs.yaycommerce.com/bookster/addons/booking-process',

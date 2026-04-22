@@ -109,15 +109,7 @@ class AddonsController extends BaseRestController {
         $addon_slug  = $arg['slug'];
         $plugin_name = $addon_slug . '/' . $addon_slug . '.php';
 
-        if ( ! function_exists( 'is_plugin_active' ) ) {
-            require_once ABSPATH . '/wp-admin/includes/plugin.php';
-        }
-
-        if ( is_plugin_active( $plugin_name ) ) {
-            return;
-        }
-
-        return activate_plugin( $plugin_name );
+        return $this->activate_plugin( $plugin_name );
     }
 
     public function deactivate_addon( $request ) {
@@ -144,11 +136,13 @@ class AddonsController extends BaseRestController {
         $item_id    = LicenseHelper::get_edd_item_id_from_slug( $addon_slug );
         if ( isset( $item_id ) ) {
             $result = $this->addons_service->process_edd_plugin_installer( $item_id );
+        } else {
+            $result = $this->addons_service->process_plugin_installer( $addon_slug );
         }
-        $result = $this->addons_service->process_plugin_installer( $addon_slug );
 
         if ( true === $result ) {
-            $this->activate_addon( $request );
+            $plugin_name = $addon_slug . '/' . $addon_slug . '.php';
+            return $this->activate_plugin( $plugin_name );
         }
 
         return $result;
@@ -180,6 +174,23 @@ class AddonsController extends BaseRestController {
         $edd_item_id = isset( $arg['edd_item_id'] ) ? intval( $arg['edd_item_id'] ) : null;
 
         return $this->addons_service->deactivate_license( $edd_item_id );
+    }
+
+
+    private function activate_plugin( $plugin_name ) {
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . '/wp-admin/includes/plugin.php';
+        }
+
+        if ( is_plugin_active( $plugin_name ) ) {
+            return;
+        }
+
+        if ( $plugin_name === 'bookster-pro/bookster-pro.php' && is_plugin_active( 'bookster/bookster.php' ) ) {
+            deactivate_plugins( 'bookster/bookster.php' );
+        }
+
+        return activate_plugin( $plugin_name );
     }
 
     public function exec_activate_addon( $request ) {

@@ -68,6 +68,30 @@ class SetupWizardController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
+            '/setup-wizard/setup-plugin',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_setup_plugin' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/setup-wizard/setup-theme',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_setup_theme' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
             '/setup-wizard/setup-services',
             [
                 [
@@ -140,6 +164,18 @@ class SetupWizardController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
+            '/setup-wizard/setup-landing-page',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_setup_landing_page' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
             '/setup-wizard/apply-customization',
             [
                 [
@@ -200,6 +236,32 @@ class SetupWizardController extends BaseRestController {
         }
 
         $result = $this->setup_wizard_service->install_and_activate_addons( $selected_addons );
+
+        return [
+            'success' => true,
+            'result'  => $result,
+        ];
+    }
+
+    /**
+     * Install and activate a WordPress theme by slug
+     *
+     * @param \WP_REST_Request $request
+     */
+    public function setup_theme( \WP_REST_Request $request ) {
+        set_time_limit( 120 );
+
+        $args = $request->get_json_params();
+        $slug = $args['themeSlug'] ?? '';
+
+        if ( empty( $slug ) ) {
+            return [
+                'success' => false,
+                'error'   => 'Theme slug is required',
+            ];
+        }
+
+        $result = $this->setup_wizard_service->install_theme( $slug );
 
         return [
             'success' => true,
@@ -352,6 +414,32 @@ class SetupWizardController extends BaseRestController {
     }
 
     /**
+     * Install Brandy niche landing pages and menus
+     *
+     * @param \WP_REST_Request $request
+     */
+    public function setup_landing_page( \WP_REST_Request $request ) {
+        set_time_limit( 120 );
+
+        $args        = $request->get_json_params();
+        $template_id = $args['templateId'] ?? '';
+
+        if ( empty( $template_id ) ) {
+            return [
+                'success' => false,
+                'error'   => 'Template ID is required',
+            ];
+        }
+
+        $result = $this->setup_wizard_service->install_landing_page( $template_id );
+
+        return [
+            'success' => true,
+            'result'  => $result,
+        ];
+    }
+
+    /**
      * Apply customization from template JSON
      *
      * @param \WP_REST_Request $request
@@ -424,12 +512,36 @@ class SetupWizardController extends BaseRestController {
         return [ 'success' => true ];
     }
 
-    public function exec_clean_data( $request ) {
-        return $this->exec_write( [ $this, 'clean_data' ], $request );
+    /**
+     * Install and activate a WordPress plugin by slug
+     *
+     * @param \WP_REST_Request $request
+     */
+    public function setup_plugin( \WP_REST_Request $request ) {
+        set_time_limit( 120 );
+
+        $args = $request->get_json_params();
+        $slug = $args['pluginSlug'] ?? '';
+
+        if ( empty( $slug ) ) {
+            return [
+                'success' => false,
+                'error'   => 'Plugin slug is required',
+            ];
+        }
+
+        $result = $this->setup_wizard_service->install_and_activate_addons( [ $slug ] );
+
+        return [
+            'success' => true,
+            'result'  => [
+                'activated' => empty( $result['failed'] ),
+            ],
+        ];
     }
 
-    public function exec_install_addons( $request ) {
-        return $this->exec_write( [ $this, 'install_addons' ], $request );
+    public function exec_setup_plugin( $request ) {
+        return $this->exec_write( [ $this, 'setup_plugin' ], $request );
     }
 
     public function exec_setup_services( $request ) {
@@ -456,6 +568,10 @@ class SetupWizardController extends BaseRestController {
         return $this->exec_write( [ $this, 'setup_coupons' ], $request );
     }
 
+    public function exec_setup_landing_page( $request ) {
+        return $this->exec_write( [ $this, 'setup_landing_page' ], $request );
+    }
+
     public function exec_apply_customization( $request ) {
         return $this->exec_write( [ $this, 'apply_customization' ], $request );
     }
@@ -466,5 +582,17 @@ class SetupWizardController extends BaseRestController {
 
     public function exec_setup_welcome( $request ) {
         return $this->exec_write( [ $this, 'setup_welcome' ], $request );
+    }
+
+    public function exec_clean_data( $request ) {
+        return $this->exec_write( [ $this, 'clean_data' ], $request );
+    }
+
+    public function exec_install_addons( $request ) {
+        return $this->exec_write( [ $this, 'install_addons' ], $request );
+    }
+
+    public function exec_setup_theme( $request ) {
+        return $this->exec_write( [ $this, 'setup_theme' ], $request );
     }
 }

@@ -202,7 +202,7 @@ class BookingRequestController extends BaseRestController {
     }
 
     public function guest_can_book_appointment( string $guest_email ) {
-        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
+        $account_settings = $this->settings_service->get_permissions_settings()['account'];
         if ( true !== $account_settings['enable_guest_booking'] ) {
             throw new ForbiddenException( 'Please login to book appointment!' );
         }

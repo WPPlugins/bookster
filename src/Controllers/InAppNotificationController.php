@@ -52,19 +52,6 @@ class InAppNotificationController extends BaseRestController {
             ]
         );
 
-        // GET /bookster/v1/notifications/unread-count - Get unread count
-        register_rest_route(
-            self::REST_NAMESPACE,
-            '/notifications/unread-count',
-            [
-                [
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => [ $this, 'exec_get_unread_count' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
-                ],
-            ]
-        );
-
         // PATCH /bookster/v1/notifications/(?P<id>\d+)/read - Mark as read
         register_rest_route(
             self::REST_NAMESPACE,
@@ -137,19 +124,6 @@ class InAppNotificationController extends BaseRestController {
                             'sanitize_callback' => 'sanitize_text_field',
                         ],
                     ],
-                ],
-            ]
-        );
-
-        // GET /bookster/v1/agent-notifications/unread-count - Get agent unread count
-        register_rest_route(
-            self::REST_NAMESPACE,
-            '/agent-notifications/unread-count',
-            [
-                [
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => [ $this, 'exec_get_agent_unread_count' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
                 ],
             ]
         );
@@ -233,29 +207,6 @@ class InAppNotificationController extends BaseRestController {
      */
     public function exec_query_notifications( $request ) {
         return $this->exec_read( [ $this, 'query_notifications' ], $request );
-    }
-
-    /**
-     * Business logic: Get unread count
-     *
-     * @param \WP_REST_Request $request
-     * @return array
-     */
-    public function get_unread_count( \WP_REST_Request $request ) {
-        $user_id = get_current_user_id();
-        $count   = $this->notification_service->get_unread_count( $user_id );
-
-        return [ 'count' => $count ];
-    }
-
-    /**
-     * Execution wrapper for get_unread_count
-     *
-     * @param \WP_REST_Request $request
-     * @return \WP_REST_Response
-     */
-    public function exec_get_unread_count( $request ) {
-        return $this->exec_read( [ $this, 'get_unread_count' ], $request );
     }
 
     /**
@@ -362,32 +313,6 @@ class InAppNotificationController extends BaseRestController {
      */
     public function exec_query_agent_notifications( $request ) {
         return $this->exec_read( [ $this, 'query_agent_notifications' ], $request );
-    }
-
-    /**
-     * Business logic: Get agent unread count
-     *
-     * @param \WP_REST_Request $request
-     * @return array
-     */
-    public function get_agent_unread_count( \WP_REST_Request $request ) {
-        $agent = $this->auth_service->get_agent_record_of_current_user();
-        if ( ! $agent ) {
-            return new \WP_Error( 'not_an_agent', 'Current user is not an agent', [ 'status' => 403 ] );
-        }
-
-        $count = $this->notification_service->get_agent_unread_count( $agent->agent_id );
-        return [ 'count' => $count ];
-    }
-
-    /**
-     * Execution wrapper for get_agent_unread_count
-     *
-     * @param \WP_REST_Request $request
-     * @return \WP_REST_Response
-     */
-    public function exec_get_agent_unread_count( $request ) {
-        return $this->exec_read( [ $this, 'get_agent_unread_count' ], $request );
     }
 
     /**

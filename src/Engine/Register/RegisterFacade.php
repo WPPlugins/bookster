@@ -62,7 +62,7 @@ class RegisterFacade {
         wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400..700', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ADMIN_HIDDEN, BOOKSTER_PLUGIN_URL . 'assets/css/admin-hidden.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_RESET_THEME, BOOKSTER_PLUGIN_URL . 'assets/css/reset-theme.css', [], BOOKSTER_VERSION );
-        wp_register_style( ScriptName::STYLE_ANIMXYZ, BOOKSTER_PLUGIN_URL . 'assets/css/animxyz.min.css', [], BOOKSTER_VERSION );
+        wp_register_style( ScriptName::STYLE_INCLUDE, BOOKSTER_PLUGIN_URL . 'assets/css/include-style.min.css', [], BOOKSTER_VERSION );
 
         wp_register_script( ScriptName::LIB_CORE, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/core.js', [ 'wp-hooks' ], BOOKSTER_VERSION, true );
         wp_register_script( ScriptName::LIB_ICONS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/icons.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, true );

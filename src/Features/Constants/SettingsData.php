@@ -136,6 +136,11 @@ class SettingsData {
         'customers_link_wp_users'            => 'manual',
         'customers_allow_cancel_appointment' => false,
         'customer_dashboard_page_id'         => null,
+        'account'                            => [
+            'enable_guest_booking'              => true,
+            'allow_login_when_booking'          => true,
+            'allow_account_create_when_booking' => true,
+        ],
     ];
 
     const DEFAULT_PAYMENT_SETTINGS = [
@@ -148,11 +153,6 @@ class SettingsData {
         'payment-later'      => [
             'enabled' => true,
         ],
-    ];
-
-    const DEFAULT_ACCOUNT_SETTINGS = [
-        'enable_guest_booking'               => true,
-        'allow_account_create_after_booking' => true,
     ];
 
     public static function get_default_holidays_settings() {

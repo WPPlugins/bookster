@@ -1,0 +1,139 @@
+[
+  {
+    "name": "🏋 Gym & Cardio",
+    "description": "",
+    "services": [
+      {
+        "name": "Personal Training  (PT 1-1)",
+        "activated": true,
+        "visibility": "public",
+        "price": "80.00",
+        "duration": 90,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/9fb84a00c286f22654ff9ed487cf27bf-768x512.jpg"
+      },
+      {
+        "name": "Cardio Zone",
+        "activated": true,
+        "visibility": "public",
+        "price": "20.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/b569203ded761b312e2db77c1fe9f6e1-768x512.jpg"
+      },
+      {
+        "name": "Guided Weights & Machines",
+        "activated": true,
+        "visibility": "public",
+        "price": "30.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/cbc0b3fd80ea201150878f1c3a10af89.jpg"
+      },
+      {
+        "name": "Functional Training",
+        "activated": true,
+        "visibility": "public",
+        "price": "30.00",
+        "duration": 60,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/2c33b813cbd579b72e9968df0cda0581-768x431.jpg"
+      }
+    ]
+  },
+  {
+    "name": "🧘🏻 Yoga & Mindfulness",
+    "description": "",
+    "services": [
+      {
+        "name": "Hatha/Vinyasa Yoga",
+        "activated": true,
+        "visibility": "public",
+        "price": "25.00",
+        "duration": 90,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "A flow-based session led by an experienced yogi, focusing on breath-to-movement synchronization and proper alignment",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/29a15280ca66dcc6025da3fc1a6afe1a-768x432.jpg"
+      },
+      {
+        "name": "Aerial Yoga",
+        "activated": true,
+        "visibility": "public",
+        "price": "35.00",
+        "duration": 90,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/503eb6840256b45001b5282fb27b32ab-768x512.jpg"
+      },
+      {
+        "name": "Meditation & Breathing",
+        "activated": true,
+        "visibility": "public",
+        "price": "20.00",
+        "duration": 60,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/7835743e9523568189fbd942658e30f3-768x512.jpg"
+      }
+    ]
+  },
+  {
+    "name": "🏊🏻 Swimming",
+    "description": "",
+    "services": [
+      {
+        "name": "Private swimming lessons",
+        "activated": true,
+        "visibility": "public",
+        "price": "80.00",
+        "duration": 90,
+        "buffer_before": 60,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/32fe5b40c4a9c7844e0f36a148402a25-768x384.jpg"
+      },
+      {
+        "name": "Group swimming lessons",
+        "activated": true,
+        "visibility": "public",
+        "price": "60.00",
+        "duration": 90,
+        "buffer_before": 60,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/277da58a44f28333e443a655d92ea598-768x457.jpg",
+        "addonGroup": {
+          "groupBookingEnabled": true,
+          "bookingMinPeople": 3,
+          "bookingMaxPeople": 6,
+          "multipleCustomersEnabled": true,
+          "totalPeopleCapacity": 18,
+          "serviceAmountFormula": ["multiply"],
+          "extraServiceAmountFormula": ["multiply"]
+        }
+      },
+      {
+        "name": "Aqua aerobics",
+        "activated": true,
+        "visibility": "public",
+        "price": "30.00",
+        "duration": 60,
+        "buffer_before": 30,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/2809f39ef06007f9031d1cc20a966b68-768x348.jpg"
+      }
+    ]
+  }
+]

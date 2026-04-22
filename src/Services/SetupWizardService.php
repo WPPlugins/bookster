@@ -47,7 +47,7 @@ class SetupWizardService extends BaseService {
      * @return string Full path to starter directory
      */
     private function get_starter_path( $template_id ) {
-        return BOOKSTER_PLUGIN_PATH . 'starters/' . $template_id . '/';
+        return BOOKSTER_PLUGIN_PATH . 'src/Sites/' . $template_id . '/';
     }
 
     /**
@@ -109,7 +109,9 @@ class SetupWizardService extends BaseService {
      */
     public function import_agents( $template_id ) {
         $agents_data = $this->load_json( $template_id, 'agents.json' );
-        if ( null === $agents_data ) {
+        $plan        = LicenseHelper::get_license_plan();
+
+        if ( null === $agents_data || 'Free' === $plan ) {
             return [
                 'created' => [],
                 'count'   => 0,
@@ -172,6 +174,11 @@ class SetupWizardService extends BaseService {
                 'created_services'   => [],
                 'count'              => 0,
             ];
+        }
+
+        $plan = LicenseHelper::get_license_plan();
+        if ( 'Free' === $plan ) {
+            $categories_data = [ $categories_data[0] ];
         }
 
         $created_categories = [];
@@ -588,5 +595,124 @@ class SetupWizardService extends BaseService {
             'installed' => $installed,
             'failed'    => $failed,
         ];
+    }
+
+    /**
+     * Get Brandy niche ID for a given template slug
+     *
+     * @param string $template_id Template slug (e.g., 'pet-care', 'fitness-gym-yoga').
+     * @return string|null Brandy niche ID, or null if no mapping found
+     */
+    private function get_niche_id_for_template( $template_id ) {
+        $map = [
+            'pet-care'         => \Bookster\Sites\PetCareNicheSetup::NICHE_ID,
+            'fitness-gym-yoga' => \Bookster\Sites\FitnessGymYogaNicheSetup::NICHE_ID,
+        ];
+        return $map[ $template_id ] ?? null;
+    }
+
+    /**
+     * Install Brandy niche landing pages and menus for a given template
+     *
+     * @param string $slug Template slug (e.g., 'pet-care', 'fitness-gym-yoga').
+     * @return array {
+     *     @type bool   $success  Whether the niche was installed
+     *     @type string $niche_id The Brandy niche ID that was installed, or empty string on failure
+     * }
+     */
+    private function install_and_activate_theme( string $slug ): bool {
+        if ( get_stylesheet() === $slug ) {
+            return true;
+        }
+
+        $theme = wp_get_theme( $slug );
+        if ( ! $theme->exists() || $theme->errors() ) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+            require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
+            require_once ABSPATH . 'wp-admin/includes/class-theme-upgrader.php';
+            require_once ABSPATH . 'wp-admin/includes/theme.php';
+
+            $api = themes_api( 'theme_information', [ 'slug' => $slug ] );
+            if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
+                return false;
+            }
+
+            $upgrader = new \Theme_Upgrader( new \WP_Ajax_Upgrader_Skin() );
+            $result   = $upgrader->install( $api->download_link, [ 'overwrite_package' => true ] );
+
+            if ( is_wp_error( $result ) || ! $result ) {
+                return false;
+            }
+
+            // Verify the theme files were actually written to disk
+            wp_clean_themes_cache();
+            if ( ! wp_get_theme( $slug )->exists() ) {
+                return false;
+            }
+        }//end if
+
+        switch_theme( $slug );
+        return true;
+    }
+
+    /**
+     * Clean up sample data that Brandy's niche installer creates, to avoid duplicates with our own imports
+     *
+     * @param \Brandy\Niches\NicheService $niche_service
+     */
+    private function clean_landing_page_sample_data( $niche_service ) {
+        /** Clean menus */
+        if ( empty( $this->selected_niche ) ) {
+            return;
+        }
+        $menus = $niche_service->selected_niche['sample_menus'];
+        foreach ( $menus as $menu ) {
+            $menu_exists = wp_get_nav_menu_object( $menu['name'] );
+            if ( $menu_exists ) {
+                wp_delete_nav_menu( $menu_exists );
+            }
+        }
+    }
+
+    public function install_theme( string $slug ): array {
+        $activated = $this->install_and_activate_theme( $slug );
+        return [ 'activated' => $activated ];
+    }
+
+    public function install_landing_page( $template_id ) {
+        $niche_id = $this->get_niche_id_for_template( $template_id );
+
+        if ( null === $niche_id ) {
+            Logger::log_error( "No Brandy niche mapping found for template: {$template_id}" );
+            return [
+                'success'  => false,
+                'niche_id' => '',
+            ];
+        }
+
+        if ( ! class_exists( '\Brandy\Niches\NicheService' ) ) {
+            Logger::log_error( 'Brandy NicheService class not found. Brandy theme may not be active.' );
+            return [
+                'success'  => false,
+                'niche_id' => $niche_id,
+            ];
+        }
+
+        try {
+            $niche_service = new \Brandy\Niches\NicheService( $niche_id, '' );
+            $this->clean_landing_page_sample_data( $niche_service );
+            $niche_service->install_niche( [ 'posts', 'pages', 'menus' ], 'gutenberg' );
+            return [
+                'success'  => true,
+                'niche_id' => $niche_id,
+            ];
+        } catch ( \Exception $e ) {
+            Logger::log_throwable( $e );
+            return [
+                'success'  => false,
+                'niche_id' => $niche_id,
+            ];
+        }
     }
 }

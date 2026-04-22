@@ -13,9 +13,6 @@ use Bookster\Models\BookingModel;
 class Migrations {
 
     public static function do_migrations( $previous_version ) {
-        if ( version_compare( $previous_version, '1.0', '<' ) ) {
-            self::exec_migration( [ self::class, 'migrate_v1_0' ] );
-        }
         if ( '0.0.0' !== $previous_version && version_compare( $previous_version, '1.1', '<' ) ) {
             self::exec_migration( [ self::class, 'migrate_v1_1' ] );
         }
@@ -24,18 +21,6 @@ class Migrations {
         }
         if ( '0.0.0' !== $previous_version && version_compare( $previous_version, '2.2', '<' ) ) {
             self::exec_migration( [ self::class, 'migrate_v2_2' ] );
-        }
-    }
-
-    public static function migrate_v1_0() {
-        $service_cate_service = ServicesCategoriesService::get_instance();
-        if ( 0 === $service_cate_service->count_where( [] ) ) {
-            $service_cate_service->insert(
-                [
-                    'name'        => 'Uncategorized',
-                    'description' => 'Default category for services',
-                ]
-            );
         }
     }
 

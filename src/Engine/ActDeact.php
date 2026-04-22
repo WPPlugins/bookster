@@ -143,6 +143,7 @@ class ActDeact {
         // Initialize setup wizard completion status on first activation
         if ( false === get_option( SettingsService::SETUP_WIZARD_COMPLETED_OPTION ) ) {
             add_option( SettingsService::SETUP_WIZARD_COMPLETED_OPTION, false );
+            set_transient( SettingsService::SETUP_WIZARD_REDIRECT_TRANSIENT, true, 60 );
         }
 
         // Clear the permalinks
@@ -152,14 +153,16 @@ class ActDeact {
     /** Fired for each blog when the plugin is deactivated. */
     private static function single_deactivate() {
         delete_option( self::CORE_DB_VERSION );
-        AuthFns::remove_caps();
+        // AuthFns::remove_caps();
         // Clear the permalinks
         flush_rewrite_rules();
     }
 
     /** The plugin is uninstall single site. */
     private static function single_uninstall() {
-        AuthFns::uninstall_roles();
+        if ( ! is_plugin_active( 'bookster/bookster.php' ) && ! is_plugin_active( 'bookster-pro/bookster-pro.php' ) ) {
+            AuthFns::uninstall_roles();
+        }
         wp_cache_flush();
     }
 

@@ -18,7 +18,7 @@ class AdminNotice {
     public const AJAX_DISMISS_ACTION = 'bookster_dismiss_admin_notice';
 
     private const SCHEDULED_CAMPAIGN_ID  = 'early_user_offer_80_2026';
-    private const SCHEDULED_CAMPAIGN_END = '2026-04-30';
+    private const SCHEDULED_CAMPAIGN_END = '2026-05-10';
 
     /** @var AdminNoticeService */
     private $admin_notice_service;

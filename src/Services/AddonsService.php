@@ -101,6 +101,35 @@ class AddonsService extends BaseService {
         return $this->addon_infos;
     }
 
+    public function get_bookster_pro_info() {
+        $info = [
+            'installStatus'  => AddonStatusEnum::NOT_INSTALLED,
+            'currentVersion' => null,
+            'newVersion'     => null,
+        ];
+
+        $plugin_file       = 'bookster-pro/bookster-pro.php';
+        $installed_plugins = [];
+        if ( function_exists( 'get_plugins' ) ) {
+            $installed_plugins = get_plugins();
+        }
+        if ( array_key_exists( $plugin_file, $installed_plugins ) ) {
+            $info['installStatus'] = AddonStatusEnum::INSTALLED;
+        }
+
+        $is_pro_activated = \Bookster\Initialize::get_instance()->is_pro_activated;
+        if ( $is_pro_activated ) {
+            $info['installStatus']  = AddonStatusEnum::ACTIVATED;
+            $info['currentVersion'] = BOOKSTER_VERSION;
+        }
+
+        $update_cache       = get_site_transient( 'update_plugins' );
+        $info['newVersion'] = $update_cache->response[ $plugin_file ]->new_version ?? null;
+        $info['eddItemId']  = LicenseHelper::PRO_CORE_ITEM_ID;
+
+        return $info;
+    }
+
     public function process_plugin_installer( $slug ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
@@ -307,8 +336,7 @@ class AddonsService extends BaseService {
         $license = null;
 
         if ( $edd_item_id ) {
-            $addon_license = LicenseHelper::get_addon_license( $edd_item_id );
-            $license       = $addon_license['masked_license_key'] ?? null;
+            $license = LicenseHelper::get_raw_addon_license_key( $edd_item_id );
         } else {
             $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, null );
         }
@@ -464,15 +492,16 @@ class AddonsService extends BaseService {
         }
     }
 
-    public function process_edd_plugin_installer( $item_id ) {
+    public function process_edd_plugin_installer( $item_id, $license_key = null ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        // Try addon-specific license first
-        $addon_license = LicenseHelper::get_addon_license( $item_id );
-        $license_key   = $addon_license['license_key'] ?? null;
+        // Try provided key, then addon-specific license (raw key, not masked)
+        if ( empty( $license_key ) ) {
+            $license_key = LicenseHelper::get_raw_addon_license_key( $item_id );
+        }
 
         // Fall back to all-access license
         if ( empty( $license_key ) ) {
@@ -538,15 +567,16 @@ class AddonsService extends BaseService {
     }
 
 
-    public function process_edd_plugin_updater( $slug, $item_id ) {
+    public function process_edd_plugin_updater( $slug, $item_id, $license_key = null ) {
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        // Try addon-specific license first
-        $addon_license = LicenseHelper::get_addon_license( $item_id );
-        $license_key   = $addon_license['license_key'] ?? null;
+        // Try provided key, then addon-specific license (raw key, not masked)
+        if ( empty( $license_key ) ) {
+            $license_key = LicenseHelper::get_raw_addon_license_key( $item_id );
+        }
 
         // Fall back to all-access license
         if ( empty( $license_key ) ) {

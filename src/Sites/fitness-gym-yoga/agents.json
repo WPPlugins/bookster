@@ -1,0 +1,52 @@
+[
+  {
+    "first_name": "Emma",
+    "last_name": "Watson",
+    "email": "emma.watson@gmail.com",
+    "phone": "+15550107766",
+    "activated": true,
+    "visibility": "public",
+    "priority": 10,
+    "transient_avatar_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/420851bf2c87e4a5d035dbdfff9c1d00-e1773200181169-150x150.jpg"
+  },
+  {
+    "first_name": "Olivia",
+    "last_name": "Brown",
+    "email": "olivia.brown@gmail.com",
+    "phone": "+1555555434",
+    "activated": true,
+    "visibility": "public",
+    "priority": 25,
+    "transient_avatar_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/d77c1b83658ec9d9846cc1807021af63-150x150.jpg"
+  },
+  {
+    "first_name": "Sophia",
+    "last_name": "Kim",
+    "email": "sophia.kim@gmail.com",
+    "phone": "+15553568933",
+    "activated": true,
+    "visibility": "public",
+    "priority": 25,
+    "transient_avatar_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/7847293c6ef873af5e1385ca582564dc-e1773202036959-150x150.jpg"
+  },
+  {
+    "first_name": "Chloé",
+    "last_name": "Dubois",
+    "email": "chloe.dubois@gmail.com",
+    "phone": "+15556535569",
+    "activated": true,
+    "visibility": "public",
+    "priority": 25,
+    "transient_avatar_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/379c7f26758ff617fa2a39d1b73d09b1-150x150.jpg"
+  },
+  {
+    "first_name": "Mia",
+    "last_name": "Anderson",
+    "email": "mia.anderson@gmail.com",
+    "phone": "+15555546784",
+    "activated": true,
+    "visibility": "public",
+    "priority": 30,
+    "transient_avatar_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/284d388baf4721e2c5eddffa6f417554-150x150.jpg"
+  }
+]

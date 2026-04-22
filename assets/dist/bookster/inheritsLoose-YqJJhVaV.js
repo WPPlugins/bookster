@@ -1,1 +1,0 @@
-var t,o,e=o?t:(o=1,t=booksterModules.hooks);function r(t,o){return(r=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,o){return t.__proto__=o,t})(t,o)}function n(t,o){t.prototype=Object.create(o.prototype),t.prototype.constructor=t,r(t,o)}export{e as _,n as a};

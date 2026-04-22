@@ -158,8 +158,8 @@ class AuthController extends BaseRestController {
             [ 'status' => 403 ]
         );
 
-        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
-        if ( true !== $account_settings['enable_guest_booking'] || true !== $account_settings['allow_account_create_after_booking'] ) {
+        $account_settings = $this->settings_service->get_permissions_settings()['account'];
+        if ( true !== $account_settings['enable_guest_booking'] || true !== $account_settings['allow_account_create_when_booking'] ) {
             return $unauthorized_error;
         }
 

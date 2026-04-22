@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Empire - West Side Heights",
+    "address": "882 West 52nd Street, New York, NY 10019, USA",
+    "phone": "+15553456789",
+    "map_link": "https://maps.app.goo.gl/h56SKPyEZanWbiHz7?g_st=ic",
+    "activated": true,
+    "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/6e288b1534aad4a4d2c2792f94a4e5b7-768x432.jpg"
+  },
+  {
+    "name": "Empire - Riverside Plaza",
+    "address": "415 Hudson River Road, New York, NY 10014, USA",
+    "phone": "+15553456347",
+    "map_link": "https://maps.app.goo.gl/h56SKPyEZanWbiHz7?g_st=ic",
+    "activated": true,
+    "transient_cover_url": "https://demo.wpbookster.com/fitness/wp-content/uploads/sites/5/2026/03/2ee02130e0517df237e2d1d719d5773d-768x545.jpg"
+  }
+]

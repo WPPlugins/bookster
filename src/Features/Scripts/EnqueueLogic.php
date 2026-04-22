@@ -39,6 +39,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -59,6 +60,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -78,6 +80,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -97,7 +100,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
-        wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -114,7 +117,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
-        wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -131,7 +134,7 @@ class EnqueueLogic {
 
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
-        wp_enqueue_style( ScriptName::STYLE_ANIMXYZ );
+        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
@@ -159,7 +162,7 @@ class EnqueueLogic {
             return;
         }
 
-        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
+        $account_settings = $this->settings_service->get_permissions_settings()['account'];
         if ( true !== $account_settings['enable_guest_booking'] ) {
             return;
         }

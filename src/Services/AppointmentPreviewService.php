@@ -64,7 +64,7 @@ class AppointmentPreviewService extends BaseService {
             return $appt_url;
         }
 
-        $account_settings = $this->settings_service->get_manager_data()['accountSettings'];
+        $account_settings = $this->settings_service->get_permissions_settings()['account'];
         if ( true !== $account_settings['enable_guest_booking'] ) {
             return $appt_url;
         }

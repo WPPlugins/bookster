@@ -23,15 +23,15 @@ class SettingsService extends BaseService {
     public const CORE_SETTINGS_PAYMENT_OPTION     = 'bookster_core_settings_payment';
     public const CORE_SETTINGS_CUSTOMIZE_OPTION   = 'bookster_core_settings_customize';
 
-    public const SETUP_WIZARD_COMPLETED_OPTION = 'bookster_setup_wizard_completed';
-    public const SETUP_WIZARD_SKIPPED_OPTION   = 'bookster_setup_wizard_skipped';
+    public const SETUP_WIZARD_COMPLETED_OPTION   = 'bookster_setup_wizard_completed';
+    public const SETUP_WIZARD_SKIPPED_OPTION     = 'bookster_setup_wizard_skipped';
+    public const SETUP_WIZARD_REDIRECT_TRANSIENT = 'bookster_setup_wizard_redirect';
 
     private $public_data;
     private $manager_data;
 
     /** @var EmailSettingsService */
     private $email_settings_service;
-
 
     protected function __construct() {
         $this->email_settings_service = EmailSettingsService::get_instance();
@@ -43,7 +43,6 @@ class SettingsService extends BaseService {
         $holidays_settings                     = $this->get_holidays_settings();
         $permissions_settings                  = $this->get_permissions_settings();
         $payment_settings                      = $this->get_payment_settings();
-        $account_settings                      = $this->get_account_settings();
         $customize_settings                    = $this->get_customize_settings();
         $customize_settings['content']['help'] = wp_kses_post( $customize_settings['content']['help'] );
         $email_settings                        = $this->email_settings_service->get_email_settings();
@@ -56,7 +55,6 @@ class SettingsService extends BaseService {
             'holidaysSettings'    => $holidays_settings,
             'permissionsSettings' => $permissions_settings,
             'paymentSettings'     => $payment_settings,
-            'accountSettings'     => $account_settings,
             'customizeSettings'   => $customize_settings,
             'licenseInfo'         => $public_license_info,
 
@@ -72,7 +70,6 @@ class SettingsService extends BaseService {
             'holidaysSettings'    => $holidays_settings,
             'permissionsSettings' => $permissions_settings,
             'paymentSettings'     => $payment_settings,
-            'accountSettings'     => $account_settings,
             'customizeSettings'   => $customize_settings,
             'emailSettings'       => $email_settings,
             'licenseInfo'         => $license_info,
@@ -100,9 +97,26 @@ class SettingsService extends BaseService {
         return $this->manager_data;
     }
 
-    /** Use filter, allow multiple addons to enable core features */
+    /** Use filter, allow multiple addons to enable/customize core features */
     public function get_core_features() {
-        $features = [ 'displayFields' => false ];
+        $features = [
+            'flags' => [
+                'displayFields' => false,
+            ],
+            'brand' => [
+                'logoUrl'      => null,
+                'recordLabels' => [
+                    'service'   => __( 'Service', 'bookster' ),
+                    'services'  => __( 'Services', 'bookster' ),
+                    'agent'     => __( 'Agent', 'bookster' ),
+                    'agents'    => __( 'Agents', 'bookster' ),
+                    'customer'  => __( 'Customer', 'bookster' ),
+                    'customers' => __( 'Customers', 'bookster' ),
+                    'location'  => __( 'Location', 'bookster' ),
+                    'locations' => __( 'Locations', 'bookster' ),
+                ],
+            ],
+        ];
 
         return apply_filters( 'bookster_core_features', $features );
     }
@@ -258,13 +272,6 @@ class SettingsService extends BaseService {
             SettingsData::DEFAULT_PAYMENT_SETTINGS,
             get_option( self::CORE_SETTINGS_PAYMENT_OPTION, [] )
         );
-    }
-
-    private function get_account_settings() {
-        $account_settings                                       = SettingsData::DEFAULT_ACCOUNT_SETTINGS;
-        $account_settings['enable_guest_booking']               = apply_filters( 'bookster_enable_guest_booking', $account_settings['enable_guest_booking'] );
-        $account_settings['allow_account_create_after_booking'] = apply_filters( 'bookster_allow_account_create_after_booking', $account_settings['allow_account_create_after_booking'] );
-        return $account_settings;
     }
 
     private function get_holidays_settings() {

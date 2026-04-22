@@ -45,6 +45,9 @@ class LicenseHandler {
         $this->plugin_file = $plugin_file;
         $this->version     = $current_version;
         $this->edd_item_id = $supported_addon['eddItemId'] ?? null;
+        if ( $this->slug === 'bookster-pro' ) {
+            $this->edd_item_id = LicenseHelper::PRO_CORE_ITEM_ID;
+        }
 
         if ( isset( $this->edd_item_id ) ) {
             add_action( 'init', [ $this, 'init_plugin_updater' ] );

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Nha Trang",
+    "address": "VCN To Huu, Nha Trang",
+    "phone": "+13232134332",
+    "map_link": "https://www.google.com/maps",
+    "activated": true,
+    "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/b45a59abe3651e57a75920aed627e82f.jpg"
+  },
+  {
+    "name": "Saigon",
+    "address": "Le Duan, Saigon",
+    "phone": "+12132321137",
+    "map_link": "https://www.google.com/maps",
+    "activated": true,
+    "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/628e7c56eeadf4081bc8456237b12ace-768x538.jpg"
+  },
+  {
+    "name": "Da Nang",
+    "address": "Phan Boi Chau, Da Nang",
+    "phone": "+12213756438",
+    "map_link": "https://maps.google.com/",
+    "activated": true,
+    "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/565448bffb06d4f2f3defaa352fb44ca-768x512.jpg"
+  }
+]

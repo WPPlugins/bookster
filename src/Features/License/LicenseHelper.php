@@ -1,5 +1,4 @@
 <?php
-
 namespace Bookster\Features\License;
 
 use Bookster\Features\Constants\AddonData;
@@ -9,26 +8,15 @@ use Bookster\Features\Constants\AddonData;
  */
 class LicenseHelper {
 
-    // TODO: Shelby - Remove
-    const IS_LOCAL = false;
-
-    /** @var string */
-    public const LICENSE_KEY_OPTION_NAME = 'bookster_license_key';
-
-    /** @var string */
+    public const LICENSE_KEY_OPTION_NAME    = 'bookster_license_key';
     public const LICENSE_STATUS_OPTION_NAME = 'bookster_license_status';
-
-    /** @var string */
     public const ADDON_LICENSES_OPTION_NAME = 'bookster_addon_licenses';
 
-    /** @var string */
-    public const STORE_URL = self::IS_LOCAL ? 'http://host.docker.internal:10003/' : 'https://wpbookster.com/';
-
-    /** @var int */
-    public const ALL_ACCESS_ITEM_ID = self::IS_LOCAL ? 12 : 15487;
-
-    /** @var string */
+    public const STORE_URL            = 'https://wpbookster.com/';
+    public const ALL_ACCESS_ITEM_ID   = 15487;
     public const ALL_ACCESS_ITEM_NAME = 'All Access License';
+    public const PRO_CORE_ITEM_ID     = 14772;
+    public const PRO_CORE_ITEM_NAME   = 'Bookster Pro';
 
     /**
      * Mask the license key
@@ -61,6 +49,10 @@ class LicenseHelper {
     }
 
     public static function get_edd_item_id_from_slug( $slug ) {
+        if ( 'bookster-pro' === $slug ) {
+            return self::PRO_CORE_ITEM_ID;
+        }
+
         $supported_addons = AddonData::SUPPORTED_ADDONS;
 
         foreach ( $supported_addons as $addon ) {
@@ -79,6 +71,10 @@ class LicenseHelper {
      * @return string|null The addon title, or null if not found.
      */
     public static function get_addon_name_from_edd_item_id( $edd_item_id ) {
+        if ( self::PRO_CORE_ITEM_ID === $edd_item_id ) {
+            return self::PRO_CORE_ITEM_NAME;
+        }
+
         $supported_addons = AddonData::SUPPORTED_ADDONS;
 
         foreach ( $supported_addons as $addon ) {
@@ -222,13 +218,24 @@ class LicenseHelper {
     }
 
     /**
+     * Get raw license key for a specific addon (not masked).
+     *
+     * @param int $edd_item_id
+     * @return string|null
+     */
+    public static function get_raw_addon_license_key( $edd_item_id ): ?string {
+        $addon_licenses = self::get_addon_licenses();
+        return $addon_licenses[ $edd_item_id ]['license_key'] ?? null;
+    }
+
+    /**
      * Get the license info (both all-access and per-addon).
      *
      * @return array
      */
     public static function get_license_info(): array {
         $raw_addon_licenses       = self::get_addon_licenses();
-        $formatted_addon_licenses = [];
+        $formatted_addon_licenses = [ -1 => null ];
 
         // Format each addon license
         foreach ( $raw_addon_licenses as $edd_item_id => $license_data ) {
@@ -237,6 +244,7 @@ class LicenseHelper {
 
         return [
             'all_access'     => self::get_all_access_license(),
+            'bookster_pro'   => self::get_addon_license( self::PRO_CORE_ITEM_ID ),
             'addon_licenses' => $formatted_addon_licenses,
         ];
     }
@@ -248,22 +256,41 @@ class LicenseHelper {
      * @return array
      */
     public static function get_public_license_info( $license_info ) {
-        $all_access        = $license_info['all_access'];
-        $all_access_active = null !== $all_access && isset( $all_access['status'] ) && 'active' === $all_access['status'];
+        $all_access         = $license_info['all_access'];
+        $all_access_valid   = null !== $all_access && isset( $all_access['status'] ) && in_array( $all_access['status'], [ 'active', 'expired' ], true );
+        $bookster_pro       = $license_info['bookster_pro'];
+        $bookster_pro_valid = null !== $bookster_pro && isset( $bookster_pro['status'] ) && in_array( $bookster_pro['status'], [ 'active', 'expired' ], true );
 
-        $addon_licenses = array_map(
-            function ( $single_addon_license ) {
-                $single_addon_active = null !== $single_addon_license && isset( $single_addon_license['status'] ) && 'active' === $single_addon_license['status'];
-                return [ 'status' => $single_addon_active ? 'active' : 'inactive' ];
-            },
-            $license_info['addon_licenses']
-        );
+        $addon_licenses = [ -1 => null ];
+        foreach ( $license_info['addon_licenses'] as $edd_item_id => $single_addon_license ) {
+            $single_addon_valid             = null !== $single_addon_license && isset( $single_addon_license['status'] ) && in_array( $single_addon_license['status'], [ 'active', 'expired' ], true );
+            $addon_licenses[ $edd_item_id ] = [ 'status' => $single_addon_valid ? 'valid' : 'invalid' ];
+        }
 
         return [
-            'all_access'     => [ 'status' => $all_access_active ? 'active' : 'inactive' ],
+            'all_access'     => [ 'status' => $all_access_valid ? 'valid' : 'invalid' ],
+            'bookster_pro'   => [ 'status' => $bookster_pro_valid ? 'valid' : 'invalid' ],
             'addon_licenses' => $addon_licenses,
         ];
     }
+
+    /**
+     * @return 'AllAccess'|'Pro'|'Free'
+     */
+    public static function get_license_plan() {
+        $license_info      = self::get_license_info();
+        $all_access_status = $license_info['all_access']['status'] ?? null;
+        if ( in_array( $all_access_status, [ 'active', 'expired' ], true ) ) {
+            return 'AllAccess';
+        }
+
+        $pro_status = $license_info['bookster_pro']['status'] ?? null;
+        if ( in_array( $pro_status, [ 'active', 'expired' ], true ) ) {
+            return 'Pro';
+        }
+        return 'Free';
+    }
+
     /**
      * Check if an addon can run. Returns true for both active and expired licenses.
      *

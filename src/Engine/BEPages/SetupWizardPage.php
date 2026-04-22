@@ -66,6 +66,15 @@ class SetupWizardPage {
      * @return void
      */
     public function redirect_to_setup_wizard( \WP_Screen $current_screen ) {
+        if ( get_transient( SettingsService::SETUP_WIZARD_REDIRECT_TRANSIENT ) ) {
+            // After plugin activation, redirect to setup wizard if not completed
+            delete_transient( SettingsService::SETUP_WIZARD_REDIRECT_TRANSIENT );
+            if ( ! $this->settings_service->is_setup_wizard_completed() ) {
+                wp_safe_redirect( admin_url( 'admin.php?page=' . self::MENU_SLUG ) );
+                exit;
+            }
+        }
+
         if ( ManagerPage::is_manager_page( $current_screen ) && ! $this->settings_service->is_setup_wizard_completed() ) {
             wp_safe_redirect( admin_url( 'admin.php?page=' . self::MENU_SLUG ) );
             exit;

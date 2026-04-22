@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Grooming 🐶",
+    "description": "Dogs typically require the most complex booking logic due to size, temperament, and service variation.",
+    "services": [
+      {
+        "name": "Puppy First Groom",
+        "activated": true,
+        "visibility": "public",
+        "price": "30.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/7a552bf2410143a87684dd0e8b7da352.jpg"
+      },
+      {
+        "name": "Dog Flea & Tick Treatment",
+        "activated": true,
+        "visibility": "public",
+        "price": "40.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/fe3b9835b0ce2e03571e1eaf13f7e120.jpg"
+      },
+      {
+        "name": "Dog Teeth Cleaning",
+        "activated": true,
+        "visibility": "public",
+        "price": "70.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/d6372836459e27bdaa11a52f8e4f35db.jpg"
+      },
+      {
+        "name": "Dog Grooming - Bath & Blow Dry",
+        "activated": true,
+        "visibility": "public",
+        "price": "80.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "Cozy self care aesthetic inspiration featuring skincare routines, spa days, relaxing beauty rituals, calming visuals, and glow-up routines.",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/b3709b5745afd733e1c441798b0e8662.jpg",
+        "addonGroup": {
+          "groupBookingEnabled": false,
+          "bookingMinPeople": 3,
+          "bookingMaxPeople": 10,
+          "multipleCustomersEnabled": false,
+          "totalPeopleCapacity": 30,
+          "serviceAmountFormula": ["multiply"],
+          "extraServiceAmountFormula": ["multiply"]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Dog Boarding",
+    "description": "",
+    "services": [
+      {
+        "name": "Special feeding instructions",
+        "activated": true,
+        "visibility": "public",
+        "price": "50.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/c7ebe4eae4f823d2b81f606e52cb8d7d.jpg"
+      },
+      {
+        "name": "Daycare (full day/half day)",
+        "activated": true,
+        "visibility": "public",
+        "price": "200.00",
+        "duration": 500,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/c23e764045b53ab3fb8d54dfa93bdbb0.jpg"
+      },
+      {
+        "name": "Overnight boarding (date range selection)",
+        "activated": true,
+        "visibility": "public",
+        "price": "200.00",
+        "duration": 500,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/f902bc79e6b1f3766d42d8bbdf92b304-768x1152.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Dog Walking",
+    "description": "",
+    "services": [
+      {
+        "name": "Group walk ",
+        "activated": true,
+        "visibility": "public",
+        "price": "10.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/7fe68b986a8b16e4904c7755dccb42b0-768x1152.jpg"
+      },
+      {
+        "name": "One-time walk",
+        "activated": true,
+        "visibility": "public",
+        "price": "20.00",
+        "duration": 60,
+        "buffer_before": 0,
+        "buffer_after": 0,
+        "description": "",
+        "transient_cover_url": "https://demo.wpbookster.com/pet-care/wp-content/uploads/sites/6/2026/02/85f41bcf36b1adbb98a43669c87b148b-768x1152.jpg"
+      }
+    ]
+  }
+]

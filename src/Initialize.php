@@ -10,6 +10,8 @@ class Initialize {
 
     use SingletonTrait;
 
+    public bool $is_pro_activated = false;
+
     /**
      * The Constructor that load the engine classes
      */
@@ -38,6 +40,7 @@ class Initialize {
 
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
         \Bookster\Engine\Intergration\InAppNotification::get_instance();
+        \Bookster\Engine\Intergration\BrandyStarterTemplates::get_instance();
 
         $this->load_pro_engine();
     }
@@ -48,16 +51,19 @@ class Initialize {
      * @return void
      */
     private function load_pro_engine() {
-        $is_pro = class_exists( 'Bookster\Pro\InitializePro' );
+        $is_pro_activated = class_exists( 'Bookster\Pro\InitializePro' );
         if ( defined( 'BOOKSTER_FREE_MODE' ) && BOOKSTER_FREE_MODE === true ) {
-            $is_pro = false;
-        }
-        if ( $is_pro ) {
-            \Bookster\Pro\InitializePro::get_instance();
-            return;
+            $is_pro_activated = false;
         }
 
-        /** Only run in the free version */
-        \Bookster\Engine\AdminNotice::get_instance()->marketing_notice_for_free_version();
+        $this->is_pro_activated = $is_pro_activated;
+
+        if ( $this->is_pro_activated === true ) {
+            \Bookster\Pro\InitializePro::get_instance();
+        }
+
+        if ( $this->is_pro_activated === false ) {
+            \Bookster\Engine\AdminNotice::get_instance()->marketing_notice_for_free_version();
+        }
     }
 }
