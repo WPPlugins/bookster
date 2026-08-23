@@ -3,8 +3,8 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, appointment calendar, contact form, appointments, appointment booking
 Requires at least: 5.2
-Tested up to: 6.9
-Stable tag: 3.2.0
+Tested up to: 7.1
+Stable tag: 3.2.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -440,6 +440,10 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= May 11, 2026 – Version 3.2.2 =
+- Updated: Hide My Bookster menu from users that don't have agent record
+- Fixed: Error using manager data in the "My Bookster" screen
 
 = Apr 22, 2026 - Version 3.2.0 =
 - Added: Easily add the license and Upgrade

@@ -4,6 +4,7 @@ namespace Bookster\Engine\BEPages;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Scripts\EnqueueLogic;
+use Bookster\Services\AuthService;
 
 /**
  * Backend Agent Page
@@ -13,6 +14,8 @@ class AgentPage {
 
     /** @var EnqueueLogic */
     private $enqueue_logic;
+    /** @var AuthService */
+    private $auth_service;
 
     public const MENU_SLUG = 'bookster-agent';
     private $page_suffix   = null;
@@ -20,6 +23,7 @@ class AgentPage {
     /** Hooks Initialization */
     protected function __construct() {
         $this->enqueue_logic = EnqueueLogic::get_instance();
+        $this->auth_service  = AuthService::get_instance();
 
         $this->init_hooks();
     }
@@ -40,6 +44,9 @@ class AgentPage {
      * @return void
      */
     public function add_my_bookster_link_to_admin_bar( \WP_Admin_Bar $wp_admin_bar ) {
+        if ( empty( $this->auth_service->get_agent_record_of_current_user() ) ) {
+            return;
+        }
         $icon  = '<span class="ab-icon dashicons-before dashicons-calendar" aria-hidden="true"></span>';
         $title = '<span class="ab-label" aria-hidden="true">' . __( 'My Bookster', 'bookster' ) . '</span>';
 
@@ -84,6 +91,9 @@ class AgentPage {
      * @return void
      */
     public function add_my_bookster_menu() {
+        if ( empty( $this->auth_service->get_agent_record_of_current_user() ) ) {
+            return;
+        }
         $default_cap = current_user_can( Caps::MANAGE_AGENT_RECORDS_CAP )
             ? Caps::MANAGE_AGENT_RECORDS_CAP
             : ( current_user_can( Caps::MANAGE_AGENT_PROFILE_CAP )

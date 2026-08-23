@@ -17,8 +17,10 @@ class AuthService extends BaseService {
 
     /** @var AgentsService */
     private $agents_service;
-    /** @var CustomersService */
+    /** @var customersservice */
     private $customers_service;
+    /** @var AgentModel|null|false */
+    private $agent_record_of_current_user = false;
 
     protected function __construct() {
         $this->agents_service    = AgentsService::get_instance();
@@ -78,10 +80,16 @@ class AuthService extends BaseService {
      */
     public function get_agent_record_of_current_user() {
         if ( ! is_user_logged_in() ) {
-            return null;
+            return;
         }
-        $current_user = wp_get_current_user();
-        return $this->agents_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
+
+        if ( $this->agent_record_of_current_user !== false ) {
+            return $this->agent_record_of_current_user;
+        }
+
+        $current_user                       = wp_get_current_user();
+        $this->agent_record_of_current_user = $this->agents_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
+        return $this->agent_record_of_current_user;
     }
 
     /**
