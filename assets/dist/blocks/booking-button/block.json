@@ -109,7 +109,6 @@
     }
   },
   "textdomain": "bookster",
-  "editorScript": "file:./index.js",
   "styles": [
     {
       "name": "fill",
@@ -121,6 +120,8 @@
       "label": "Outline"
     }
   ],
+  "editorScript": "file:./index.js",
+  "viewScriptModule": "@bookster/block-booking-button",
   "style": [
     "wp-block-button",
     "wp-block-buttons"

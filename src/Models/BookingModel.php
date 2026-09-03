@@ -4,14 +4,16 @@ namespace Bookster\Models;
 use Bookster\Models\Database\DataModel;
 
 /**
- * Appointment => Customer, One To Many Model
+ * Appointment => Customer, One To Many Model => save booking, payment
  *
  * @property int $booking_id
  * @property int $appointment_id
  * @property int $customer_id
+ * @property string $book_status
  * @property string $total_amount
  * @property string $paid_amount
  * @property string $payment_status
+ * @property string $customer_note
  * @property mixed[] $booking_details
  * @property CustomerModel $customer
  */
@@ -25,6 +27,7 @@ class BookingModel extends DataModel {
         'appointment_id',
         'customer_id',
 
+        'book_status',
         'total_amount',
         'paid_amount',
         'payment_status',
@@ -52,9 +55,10 @@ class BookingModel extends DataModel {
             booking_id bigint(20) unsigned NOT NULL auto_increment,
             appointment_id bigint(20) unsigned NOT NULL,
             customer_id bigint(20) unsigned,
+            book_status varchar(10),
             total_amount decimal(13,2) NOT NULL default 0,
             paid_amount decimal(13,2) NOT NULL default 0,
-            payment_status varchar(10),
+            payment_status varchar(10) NOT NULL default 'incomplete',
             booking_details text,
             customer_note text,
             guest_info text,
@@ -62,7 +66,8 @@ class BookingModel extends DataModel {
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (booking_id),
             UNIQUE KEY appt_customer_idx (appointment_id, customer_id),
-            KEY payment_status_idx (payment_status)
+            KEY payment_status_idx (payment_status),
+            KEY book_status_idx (book_status)
         ) $charset_collate;";
     }
 

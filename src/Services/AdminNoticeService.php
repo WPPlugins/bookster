@@ -69,33 +69,40 @@ class AdminNoticeService extends BaseService {
 
             if ( $days_until >= 0 && $days_until <= 7 ) {
                 $issues[] = [
-                    'type'    => 'license_expiring_soon',
-                    'message' => sprintf(
+                    'type'       => 'license_expiring_soon',
+                    'message'    => sprintf(
                     /* translators: %s: expiry date */
                         __( 'Your Bookster All Access license will expire on %s.', 'bookster' ),
                         $license['expiry_date']
                     ),
-                    'link'    => $manage_link,
+                    'link'       => $manage_link,
+                    'updated_at' => $license['updated_at'],
                 ];
                 return $issues;
             }
         }
 
         switch ( $status ) {
-            case 'invalid':
+            case 'expired':
                 $issues[] = [
-                    'type'    => 'license_invalid',
-                    'message' => __( 'Your Bookster All Access license key is invalid.', 'bookster' ),
-                    'link'    => $manage_link,
+                    'type'       => 'license_expired',
+                    'message'    => __( 'Your Bookster All Access license has expired.', 'bookster' ),
+                    'link'       => $manage_link,
+                    'updated_at' => $license['updated_at'] ?? null,
                 ];
                 break;
 
             case 'deactivated':
                 $issues[] = [
-                    'type'    => 'license_deactivated',
-                    'message' => __( 'Your Bookster All Access license is deactivated on this site.', 'bookster' ),
-                    'link'    => $manage_link,
+                    'type'       => 'license_deactivated',
+                    'message'    => __( 'Your Bookster All Access license is deactivated on this site.', 'bookster' ),
+                    'link'       => $manage_link,
+                    'updated_at' => $license['updated_at'],
                 ];
+                break;
+
+            default:
+                // No issues for 'active' or unknown statuses
                 break;
         }//end switch
 
@@ -164,22 +171,26 @@ class AdminNoticeService extends BaseService {
                             $addon_license['expiry_date']
                         ),
                         'link'       => $manage_link,
+
+                        // TODO: figure how to handle updated_at here,
+                        // as it will not work if the status hasn't changed yet.
                     ];
                     continue;
                 }
-            }
+            }//end if
 
             switch ( $status ) {
-                case 'invalid':
+                case 'expired':
                     $issues[] = [
-                        'type'       => 'addon_license_invalid',
+                        'type'       => 'addon_license_expired',
                         'addon_slug' => $addon_slug,
                         'message'    => sprintf(
                             /* translators: %s: addon name */
-                            __( '%s license key is invalid.', 'bookster' ),
+                            __( '%s license key is expired.', 'bookster' ),
                             $addon_title
                         ),
                         'link'       => $manage_link,
+                        'updated_at' => $addon_license['updated_at'],
                     ];
                     break;
 
@@ -193,6 +204,7 @@ class AdminNoticeService extends BaseService {
                             $addon_title
                         ),
                         'link'       => $manage_link,
+                        'updated_at' => $addon_license['updated_at'],
                     ];
                     break;
             }//end switch

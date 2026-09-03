@@ -33,6 +33,7 @@ class ServiceModel extends DataModel {
 
         'weekly_schedule_enabled',
         'weekly_schedule',
+        'advanced_duration',
 
         'cover_id',
         'tagline',
@@ -79,6 +80,7 @@ class ServiceModel extends DataModel {
             gallery_ids text,
             weekly_schedule_enabled tinyint(1) NOT NULL default false,
             weekly_schedule longtext,
+            advanced_duration longtext,
             cover_id bigint(20) unsigned,
             tags text,
             description text,
@@ -112,6 +114,7 @@ class ServiceModel extends DataModel {
 
     protected static $jsonarr_attributes = [
         'weekly_schedule',
+        'advanced_duration',
         'tags',
         'gallery_ids',
         'display_price',

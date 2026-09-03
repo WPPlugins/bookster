@@ -106,9 +106,10 @@ class ServicesService extends BaseService {
                 visibility,
                 weekly_schedule_enabled,
                 weekly_schedule,
-                position 
+                advanced_duration,
+                position
                 ) VALUES (
-                    %s,%s,%d,%f,%d,%d,%d,%d,%s,%d,%s,%d,%s,1
+                    %s,%s,%d,%f,%d,%d,%d,%d,%s,%d,%s,%d,%s,%s,1
                 )",
             $attributes['name'],
             $attributes['description'],
@@ -123,6 +124,7 @@ class ServicesService extends BaseService {
             $attributes['visibility'],
             $attributes['weekly_schedule_enabled'],
             $attributes['weekly_schedule'],
+            $attributes['advanced_duration'] ?? null,
         );
 
         $this->exec_wpdb_query(
@@ -150,6 +152,43 @@ class ServicesService extends BaseService {
             $position
         );
         return $this->find_by_id_with_info( $service->service_id );
+    }
+
+    public function move_all_to_another_category( int $from_service_category_id, int $to_service_category_id ): void {
+        if ( $from_service_category_id === $to_service_category_id ) {
+            return;
+        }
+
+        $services             = $this->find_where(
+            [
+                'service_category_id' => $from_service_category_id,
+                'order_by'            => 'position',
+                'order'               => 'ASC',
+            ]
+        );
+        $to_category_services = $this->find_where(
+            [ 'service_category_id' => $to_service_category_id ]
+        );
+
+        $positions    = array_map(
+            function ( $service ) {
+                return (int) $service->position;
+            },
+            $to_category_services
+        );
+        $max_position = empty( $positions ) ? 0 : max( $positions );
+
+        foreach ( $services as $service ) {
+            ++$max_position;
+            $current = $this->find_by_id( $service->service_id );
+            $this->update_position(
+                $current->service_id,
+                $current->service_category_id,
+                $current->position,
+                $to_service_category_id,
+                $max_position
+            );
+        }
     }
 
     private function update_position(

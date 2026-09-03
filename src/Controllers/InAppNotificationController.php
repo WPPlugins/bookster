@@ -27,35 +27,42 @@ class InAppNotificationController extends BaseRestController {
     }
 
     protected function init_hooks() {
-        // GET /bookster/v1/notifications - List all notifications
+        // GET /bookster/v1/notifications - Get notification data for current user
         register_rest_route(
             self::REST_NAMESPACE,
             '/notifications',
             [
                 [
                     'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => [ $this, 'exec_query_notifications' ],
+                    'callback'            => [ $this, 'exec_get_noti_data' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                ],
+            ]
+        );
+
+        // PATCH /bookster/v1/notifications/system/(wizard|license)/dismiss - Dismiss a system notice
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/notifications/system/(?P<key>wizard|license)/dismiss',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_dismiss_system_notice' ],
                     'permission_callback' => [ RestAuth::class, 'require_login' ],
                     'args'                => [
-                        'is_read' => [
-                            'type'              => 'boolean',
-                            'required'          => false,
-                            'sanitize_callback' => 'rest_sanitize_boolean',
-                        ],
-                        'type'    => [
-                            'type'              => 'string',
-                            'required'          => false,
-                            'sanitize_callback' => 'sanitize_text_field',
+                        'key' => [
+                            'type'     => 'string',
+                            'required' => true,
                         ],
                     ],
                 ],
             ]
         );
 
-        // PATCH /bookster/v1/notifications/(?P<id>\d+)/read - Mark as read
+        // PATCH /bookster/v1/notifications/(?P<id>-?\d+)/read - Mark as read
         register_rest_route(
             self::REST_NAMESPACE,
-            '/notifications/(?P<id>\d+)/read',
+            '/notifications/(?P<id>-?\d+)/read',
             [
                 [
                     'methods'             => 'PATCH',
@@ -110,7 +117,7 @@ class InAppNotificationController extends BaseRestController {
             [
                 [
                     'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => [ $this, 'exec_query_agent_notifications' ],
+                    'callback'            => [ $this, 'exec_get_agent_notifications' ],
                     'permission_callback' => [ RestAuth::class, 'require_login' ],
                     'args'                => [
                         'is_read' => [
@@ -181,36 +188,53 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Business logic: Query notifications
+     * Get notification data for the current user
+     *
+     * @param \WP_REST_Request $request
+     * @return object Object with the following properties:
+     *                - notifications: array
+     *                - system_meta: object
+     */
+    public function get_noti_data( \WP_REST_Request $request ) {
+        $user_id   = get_current_user_id();
+        $noti_data = $this->notification_service->get_all( $user_id );
+
+        return $noti_data;
+    }
+
+    /**
+     * @param \WP_REST_Request $request
+     * @return \WP_REST_Response
+     */
+    public function exec_get_noti_data( $request ) {
+        return $this->exec_read( [ $this, 'get_noti_data' ], $request );
+    }
+
+    /**
+     * Dismiss a system notice (30-day snooze)
      *
      * @param \WP_REST_Request $request
      * @return array
      */
-    public function query_notifications( \WP_REST_Request $request ) {
+    public function dismiss_system_notice( \WP_REST_Request $request ) {
         $user_id = get_current_user_id();
-        $args    = $request->get_query_params();
+        $key     = $request->get_param( 'key' );
 
-        $notifications = $this->notification_service->query_where( $user_id, $args );
-        $total         = $this->notification_service->count_where( $user_id, $args );
+        $this->notification_service->dismiss_system_notice( $user_id, $key );
 
-        return [
-            'data'  => $notifications,
-            'total' => $total,
-        ];
+        return [ 'success' => true ];
     }
 
     /**
-     * Execution wrapper for query_notifications
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
-    public function exec_query_notifications( $request ) {
-        return $this->exec_read( [ $this, 'query_notifications' ], $request );
+    public function exec_dismiss_system_notice( $request ) {
+        return $this->exec_write( [ $this, 'dismiss_system_notice' ], $request );
     }
 
     /**
-     * Business logic: Mark as read
+     * Mark as read
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -219,14 +243,12 @@ class InAppNotificationController extends BaseRestController {
         $user_id         = get_current_user_id();
         $notification_id = (int) $request->get_param( 'id' );
 
-        $this->notification_service->mark_as_read( $user_id, $notification_id );
+        $this->notification_service->mark_as_read_or_unread( $user_id, $notification_id );
 
         return [ 'success' => true ];
     }
 
     /**
-     * Execution wrapper for mark_as_read
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
@@ -235,7 +257,7 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Business logic: Mark all as read
+     * Mark all notifications as read
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -247,8 +269,6 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Execution wrapper for mark_all_as_read
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
@@ -257,7 +277,7 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Business logic: Delete notification
+     * Delete notification
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -272,8 +292,6 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Execution wrapper for delete_notification
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
@@ -284,39 +302,34 @@ class InAppNotificationController extends BaseRestController {
     // ========== AGENT NOTIFICATION METHODS ==========
 
     /**
-     * Business logic: Query agent notifications
+     * Get Agent's notifications
      *
      * @param \WP_REST_Request $request
      * @return array
      */
-    public function query_agent_notifications( \WP_REST_Request $request ) {
+    public function get_agent_notifications( \WP_REST_Request $request ) {
         $agent = $this->auth_service->get_agent_record_of_current_user();
         if ( ! $agent ) {
             return new \WP_Error( 'not_an_agent', 'Current user is not an agent', [ 'status' => 403 ] );
         }
 
-        $args          = $request->get_query_params();
-        $notifications = $this->notification_service->query_agent_notifications( $agent->agent_id, $args );
-        $total         = $this->notification_service->count_agent_notifications( $agent->agent_id, $args );
+        $notifications = $this->notification_service->get_all_agent_notifications( $agent->agent_id );
 
         return [
-            'data'  => $notifications,
-            'total' => $total,
+            'data' => $notifications,
         ];
     }
 
     /**
-     * Execution wrapper for query_agent_notifications
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
-    public function exec_query_agent_notifications( $request ) {
-        return $this->exec_read( [ $this, 'query_agent_notifications' ], $request );
+    public function exec_get_agent_notifications( $request ) {
+        return $this->exec_read( [ $this, 'get_agent_notifications' ], $request );
     }
 
     /**
-     * Business logic: Mark agent notification as read
+     * Mark agent notification as read
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -334,8 +347,6 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Execution wrapper for mark_agent_notification_as_read
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
@@ -344,7 +355,7 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Business logic: Mark all agent notifications as read
+     * Mark all agent notifications as read
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -360,8 +371,6 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Execution wrapper for mark_all_agent_notifications_as_read
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */
@@ -370,7 +379,7 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Business logic: Delete agent notification
+     * Delete agent notification
      *
      * @param \WP_REST_Request $request
      * @return array
@@ -388,8 +397,6 @@ class InAppNotificationController extends BaseRestController {
     }
 
     /**
-     * Execution wrapper for delete_agent_notification
-     *
      * @param \WP_REST_Request $request
      * @return \WP_REST_Response
      */

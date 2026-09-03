@@ -5,6 +5,7 @@ use Bookster\Services\SettingsService;
 use Bookster\Services\AgentsService;
 use Bookster\Services\CustomersService;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Scripts\ScriptName;
 use Bookster\Controllers\BaseRestController;
 use Bookster\Engine\BEPages\AgentPage;
 use Bookster\Engine\BEPages\ManagerPage;
@@ -51,33 +52,33 @@ class LocalizeService extends BaseService {
         $this->admin_notice_service = AdminNoticeService::get_instance();
     }
 
-    public function localize_public_data( $handle ) {
+    public function localize_public_data() {
         if ( in_array( self::VAR_PUBLIC_DATA, $this->localized, true ) ) {
             return;
         }
         $this->localized = array_merge( $this->localized, [ self::VAR_PUBLIC_DATA ] );
 
         wp_localize_script(
-            $handle,
+            ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_PUBLIC_DATA,
             $this->settings_service->get_public_data()
         );
     }
 
-    public function localize_manager_data( $handle ) {
+    public function localize_manager_data() {
         if ( in_array( self::VAR_MANAGER_DATA, $this->localized, true ) ) {
             return;
         }
         $this->localized = array_merge( $this->localized, [ self::VAR_MANAGER_DATA ] );
 
         wp_localize_script(
-            $handle,
+            ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_MANAGER_DATA,
             $this->settings_service->get_manager_data()
         );
     }
 
-    public function localize_meta( $handle ) {
+    public function localize_meta() {
         if ( in_array( self::VAR_META, $this->localized, true ) ) {
             return;
         }
@@ -119,10 +120,10 @@ class LocalizeService extends BaseService {
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
             ],
             'meta'     => [
-                'siteTitle'          => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-                'isRtl'              => is_rtl(),
-                'setupWizardSkipped' => $this->settings_service->is_setup_wizard_skipped(),
-                'licenseIssues'      => $this->admin_notice_service->get_license_issues(),
+                'siteTitle'        => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+                'isRtl'            => is_rtl(),
+                'showWizardNotice' => $this->settings_service->should_show_setup_wizard_notice(),
+                'licenseIssues'    => $this->admin_notice_service->get_license_issues(),
             ],
             'features' => $this->settings_service->get_core_features(),
         ];
@@ -132,20 +133,20 @@ class LocalizeService extends BaseService {
         $bookster_meta['meta']['logoUrl'] = $bookster_meta['features']['brand']['logoUrl'];
 
         wp_localize_script(
-            $handle,
+            ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_META,
             apply_filters( 'bookster_meta', $bookster_meta )
         );
     }
 
-    public function localize_addons( $handle ) {
+    public function localize_addons() {
         if ( in_array( self::VAR_ADDONS, $this->localized, true ) ) {
             return;
         }
         $this->localized = array_merge( $this->localized, [ self::VAR_ADDONS ] );
 
         wp_localize_script(
-            $handle,
+            ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_ADDONS,
             [
                 'booksterPro' => $this->addons_service->get_bookster_pro_info(),

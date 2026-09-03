@@ -32,78 +32,78 @@ div.bookster-root * {
   font-family: var(--btr-font-body);
 }
 
-div.bookster-root h2,
-div.bookster-root h3,
-div.bookster-root h4,
-div.bookster-root h5,
-div.bookster-root h6 {
+.bookster-root h2,
+.bookster-root h3,
+.bookster-root h4,
+.bookster-root h5,
+.bookster-root h6 {
   text-transform: none;
   color: var(--btr-foreground);
 }
-div.bookster-root [type='button'],
-div.bookster-root [type='submit'],
-div.bookster-root button {
+.bookster-root [type='button'],
+.bookster-root [type='submit'],
+.bookster-root button {
   text-transform: none;
 }
-div.bookster-root [type='button']:focus,
-div.bookster-root [type='button']:hover,
-div.bookster-root [type='submit']:focus,
-div.bookster-root [type='submit']:hover,
-div.bookster-root button:focus,
-div.bookster-root button:hover {
+.bookster-root [type='button']:focus,
+.bookster-root [type='button']:hover,
+.bookster-root [type='submit']:focus,
+.bookster-root [type='submit']:hover,
+.bookster-root button:focus,
+.bookster-root button:hover {
   outline: unset;
 }
-div.bookster-root article,
-div.bookster-root aside,
-div.bookster-root blockquote,
-div.bookster-root body,
-div.bookster-root button,
-div.bookster-root code,
-div.bookster-root dd,
-div.bookster-root details,
-div.bookster-root div,
-div.bookster-root dl,
-div.bookster-root dt,
-div.bookster-root fieldset,
-div.bookster-root figcaption,
-div.bookster-root figure,
-div.bookster-root footer,
-div.bookster-root form,
-div.bookster-root h1,
-div.bookster-root h2,
-div.bookster-root h3,
-div.bookster-root h4,
-div.bookster-root h5,
-div.bookster-root h6,
-div.bookster-root header,
-div.bookster-root hgroup,
-div.bookster-root hr,
-div.bookster-root input,
-div.bookster-root legend,
-div.bookster-root li,
-div.bookster-root menu,
-div.bookster-root nav,
-div.bookster-root ol,
-div.bookster-root p,
-div.bookster-root pre,
-div.bookster-root section,
-div.bookster-root td,
-div.bookster-root textarea,
-div.bookster-root th,
-div.bookster-root ul {
+.bookster-root article,
+.bookster-root aside,
+.bookster-root blockquote,
+.bookster-root body,
+.bookster-root button,
+.bookster-root code,
+.bookster-root dd,
+.bookster-root details,
+.bookster-root div,
+.bookster-root dl,
+.bookster-root dt,
+.bookster-root fieldset,
+.bookster-root figcaption,
+.bookster-root figure,
+.bookster-root footer,
+.bookster-root form,
+.bookster-root h1,
+.bookster-root h2,
+.bookster-root h3,
+.bookster-root h4,
+.bookster-root h5,
+.bookster-root h6,
+.bookster-root header,
+.bookster-root hgroup,
+.bookster-root hr,
+.bookster-root input,
+.bookster-root legend,
+.bookster-root li,
+.bookster-root menu,
+.bookster-root nav,
+.bookster-root ol,
+.bookster-root p,
+.bookster-root pre,
+.bookster-root section,
+.bookster-root td,
+.bookster-root textarea,
+.bookster-root th,
+.bookster-root ul {
   color: var(--btr-foreground);
 }
-div.bookster-root input[type='email'],
-div.bookster-root input[type='number'],
-div.bookster-root input[type='password'],
-div.bookster-root input[type='reset'],
-div.bookster-root input[type='search'],
-div.bookster-root input[type='tel'],
-div.bookster-root input[type='text'],
-div.bookster-root input[type='url'] {
+.bookster-root :where(input)[type='email'],
+.bookster-root :where(input)[type='number'],
+.bookster-root :where(input)[type='password'],
+.bookster-root :where(input)[type='reset'],
+.bookster-root :where(input)[type='search'],
+.bookster-root :where(input)[type='tel'],
+.bookster-root :where(input)[type='text'],
+.bookster-root :where(input)[type='url'] {
   border: initial;
 }
-div.bookster-root select,
-div.bookster-root textarea {
+.bookster-root select,
+.bookster-root textarea {
   border: initial;
 }

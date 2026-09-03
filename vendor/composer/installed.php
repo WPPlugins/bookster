@@ -3,7 +3,7 @@
         'name' => 'bookster/bookster-core',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => '7aa186f83a4ac1731caeebdcc6362fdd29b52bd8',
+        'reference' => 'cceca2284cf38ee864cfad8e68875b8c3e5da997',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'bookster/bookster-core' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => '7aa186f83a4ac1731caeebdcc6362fdd29b52bd8',
+            'reference' => 'cceca2284cf38ee864cfad8e68875b8c3e5da997',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

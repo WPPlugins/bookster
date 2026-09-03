@@ -12,6 +12,8 @@ use Bookster\Models\Database\DataModel;
  * @property string $last_name
  * @property string $email
  * @property string $phone
+ * @property bool $weekly_schedule_enabled
+ * @property array $weekly_schedule
  */
 class AgentModel extends DataModel {
 

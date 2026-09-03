@@ -33,8 +33,8 @@ require $appt_notice_email_styles_template_file;
     <tbody>
         <tr>
             <td></td>
-            <td style="width: 576px;">
-                <div style="margin: 0 auto; padding: 60px 0; width: 100%; max-width: 576px; -webkit-text-size-adjust: none;">
+            <td style="width: 1200px;">
+                <div style="margin: 0 auto; padding: 60px 0; width: 100%; max-width: 1200px; -webkit-text-size-adjust: none;">
                     <table style="border: 0; border-spacing: 0; height: 100%; width: 100%;">
                         <tbody>
                             <tr>

@@ -82,6 +82,30 @@ class AuthController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
+            'auth/google-login',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_google_login' ],
+                    'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            'auth/facebook-login',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_facebook_login' ],
+                    'permission_callback' => '__return_true',
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
             '/auth/create-account',
             [
                 [
@@ -200,6 +224,68 @@ class AuthController extends BaseRestController {
         return [
             'customer_id' => $customer->customer_id,
         ];
+    }
+
+    public function google_login( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        $code = $args['code'];
+
+        $this->auth_service->login_with_google( $code );
+        $customer = $this->auth_service->get_customer_record_of_current_user();
+        $agent    = $this->auth_service->get_agent_record_of_current_user();
+
+        $result = [
+            'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
+            'customerRecord' => null !== $customer ? $customer->to_array() : null,
+            'agentRecord'    => null !== $agent ? $agent->to_array() : null,
+        ];
+
+        if ( isset( $args['bookingRequestInput'] ) ) {
+            $current_user                  = wp_get_current_user();
+            $valid                         = $this->booking_request_service->validate_contact(
+                $args['bookingRequestInput'],
+                $current_user->user_email,
+                $customer
+            );
+            $result['bookingRequestValid'] = $valid;
+        }
+
+        return $result;
+    }
+
+    public function facebook_login( \WP_REST_Request $request ) {
+        $args         = $request->get_json_params();
+        $access_token = $args['accessToken'];
+
+        $this->auth_service->login_with_facebook( $access_token );
+        $customer = $this->auth_service->get_customer_record_of_current_user();
+        $agent    = $this->auth_service->get_agent_record_of_current_user();
+
+        $result = [
+            'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
+            'customerRecord' => null !== $customer ? $customer->to_array() : null,
+            'agentRecord'    => null !== $agent ? $agent->to_array() : null,
+        ];
+
+        if ( isset( $args['bookingRequestInput'] ) ) {
+            $current_user                  = wp_get_current_user();
+            $valid                         = $this->booking_request_service->validate_contact(
+                $args['bookingRequestInput'],
+                $current_user->user_email,
+                $customer
+            );
+            $result['bookingRequestValid'] = $valid;
+        }
+
+        return $result;
+    }
+
+    public function exec_patch_google_login( $request ) {
+        return $this->exec_write( [ $this, 'google_login' ], $request );
+    }
+
+    public function exec_patch_facebook_login( $request ) {
+        return $this->exec_write( [ $this, 'facebook_login' ], $request );
     }
 
     public function exec_patch_login( $request ) {

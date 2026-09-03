@@ -5,11 +5,13 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\CustomersService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\BookingsService;
+use Bookster\Services\BookingEventService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Errors\ForbiddenException;
+use Bookster\Features\Errors\NotFoundException;
 use Bookster\Features\Enums\BookStatusEnum;
+use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Features\Utils\ArrayUtils;
-
 
 /**
  * As Customer Controller
@@ -25,11 +27,14 @@ class AsCustomersController extends BaseRestController {
     private $appointments_service;
     /** @var BookingsService */
     private $bookings_service;
+    /** @var BookingEventService */
+    private $booking_event_service;
 
     protected function __construct() {
-        $this->customers_service    = CustomersService::get_instance();
-        $this->appointments_service = AppointmentsService::get_instance();
-        $this->bookings_service     = BookingsService::get_instance();
+        $this->customers_service     = CustomersService::get_instance();
+        $this->appointments_service  = AppointmentsService::get_instance();
+        $this->bookings_service      = BookingsService::get_instance();
+        $this->booking_event_service = BookingEventService::get_instance();
 
         $this->init_hooks();
     }
@@ -53,6 +58,11 @@ class AsCustomersController extends BaseRestController {
                     'permission_callback' => [ RestAuth::class, 'require_login' ],
                     'args'                => $customer_id_args,
                 ],
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_profile' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                ],
             ]
         );
 
@@ -61,8 +71,8 @@ class AsCustomersController extends BaseRestController {
             '/as-customer/profile',
             [
                 [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_profile' ],
+                    'methods'             => \WP_REST_Server::CREATABLE,
+                    'callback'            => [ $this, 'exec_create_profile' ],
                     'permission_callback' => [ RestAuth::class, 'require_login' ],
                 ],
             ]
@@ -146,13 +156,21 @@ class AsCustomersController extends BaseRestController {
         );
         $update_args['wp_user_id'] = $current_user->ID;
 
-        if ( null !== $customer_id ) {
-            // update record with customer_id
-            $customer = $this->customers_service->require_customer_is_current_user( $customer_id );
-            $customer->update( $update_args );
+        $customer = $this->customers_service->require_customer_is_current_user( $customer_id );
+        $customer->update( $update_args );
 
-            return $customer->to_array_for_customer_role();
-        }
+        return $customer->to_array_for_customer_role();
+    }
+
+    public function create_profile( \WP_REST_Request $request ) {
+        $args         = $request->get_json_params();
+        $current_user = wp_get_current_user();
+
+        $update_args               = ArrayUtils::pick(
+            $args,
+            apply_filters( 'bookster_allowed_customer_profile_args', [ 'first_name', 'last_name', 'phone' ] )
+        );
+        $update_args['wp_user_id'] = $current_user->ID;
 
         $customer = $this->customers_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
 
@@ -161,7 +179,7 @@ class AsCustomersController extends BaseRestController {
             $update_args['email'] = $current_user->user_email;
             $customer             = $this->customers_service->insert( $update_args );
         } else {
-            // customer record existed
+            // customer record already existed
             $customer->update( $update_args );
         }
 
@@ -191,11 +209,16 @@ class AsCustomersController extends BaseRestController {
     }
 
     public function get_appointment_details( \WP_REST_Request $request ) {
-        $customer_id = $request->get_param( 'customer_id' );
+        $customer_id    = $request->get_param( 'customer_id' );
+        $appointment_id = $request->get_param( 'appointment_id' );
         $this->customers_service->require_customer_is_current_user( $customer_id );
 
-        $appointment_id = $request->get_param( 'appointment_id' );
-        $appointment    = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        $booking = $this->bookings_service->get_booking_by_customer_id( $appointment_id, $customer_id );
+        if ( null === $booking ) {
+            throw new NotFoundException( 'Appointment Not Found', ObjectTypeEnum::APPOINTMENT, $appointment_id );
+        }
+
+        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id, $customer_id );
 
         return [
             'appointment' => $appointment->to_array_for_customer_role( $customer_id ),
@@ -220,50 +243,58 @@ class AsCustomersController extends BaseRestController {
     public function patch_appointment_cancel( \WP_REST_Request $request ) {
         $appointment_id = $request->get_param( 'appointment_id' );
         $customer_id    = $request->get_param( 'customer_id' );
-
         $this->customers_service->require_customer_is_current_user( $customer_id );
-        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $old_booking = $this->bookings_service->get_booking_by_customer_id( $appointment_id, $customer_id );
+        if ( $old_booking === null ) {
+            throw new NotFoundException(
+                "Booking Not Found: appointment_id $appointment_id, customer_id $customer_id",
+                ObjectTypeEnum::BOOKING
+            );
+        }
+
+        $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
         // if appointment passed in wp timezone then throw error
-        if ( $appointment->datetime_start < wp_date( 'Y-m-d H:i:s' ) ) {
+        if ( $old_appointment->datetime_start < wp_date( 'Y-m-d H:i:s' ) ) {
             throw new ForbiddenException( 'The appointment is in the passed.' );
         }
 
-        $customer_has_booking = false;
-        foreach ( $appointment->bookings as $booking ) {
-            if ( $booking->customer_id === $customer_id ) {
-                $customer_has_booking = true;
-                break;
-            }
-        }
-        if ( count( $appointment->bookings ) > 1 || ! $customer_has_booking ) {
-            throw new ForbiddenException( 'You are not allowed to cancel this appointment.' );
-        }
+        $this->bookings_service->update( $old_booking->booking_id, [ 'book_status' => BookStatusEnum::CANCELED ] );
 
-        $appointment->update( [ 'book_status' => BookStatusEnum::CANCELED ] );
-        return $appointment->to_array_for_customer_role( $customer_id );
+        $new_booking     = $this->bookings_service->get_booking_by_customer_id( $appointment_id, $customer_id );
+        $new_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+
+        $this->booking_event_service->fire_booking_updated( $new_booking, $old_booking, $new_appointment, [ 'trigger_by' => [ 'bookster', 'customer' ] ] );
+        $this->booking_event_service->fire_appointment_updated( $new_appointment, $old_appointment, [ 'trigger_by' => [ 'bookster', 'customer' ] ] );
+
+        return $new_appointment->to_array_for_customer_role( $customer_id );
     }
 
-    public function exec_get_profile( $request ) {
+    public function exec_get_profile( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'get_profile' ], $request );
     }
 
-    public function exec_patch_profile( $request ) {
+    public function exec_patch_profile( \WP_REST_Request $request ) {
         return $this->exec_write( [ $this, 'patch_profile' ], $request );
     }
 
-    public function exec_get_appointments_by_customer( $request ) {
+    public function exec_create_profile( \WP_REST_Request $request ) {
+        return $this->exec_write( [ $this, 'create_profile' ], $request );
+    }
+
+    public function exec_get_appointments_by_customer( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'get_appointments_by_customer' ], $request );
     }
 
-    public function exec_get_appointment_details( $request ) {
+    public function exec_get_appointment_details( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'get_appointment_details' ], $request );
     }
 
-    public function exec_patch_appointment_note( $request ) {
+    public function exec_patch_appointment_note( \WP_REST_Request $request ) {
         return $this->exec_write( [ $this, 'patch_appointment_note' ], $request );
     }
 
-    public function exec_patch_appointment_cancel( $request ) {
+    public function exec_patch_appointment_cancel( \WP_REST_Request $request ) {
         return $this->exec_write( [ $this, 'patch_appointment_cancel' ], $request );
     }
 }

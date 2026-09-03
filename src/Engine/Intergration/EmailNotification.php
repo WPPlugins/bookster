@@ -4,7 +4,9 @@ namespace Bookster\Engine\Intergration;
 use Bookster\Engine\Tasks\SendApptNoticeEmailsTask;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SettingsService;
+use Bookster\Services\BookingEventService;
 use Bookster\Models\AppointmentModel;
+use Bookster\Models\BookingModel;
 use Bookster\Features\Enums\BookStatusEnum;
 
 /**
@@ -15,157 +17,119 @@ class EmailNotification {
 
     /** @var SettingsService */
     private $settings_service;
+    /** @var BookingEventService */
+    private $booking_event_service;
 
     /** Hooks Initialization */
     protected function __construct() {
-        $this->settings_service = SettingsService::get_instance();
+        $this->settings_service      = SettingsService::get_instance();
+        $this->booking_event_service = BookingEventService::get_instance();
 
-        add_action( 'bookster_request_booking_success', [ $this, 'send_new_booking_email' ], 10, 2 );
-        add_action( 'bookster_manager_create_appointment', [ $this, 'send_create_appointment_email' ], 10, 1 );
-        add_action( 'bookster_manager_update_appointment', [ $this, 'send_update_appointment_email' ], 10, 2 );
+        add_action( 'bookster_booking_created', [ $this, 'send_email_booking_created' ], 10, 3 );
+        add_action( 'bookster_booking_updated', [ $this, 'send_email_booking_updated' ], 10, 4 );
     }
 
     /**
-     * Send New Booking Email
-     *
-     * @param AppointmentModel $appt
      * @param BookingModel     $booking
+     * @param AppointmentModel $appointment New appointment with bookings loaded.
+     * @param array            $context     Event context.
      */
-    public function send_new_booking_email( $appt, $booking ) {
-        $book_status   = $appt->book_status;
+    public function send_email_booking_created( $booking, $appointment, $context ) {
+        $trigger_by = $context['trigger_by'];
+        if ( ! $this->booking_event_service->is_trigger_by_bookster_user( $trigger_by ) ) {
+            return;
+        }
+
+        $book_status         = $booking->book_status;
+        $is_customer_booking = $this->booking_event_service->is_trigger_by_customer( $trigger_by );
+
         $notifications = $this->settings_service->get_manager_data()['emailSettings']['notifications'];
         $send_task     = SendApptNoticeEmailsTask::get_instance();
 
-        if ( true === $notifications['new_booking_manager']['enabled'] ) {
+        if ( $notifications['new_booking_manager']['enabled'] === true && $is_customer_booking === true ) {
             $send_task->dispatch_email(
-                $appt->appointment_id,
+                $appointment->appointment_id,
                 $booking->booking_id,
-                'new_booking_manager'
+                'new_booking_manager',
             );
         }
 
-        if ( BookStatusEnum::PENDING === $book_status ) {
-            if ( true === $notifications['new_pending_booking_customer']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $booking->booking_id,
-                    'new_pending_booking_customer'
-                );
-            }
+        if ( $notifications['new_pending_booking_customer']['enabled'] === true && BookStatusEnum::PENDING === $book_status ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'new_pending_booking_customer',
+            );
         }
 
-        if ( BookStatusEnum::APPROVED === $book_status ) {
-            if ( true === $notifications['approved_appt_customer']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $booking->booking_id,
-                    'approved_appt_customer'
-                );
-            }
+        if ( $notifications['approved_appt_customer']['enabled'] === true && BookStatusEnum::APPROVED === $book_status ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'approved_appt_customer',
+            );
+        }
 
-            if ( true === $notifications['approved_appt_agent']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $booking->booking_id,
-                    'approved_appt_agent'
-                );
-            }
+        if ( $notifications['approved_appt_agent']['enabled'] === true && BookStatusEnum::APPROVED === $book_status ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'approved_appt_agent',
+            );
         }
     }
 
     /**
-     * Send Create Appointment Email
-     *
-     * @param AppointmentModel $appt
+     * @param BookingModel     $booking
+     * @param BookingModel     $old_booking
+     * @param AppointmentModel $appointment New appointment with bookings loaded.
+     * @param array            $context     Event context.
      */
-    public function send_create_appointment_email( $appt ) {
-        $book_status   = $appt->book_status;
-        $notifications = $this->settings_service->get_manager_data()['emailSettings']['notifications'];
-        $send_task     = SendApptNoticeEmailsTask::get_instance();
-
-        if ( BookStatusEnum::APPROVED === $book_status ) {
-            if ( true === $notifications['approved_appt_customer']['enabled'] ) {
-                foreach ( $appt->bookings as $booking ) {
-                    $send_task->dispatch_email(
-                        $appt->appointment_id,
-                        $booking->booking_id,
-                        'approved_appt_customer'
-                    );
-                }
-            }
-
-            if ( true === $notifications['approved_appt_agent']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $appt->bookings[0]->booking_id,
-                    'approved_appt_agent'
-                );
-            }
-        }
-
-        if ( BookStatusEnum::CANCELED === $book_status ) {
-            if ( true === $notifications['canceled_appt_agent']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $appt->bookings[0]->booking_id,
-                    'canceled_appt_agent'
-                );
-            }
-        }
-    }
-
-    /**
-     * Send Update Appointment Email
-     *
-     * @param AppointmentModel $appt
-     * @param AppointmentModel $old_appt
-     */
-    public function send_update_appointment_email( $appt, $old_appt ) {
-        if ( $old_appt->book_status === $appt->book_status ) {
+    public function send_email_booking_updated( $booking, $old_booking, $appointment, $context ) {
+        $trigger_by = $context['trigger_by'];
+        if ( ! $this->booking_event_service->is_trigger_by_bookster_user( $trigger_by ) ) {
             return;
         }
-        $book_status   = $appt->book_status;
+
+        $book_status     = $booking->book_status;
+        $old_book_status = $old_booking->book_status;
+        if ( $book_status === $old_book_status ) {
+            return;
+        }
+
         $notifications = $this->settings_service->get_manager_data()['emailSettings']['notifications'];
         $send_task     = SendApptNoticeEmailsTask::get_instance();
 
-        if ( BookStatusEnum::APPROVED === $book_status ) {
-            if ( true === $notifications['approved_appt_customer']['enabled'] ) {
-                foreach ( $appt->bookings as $booking ) {
-                    $send_task->dispatch_email(
-                        $appt->appointment_id,
-                        $booking->booking_id,
-                        'approved_appt_customer'
-                    );
-                }
-            }
-
-            if ( true === $notifications['approved_appt_agent']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $appt->bookings[0]->booking_id,
-                    'approved_appt_agent'
-                );
-            }
+        if ( BookStatusEnum::APPROVED === $book_status && $notifications['approved_appt_customer']['enabled'] === true ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'approved_appt_customer'
+            );
         }
 
-        if ( BookStatusEnum::CANCELED === $book_status ) {
-            if ( true === $notifications['canceled_appt_customer']['enabled'] ) {
-                foreach ( $appt->bookings as $booking ) {
-                    $send_task->dispatch_email(
-                        $appt->appointment_id,
-                        $booking->booking_id,
-                        'canceled_appt_customer'
-                    );
-                }
-            }
+        if ( BookStatusEnum::APPROVED === $book_status && $notifications['approved_appt_agent']['enabled'] === true ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'approved_appt_agent'
+            );
+        }
 
-            if ( true === $notifications['canceled_appt_agent']['enabled'] ) {
-                $send_task->dispatch_email(
-                    $appt->appointment_id,
-                    $appt->bookings[0]->booking_id,
-                    'canceled_appt_agent'
-                );
-            }
+        if ( BookStatusEnum::CANCELED === $book_status && $notifications['canceled_appt_customer']['enabled'] === true ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'canceled_appt_customer'
+            );
+        }
+
+        if ( BookStatusEnum::CANCELED === $book_status && $notifications['canceled_appt_agent']['enabled'] === true ) {
+            $send_task->dispatch_email(
+                $appointment->appointment_id,
+                $booking->booking_id,
+                'canceled_appt_agent'
+            );
         }
     }
 }

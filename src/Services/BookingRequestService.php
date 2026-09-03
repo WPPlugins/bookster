@@ -62,6 +62,10 @@ class BookingRequestService extends BaseService {
             throw new \InvalidArgumentException( __( 'Sorry. The Agent is not available for Booking!', 'bookster' ) );
         }
 
+        // Set DB Model once
+        $appt_input['service'] = $service;
+        $appt_input['agents']  = [ $agent ];
+
         // Prepare transient datetime fields
         $booking_duration            = [
             'duration'      => $service->duration,
@@ -120,14 +124,14 @@ class BookingRequestService extends BaseService {
         // Validate datetime restrictions and customer booked appointments
         $this->validate_book_restrictions( $php_datetime_start );
 
-        $book_status               = $this->settings_service->get_public_data()['generalSettings']['default_appointment_status'];
-        $appt_input['book_status'] = $book_status;
+        $booking_input                = [];
+        $book_status                  = $this->settings_service->get_public_data()['generalSettings']['default_appointment_status'];
+        $booking_input['book_status'] = $book_status;
 
         // Prepare details, amount
         $blueprint_details = $this->make_blueprint_details( $service );
         $details           = $this->extend_booking_details( $blueprint_details, $booking_request_input );
 
-        $booking_input                    = [];
         $booking_input['booking_details'] = $details->to_json();
         $booking_input['total_amount']    = $details->tax->total->to_string();
         $booking_input['paid_amount']     = '0.00';
@@ -204,6 +208,24 @@ class BookingRequestService extends BaseService {
     }
 
     /**
+     * Calculate deposit amount based on total amount and booking request input.
+     * Public for Payment Addon validation
+     *
+     * @param array $booking_request_input
+     * @return Decimal
+     */
+    public function calculate_deposit_amount( array $booking_request_input ) {
+        if ( isset( $booking_request_input['bookingInput']['total_amount'] ) ) {
+            $total_amount = Decimal::from_string( $booking_request_input['bookingInput']['total_amount'] );
+        } else {
+            $details      = $this->make_booking_details( $booking_request_input );
+            $total_amount = $details->tax->total;
+        }
+
+        return apply_filters( 'bookster_calculate_deposit_amount', $total_amount, $booking_request_input );
+    }
+
+    /**
      * Validate datetime_start is between booking restrictions
      *
      * @param \DateTimeImmutable $datetime_start
@@ -214,22 +236,22 @@ class BookingRequestService extends BaseService {
 
         $now = new \DateTimeImmutable( 'now', wp_timezone() );
 
-        if ( 'no_restriction' !== $book_restriction_earliest[0] ) {
-            $restriction_unit = $book_restriction_earliest[0];
-            $number_of        = $book_restriction_earliest[1];
+        $restriction_unit_earliest = $book_restriction_earliest[0];
+        $number_of_earliest        = $book_restriction_earliest[1] ?? null;
 
-            $datetime_earliest = $this->get_datetime_earliest( $now, $restriction_unit, $number_of );
+        if ( 'no_restriction' !== $restriction_unit_earliest && null !== $number_of_earliest ) {
+            $datetime_earliest = $this->get_datetime_earliest( $now, $restriction_unit_earliest, (int) $number_of_earliest );
 
             if ( $datetime_start < $datetime_earliest ) {
                 throw new \InvalidArgumentException( __( 'Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!', 'bookster' ) );
             }
         }
 
-        if ( 'no_restriction' !== $book_restriction_latest[0] ) {
-            $restriction_unit = $book_restriction_latest[0];
-            $number_of        = $book_restriction_latest[1];
+        $restriction_unit_latest = $book_restriction_latest[0];
+        $number_of_latest        = $book_restriction_latest[1] ?? null;
 
-            $datetime_latest = $this->get_datetime_latest( $now, $restriction_unit, $number_of );
+        if ( 'no_restriction' !== $restriction_unit_latest && null !== $number_of_latest ) {
+            $datetime_latest = $this->get_datetime_latest( $now, $restriction_unit_latest, (int) $number_of_latest );
 
             if ( $datetime_start > $datetime_latest ) {
                 throw new \InvalidArgumentException( __( 'Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!', 'bookster' ) );

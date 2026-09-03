@@ -92,7 +92,7 @@ class QueryBuilder {
                     'condition' => '(' . implode(
                         ' OR ',
                         array_map(
-                            function( $column ) use( &$wpdb, &$keyword ) {
+                            function( $column ) use ( &$wpdb, &$keyword ) {
                                     return $wpdb->prepare( $column . ' LIKE %s', $keyword );
                             },
                             $columns
@@ -424,7 +424,7 @@ class QueryBuilder {
         $results = $wpdb->get_results( $query, $output ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
         if ( $callable_mapping ) {
             $results = array_map(
-                function( $row ) use( &$callable_mapping ) {
+                function( $row ) use ( &$callable_mapping ) {
                     return call_user_func_array( $callable_mapping, [ $row ] );
                 },
                 $results
@@ -563,7 +563,7 @@ class QueryBuilder {
     /**
      * Returns flag indicating if update query has been executed.
      *
-     * @return bool
+     * @return int|bool
      */
     public function update() {
         global $wpdb;
@@ -779,7 +779,7 @@ class QueryBuilder {
         return implode(
             '%',
             array_map(
-                function( $part ) use( &$wpdb ) {
+                function( $part ) use ( &$wpdb ) {
                     return $wpdb->esc_like( $part );
                 },
                 explode( $wildcard, $value )

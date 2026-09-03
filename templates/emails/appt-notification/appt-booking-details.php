@@ -2,6 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
+use Bookster\Features\Utils\Decimal;
 
 /** @var string $mail_background */
 /** @var string $body_background */
@@ -12,8 +13,13 @@ use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
 /** @var string $text40 */
 /** @var ApptNoticeEmailLoader $this */
 
-$details = $this->details;
-$appt    = $this->appointment;
+$details           = $this->details;
+$appt              = $this->appointment;
+$booking           = $this->booking;
+$paid_amount       = Decimal::from_string( $booking->paid_amount );
+$has_paid_amount   = $paid_amount->greater_than( Decimal::zero() );
+$total_amount      = $details->tax->total;
+$remaining_balance = $total_amount->subtract( $paid_amount );
 ?>
 
 <div>
@@ -101,5 +107,30 @@ $appt    = $this->appointment;
                 <?php echo esc_html( $this->payment_service->format_price( $details->tax->total->to_string() ) ); ?>
             </td>
         </tr>
+
+        
+        <?php if ( $has_paid_amount ) : ?>
+            <tr>
+                <td colspan="2" style="padding: 16px 0 0 0; border-top: 1px dashed <?php echo esc_attr( $text60 ); ?>;"></td>
+            </tr>
+
+            <tr>
+                <td style="padding: 8px 0 0 0; margin: 0;">
+                    <?php esc_html_e( 'Paid Amount', 'bookster' ); ?>
+                </td>
+                <td style="padding: 8px 0 0 0; margin: 0; text-align: right;">
+                    <?php echo esc_html( $this->payment_service->format_price( $paid_amount->to_string() ) ); ?>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="padding: 8px 0 0 0; margin: 0; font-size: 17px; font-weight: 600;">
+                    <?php esc_html_e( 'Remaining Balance', 'bookster' ); ?>
+                </td>
+                <td style="padding: 8px 0 0 0; margin: 0; font-size: 17px; font-weight: 600; text-align: right;">
+                    <?php echo esc_html( $this->payment_service->format_price( $remaining_balance->to_string() ) ); ?>
+                </td>
+            </tr>
+        <?php endif; ?>
     </table>
 </div>

@@ -33,5 +33,6 @@
   },
   "textdomain": "bookster",
   "editorScript": "file:./index.js",
+  "viewScriptModule": "@bookster/block-customer-dashboard",
   "styles": []
 }

@@ -17,8 +17,6 @@ class RegisterFacade {
     protected function __construct() {
         $is_prod = EnqueueLogic::get_instance()->is_prod();
 
-        add_filter( 'script_loader_tag', [ $this, 'add_entry_as_module' ], 10, 3 );
-
         add_action( 'init', [ $this, 'register_all_assets' ] );
         add_filter( 'pre_load_script_translations', [ $this, 'use_mo_file_for_script_translations' ], 10, 4 );
 
@@ -29,45 +27,59 @@ class RegisterFacade {
         }
     }
 
-    public function add_entry_as_module( $tag, $handle ) {
-        $module_handles = apply_filters( 'bookster_module_handles', [] );
-
-        if ( strpos( $handle, ScriptName::MODULE_PREFIX ) === false && ! in_array( $handle, $module_handles, true ) ) {
-            return $tag;
-        }
-
-        // $handle could has special characters bookster/module/block-booking-button
-        $handle_regex = str_replace( '/', '\/', $handle );
-        // find the string begin with '<script' and end with '</script>' between having 'id="' . $handle . '-js"'
-        $pattern = '/<script[^>]*id="' . $handle_regex . '-js"[^>]*>.*?<\/script>/';
-        preg_match( $pattern, $tag, $matches );
-
-        if ( null !== $matches && count( $matches ) > 0 ) {
-            $script_tag = $matches[0];
-
-            if ( strpos( $script_tag, 'type="' ) !== false ) {
-                $module_tag = preg_replace( '/\stype="\S+\s/', ' type="module" ', $script_tag, -1 );
-            } else {
-                $module_tag = str_replace( ' src=', ' type="module" src=', $script_tag );
-            }
-
-            return str_replace( $script_tag, $module_tag, $tag );
-        }
-
-        return $tag;
-    }
-
     public function register_all_assets() {
         wp_register_style( ScriptName::STYLE_BOOKSTER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/style.css', [], BOOKSTER_VERSION );
-        wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400..700', [], BOOKSTER_VERSION );
+        wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400..700&display=swap', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ADMIN_HIDDEN, BOOKSTER_PLUGIN_URL . 'assets/css/admin-hidden.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_RESET_THEME, BOOKSTER_PLUGIN_URL . 'assets/css/reset-theme.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_INCLUDE, BOOKSTER_PLUGIN_URL . 'assets/css/include-style.min.css', [], BOOKSTER_VERSION );
 
-        wp_register_script( ScriptName::LIB_CORE, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/core.js', [ 'wp-hooks' ], BOOKSTER_VERSION, true );
-        wp_register_script( ScriptName::LIB_ICONS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/icons.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, true );
-        wp_register_script( ScriptName::LIB_COMPONENTS, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/components.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, true );
-        wp_register_script( ScriptName::LIB_BOOKING, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/booking.js', [ 'react', 'react-dom', 'wp-hooks' ], BOOKSTER_VERSION, true );
+        $this->register_libs();
+    }
+
+    /**
+     * Enqueue all the libraries:
+     * decimal, day, hooks, utils, booking, components, icons.
+     * Use manifest file to preload all chunk together.
+     */
+    private function register_libs() {
+        $lib_handles   = [];
+        $manifest_path = BOOKSTER_PLUGIN_PATH . 'assets/dist/libs/vite-meta/manifest.json';
+
+        if ( file_exists( $manifest_path ) ) {
+            $lib_modules = wp_json_file_decode( $manifest_path, [ 'associative' => true ] );
+
+            foreach ( $lib_modules as $filename => $file_metadata ) {
+                $handle = '@bookster/' . $file_metadata['file'];
+                if ( isset( $file_metadata['isEntry'] ) && $file_metadata['isEntry'] === true ) {
+                    $handle = '@bookster/' . $file_metadata['name'];
+                }
+                wp_register_script_module( $handle, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/' . $file_metadata['file'], [], null );
+                $lib_handles[] = [
+                    'id'     => $handle,
+                    'import' => 'static',
+                ];
+            }
+
+            wp_register_script_module( ScriptName::ES_MODULE_LIBS, '', $lib_handles, null );
+
+            $lazy_deps = [
+                [
+                    'id'     => ScriptName::ES_MODULE_LIBS,
+                    'import' => 'dynamic',
+                ],
+                [
+                    'id'     => ScriptName::BLOCK_BOOKING_BUTTON,
+                    'import' => 'dynamic',
+                ],
+            ];
+            wp_register_script_module(
+                ScriptName::LAZY_LOAD_BOOKING_BUTTON,
+                BOOKSTER_PLUGIN_URL . 'assets/js/lazy-load-booking-form.js',
+                $lazy_deps,
+                BOOKSTER_VERSION
+            );
+        }//end if
     }
 
     /**

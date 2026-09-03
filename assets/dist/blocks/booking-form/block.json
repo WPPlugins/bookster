@@ -29,5 +29,6 @@
   },
   "textdomain": "bookster",
   "editorScript": "file:./index.js",
+  "viewScriptModule": "@bookster/block-booking-form",
   "styles": []
 }

@@ -6,6 +6,7 @@ use Bookster\Services\SettingsService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Enums\AddonStatusEnum;
 use Bookster\Features\License\LicenseHelper;
+use YayExtra\License\License;
 
 /**
  * Addons Service
@@ -390,38 +391,36 @@ class AddonsService extends BaseService {
         return LicenseHelper::get_license_info();
     }
 
-    /**
-     * Checks if a license key is still valid.
-     *
-     * @return void
-     */
-    public function check_license() {
-        // Check all-access license
-        $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
 
-        if ( ! empty( $license ) ) {
-            $this->check_single_license( $license, LicenseHelper::ALL_ACCESS_ITEM_ID, null );
+    public function get_license_status() {
+        // Check all-access license
+        $all_access_license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
+
+        if ( ! empty( $all_access_license ) ) {
+            return $this->check_single_license( $all_access_license, LicenseHelper::ALL_ACCESS_ITEM_ID );
         }
 
         // Check all addon-specific licenses
-        $addon_licenses = LicenseHelper::get_addon_licenses();
+        $addon_licenses         = LicenseHelper::get_addon_licenses();
+        $checked_addon_licenses = [];
         foreach ( $addon_licenses as $edd_item_id => $license_data ) {
             $addon_license_key = $license_data['license_key'] ?? null;
             if ( ! empty( $addon_license_key ) ) {
-                $this->check_single_license( $addon_license_key, $edd_item_id, $edd_item_id );
+                $checked_addon_licenses[ $edd_item_id ] = $this->check_single_license( $addon_license_key, $edd_item_id );
             }
         }
+        return $checked_addon_licenses;
     }
+
 
     /**
      * Check a single license key.
      *
-     * @param string   $license License key to check.
-     * @param int      $item_id EDD item ID.
-     * @param int|null $edd_item_id EDD item ID for addon (null for all-access).
+     * @param string $license License key to check.
+     * @param int    $item_id EDD item ID.
      * @return string Status message.
      */
-    private function check_single_license( $license, $item_id, $edd_item_id = null ) {
+    private function check_single_license( $license, $item_id ) {
         $api_params = [
             'edd_action'  => 'check_license',
             'license'     => $license,
@@ -448,48 +447,26 @@ class AddonsService extends BaseService {
 
         $is_all_access = (bool) $license_data->is_all_access;
 
-        if ( $is_all_access || empty( $edd_item_id ) ) {
+        if ( $is_all_access || $item_id === LicenseHelper::ALL_ACCESS_ITEM_ID ) {
             // Update as all-access license
-            $this->set_license_status(
+            LicenseHelper::store_all_access_license(
                 [
                     'status'  => $license_data->license,
                     'expires' => $license_data->expires,
                 ]
             );
-        } elseif ( $edd_item_id ) {
+        } else {
             // Update addon-specific license
             LicenseHelper::store_addon_license(
-                $edd_item_id,
+                $item_id,
                 [
                     'license_key' => $license,
                     'status'      => $license_data->license,
                     'expires'     => $license_data->expires,
                 ]
             );
-        } else {
-            // Fallback: update all-access
-            $this->set_license_status(
-                [
-                    'status'  => $license_data->license,
-                    'expires' => $license_data->expires,
-                ]
-            );
-        }//end if
-
-        switch ( $license_data->license ) {
-            case 'valid':
-                return 'License is valid';
-            case 'invalid':
-                return 'License is invalid';
-            case 'disabled':
-                return 'License is disabled';
-            case 'expired':
-                return 'License is expired';
-            case 'site_inactive':
-                return 'License was removed from this site';
-            default:
-                return 'License status is unknown';
         }
+        return $license_data->license;
     }
 
     public function process_edd_plugin_installer( $item_id, $license_key = null ) {
@@ -538,32 +515,31 @@ class AddonsService extends BaseService {
             return new \WP_Error( 'invalid_response', __( 'Invalid response from server', 'bookster' ) );
         }
 
-        try {
-            $upgrader        = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-            $filter_callback = function( $options ) {
-                $options['abort_if_destination_exists'] = false;
-                return $options;
-            };
-            add_filter( 'upgrader_package_options', $filter_callback );
-            $result = $upgrader->install( $response_data->download_link );
+        $upgrader        = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
+        $filter_callback = function( $options ) {
+            $options['abort_if_destination_exists'] = false;
+            return $options;
+        };
+        add_filter( 'upgrader_package_options', $filter_callback );
+        $result = $upgrader->install( $response_data->download_link );
+        remove_filter( 'upgrader_package_options', $filter_callback );
 
-            if ( empty( $result ) ) {
-                $checking_result = $this->check_license();
-                return new \WP_Error(
-                    'plugin_installation_failed',
-                    $checking_result ?? __( 'Plugin installation failed', 'bookster' )
-                );
+        if ( $result !== true ) {
+
+            $this->check_single_license( $license_key, $item_id );
+
+            if ( is_wp_error( $result ) ) {
+                return $result;
             }
 
-            return true;
-        } catch ( \Exception $e ) {
-            return new \WP_Error(
-                'plugin_installation_failed',
-                $e->getMessage() ?? __( 'Plugin installation failed', 'bookster' )
-            );
-        } finally {
-            remove_filter( 'upgrader_package_options', $filter_callback );
-        }//end try
+            if ( is_wp_error( $upgrader->result ) ) {
+                return $upgrader->result;
+            }
+
+            return new \WP_Error( 'api_error', __( 'Plugin installation failed', 'bookster' ) );
+        }//end if
+
+        return true;
     }
 
 
@@ -612,40 +588,41 @@ class AddonsService extends BaseService {
         $license_data = json_decode( wp_remote_retrieve_body( $response ), false );
 
         if ( ! $license_data || ! isset( $license_data->download_link ) ) {
-            $this->check_license();
+            $this->check_single_license( $license_key, $item_id );
             $error_message = $license_data->msg ?? __( 'Invalid response from update server', 'bookster' );
-            return new \WP_Error( 'invalid_response', $error_message );
+            throw new \Exception( $error_message, 500 );
         }
 
         $plugin_file = "$slug/$slug.php";
         $was_active  = is_plugin_active( $plugin_file );
+        $current     = get_site_transient( 'update_plugins' );
+        if ( ! isset( $current->response[ $plugin_file ] ) ) {
+            delete_site_transient( 'update_plugins' );
+            wp_update_plugins();
+        }
 
-        try {
-            $current = get_site_transient( 'update_plugins' );
-            if ( ! isset( $current->response[ $plugin_file ] ) ) {
-                delete_site_transient( 'update_plugins' );
-                wp_update_plugins();
+        $upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
+        $result   = $upgrader->upgrade( $plugin_file );
+
+        if ( $result !== true ) {
+            $this->check_single_license( $license_key, $item_id );
+
+            if ( is_wp_error( $result ) ) {
+                return $result;
             }
 
-            $upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-            $result   = $upgrader->upgrade( $plugin_file );
-
-            if ( empty( $result ) ) {
-                $checking_result = $this->check_license();
-                return new \WP_Error(
-                    'plugin_update_failed',
-                    $checking_result ?? __( 'Plugin installation failed', 'bookster' )
-                );
+            if ( is_wp_error( $upgrader->result ) ) {
+                return $upgrader->result;
             }
 
-            if ( $was_active ) {
-                activate_plugin( $plugin_file );
-            }
+            return new \WP_Error( 'api_error', __( 'Plugin update failed', 'bookster' ) );
+        }
 
-            return true;
-        } catch ( \Exception $e ) {
-            return new \WP_Error( 'upgrade_exception', $e->getMessage() );
-        }//end try
+        if ( $was_active ) {
+            activate_plugin( $plugin_file );
+        }
+
+        return true;
     }
 
     /**
@@ -716,27 +693,5 @@ class AddonsService extends BaseService {
         }
 
         return $api->version;
-    }
-
-    private function set_license_status( $license_status ) {
-        update_option(
-            LicenseHelper::LICENSE_STATUS_OPTION_NAME,
-            array_merge(
-                get_option(
-                    LicenseHelper::LICENSE_STATUS_OPTION_NAME,
-                    [
-                        'status'  => null,
-                        'expires' => null,
-                    ]
-                ),
-                $license_status
-            )
-        );
-    }
-
-
-    private function get_installed_plugins_slugs() {
-        require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        return array_unique( array_map( 'dirname', array_keys( get_plugins() ) ) );
     }
 }

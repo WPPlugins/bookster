@@ -140,8 +140,9 @@ class ApptNoticeEmailLoader implements EmailLoader {
             '{agent_email}'    => $this->agent->email,
             '{agent_phone}'    => $this->agent->phone,
 
-            '{book_status}'    => $this->appointment->book_status,
+            '{book_status}'    => $this->booking->book_status,
             '{payment_status}' => $this->booking->payment_status,
+            '{customer_note}'  => $this->booking->customer_note,
         ];
     }
 

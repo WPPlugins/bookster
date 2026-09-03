@@ -2,6 +2,7 @@
 namespace Bookster\Features\License;
 
 use Bookster\Features\Constants\AddonData;
+use Bookster\Services\InAppNotificationService;
 
 /**
  * License Helper
@@ -200,9 +201,44 @@ class LicenseHelper {
      * @return bool
      */
     public static function store_addon_license( $edd_item_id, $license_data ) {
-        $addon_licenses                 = self::get_addon_licenses();
+        $addon_licenses = self::get_addon_licenses();
+        self::add_timestamp( $license_data, $addon_licenses[ $edd_item_id ] ?? null );
+
         $addon_licenses[ $edd_item_id ] = $license_data;
         return update_option( self::ADDON_LICENSES_OPTION_NAME, $addon_licenses );
+    }
+
+    /**
+     * Store license data for all access.
+     *
+     * @param array $license_status
+     * @return bool
+     */
+    public static function store_all_access_license( $license_status ) {
+        $old_license_status = get_option( self::LICENSE_STATUS_OPTION_NAME, null );
+        self::add_timestamp( $license_status, $old_license_status );
+
+        return update_option(
+            self::LICENSE_STATUS_OPTION_NAME,
+            array_merge(
+                $old_license_status ?? [],
+                $license_status
+            )
+        );
+    }
+
+
+    /**
+     * Add a timestamp to the license data if the status has changed.
+     *
+     * @param array      $new_ls New license status data.
+     * @param array|null $old_ls Old license status data.
+     */
+    private static function add_timestamp( &$new_ls, $old_ls ) {
+        if ( $old_ls === null || $old_ls['status'] !== $new_ls['status'] ) {
+            InAppNotificationService::reset_system_notice_for_all_admins( 'license' );
+            $new_ls['updated_at'] = time();
+        }
     }
 
     /**

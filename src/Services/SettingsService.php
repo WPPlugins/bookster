@@ -150,13 +150,22 @@ class SettingsService extends BaseService {
         return (bool) get_option( self::SETUP_WIZARD_COMPLETED_OPTION, false );
     }
 
-    public function mark_setup_wizard_completed( $skipped = false ) {
-        update_option( self::SETUP_WIZARD_COMPLETED_OPTION, true );
-        update_option( self::SETUP_WIZARD_SKIPPED_OPTION, $skipped );
+    public function mark_setup_wizard_completed() {
+        update_option( self::SETUP_WIZARD_COMPLETED_OPTION, time() );
+    }
+
+    public function skip_setup_wizard() {
+        InAppNotificationService::reset_system_notice_for_all_admins( 'wizard' );
+        update_option( self::SETUP_WIZARD_SKIPPED_OPTION, time() );
     }
 
     public function is_setup_wizard_skipped() {
         return (bool) get_option( self::SETUP_WIZARD_SKIPPED_OPTION, false );
+    }
+
+
+    public function should_show_setup_wizard_notice() {
+        return $this->is_setup_wizard_skipped() && ! $this->is_setup_wizard_completed();
     }
 
 

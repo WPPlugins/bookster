@@ -4,14 +4,13 @@ namespace Bookster\Models;
 use Bookster\Models\Database\DataModel;
 
 /**
- * Appointment Model
+ * Appointment Model => save schedule
  *
  * @property int $appointment_id
  * @property int $service_id
  * @property ServiceModel $service
  * @property AgentModel[] $agents
  * @property BookingModel[] $bookings
- * @property string $book_status
  * @property string $datetime_start
  * @property string $datetime_end
  * @property string $busy_datetime_start
@@ -21,13 +20,16 @@ class AppointmentModel extends DataModel {
 
     const TABLE = 'bookster_appointments';
 
+    /** @deprecated Use BookingModel::$book_status instead */
+    public string $book_status = '';
+
     protected $primary_key          = 'appointment_id';
     protected $properties           = [
         'appointment_id',
         'service_id',
+        'advanced_duration_id',
         'location_id',
 
-        'book_status',
         'datetime_start',
         'abs_min_start',
         'utc_datetime_start',
@@ -76,8 +78,8 @@ class AppointmentModel extends DataModel {
         return "CREATE TABLE $tablename (
             appointment_id bigint(20) unsigned NOT NULL auto_increment,
             service_id bigint(20) unsigned NOT NULL,
+            advanced_duration_id varchar(40),
             location_id bigint(20) unsigned default NULL,
-            book_status varchar(10) NOT NULL default 'pending',
             staff_note text,
             datetime_start datetime NOT NULL,
             datetime_end datetime NOT NULL,
@@ -95,8 +97,7 @@ class AppointmentModel extends DataModel {
             PRIMARY KEY  (appointment_id),
             KEY service_idx (service_id, datetime_start),
             KEY location_idx (location_id, datetime_start),
-            KEY datetime_start_idx (datetime_start),
-            KEY book_status_idx (book_status)
+            KEY datetime_start_idx (datetime_start)
         ) $charset_collate;";
     }
 
@@ -206,6 +207,7 @@ class AppointmentModel extends DataModel {
         $arr['booking_count'] = count( $arr['bookings'] );
         unset( $arr['bookings'] );
         unset( $arr['staff_note'] );
-        return $arr;
+
+        return apply_filters( 'bookster_appointment_to_array_for_customer_role', $arr, $this, $customer_id );
     }
 }

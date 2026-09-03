@@ -67,6 +67,27 @@ class ServicesCategoriesService extends BaseService {
         return $this->find_by_id( $service_category_id );
     }
 
+    public function move_all_service_to_another_category( int $service_category_id, int $new_service_category_id ): array {
+        $this->find_by_id( $service_category_id );
+        $new_category = $this->find_by_id( $new_service_category_id );
+
+        $this->services_service->move_all_to_another_category( $service_category_id, $new_service_category_id );
+
+        $moved_services = $this->services_service->find_where_with_info(
+            [ 'service.service_category_id' => $new_service_category_id ]
+        );
+
+        $category_data             = $new_category->to_array();
+        $category_data['services'] = array_map(
+            function ( $service ) {
+                return $service->to_array();
+            },
+            $moved_services
+        );
+
+        return $category_data;
+    }
+
     private function update_position(
         int $service_category_id,
         int $old_position,
@@ -131,11 +152,11 @@ class ServicesCategoriesService extends BaseService {
     public function delete( int $service_category_id ): bool {
         $category = $this->find_by_id( $service_category_id );
 
-        $count = $this->services_service->count_where(
+        $services = $this->services_service->find_where(
             [ 'service_category_id' => $service_category_id ]
         );
-        if ( $count > 0 ) {
-            throw new \Exception( 'Cannot Delete Category with Services Existed' );
+        foreach ( $services as $service ) {
+            $this->services_service->delete( $service->service_id );
         }
 
         global $wpdb;

@@ -1,0 +1,1 @@
+import{stylex as b}from"@bookster/components";const e={Standalone:b.h2("bw:pb-4 bw:text-xl bw:leading-8 bw:font-medium"),Wrapper:b.div("bw:flex bw:flex-wrap bw:items-center bw:gap-4 bw:mb-4"),Title:b.h2("bw:flex-auto bw:text-xl bw:leading-8 bw:font-medium")},w=b.div("bw:scrollbar-md bw:h-full bw:relative bw:px-6 bw:py-4 bw:overflow-auto bw:overscroll-none");export{w as P,e as a};

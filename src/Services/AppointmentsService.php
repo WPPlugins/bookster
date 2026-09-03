@@ -109,6 +109,28 @@ class AppointmentsService extends BaseService {
     }
 
     /**
+     * Query appointments with included info from joined tables.
+     *
+     * @param array    $appointment_ids       List of appointment IDs to query.
+     * @param int|null $customer_id Optional customer ID to filter bookings.
+     * @return AppointmentModel[]
+     */
+    public function find_by_ids_with_info( array $appointment_ids, $customer_id = null ): array {
+        return $this->query_where_with_info(
+            [
+                'in_args' => [
+                    'appointment_id' => [
+                        'values'      => $appointment_ids ,
+                        'placeholder' => '%s',
+                        'alias'       => 'appt',
+                    ],
+                ],
+            ],
+            $customer_id
+        );
+    }
+
+    /**
      * @param array $appt_attrs
      * @param array $bookings_attrs
      * @return AppointmentModel
@@ -217,8 +239,8 @@ class AppointmentsService extends BaseService {
     private function add_query_clauses( $builder ) {
         $builder->select( 'appt.appointment_id' )
         ->select( 'appt.service_id' )
+        ->select( 'appt.advanced_duration_id' )
         ->select( 'appt.location_id' )
-        ->select( 'appt.book_status' )
         ->select( 'appt.datetime_start' )
         ->select( 'appt.datetime_end' )
         ->select( 'appt.utc_datetime_start' )
@@ -283,7 +305,6 @@ class AppointmentsService extends BaseService {
         $builder->select( 'appt.appointment_id' )
         ->select( 'appt.service_id' )
         ->select( 'appt.location_id' )
-        ->select( 'appt.book_status' )
         ->select( 'appt.datetime_start' )
         ->select( 'appt.datetime_end' )
         ->select( 'appt.utc_datetime_start' )
@@ -300,6 +321,13 @@ class AppointmentsService extends BaseService {
             FROM ' . AssignmentModel::get_tablename() . " AS _assg
             WHERE _assg.appointment_id = appt.appointment_id
             ) AS 'agent_ids'"
+        )
+
+        ->select(
+            "(SELECT JSON_ARRAYAGG( JSON_OBJECT( 'book_status', _booking.`book_status`))
+            FROM " . BookingModel::get_tablename() . " AS _booking
+            WHERE _booking.appointment_id = appt.appointment_id
+            ) AS '_bookings'"
         )
 
         ->group_by( 'appt.appointment_id' );
@@ -333,6 +361,8 @@ class AppointmentsService extends BaseService {
             '_booking.`booking_id`',
             "'customer_id'",
             '_booking.`customer_id`',
+            "'book_status'",
+            '_booking.`book_status`',
             "'total_amount'",
             'CAST(_booking.`total_amount` AS CHAR)',
             "'paid_amount'",

@@ -2,6 +2,7 @@
 namespace Bookster\Engine\Booking;
 
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Services\BookingRequestService;
 use Bookster\Services\PaymentService;
 use Bookster\Services\ServicesService;
 use Bookster\Features\Enums\PaymentGatewayEnum;
@@ -13,20 +14,23 @@ use Bookster\Features\Enums\PaymentStatusEnum;
 class BookingLogic {
     use SingletonTrait;
 
+    /** @var BookingRequestService */
+    private $booking_request_service;
     /** @var ServicesService */
     private $services_service;
     /** @var PaymentService */
     private $payment_service;
 
     protected function __construct() {
-        $this->payment_service  = PaymentService::get_instance();
-        $this->services_service = ServicesService::get_instance();
+        $this->booking_request_service = BookingRequestService::get_instance();
+        $this->payment_service         = PaymentService::get_instance();
+        $this->services_service        = ServicesService::get_instance();
 
         add_filter( 'bookster_validate_booking_input', [ $this, 'validate_payment_gateway_enabled' ], 10, 1 );
     }
 
-    public function validate_payment_gateway_enabled( $booking_input ) {
-        $transaction_input = $booking_input['transactionInput'];
+    public function validate_payment_gateway_enabled( array $booking_request_input ) {
+        $transaction_input = $booking_request_input['transactionInput'];
         $payment_gateway   = $transaction_input['payment_gateway'];
 
         if ( empty( $payment_gateway ) ) {
@@ -38,13 +42,14 @@ class BookingLogic {
         }
 
         if ( PaymentGatewayEnum::FREE === $payment_gateway ) {
-            if ( 0 === $booking_input['bookingInput']['booking_details']['tax']['total'] ) {
-                $booking_input['bookingInput']['payment_status'] = PaymentStatusEnum::COMPLETE;
+            $deposit_amount = $this->booking_request_service->calculate_deposit_amount( $booking_request_input );
+            if ( $deposit_amount->is_zero() ) {
+                $booking_request_input['bookingInput']['payment_status'] = PaymentStatusEnum::COMPLETE;
             } else {
                 throw new \Exception( 'Free Payment can only be selected when total amount is 0' );
             }
         }
 
-        return $booking_input;
+        return $booking_request_input;
     }
 }

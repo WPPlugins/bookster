@@ -147,8 +147,8 @@ class AnalyticsService extends BaseService {
                 FROM $appt_tablename AS `prevAppt`
                 INNER JOIN $booking_tablename AS `prevBooking`
                     ON prevAppt.appointment_id = prevBooking.appointment_id
-                WHERE prevAppt.book_status IN ('pending', 'approved')
-                    AND prevAppt.datetime_start BETWEEN  %s AND %s
+                    AND prevBooking.book_status IN ('pending', 'approved')
+                WHERE prevAppt.datetime_start BETWEEN  %s AND %s
                     AND EXISTS(
                         SELECT prevAssignment.agent_id
                         FROM $assg_tablename AS `prevAssignment`
@@ -169,8 +169,8 @@ class AnalyticsService extends BaseService {
             FROM $appt_tablename AS `appt`
             INNER JOIN $booking_tablename AS `booking`
                 ON appt.appointment_id = booking.appointment_id
-            WHERE appt.book_status IN ('pending', 'approved')
-            AND appt.datetime_start BETWEEN %s AND %s
+                AND booking.book_status IN ('pending', 'approved')
+            WHERE appt.datetime_start BETWEEN %s AND %s
         ) AS filtered
         INNER JOIN $agent_tablename AS `agent`
             ON filtered.agent_id = agent.agent_id
@@ -207,13 +207,13 @@ class AnalyticsService extends BaseService {
                 FROM $appt_tablename AS `prevAppt`
                 INNER JOIN $booking_tablename AS `prevBooking`
                     ON prevAppt.appointment_id = prevBooking.appointment_id
-                WHERE prevAppt.book_status IN ('pending', 'approved')
-                    AND prevAppt.datetime_start BETWEEN  %s AND %s
+                    AND prevBooking.book_status IN ('pending', 'approved')
+                WHERE prevAppt.datetime_start BETWEEN  %s AND %s
                     AND prevAppt.service_id = service.service_id
             ) AS 'previous'
 
         FROM (
-            SELECT appt.appointment_id, appt.service_id, appt.book_status, appt.datetime_start,
+            SELECT appt.appointment_id, appt.service_id, appt.datetime_start, booking.book_status,
                 booking.booking_id, booking.customer_id, booking.total_amount,
                 (
                 SELECT assignment.agent_id
@@ -224,8 +224,8 @@ class AnalyticsService extends BaseService {
             FROM $appt_tablename AS `appt`
             INNER JOIN $booking_tablename AS `booking`
                 ON appt.appointment_id = booking.appointment_id
-            WHERE appt.book_status IN ('pending', 'approved')
-            AND appt.datetime_start BETWEEN %s AND %s
+                AND booking.book_status IN ('pending', 'approved')
+            WHERE appt.datetime_start BETWEEN %s AND %s
         ) AS filtered
         INNER JOIN $service_tablename AS `service`
             ON filtered.service_id = service.service_id

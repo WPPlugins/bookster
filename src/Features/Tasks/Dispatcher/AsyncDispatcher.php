@@ -1,9 +1,8 @@
 <?php
 namespace Bookster\Features\Tasks\Dispatcher;
 
-use Bookster\Features\Enums\CronEnum;
-use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Logger;
+use Bookster\Services\AsyncTaskService;
 
 /**
  * Save arguments to a queue and Execute the callback in Async Request.
@@ -12,16 +11,25 @@ use Bookster\Features\Logger;
  */
 class AsyncDispatcher extends BaseDispatcher {
 
-    public function __construct( string $task_name, $time_limit = 20, $lock_duration = 60 ) {
-        $this->task_name     = $task_name;
-        $this->time_limit    = $time_limit;
-        $this->lock_duration = $lock_duration;
+    public const MAX_AWAIT_DURATION = MINUTE_IN_SECONDS * 10;
 
-        add_action( 'shutdown', [ $this, 'maybe_dispatch_new_queue' ] );
+    /** @var AsyncTaskService */
+    private $async_task_service;
+
+    public function __construct( string $task_name, $time_limit = 20, $lock_duration = 60 ) {
+        $this->task_name          = $task_name;
+        $this->time_limit         = $time_limit;
+        $this->lock_duration      = $lock_duration;
+        $this->async_task_service = AsyncTaskService::get_instance();
+
         add_action( 'wp_ajax_' . $this->task_name, [ $this, 'maybe_execute_tasks' ] );
         add_action( 'wp_ajax_nopriv_' . $this->task_name, [ $this, 'maybe_execute_tasks' ] );
 
         add_action( $this->task_name . '_process_healthcheck', [ $this, 'run_process_healthcheck' ] );
+    }
+
+    public function dispatch( $args = [] ) {
+        $this->async_task_service->register_dispatch_queue_item( $this->task_name, $args );
     }
 
     // Execute Region
@@ -30,7 +38,13 @@ class AsyncDispatcher extends BaseDispatcher {
     protected $start_time;
     /** @var int in second */
     protected $time_limit;
+    /** @var int seconds */
+    protected $lock_duration;
 
+    /**
+     * Run the background task.
+     * Trust the dispatcher, only check locked here.
+     */
     public function maybe_execute_tasks() {
         // Don't lock up other requests while processing
         session_write_close();
@@ -48,65 +62,88 @@ class AsyncDispatcher extends BaseDispatcher {
         check_ajax_referer( $this->task_name, 'nonce' );
 
         $this->execute_tasks();
-
         wp_die();
     }
 
     protected function execute_tasks() {
         $this->lock_process();
 
-        $queue_id    = null;
-        $queue_items = [];
+        // Flags to start next process when done
+        $need_await     = false;
+        $limit_exceeded = false;
 
-        do {
-            if ( null === $queue_id ) {
-                // Begin executing a new queue.
-                $current_queue = $this->get_first_queue();
+        // Each process, run 3 queues
+        $queues = $this->async_task_service->get_queues( $this->task_name, 3 );
 
-                if ( null === $current_queue ) {
-                    // Complete all queues.
-                    break;
+        foreach ( $queues as $index => $queue ) {
+            $awaiting = $this->need_await( $queue );
+            if ( $awaiting ) {
+                $need_await = true;
+                continue;
+            }
+
+            $queue_items = $queue['queue_items'];
+            $queue_id    = $queue['queue_id'];
+
+            foreach ( $queue_items as $queue_item_id => $args ) {
+                try {
+                    do_action( $this->task_name . '_callback', $args );
+                } catch ( \Throwable $ex ) {
+                    // Do not block a queue by a single error. Always log the error in Async Task.
+                    Logger::log_throwable( $ex, true );
                 }
 
-                $queue_id    = $current_queue->key;
-                $queue_items = $current_queue->queue_items;
+                unset( $queue_items[ $queue_item_id ] );
+
+                if ( $this->is_limit_exceeded() ) {
+                    $limit_exceeded = true;
+                    break;
+                }
+            }//end foreach
+
+            if ( ! empty( $queue_items ) ) {
+                $this->async_task_service->update_queue( $this->task_name, $queue_id, $queue_items );
+            } else {
+                unset( $queues[ $index ] );
+                $this->async_task_service->delete_queue( $this->task_name, $queue_id );
             }
 
-            $queue_item_id = key( $queue_items );
-            $args          = current( $queue_items );
-
-            try {
-                do_action( $this->task_name . '_callback', $args );
-            } catch ( \Throwable $ex ) {
-                // Do not block a queue by a single error. Always log the error in Async Task.
-                Logger::log_throwable( $ex, true );
+            if ( $limit_exceeded ) {
+                break;
             }
-
-            unset( $queue_items[ $queue_item_id ] );
-
-            if ( empty( $queue_items ) ) {
-                // Complete a queue.
-                $this->delete_queue( $queue_id );
-                $queue_id    = null;
-                $queue_items = [];
-            }
-        } while ( $this->is_limit_exceeded() );
-
-        if ( ! empty( $queue_items ) ) {
-            // Update queue. Continue on next request.
-            $this->update_queue( $queue_id, $queue_items );
-        }
+        }//end foreach
 
         $this->unlock_process();
 
-        if ( ! $this->is_queue_empty() ) {
+        if ( $need_await ) {
+            // Send health check event to continue on next healthcheck.
+            $this->async_task_service->schedule_healthcheck_event( $this->task_name, time() + MINUTE_IN_SECONDS * 2 );
+        } elseif ( ! $this->is_queue_empty() ) {
             // Exceeded limit, continue on next request.
-            $this->send_async_request();
+            $this->async_task_service->dispatch_async_request( $this->task_name );
         } else {
             // Complete all queues.
-            $this->clear_healthcheck_event();
+            $this->async_task_service->clear_healthcheck_event( $this->task_name );
         }
-        wp_die();
+    }
+
+    protected function need_await( array $queue ) {
+        $await_for_option_names = $queue['await_for_option_names'];
+        $trigger_at             = $queue['trigger_at'];
+
+        if ( time() > $trigger_at + self::MAX_AWAIT_DURATION ) {
+            // Max await duration exceeded.
+            return false;
+        }
+
+        foreach ( $await_for_option_names as $await_for_option_name ) {
+            if ( get_option( $await_for_option_name ) ) {
+                // The await for queue is still in process.
+                return true;
+            }
+        }
+
+        return false;
     }
 
     protected function is_limit_exceeded() {
@@ -141,58 +178,7 @@ class AsyncDispatcher extends BaseDispatcher {
         return wp_convert_hr_to_bytes( $memory_limit );
     }
 
-    // Queue Region
-
-    /**
-     * Check if there is no queue exist.
-     *
-     * @return bool True mean no more task to do.
-     */
-    protected function is_queue_empty() {
-        global $wpdb;
-
-        $key   = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
-        $table = $wpdb->options;
-		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE option_name LIKE %s", $key ) ); // @codingStandardsIgnoreLine
-
-        return ! ( $count > 0 );
-    }
-
-    protected function get_first_queue() {
-        global $wpdb;
-
-        $key   = $wpdb->esc_like( $this->task_name . '_queue_' ) . '%';
-        $table = $wpdb->options;
-        $row   = $wpdb->get_row(
-            $wpdb->prepare(
-                "SELECT * FROM {$table} WHERE option_name LIKE %s ORDER BY option_id ASC LIMIT 1",
-                $key
-            )
-        );
-
-        if ( ! $row ) {
-            return null;
-        }
-
-        $queue              = new \stdClass();
-        $queue->key         = substr( $row->option_name, strlen( $this->task_name . '_queue_' ) );
-        $queue->queue_items = maybe_unserialize( $row->option_value );
-
-        return $queue;
-    }
-
-    protected function update_queue( $queue_id, $queue ) {
-        update_option( $this->task_name . '_queue_' . $queue_id, $queue );
-    }
-
-    protected function delete_queue( $queue_id ) {
-        delete_option( $this->task_name . '_queue_' . $queue_id );
-    }
-
     // Lock Region
-
-    /** @var int */
-    protected $lock_duration;
 
     protected function is_process_locked() {
         if ( get_transient( $this->task_name . '_process_locked' ) ) {
@@ -201,9 +187,8 @@ class AsyncDispatcher extends BaseDispatcher {
         return false;
     }
 
-    protected function lock_process() {
+    public function lock_process() {
         $this->start_time = time();
-
         set_transient( $this->task_name . '_process_locked', microtime(), $this->lock_duration );
     }
 
@@ -213,85 +198,33 @@ class AsyncDispatcher extends BaseDispatcher {
 
     // Dispatch Region
 
-    /** Queue of args wait to dispatch on shutdown */
-    protected $dispatch_queue = [];
-
-    public function dispatch( $args = [] ) {
-        $queue_item_id                          = RandomUtils::gen_unique_id();
-        $this->dispatch_queue[ $queue_item_id ] = $args;
-    }
-
-    public function maybe_dispatch_new_queue() {
-        if ( empty( $this->dispatch_queue ) ) {
-            return;
-        }
-
-        $queue_id = RandomUtils::gen_unique_id();
-
-        $this->update_queue( $queue_id, $this->dispatch_queue );
-        $this->send_async_request();
-    }
-
-    protected function send_async_request() {
-        $this->schedule_healthcheck_event();
-
-        $url = admin_url( 'admin-ajax.php' );
-        $url = add_query_arg(
-            [
-                'action' => $this->task_name,
-                'nonce'  => wp_create_nonce( $this->task_name ),
-            ],
-            $url
-        );
-
-        $async_request = apply_filters(
-            'bookster_async_request',
-            [
-                'url'  => $url,
-                'args' => [
-                    'timeout'   => 0.01,
-                    'blocking'  => false,
-                    'cookies'   => $_COOKIE,
-                    'sslverify' => apply_filters(
-                        'https_local_ssl_verify',
-                        false
-                    ),
-                ],
-            ]
-        );
-
-        wp_remote_post(
-            $async_request['url'],
-            $async_request['args'],
-        );
-    }
-
-    // Health Check Region
-
+    /**
+     * Health Check Region.
+     * Some server might block request to admin-ajax.php,
+     * so we use this schedule to make sure process still running after 5 minutes.
+     */
     public function run_process_healthcheck() {
-        if ( $this->is_process_locked() ) {
+        $is_locked      = $this->is_process_locked();
+        $is_queue_empty = $this->is_queue_empty();
+
+        if ( $is_locked ) {
             // Background process already running.
             exit;
         }
 
-        if ( $this->is_queue_empty() ) {
+        if ( $is_queue_empty ) {
             // No item to process.
-            $this->clear_healthcheck_event();
+            $this->async_task_service->clear_healthcheck_event( $this->task_name );
             exit;
         }
 
         $this->execute_tasks();
-
-        exit;
     }
 
-    protected function schedule_healthcheck_event() {
-        if ( ! wp_next_scheduled( $this->task_name . '_process_healthcheck' ) ) {
-            wp_schedule_event( time() + 5, CronEnum::EVERY_5_MINS, $this->task_name . '_process_healthcheck' );
-        }
-    }
+    // Queue Region
 
-    protected function clear_healthcheck_event() {
-        wp_clear_scheduled_hook( $this->task_name . '_process_healthcheck' );
+    protected function is_queue_empty() {
+        $count = $this->async_task_service->count_task_queue( $this->task_name );
+        return $count === 0;
     }
 }

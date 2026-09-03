@@ -25,7 +25,7 @@ class CheckLicenseStatusTask extends BaseTask {
     }
 
     public function task_callback( $args ) {
-        $this->addons_service->check_license();
+        $this->addons_service->get_license_status();
     }
 
     protected function create_dispatcher() {

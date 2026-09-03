@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Bookster 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookster\n"
 "POT-Creation-Date: 2026-03-24T07:08:41+00:00\n"
-"PO-Revision-Date: 2026-03-30 10:45+0000\n"
+"PO-Revision-Date: 2026-06-06 06:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: Polish\n"
 "Language: pl_PL\n"
@@ -16,194 +16,214 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10 >= 2 && n%10<=4 "
 "&&(n%100<10||n%100 >= 20)? 1 : 2);\n"
-"X-Loco-Version: 2.8.3; wp-6.9.4; php-8.1.34"
+"X-Loco-Version: 2.8.5; wp-7.0; php-8.1.34"
 
 #. translators: %s: Bookster Minimum php version
+#, php-format
 msgid "\"Bookster Plugin\" requires PHP %s or newer."
-msgstr "\"Wtyczka Bookster\" wymaga PHP %s lub nowszego."
+msgstr "Wtyczka „Bookster Plugin” wymaga PHP w wersji %s lub nowszej."
 
 #. translators: %s: Bookster Minimum WordPress version
+#, php-format
 msgid "\"Bookster Plugin\" requires WordPress %s or newer."
-msgstr "\"Wtyczka Bookster\" wymaga WordPressa %s lub nowszego."
+msgstr "Wtyczka „Bookster Plugin” wymaga WordPressa w wersji %s lub nowszej."
 
 msgid "% of Sales"
-msgstr "% of Sprzedaż"
+msgstr "% sprzedaży"
 
 msgid "%(agent)s could connect appointments with Google Calendar and Meet."
-msgstr "%(agent)s mogli łączyć spotkania z Kalendarzem Google i Meet."
+msgstr ""
+"(agenci) mogą synchronizować terminy spotkań z Kalendarzem Google i Meet."
 
 #, fuzzy
 #| msgid "%(agent)s Profile"
 msgid "%(agent)s Email"
-msgstr "%(agent)s Życiorys"
+msgstr "Adresy e-mail (agentów)"
 
 msgid "%(agent)s Full Name"
-msgstr "%(agent)s Imię i nazwisko"
+msgstr "Pełne imię i nazwisko %(agent)"
 
 msgid "%(agent)s has been Saved Successfully!"
-msgstr "%(agent)s został pomyślnie zapisany!"
+msgstr "(agent) został pomyślnie zapisany!"
 
 msgid "%(agent)s Permissions"
-msgstr "%(agent)s Uprawnienia"
+msgstr "Uprawnienia %(agent)ów"
 
 #, fuzzy
 #| msgid "%(agent)s Profile"
 msgid "%(agent)s Phone"
-msgstr "%(agent)s Życiorys"
+msgstr "Numer telefonu (agenta)"
 
 msgid "%(agent)s Profile"
-msgstr "%(agent)s Życiorys"
+msgstr "Profil(y) agenta"
 
 msgid "%(agent)s would not be able to login to Bookster if WP User not linked."
 msgstr ""
-"%(agent)s nie byłby w stanie zalogować się do Bookstera, gdyby użytkownik WP "
-"nie był połączony."
+"(agenci) nie będą mogli zalogować się do Bookster, jeśli nie zostaną "
+"powiązani z użytkownikiem WP."
 
 msgid "%(customer)s Dashboard Page"
-msgstr "%(customer)s strona pulpitu nawigacyjnego"
+msgstr "Strona pulpitu nawigacyjnego (klienta)"
 
 msgid "%(customer)s dashboard page"
-msgstr "%(customer)s strona pulpitu nawigacyjnego"
+msgstr "Strona pulpitu nawigacyjnego (klienta)"
 
 #, fuzzy
 #| msgid "%(customer)s:"
 msgid "%(customer)s Email"
-msgstr "%(customer)s:"
+msgstr "Adres e-mail klienta"
 
 msgid "%(customer)s Full Name"
-msgstr "%(customer)s Imię i nazwisko"
+msgstr "Pełne imię i nazwisko %(customer)"
 
 msgid "%(customer)s has been Deleted Successfully!"
-msgstr "%(customer)s został pomyślnie usunięty!"
+msgstr "(klient) został pomyślnie usunięty!"
 
 msgid "%(customer)s has been Saved Successfully!"
-msgstr "%(customer)s został pomyślnie zapisany!"
+msgstr "Dane %(klienta) zostały pomyślnie zapisane!"
 
 #, fuzzy
 #| msgid "%(customer)s has been saved successfully!"
 msgid "%(customer)s has been Saved successfully!"
-msgstr "%(customer)s został pomyślnie zapisany!"
+msgstr "Dane %(klienta) zostały pomyślnie zapisane!"
 
 msgid "%(customer)s or %(agent)s phone search e.g:"
-msgstr "%(customer)s lub %(agent)s wyszukiwanie telefonu, np.:"
+msgstr "Wyszukiwanie numerów telefonów %(klientów) lub %(konsultantów), np.:"
 
 msgid "%(customer)s or %(agent)s search e.g:"
-msgstr "%(customer)s lub %(agent)s wyszukiwanie np.:"
+msgstr "Wyszukiwanie %(klientów) lub %(konsultantów), np.:"
 
 msgid "%(customer)s Permissions"
-msgstr "%(customer)s Uprawnienia"
+msgstr "Uprawnienia %(klienta)"
 
 #, fuzzy
 #| msgid "%(customer)s:"
 msgid "%(customer)s Phone"
-msgstr "%(customer)s:"
+msgstr "Numer telefonu %(klienta)"
 
 msgid "%(customer)s with this email already exists!"
-msgstr "%(customer)s z tym e-mailem już istnieje!"
+msgstr "Już istnieje użytkownik o nazwie %(customer) z tym adresem e-mail!"
 
 msgid ""
 "%(customer)s would not be able to login to Bookster if WP User not linked."
 msgstr ""
-"%(customer)s nie byłby w stanie zalogować się do Bookstera, gdyby użytkownik "
-"WP nie był połączony."
+"Klienci nie będą mogli zalogować się do serwisu Bookster, jeśli nie zostaną "
+"powiązani z kontem użytkownika WP."
 
 msgid "%(customer)s:"
-msgstr "%(customer)s:"
+msgstr "(klient)ów:"
 
 msgid "%(customers)s will see this information when they contact you."
-msgstr "%(customers)s zobaczy te informacje, gdy się z Tobą skontaktuje."
+msgstr "(klienci) zobaczą te informacje, gdy się z Tobą skontaktują."
+
+msgid "%(duration)s mins"
+msgstr "%(czas trwania) minut"
 
 msgid "%(service)s Category"
-msgstr "%(service)s Kategoria"
+msgstr "Kategoria %(usługi)"
 
 msgid "%(service)s Description"
-msgstr "%(service)s Opis"
+msgstr "Opis %(service)s"
 
 msgid "%(service)s Duration"
-msgstr "%(service)s Czas trwania"
+msgstr "Czas trwania %(usługi)"
 
 msgid "%(service)s has been Deleted Successfully!"
-msgstr "%(service)s został pomyślnie usunięty!"
+msgstr "(usługi) zostały pomyślnie usunięte!"
 
 msgid "%(service)s has been Saved Successfully!"
-msgstr "%(service)s został pomyślnie zapisany!"
+msgstr "(usługi) zostały pomyślnie zapisane!"
 
 msgid "%(service)s Name"
-msgstr "%(service)s Nazwa"
+msgstr "Nazwa %(service)"
 
 msgid "%(service)s Price"
-msgstr "%(service)s Cena"
+msgstr "Cena %(usługi)"
 
 msgid "%(service)s search e.g:"
-msgstr "%(service)s wyszukiwania np.:"
+msgstr "Wyszukiwanie %(service)s, np.:"
 
 #. translators: 1: addon name, 2: expiry date
+#, php-format
 msgid "%1$s license will expire on %2$s."
-msgstr "Licencja %1$s wygaśnie w dniu %2$s."
+msgstr "Licencja %1$s wygaśnie %2$s."
 
+#, js-format
 msgid "%1$s must be %2$s characters or less"
-msgstr "%1$s musi mieć %2$s lub mniej znaków"
+msgstr "%1$s musi mieć maksymalnie %2$s znaków"
 
 #. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate 4. opening anchor tag for update link, do not translate 5. closing anchor tag for update link, do not translate.
+#, php-format
 msgid "%1$sView version %2$s details%3$s or %4$supdate now%5$s."
-msgstr "%1$sWyświetl szczegóły wersji %2$s%3$s lub %4$saktualizuj teraz%5$s."
+msgstr "%1$sZobacz wersję %2$s szczegóły%3$s lub %4$supaktualizuj teraz%5$s."
 
 #. translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate.
+#, php-format
 msgid "%1$sView version %2$s details%3$s."
-msgstr "%1$sWyświetl szczegóły wersji %2$s%3$s."
+msgstr "%1$sWyświetl wersję %2$s – szczegóły%3$s."
 
+#, js-format
 msgid "%d slot available"
 msgid_plural "%d slots available"
-msgstr[0] "%d dostępnych terminów"
-msgstr[1] "%d dostępnych terminów"
-msgstr[2] "%d dostępnych terminów"
+msgstr[0] "Dostępne jest %d miejsce"
+msgstr[1] "Dostępnych jest %d miejsc"
+msgstr[2] "Dostępnych jest %d miejsc"
 
 #. translators: %s: Customer name and email
+#, php-format
 msgid "%s cancelled a booking."
 msgstr "%s anulował rezerwację."
 
 #. translators: %s: Customer name and email
+#, php-format
 msgid "%s has booked a service."
 msgstr "%s zarezerwował usługę."
 
 #. translators: %s: addon name
+#, php-format
 msgid "%s is installed but no license is activated."
-msgstr "%s jest zainstalowany, ale licencja nie jest aktywowana."
+msgstr "Program %s jest zainstalowany, ale nie aktywowano żadnej licencji."
 
 #. translators: %s: addon name
+#, php-format
 msgid "%s license is deactivated on this site."
-msgstr "Licencja %s jest wyłączona na tej stronie."
+msgstr "Licencja %s została wyłączona na tej stronie."
 
 #. translators: %s: addon name
+#, php-format
 msgid "%s license key is invalid."
 msgstr "Klucz licencyjny %s jest nieprawidłowy."
 
 #. translators: %s: Customer name and email
+#, php-format
 msgid "%s rescheduled a booking."
-msgstr "%s przełożył rezerwację."
+msgstr "%s zmienił termin rezerwacji."
 
 #. translators: %s: Customer name and email
+#, php-format
 #| msgid "Your {site_title} booking has been received!"
 msgid "%s's booking has been approved."
-msgstr "Twoja rezerwacja {site_title} została odebrana!Info Booking"
+msgstr "Rezerwacja %s została zatwierdzona."
 
 #. translators: %s: Customer name and email
+#, php-format
 msgid "%s's booking was removed from the system."
-msgstr "Rezerwacja %s została usunięta z systemu."
+msgstr "Rezerwacja użytkownika %s została usunięta z systemu."
 
 msgid "[{site_title}]: Approved appointment #{appt_number}"
-msgstr "[{site_title}]: Zatwierdzone spotkanie #{appt_number}"
+msgstr "[{site_title}]: Zatwierdzone spotkanie nr {appt_number}"
 
 msgid "[{site_title}]: Canceled appointment #{appt_number}"
-msgstr "[{site_title}]: Odwołana wizyta #{appt_number}"
+msgstr "[{site_title}]: Odwołana wizyta nr {appt_number}"
 
 msgid "[{site_title}]: Details for appointment #{appt_number}"
-msgstr "[{site_title}]: Szczegóły do spotkania #{appt_number}"
+msgstr "[{site_title}]: Szczegóły dotyczące wizyty nr {appt_number}"
 
 msgid "[{site_title}]: New booking #{appt_number}"
-msgstr "[{site_title}]: Nowa rezerwacja #{appt_number}"
+msgstr "[{site_title}]: Nowa rezerwacja nr #{appt_number}"
 
 #. translators: %s: Customer name and email
+#, php-format
 msgid "A booking was created for %s."
 msgstr "Utworzono rezerwację dla %s."
 
@@ -211,7 +231,10 @@ msgstr "Utworzono rezerwację dla %s."
 #| msgctxt "block keyword"
 #| msgid "customer"
 msgid "A customer"
-msgstr "klient"
+msgstr "Klient"
+
+msgid "About"
+msgstr "O nas"
 
 #, fuzzy
 #| msgid ""
@@ -221,8 +244,22 @@ msgid ""
 "Accept payments from your %(customers)s using popular online payment "
 "providers."
 msgstr ""
-"Przyjmuj płatności ze swojego %(customers)s za pomocą popularnych %(services)"
-"s płatności online."
+"Akceptuj płatności od swoich %(klientów) za pośrednictwem popularnych "
+"serwisów płatniczych."
+
+msgid "Account Created"
+msgstr "Konto utworzone"
+
+msgid "Account created successfully. Please check your email to set password."
+msgstr ""
+"Konto zostało pomyślnie utworzone. Sprawdź swoją skrzynkę e-mailową, aby "
+"ustawić hasło."
+
+msgid "Account Not Created."
+msgstr "Konto nie zostało utworzone."
+
+msgid "Activate"
+msgstr "Aktywuj"
 
 msgid "Activate Now"
 msgstr "Aktywuj teraz"
@@ -230,34 +267,43 @@ msgstr "Aktywuj teraz"
 msgid "Activate Premium License"
 msgstr "Aktywuj licencję Premium"
 
+msgid "Activate Pro"
+msgstr "Włącz wersję Pro"
+
+msgid "Activating"
+msgstr "Włączanie"
+
+msgid "Activating..."
+msgstr "Uruchamianie..."
+
 msgid "Active"
-msgstr "Aktywny"
+msgstr "Aktywne"
 
 msgid "Active %(agents)s are available for booking."
-msgstr "Aktywni %(agents)s są dostępni do rezerwacji."
+msgstr "Dostępnych jest %(agenci) do rezerwacji."
 
 #, fuzzy
 #| msgid "Active %(agents)s are available for booking."
 msgid "Active %(services)s are available for booking."
-msgstr "Aktywni %(agents)s są dostępni do rezerwacji."
+msgstr "Dostępne są rezerwacje na aktywne usługi."
 
 #, fuzzy
 #| msgid "Agent"
 msgid "Add Agent"
-msgstr "Agent"
+msgstr "Dodaj agenta"
 
 #, fuzzy
 #| msgid "Agents"
 msgid "Add Agents"
-msgstr "Agenci"
+msgstr "Dodaj agentów"
 
 msgid "Add comments"
-msgstr "Dodawanie komentarzy"
+msgstr "Dodaj komentarz"
 
 #, fuzzy
 #| msgid "Day Off"
 msgid "Add Day Off"
-msgstr "Zamknięte"
+msgstr "Dodaj dzień wolny"
 
 msgid "Add Demo Data"
 msgstr "Dodaj dane demonstracyjne"
@@ -265,52 +311,50 @@ msgstr "Dodaj dane demonstracyjne"
 #, fuzzy
 #| msgid "Holiday"
 msgid "Add Holiday"
-msgstr "Dzień wolny"
+msgstr "Dodaj święto"
 
 #, fuzzy
 #| msgid "Add More Custom Days Off for this Agent"
 msgid "Add More Custom Days Off"
-msgstr "Dodaj więcej niestandardowych dni wolnych dla tego agenta"
+msgstr "Dodaj więcej niestandardowych dni wolnych"
 
 msgid "Add More Custom Days Off for this Agent"
 msgstr "Dodaj więcej niestandardowych dni wolnych dla tego agenta"
 
 msgid "Add new %(service)s"
-msgstr "Dodawanie nowego %(service)s"
+msgstr "Dodaj nowe %(usługi)"
 
 #, fuzzy
 #| msgid "Service"
 msgid "Add Service"
-msgstr "Usługa"
-
-#, fuzzy
-#| msgid "Services"
-msgid "Add Services"
-msgstr "Usługi"
+msgstr "Dodaj usługę"
 
 #, fuzzy
 #| msgid "Add new %(service)s"
 msgid "Add services"
-msgstr "Dodawanie nowego %(service)s"
+msgstr "Dodaj usługi"
 
 #, fuzzy
 #| msgid "Active %(agents)s are available for booking."
 msgid "Add the agents who will handle your bookings."
-msgstr "Aktywni %(agents)s są dostępni do rezerwacji."
+msgstr "Dodaj pracowników, którzy będą zajmować się Twoimi rezerwacjami."
 
 msgid "Add the details of the services you offer for booking."
-msgstr "Dodaj szczegóły oferowanych usług do rezerwacji."
+msgstr "Podaj szczegóły dotyczące usług, które oferujesz do rezerwacji."
 
 msgid "Add the services you offer so clients can book them."
-msgstr "Dodaj oferowane usługi, aby klienci mogli je zarezerwować."
+msgstr "Dodaj usługi, które oferujesz, aby klienci mogli je rezerwować."
 
 #, fuzzy
 #| msgid "Calendar"
 msgid "Add to Calendar"
-msgstr "Kalendarz"
+msgstr "Dodaj do kalendarza"
 
 msgid "Add Work Period"
 msgstr "Dodaj okres pracy"
+
+msgid "Add your domain(s) and click \"Submit\""
+msgstr "Dodaj swoją domenę (domeny) i kliknij „Prześlij”"
 
 msgid "Add-on"
 msgstr "Dodatek"
@@ -324,30 +368,34 @@ msgstr "Dodatkowe"
 #, fuzzy
 #| msgid "Email Address"
 msgid "Address"
-msgstr "Adres e-mail"
+msgstr "Adres"
 
 msgid "Adjust"
-msgstr "Regulacja"
+msgstr "Dostosuj"
 
 msgid "Administration"
 msgstr "Administracja"
+
+msgid "Advanced"
+msgstr "Zaawansowane"
 
 msgid "After"
 msgstr "Po"
 
 msgid "After With Space"
-msgstr "Po ze spacją"
+msgstr "Po „With Space”"
 
 msgid "Agent"
 msgstr "Agent"
 
-msgid "Agent Day Off"
-msgstr "Dzień wolny od pracy dla agentów"
+msgid "Agent (Singular)"
+msgstr "Agent (w liczbie pojedynczej)"
 
-#, fuzzy
-#| msgid "Description"
+msgid "Agent Day Off"
+msgstr "Dzień wolny agenta"
+
 msgid "Agent Description"
-msgstr "Opis"
+msgstr "Opis agenta"
 
 msgid "Agent name"
 msgstr "Nazwa agenta"
@@ -355,125 +403,137 @@ msgstr "Nazwa agenta"
 msgid "Agents"
 msgstr "Agenci"
 
+msgid "Agents (Plural)"
+msgstr "Agenci (liczba mnoga)"
+
 msgid "All"
 msgstr "Wszystkie"
 
 msgid "All %(services)s"
-msgstr "Wszystkie %(services)s"
+msgstr "Wszystkie %(usługi)"
 
 msgid "All Appointments"
-msgstr "Wszystkie wizyty"
+msgstr "Wszystkie terminy"
 
 #, fuzzy
 #| msgid "All %(services)s"
 msgid "All licenses"
-msgstr "Wszystkie %(services)s"
+msgstr "Wszystkie licencje"
 
 #, fuzzy
 #| msgid "Status"
 msgid "All status"
-msgstr "Status"
+msgstr "Wszystkie statusy"
 
 msgid "Allow %(agent)s to edit his/her appointment time and status"
-msgstr "Zezwalaj %(agent)s na edytowanie godziny i statusu wizyty"
+msgstr "Zezwól %(agent)owi na edycję godziny i statusu swojego spotkania"
 
 msgid "Allow %(agent)s to edit his/her working schedule"
-msgstr "Zezwalaj %(agent)s na edytowanie swojego harmonogramu pracy"
+msgstr "Zezwól %(agent)owi na edycję swojego harmonogramu pracy"
+
+msgid "Allow %(customer)s login when booking"
+msgstr "Zezwól %(customer)s na logowanie podczas rezerwacji"
 
 msgid "Allow %(customer)s to cancel his/her appointment"
-msgstr "Zezwól %(customer)s na anulowanie wizyty"
+msgstr "Pozwól %(customer)s na odwołanie wizyty"
+
+msgid "Allow %(customer)s to create an account when booking"
+msgstr "Zezwól %(customer)s na utworzenie konta podczas rezerwacji"
+
+msgid "Allow guest booking"
+msgstr "Zezwól na rezerwacje gości"
 
 msgid "Already have an account?"
-msgstr "Posiadasz już konto?"
+msgstr "Masz już konto?"
 
 #. Description of the plugin
 msgid "An awesome Booking system for WordPress."
-msgstr "Niesamowity system rezerwacji dla WordPressa."
+msgstr "Świetny system rezerwacji dla WordPressa."
 
 msgid "An error occurred, please try again."
-msgstr "Wystąpił błąd, spróbuj ponownie."
+msgstr "Wystąpił błąd. Spróbuj ponownie."
 
 msgid "Apply"
-msgstr "Zastosuj"
+msgstr "Zgłoś się"
 
 msgid "Apply to records pages."
-msgstr "Zastosuj do stron rekordów."
+msgstr "Zastosuj do stron z danymi."
 
 msgid "Appointment"
-msgstr "Rezerwacja"
+msgstr "Wizyta"
 
 #, fuzzy
 #| msgid "Appointment"
 msgid "Appointment Approved"
-msgstr "Rezerwacja"
+msgstr "Zatwierdzono termin spotkania"
 
 msgid "Appointment Book Status"
-msgstr "Status książki spotkań"
+msgstr "Stan terminarza"
 
 #, fuzzy
 #| msgid "Appointment confirmed #{appt_number}"
 msgid "Appointment canceled #{appt_number}"
-msgstr "Nominacja potwierdzona #{appt_number}"
+msgstr "Wizyta odwołana #{appt_number}"
 
 #, fuzzy
 #| msgid "Appointment"
 msgid "Appointment Cancelled"
-msgstr "Rezerwacja"
+msgstr "Odwołanie wizyty"
 
 msgid "Appointment confirmed #{appt_number}"
-msgstr "Nominacja potwierdzona #{appt_number}"
+msgstr "Wizyta potwierdzona #{appt_number}"
 
 msgid "Appointment Date & Time"
-msgstr "Data i godzina spotkania"
+msgstr "Data i godzina wizyty"
 
 #, fuzzy
 #| msgid "Appointment"
 msgid "Appointment Deleted"
-msgstr "Rezerwacja"
+msgstr "Wizyta została usunięta"
 
 #, fuzzy
 #| msgid "Appointments"
 msgid "Appointment Details"
-msgstr "Rezerwacje"
+msgstr "Szczegóły wizyty"
 
 #, fuzzy
 #| msgid "%(customer)s has been Deleted Successfully!"
 msgid "Appointment has been Deleted Successfully!"
-msgstr "%(customer)s został pomyślnie usunięty!"
+msgstr "Wizyta została pomyślnie usunięta!"
 
 #, fuzzy
 #| msgid "%(agent)s has been Saved Successfully!"
 msgid "Appointment has been Saved Successfully!"
-msgstr "%(agent)s został pomyślnie zapisany!"
+msgstr "Wizyta została pomyślnie zapisana!"
 
 msgid "Appointment Number"
-msgstr "Numer ogłoszenia"
+msgstr "Numer wizyty"
 
 msgid "Appointment Payment Status"
-msgstr "Status płatności za wizytę"
+msgstr "Termin wizyty Status płatności"
 
 #, fuzzy
 #| msgid "Appointments"
 msgid "Appointment Rescheduled"
-msgstr "Rezerwacje"
+msgstr "Zmiana terminu wizyty"
 
 msgid "Appointment Time & Status"
-msgstr "Czas i status spotkania"
+msgstr "Godzina wizyty i status"
 
 msgid "Appointment URL"
-msgstr "Adres URL spotkania"
+msgstr "Adres URL do umówienia wizyty"
 
 msgid "Appointments"
-msgstr "Rezerwacje"
+msgstr "Terminy"
 
 msgid "Approved"
-msgstr "Zatwierdzone"
+msgstr "Zatwierdzono"
 
 msgid "Approved Appointment"
-msgstr "Zatwierdzony termin"
+msgstr "Zatwierdzona nominacja"
 
 msgid "Approved appointment: #{appt_number}"
-msgstr "Zatwierdzona nominacja: #{appt_number}"
+msgstr "Potwierdzone spotkanie: #{appt_number}"
 
 msgid ""
 "Are you sure you want to skip the setup wizard? You can always run it again "
@@ -483,13 +543,13 @@ msgstr ""
 "go ponownie później."
 
 msgid "Are you sure?"
-msgstr "Jesteś pewny?"
+msgstr "Jesteś pewien?"
 
 msgid "Auto"
-msgstr "Automatycznie"
+msgstr "Samochód"
 
 msgid "automatically in the background"
-msgstr "Automatycznie w tle"
+msgstr "automatycznie w tle"
 
 msgid "Automation and Integrations"
 msgstr "Automatyzacja i integracje"
@@ -501,49 +561,49 @@ msgid ""
 "Available only apply to %(customer)s Booking Form. For Manager, there is no "
 "restriction."
 msgstr ""
-"Dostępne tylko dla %(customer)s Formularza Rezerwacji. W przypadku Menedżera "
-"nie ma żadnych ograniczeń."
+"Dotyczy wyłącznie formularza rezerwacyjnego %(customer). W przypadku "
+"menedżera nie ma żadnych ograniczeń."
 
 msgid "Back"
-msgstr "Wstecz"
+msgstr "Powrót"
 
 msgid "Back to WP"
 msgstr "Powrót do WP"
 
 msgid "Balance Due"
-msgstr "Pozostało do zapłaty"
+msgstr "Należność"
 
 msgid "Before"
-msgstr "Przed"
+msgstr "Wcześniej"
 
 msgid "Before With Space"
-msgstr "Przed ze spacją"
+msgstr "Przed wprowadzeniem przestrzeni"
 
 msgid "Best %(service)s Ever"
-msgstr "Najlepszy %(service)s w historii"
+msgstr "Najlepsze usługi wszech czasów"
 
 msgid "Bio"
-msgstr "Życiorys"
+msgstr "Biografia"
 
 msgctxt "block description"
 msgid "Bookster Booking Button."
-msgstr "Przycisk rezerwacji Bookstera."
+msgstr "Przycisk rezerwacji Bookster."
 
 msgctxt "block description"
 msgid "Bookster Booking Form."
-msgstr "Formularz rezerwacji Bookstera."
+msgstr "Formularz rezerwacyjny Bookster."
 
 msgctxt "block description"
 msgid "Bookster Customer Dashboard."
-msgstr "Pulpit klienta Bookster."
+msgstr "Panel klienta Bookster."
 
 msgctxt "block keyword"
 msgid "booking"
-msgstr "rezerwować"
+msgstr "rezerwacja"
 
 msgctxt "block keyword"
 msgid "bookster"
-msgstr "Księgarz"
+msgstr "bookster"
 
 msgctxt "block keyword"
 msgid "button"
@@ -555,7 +615,7 @@ msgstr "klient"
 
 msgctxt "block keyword"
 msgid "dashboard"
-msgstr "kokpit"
+msgstr "pulpit nawigacyjny"
 
 msgctxt "block keyword"
 msgid "form"
@@ -563,11 +623,11 @@ msgstr "formularz"
 
 msgctxt "block style label"
 msgid "Fill"
-msgstr "Wypełnienie"
+msgstr "Wypełnij"
 
 msgctxt "block style label"
 msgid "Outline"
-msgstr "Kontur"
+msgstr "Zarys"
 
 msgctxt "block title"
 msgid "Bookster Booking Button"
@@ -575,40 +635,40 @@ msgstr "Przycisk rezerwacji Bookster"
 
 msgctxt "block title"
 msgid "Bookster Booking Form"
-msgstr "Formularz rezerwacji Bookstera"
+msgstr "Formularz rezerwacji Bookster"
 
 msgctxt "block title"
 msgid "Bookster Customer Dashboard"
-msgstr "Pulpit klienta Bookster"
+msgstr "Panel klienta Bookster"
 
 msgid "Body Background"
-msgstr "Tło treści"
+msgstr "Informacje ogólne"
 
 msgid "Book Appointment"
-msgstr "Rezerwuj spotkanie"
+msgstr "Umów się na wizytę"
 
 msgid "Book Date"
 msgstr "Data rezerwacji"
 
 msgid "Book Now"
-msgstr "Zarezerwuj"
+msgstr "Zarezerwuj teraz"
 
 msgid "Book Status"
 msgstr "Status książki"
 
 msgid "Book Time"
-msgstr "Zarezerwuj czas"
+msgstr "Zarezerwuj termin"
 
 msgid "Booking %(service)s description"
-msgstr "Opis %(service)s rezerwacji"
+msgstr "Opis usługi rezerwacji"
 
 msgid "Booking %(service)s title"
-msgstr "Tytuł rezerwacji %(service)s"
+msgstr "Tytuł usługi rezerwacji"
 
 #, fuzzy
 #| msgid "Booking Complete"
 msgid "Booking Confirmed."
-msgstr "Zarezerwowano"
+msgstr "Rezerwacja potwierdzona."
 
 msgid "Booking Detail"
 msgstr "Szczegóły rezerwacji"
@@ -619,57 +679,69 @@ msgstr "Szczegóły rezerwacji"
 #, fuzzy
 #| msgid "Booking"
 msgid "Booking ID"
-msgstr "Rezerwacja"
+msgstr "Numer rezerwacji"
 
 msgid "Booking Options"
-msgstr "Opcje Rezerwacji"
+msgstr "Opcje rezerwacji"
 
 msgid "Booking received #{appt_number}"
-msgstr "Otrzymana rezerwacja #{appt_number}"
+msgstr "Otrzymano rezerwację nr #{appt_number}"
 
 msgid "Booking your Appointment!"
-msgstr "Rezerwacja wizyty!"
+msgstr "Umów się na wizytę!"
 
 #. Plugin Name of the plugin
 msgid "Bookster"
-msgstr "Księgarz"
+msgstr "Bookster"
 
 msgid "Bookster Agent"
-msgstr "Agent księgarza"
+msgstr "Agent Bookster"
 
 msgid "Bookster Credit Link"
 msgstr "Link do kredytu Bookster"
 
 msgid "Bookster Customer Dashboard Page"
-msgstr "Strona pulpitu klienta Bookster"
+msgstr "Strona panelu klienta Bookster"
 
 #, fuzzy
 #| msgid "Bookster Agent"
 msgid "Bookster License Notice"
-msgstr "Agent księgarza"
+msgstr "Informacja dotycząca licencji Bookster"
 
 msgid "Bookster Manager"
-msgstr "Kierownik księgarni"
+msgstr "Menedżer Bookster"
 
 #, fuzzy
 #| msgid "Bookster Setup Walkthrough"
 msgid "Bookster Setup Wizard"
-msgstr "Przewodnik po konfiguracji Bookstera"
+msgstr "Kreator konfiguracji Bookster"
+
+msgid "Both site key and secret key are required."
+msgstr "Wymagane są zarówno klucz serwisu, jak i klucz tajny."
 
 msgid "Bottom text"
-msgstr "Dolny tekst"
+msgstr "Tekst na dole"
+
+msgid "Brand"
+msgstr "Marka"
+
+msgid "Brand Logo"
+msgstr "Logo marki"
+
+msgid "Brand Records"
+msgstr "Rekordy marki"
 
 msgid "Buffer After"
-msgstr "Margines po"
+msgstr "Bufor po"
 
 msgid "Buffer Before"
-msgstr "Margines przed"
+msgstr "Bufor przed"
 
 msgid "Buffer time to prepare before the appointment start."
-msgstr "Czas buforowy na przygotowanie się przed rozpoczęciem wizyty."
+msgstr "Czas na przygotowanie się przed rozpoczęciem wizyty."
 
 msgid "Buffer time to rest/clean after the appointment end."
-msgstr "Czas buforowy na odpoczynek/sprzątanie po zakończeniu wizyty."
+msgstr "Czas na odpoczynek/posprzątanie po zakończeniu wizyty."
 
 msgid "Business"
 msgstr "Biznes"
@@ -687,16 +759,16 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 msgid "Cancel Appointment"
-msgstr "Anuluj rezerwacje"
+msgstr "Anuluj wizytę"
 
 msgid "Canceled"
-msgstr "Anulowane"
+msgstr "Odwołane"
 
 msgid "Canceled Appointment"
 msgstr "Odwołana wizyta"
 
 msgid "Canceled appointment: #{appt_number}"
-msgstr "Odwołane spotkanie: #{appt_number}"
+msgstr "Odwołana wizyta: #{appt_number}"
 
 msgid "Category Description"
 msgstr "Opis kategorii"
@@ -704,35 +776,40 @@ msgstr "Opis kategorii"
 #, fuzzy
 #| msgid "%(customer)s has been Deleted Successfully!"
 msgid "Category has been Deleted Successfully!"
-msgstr "%(customer)s został pomyślnie usunięty!"
+msgstr "Kategoria została pomyślnie usunięta!"
 
 #, fuzzy
 #| msgid "%(agent)s has been Saved Successfully!"
 msgid "Category has been Saved Successfully!"
-msgstr "%(agent)s został pomyślnie zapisany!"
+msgstr "Kategoria została pomyślnie zapisana!"
 
 msgid "Category Name"
 msgstr "Nazwa kategorii"
 
 msgid "Change License"
-msgstr "Zmiana licencji"
+msgstr "Zmień licencję"
 
 msgid "Change Photo"
 msgstr "Zmień zdjęcie"
 
-msgid "Checkout"
-msgstr "Zamówienie"
+msgid "Change the record labels according to your business needs."
+msgstr "Dostosuj etykiety płyt do potrzeb swojej firmy."
 
-#, fuzzy
-#| msgid "Category Description"
+msgid "Checkout"
+msgstr "Do kasy"
+
 msgid "Checkout Description"
-msgstr "Opis kategorii"
+msgstr "Opis kasy"
+
+msgid "Choose \"reCAPTCHA v2\" and \"I'm not a robot\" Checkbox"
+msgstr ""
+"Wybierz opcję „reCAPTCHA v2” i zaznacz pole wyboru „Nie jestem robotem”"
 
 msgid "Choose a template"
 msgstr "Wybierz szablon"
 
 msgid "Cleaning previous data"
-msgstr "Czyszczenie poprzednich danych"
+msgstr "Usuwanie poprzednich danych"
 
 msgid "Clear"
 msgstr "Wyczyść"
@@ -740,22 +817,25 @@ msgstr "Wyczyść"
 msgid "Clear Filters"
 msgstr "Wyczyść filtry"
 
+msgid "Click the \"+\" button to register a new site"
+msgstr "Kliknij przycisk „+”, aby dodać nową stronę"
+
 msgid "Click to enter your own schedule"
-msgstr "Kliknij, aby wprowadzić własny harmonogram"
+msgstr "Kliknij, aby wprowadzić swój własny harmonogram"
 
 #, fuzzy
 #| msgid "Closing"
 msgid "Close"
-msgstr "Data zakończenia"
+msgstr "Zamknij"
 
 msgid "Closing"
-msgstr "Data zakończenia"
+msgstr "Zakończenie"
 
 msgid "Columns"
 msgstr "Kolumny"
 
 msgid "Coming soon"
-msgstr "Już wkrótce"
+msgstr "Wkrótce"
 
 msgid "Comments"
 msgstr "Komentarze"
@@ -763,57 +843,59 @@ msgstr "Komentarze"
 #, fuzzy
 #| msgid "Completed"
 msgid "Complete"
-msgstr "Zakończone"
+msgstr "W całości"
+
+msgid "Complete reCAPTCHA Verification"
+msgstr "Przejdź weryfikację reCAPTCHA"
 
 msgid "Completed"
-msgstr "Zakończone"
+msgstr "Zakończono"
 
 msgid "Configure"
-msgstr "Konfiguracja"
+msgstr "Skonfiguruj"
+
+msgid ""
+"Configure Google reCAPTCHA to protect your booking forms from spam and abuse."
+msgstr ""
+"Skonfiguruj Google reCAPTCHA, aby zabezpieczyć swoje formularze rezerwacyjne "
+"przed spamem i nadużyciami."
 
 msgid "Confirm"
 msgstr "Potwierdź"
 
-#, fuzzy
-#| msgid "Confirm Delete"
 msgid "Confirm & Next Step"
-msgstr "Potwierdź usunięcie"
+msgstr "Potwierdź i przejdź dalej"
 
 msgid "Confirm Delete"
 msgstr "Potwierdź usunięcie"
 
 msgid "Confirm free booking"
-msgstr "Potwierdź darmową rezerwację"
+msgstr "Potwierdź bezpłatną rezerwację"
 
-#, fuzzy
-#| msgid "Confimation"
 msgid "Confirmation"
-msgstr "Konfekcja"
+msgstr "Potwierdzenie"
 
-#, fuzzy
-#| msgid "Category Description"
 msgid "Confirmation Description"
-msgstr "Opis kategorii"
+msgstr "Opis potwierdzenia"
 
 msgid "Contact"
 msgstr "Kontakt"
 
-#, fuzzy
-#| msgid "Category Description"
 msgid "Contact Description"
-msgstr "Opis kategorii"
+msgstr "Opis kontaktu"
 
 msgid "Contact your network administrator to install the update."
-msgstr "Skontaktuj się z administratorem sieci, aby zainstalować aktualizację."
+msgstr ""
+"Skontaktuj się z administratorem sieci w celu zainstalowania aktualizacji."
 
 msgid "Content"
-msgstr "Zawartość"
+msgstr "Treść"
 
 msgid "Continue"
 msgstr "Kontynuuj"
 
 msgid "Continue setup to unlock the full power of Bookster."
-msgstr "Kontynuuj konfigurację, aby odblokować pełną moc Bookstera."
+msgstr "Kontynuuj konfigurację, aby w pełni wykorzystać możliwości Bookstera."
 
 msgid "copied"
 msgstr "skopiowano"
@@ -821,16 +903,25 @@ msgstr "skopiowano"
 #, fuzzy
 #| msgid "copied"
 msgid "Copied!"
-msgstr "skopiowano"
+msgstr "Skopiowano!"
+
+msgid "Copy the Site Key and Secret Key to the fields above"
+msgstr "Skopiuj klucz serwisu i klucz tajny do pól powyżej"
 
 msgid "Copy to"
-msgstr "Kopiuj do"
+msgstr "Skopiuj do"
+
+msgid "Create Account"
+msgstr "Załóż konto"
+
+msgid "Create an account to view your Customer Dashboard."
+msgstr "Załóż konto, aby uzyskać dostęp do panelu klienta."
 
 msgid "Create and Link WP User to %(agent)s"
-msgstr "Utwórz i połącz użytkownika WP z %(agent)s"
+msgstr "Utwórz użytkownika WP i powiąż go z %(agent)ami"
 
 msgid "Create and Link WP User to %(customer)s"
-msgstr "Utwórz i połącz użytkownika WP z %(customer)s"
+msgstr "Utwórz użytkownika WP i powiąż go z %(customer)s"
 
 msgid "Create New"
 msgstr "Utwórz nowy"
@@ -838,33 +929,42 @@ msgstr "Utwórz nowy"
 #, fuzzy
 #| msgid "Create New"
 msgid "Creative"
-msgstr "Utwórz nowy"
+msgstr "Kreatywne"
 
 msgid "Currency"
 msgstr "Waluta"
 
 msgid "Currency Format"
-msgstr "Format waluty"
+msgstr "Format daty i godziny"
 
 msgid "Currency Options"
-msgstr "Ustawienia waluty"
+msgstr "Opcje walutowe"
 
 msgid "Currency position:"
-msgstr "Pozycja symbolu waluty:"
+msgstr "Pozycja walutowa:"
 
 msgid "Custom"
-msgstr "Własny"
+msgstr "Na zamówienie"
 
 msgid "Customer"
 msgstr "Klient"
 
+msgid "Customer (Singular)"
+msgstr "Klient (w liczbie pojedynczej)"
+
+msgid "Customer Dashboard"
+msgstr "Panel klienta"
+
 #, fuzzy
 #| msgid "Customer"
 msgid "Customer Note"
-msgstr "Klient"
+msgstr "Uwaga dla klienta"
 
 msgid "Customers"
 msgstr "Klienci"
+
+msgid "Customers (Plural)"
+msgstr "Klienci (liczba mnoga)"
 
 msgid "Customize"
 msgstr "Dostosuj"
@@ -873,66 +973,62 @@ msgid ""
 "Customize how clients book with you. We'll guide you through the basics so "
 "you're ready to accept bookings in minutes!"
 msgstr ""
-"Dostosuj sposób, w jaki klienci dokonują rezerwacji. Przeprowadzimy Cię "
-"przez podstawy, abyś był gotowy do przyjmowania rezerwacji w ciągu kilku "
-"minut!"
+"Dostosuj sposób, w jaki klienci dokonują rezerwacji. Pokażemy Ci, jak to "
+"działa, dzięki czemu w ciągu kilku minut będziesz gotowy do przyjmowania "
+"rezerwacji!"
 
 #, fuzzy
 #| msgid "Customize"
 msgid "Customize Schedule"
-msgstr "Dostosuj"
+msgstr "Dostosuj harmonogram"
 
 msgid ""
 "Customize your email appearance and test your server with 'Send Test Email'"
 msgstr ""
-"Dostosuj wygląd wiadomości e-mail i przetestuj serwer za pomocą opcji "
-"\"Wyślij testową wiadomość e-mail\""
+"Dostosuj wygląd wiadomości e-mail i przetestuj serwer, korzystając z funkcji "
+"„Wyślij wiadomość testową”"
 
 msgid "Dashboard"
-msgstr "Kokpit"
+msgstr "Pulpit nawigacyjny"
 
 msgid "Date & Time"
-msgstr "Data i Czas"
+msgstr "Data i godzina"
 
 #, fuzzy
 #| msgid "Date & Time"
 msgid "Date & time"
-msgstr "Data i Czas"
+msgstr "Data i godzina"
 
 msgid "Date / Time"
-msgstr "Data / Czas"
+msgstr "Data / Godzina"
 
 msgid "Date Format"
 msgstr "Format daty"
 
-#, fuzzy
-#| msgid "Category Description"
 msgid "Date Time Description"
-msgstr "Opis kategorii"
+msgstr "Data Godzina Opis"
 
-#, fuzzy
-#| msgid "Date & Time"
 msgid "Datetime"
-msgstr "Data i Czas"
+msgstr "Data i godzina"
 
 msgid "Datetime Formats"
-msgstr "Formaty daty/godziny"
+msgstr "Formaty daty i godziny"
 
 msgid "Day"
 msgstr "Dzień"
 
 msgid "Day Off"
-msgstr "Zamknięte"
+msgstr "Dzień wolny"
 
 #, fuzzy
 #| msgid "Holiday status is active"
 msgid "Day off status is active"
-msgstr "Status święta jest aktywny"
+msgstr "Status „dzień wolny” jest aktywny"
 
 #, fuzzy
 #| msgid "Day Off"
 msgid "Day Off Title"
-msgstr "Zamknięte"
+msgstr "Tytuł dnia wolnego"
 
 msgid "Day Range"
 msgstr "Zakres dzienny"
@@ -946,7 +1042,7 @@ msgstr "Dni wolne"
 #, fuzzy
 #| msgid "Inactive"
 msgid "Deactivate"
-msgstr "Nieaktywne"
+msgstr "Wyłącz"
 
 #, fuzzy
 #| msgid ""
@@ -956,8 +1052,8 @@ msgid ""
 "Deactivate %(agent)s to avoid Deleting referencing Appointment, Analytics "
 "Data in the past."
 msgstr ""
-"Archiwizowanie %(agent)s w celu uniknięcia usuwania odwołujących się do "
-"terminów, danych analitycznych w przeszłości."
+"Wyłącz %(agent)ów, aby uniknąć usunięcia powiązanych spotkań i danych "
+"analitycznych z przeszłości."
 
 #, fuzzy
 #| msgid ""
@@ -967,22 +1063,25 @@ msgid ""
 "Deactivate %(service)s to avoid Deleting referencing Appointment, Analytics "
 "Data in the past."
 msgstr ""
-"Archiwizowanie %(agent)s w celu uniknięcia usuwania odwołujących się do "
-"terminów, danych analitycznych w przeszłości."
+"Wyłącz %(usługę)s, aby uniknąć usunięcia powiązanych spotkań i danych "
+"analitycznych z przeszłości."
+
+msgid "Deactivating"
+msgstr "Wyłączanie"
 
 msgid "Decimal separator:"
-msgstr "Nowy Separator:"
+msgstr "Separator dziesiętny:"
 
 #, fuzzy
 #| msgid "Reset To Default"
 msgid "Default"
-msgstr "Przywróć domyślne"
+msgstr "Domyślnie"
 
 msgid "Default Appointment Status"
-msgstr "Domyślny status rezerwacji"
+msgstr "Domyślny status wizyty"
 
 msgid "Default Items Per Page"
-msgstr "Domyślne elementy na stronie"
+msgstr "Domyślna liczba pozycji na stronie"
 
 msgid "Default Phone Country"
 msgstr "Domyślny kraj telefonu"
@@ -994,12 +1093,12 @@ msgid "Delete"
 msgstr "Usuń"
 
 msgid "Delete Agent"
-msgstr "Usuń osobę"
+msgstr "Usuń agenta"
 
 #, fuzzy
 #| msgid "Canceled Appointment"
 msgid "Delete Appointment"
-msgstr "Odwołana wizyta"
+msgstr "Usuń spotkanie"
 
 #, fuzzy
 #| msgid "Delete category"
@@ -1016,18 +1115,18 @@ msgid "Delete Data"
 msgstr "Usuń dane"
 
 msgid "Delete Multiple Agents"
-msgstr "Usuwanie wielu agentów"
+msgstr "Usuń wielu agentów"
 
 msgid "Delete Multiple Appointments"
-msgstr "Usuwanie wielu terminów"
+msgstr "Usuń wiele terminów"
 
 msgid "Delete Multiple Customers"
-msgstr "Usuwanie wielu klientów"
+msgstr "Usuń wielu klientów"
 
 #, fuzzy
 #| msgid "Delete Data"
 msgid "Delete Previous Data"
-msgstr "Usuń dane"
+msgstr "Usuń poprzednie dane"
 
 msgid "Delete Service"
 msgstr "Usuń usługę"
@@ -1036,18 +1135,18 @@ msgid "Description"
 msgstr "Opis"
 
 msgid "Details for appointment #{appt_number}"
-msgstr "Szczegóły dotyczące spotkania #{appt_number}"
+msgstr "Szczegóły dotyczące wizyty nr #{appt_number}"
 
 msgid "Details for appointment #{appt_number} on {site_title}"
-msgstr "Szczegóły dotyczące spotkania #{appt_number} w dniu {site_title}"
+msgstr "Szczegóły dotyczące wizyty nr {appt_number} w {site_title}"
 
 #, fuzzy
 #| msgid "Save Changes"
 msgid "Discard Changes"
-msgstr "Zapisz zmiany"
+msgstr "Odrzuć zmiany"
 
 msgid "Dismiss"
-msgstr "Odrzucić"
+msgstr "Odrzuć"
 
 msgid "Display priority (from 0 to 100)"
 msgstr "Priorytet wyświetlania (od 0 do 100)"
@@ -1055,7 +1154,7 @@ msgstr "Priorytet wyświetlania (od 0 do 100)"
 #, fuzzy
 #| msgid "Comments"
 msgid "Document"
-msgstr "Komentarze"
+msgstr "Dokument"
 
 msgid "Don't have a license key?"
 msgstr "Nie masz klucza licencyjnego?"
@@ -1064,27 +1163,75 @@ msgid "Download Now"
 msgstr "Pobierz teraz"
 
 msgid "Due"
-msgstr "Do zapłaty"
+msgstr "Z powodu"
+
+msgid "E.g. Agent, Barber, Stylist, Dentist, Coach, etc."
+msgstr "Np. agent, fryzjer, stylista, dentysta, trener itp."
+
+msgid "E.g. Agent, Barber, Stylist, Dentist, Coach, etc. "
+msgstr "Np. agent, fryzjer, stylista, dentysta, trener itp. "
+
+msgid "E.g. Agents, Barbers, Stylists, Dentists, Coaches, etc."
+msgstr "Np. agenci, fryzjerzy, styliści, dentyści, trenerzy itp."
+
+msgid "E.g. Agents, Barbers, Stylists, Dentists, Coaches, etc. "
+msgstr "Np. agenci, fryzjerzy, styliści, dentyści, trenerzy itp. "
+
+msgid "E.g. Customer, Client, Patient, Student, etc."
+msgstr "Np. klient, pacjent, uczeń itp."
+
+msgid "E.g. Customer, Client, Patient, Student, etc. "
+msgstr "Np. klient, pacjent, uczeń itp. "
+
+msgid "E.g. Customers, Clients, Patients, Students, etc."
+msgstr "Np. klienci, pacjenci, studenci itp."
+
+msgid "E.g. Customers, Clients, Patients, Students, etc. "
+msgstr "Np. klienci, pacjenci, studenci itp. "
+
+msgid "E.g. Location, Spa, Salon, Clinic, Branch, etc."
+msgstr "Np. lokalizacja, spa, salon, klinika, oddział itp."
+
+msgid "E.g. Location, Spa, Salon, Clinic, Branch, etc. "
+msgstr "Np. lokalizacja, spa, salon, klinika, oddział itp. "
+
+msgid "E.g. Locations, Spas, Salons, Clinics, Branches, etc."
+msgstr "Np. placówki, ośrodki spa, salony, kliniki, oddziały itp."
+
+msgid "E.g. Locations, Spas, Salons, Clinics, Branches, etc. "
+msgstr "Np. placówki, ośrodki spa, salony, kliniki, oddziały itp. "
+
+msgid "E.g. Service, Product, Treatment, Event, Class, etc."
+msgstr "Np. usługa, produkt, zabieg, wydarzenie, zajęcia itp."
+
+msgid "E.g. Service, Product, Treatment, Event, Class, etc. "
+msgstr "Np. usługa, produkt, zabieg, wydarzenie, zajęcia itp. "
+
+msgid "E.g. Services, Products, Treatments, Events, Classes, etc."
+msgstr "Np. usługi, produkty, zabiegi, wydarzenia, zajęcia itp."
+
+msgid "E.g. Services, Products, Treatments, Events, Classes, etc. "
+msgstr "Np. usługi, produkty, zabiegi, wydarzenia, zajęcia itp. "
 
 msgid "Earliest Possible Booking Time"
 msgstr "Najwcześniejszy możliwy termin rezerwacji"
 
 msgid "Edit %(agent)s"
-msgstr "Edycja %(agent)s"
+msgstr "Edytuj %(agent)ów"
 
 msgid "Edit %(customer)s"
-msgstr "Edycja %(customer)s"
+msgstr "Edytuj %(customer)s"
 
 msgid "Edit %(service)s"
-msgstr "Edycja %(service)s"
+msgstr "Edytuj %(service)s"
 
 msgid "Edit %(service)s Category"
-msgstr "Edytuj %(service)s kategorii"
+msgstr "Edytuj kategorię %(service)s"
 
 #, fuzzy
 #| msgid "Edit %(agent)s"
 msgid "Edit Agent"
-msgstr "Edycja %(agent)s"
+msgstr "Edytuj agenta"
 
 msgid "Edit Appointment"
 msgstr "Edytuj spotkanie"
@@ -1095,30 +1242,30 @@ msgstr "Edytuj kategorię"
 #, fuzzy
 #| msgid "Day Off"
 msgid "Edit Day Off"
-msgstr "Zamknięte"
+msgstr "Edytuj dzień wolny"
 
 #, fuzzy
 #| msgid "Holiday"
 msgid "Edit Holiday"
-msgstr "Dzień wolny"
+msgstr "Edytuj święto"
 
 #, fuzzy
 #| msgid "Schedule"
 msgid "Edit Schedule"
-msgstr "Harmonogram"
+msgstr "Edytuj harmonogram"
 
 #, fuzzy
 #| msgid "Edit %(service)s"
 msgid "Edit Service"
-msgstr "Edycja %(service)s"
+msgstr "Edytuj usługę"
 
 #, fuzzy
 #| msgid "Location"
 msgid "Education"
-msgstr "Lokalizacja"
+msgstr "Edukacja"
 
 msgid "Email"
-msgstr "Email"
+msgstr "E-mail"
 
 msgid "Email Address"
 msgstr "Adres e-mail"
@@ -1126,41 +1273,44 @@ msgstr "Adres e-mail"
 #, fuzzy
 #| msgid "Email Options"
 msgid "Email Column"
-msgstr "Opcje e-mail"
+msgstr "Rubryka e-mailowa"
 
 #, fuzzy
 #| msgid "Email Address is required"
 msgid "Email column is required"
-msgstr "Adres e-mail jest wymagany"
+msgstr "Pole „Adres e-mail” jest obowiązkowe"
 
 msgid "Email Notification has been Sent Successfully!"
-msgstr "Powiadomienie e-mail zostało pomyślnie wysłane!"
+msgstr "Powiadomienie e-mailowe zostało pomyślnie wysłane!"
 
 msgid "Email Notifications"
-msgstr "Powiadomienia e-mail"
+msgstr "Powiadomienia e-mailowe"
 
 msgid "Email Options"
-msgstr "Opcje e-mail"
+msgstr "Opcje poczty elektronicznej"
 
 msgid "Email Options has been Saved Successfully!"
-msgstr "Opcje poczty e-mail zostały pomyślnie zapisane!"
+msgstr "Ustawienia poczty e-mail zostały pomyślnie zapisane!"
 
 msgid "Enable"
 msgstr "Włącz"
 
+msgid "Enable Google Captcha"
+msgstr "Włącz Google Captcha"
+
 #, fuzzy
 #| msgid "End Time"
 msgid "End date"
-msgstr "Czas zakończenia"
+msgstr "Data zakończenia"
 
 msgid "End Time"
-msgstr "Czas zakończenia"
+msgstr "Koniec świata"
 
 msgid "End Time must be after Start Time"
-msgstr "Czas zakończenia musi być po czasie rozpoczęcia"
+msgstr "Czas zakończenia musi być późniejszy niż czas rozpoczęcia"
 
 msgid "Enter License"
-msgstr "Wprowadź licencję"
+msgstr "Wprowadź numer licencji"
 
 msgid "Enter License Key to unlock all premium addons and advanced features!"
 msgstr ""
@@ -1168,16 +1318,22 @@ msgstr ""
 "zaawansowane funkcje!"
 
 msgid "Enter License to unlock Premium Features"
-msgstr "Wprowadź licencję, aby odblokować funkcje Premium"
+msgstr "Wprowadź numer licencji, aby odblokować funkcje premium"
 
 msgid "Enter the details for your first agent."
 msgstr "Wprowadź dane pierwszego agenta."
+
+msgid "Enter your reCAPTCHA secret key"
+msgstr "Wprowadź swój tajny klucz reCAPTCHA"
+
+msgid "Enter your reCAPTCHA site key"
+msgstr "Wprowadź klucz serwisu reCAPTCHA"
 
 msgid "Error"
 msgstr "Błąd"
 
 msgid "Event name is not defined"
-msgstr "Nazwa zdarzenia nie jest zdefiniowana"
+msgstr "Nazwa wydarzenia nie została określona"
 
 msgid "Every 5 Minutes"
 msgstr "Co 5 minut"
@@ -1186,22 +1342,22 @@ msgid "Expired License"
 msgstr "Wygasła licencja"
 
 msgid "Explore Addon"
-msgstr "Przeglądaj dodatek"
+msgstr "Poznaj dodatek"
 
 msgid "Failed to check for updates"
-msgstr "Nie udało się sprawdzić aktualizacji"
+msgstr "Nie udało się sprawdzić dostępności aktualizacji"
 
 msgid "Failed to install addons:"
 msgstr "Nie udało się zainstalować dodatków:"
 
 msgid "Failed to update:"
-msgstr "Aktualizacja nie powiodła się:"
+msgstr "Nie udało się zaktualizować:"
 
 msgid "Filters"
 msgstr "Filtry"
 
 msgid "Finish Setup Wizard"
-msgstr "Zakończ działanie kreatora konfiguracji"
+msgstr "Zakończ pracę kreatora konfiguracji"
 
 msgid "First Name"
 msgstr "Imię"
@@ -1209,24 +1365,24 @@ msgstr "Imię"
 #, fuzzy
 #| msgid "First Name"
 msgid "First Name Column"
-msgstr "Imię"
+msgstr "Kolumna „Imię”"
 
 #, fuzzy
 #| msgid "First Name is required"
 msgid "First Name column is required"
-msgstr "Imię jest wymagane"
+msgstr "Kolumna „Imię” jest obowiązkowa"
 
 msgid "Fitness Gym / Yoga"
-msgstr "Siłownia fitness / joga"
+msgstr "Siłownia / Joga"
 
 msgid "Forgot password"
-msgstr "Nie pamiętasz hasła?"
+msgstr "Nie pamiętam hasła"
 
 msgid "Forgot password?"
-msgstr "Zapomniałeś hasła?"
+msgstr "Nie pamiętasz hasła?"
 
 msgid "Free"
-msgstr "Darmowe"
+msgstr "Bezpłatnie"
 
 msgid "From"
 msgstr "Od"
@@ -1240,8 +1396,18 @@ msgstr "Ogólne"
 msgid "Get All Access"
 msgstr "Uzyskaj pełny dostęp"
 
+msgid ""
+"Go to https://www.google.com/recaptcha/admin and sign in with your Google "
+"account"
+msgstr ""
+"Wejdź na stronę https://www.google.com/recaptcha/admin i zaloguj się na "
+"swoje konto Google"
+
 msgid "Google Calendar and Meet"
 msgstr "Kalendarz Google i Meet"
+
+msgid "Google Captcha"
+msgstr "Google Captcha"
 
 msgid "Great news! Your store is all set."
 msgstr "Świetna wiadomość! Twój sklep jest już gotowy."
@@ -1252,14 +1418,11 @@ msgstr "Gość"
 msgid "Guest info"
 msgstr "Informacje dla gości"
 
-msgid "Have a license key?"
-msgstr "Masz klucz licencyjny?"
-
 msgid "Heading"
 msgstr "Nagłówek"
 
 msgid "Heading must be 100 characters or less"
-msgstr "Nagłówek nie może zawierać więcej niż 100 znaków"
+msgstr "Nagłówek nie może przekraczać 100 znaków"
 
 msgid "Health"
 msgstr "Zdrowie"
@@ -1270,55 +1433,56 @@ msgstr "Pomoc"
 #, fuzzy
 #| msgid "Help"
 msgid "Help Text"
-msgstr "Pomoc"
+msgstr "Tekst pomocy"
 
 msgid "Here you can find a list of all the starters that are available to you."
-msgstr "Tutaj można znaleźć listę wszystkich dostępnych starterów."
+msgstr ""
+"Tutaj znajdziesz listę wszystkich przystawek, które są dla Ciebie dostępne."
 
 msgid "Here's what to do next"
-msgstr "Oto, co robić dalej"
+msgstr "Oto, co należy zrobić dalej"
 
 msgid ""
 "Hi <strong>Manager</strong>,\n"
 "You have received the following booking from {customer_name}."
 msgstr ""
-"Cześć <strong>Menedżerze</strong>,\n"
+"Witaj <strong>Kierowniku</strong>,\n"
 "Otrzymałeś następującą rezerwację od {customer_name}."
 
 msgid ""
 "Hi <strong>{agent_name}</strong>,\n"
 "Congratulation on the {service_name} appointment with {customer_name}!"
 msgstr ""
-"<strong>{agent_name}</strong>Cześć ,\n"
-"Gratulujemy {service_name} spotkania z {customer_name}!"
+"Cześć <strong>{agent_name}</strong>,\n"
+"Gratulujemy umówienia spotkania w sprawie {service_name} z {customer_name}!"
 
 msgid ""
 "Hi <strong>{agent_name}</strong>,\n"
 "You have a {service_name} appointment with {customer_name}."
 msgstr ""
-"<strong>{agent_name}</strong>Cześć ,\n"
-"Jesteś umówiony {service_name} na spotkanie z {customer_name}."
+"Cześć <strong>{agent_name}</strong>,\n"
+"Masz umówione spotkanie dotyczące {service_name} z {customer_name}."
 
 msgid ""
 "Hi <strong>{agent_name}</strong>,\n"
 "Your {service_name} appointment with {customer_name} has been canceled."
 msgstr ""
-"<strong>{agent_name}</strong>Cześć ,\n"
-"Twoja {service_name} wizyta u {customer_name} użytkownika została odwołana."
+"Cześć <strong>{agent_name}</strong>,\n"
+"Twoje spotkanie dotyczące {service_name} z {customer_name} zostało odwołane."
 
 msgid ""
 "Hi <strong>{customer_name}</strong>,\n"
 "Thank you for your booking. We are working on your schedule."
 msgstr ""
-"<strong>{customer_name}</strong>Cześć ,\n"
+"Cześć <strong>{customer_name}</strong>,\n"
 "Dziękujemy za rezerwację. Pracujemy nad Twoim harmonogramem."
 
 msgid ""
 "Hi <strong>{customer_name}</strong>,\n"
 "You have a {service_name} appointment with {agent_name}."
 msgstr ""
-"<strong>{customer_name}</strong>Cześć ,\n"
-"Jesteś umówiony {service_name} na spotkanie z {agent_name}."
+"Cześć <strong>{customer_name}</strong>,\n"
+"Masz umówioną wizytę w ramach usługi {service_name} u {agent_name}."
 
 #, fuzzy
 #| msgid ""
@@ -1328,15 +1492,15 @@ msgid ""
 "Hi <strong>{customer_name}</strong>,\n"
 "Your {service_name} appointment has been canceled."
 msgstr ""
-"<strong>{customer_name}</strong>Cześć ,\n"
-"Twoja {service_name} wizyta została potwierdzona."
+"Cześć <strong>{customer_name}</strong>,\n"
+"Twoja wizyta w ramach usługi {service_name} została odwołana."
 
 msgid ""
 "Hi <strong>{customer_name}</strong>,\n"
 "Your {service_name} appointment has been confirmed."
 msgstr ""
-"<strong>{customer_name}</strong>Cześć ,\n"
-"Twoja {service_name} wizyta została potwierdzona."
+"Cześć <strong>{customer_name}</strong>,\n"
+"Twoja rezerwacja na usługę {service_name} została potwierdzona."
 
 msgid "Hide navigation"
 msgstr "Ukryj nawigację"
@@ -1345,24 +1509,31 @@ msgid "History"
 msgstr "Historia"
 
 msgid "Holiday"
-msgstr "Dzień wolny"
+msgstr "Święta"
 
 msgid "Holiday status is active"
-msgstr "Status święta jest aktywny"
+msgstr "Status urlopu jest aktywny"
 
 #, fuzzy
 #| msgid "Holiday"
 msgid "Holiday Title"
-msgstr "Dzień wolny"
+msgstr "Świąteczny tytuł"
+
+msgid "Home"
+msgstr "Strona główna"
 
 msgid "How much did you like it?"
-msgstr "Jak bardzo ci się podobało?"
+msgstr "Jak bardzo ci się to podobało?"
 
 msgid "How to display date in Bookster."
 msgstr "Jak wyświetlić datę w Booksterze."
 
 msgid "How to display time in Bookster, also apply to time picker."
-msgstr "Jak wyświetlić czas w Booksterze, dotyczy to również selektora czasu."
+msgstr ""
+"Jak wyświetlać godzinę w Booksterze; dotyczy to również selektora czasu."
+
+msgid "How to get your reCAPTCHA keys:"
+msgstr "Jak uzyskać klucze reCAPTCHA:"
 
 #. Plugin URI of the plugin
 msgid "https://wpbookster.com/"
@@ -1378,23 +1549,24 @@ msgstr "ID"
 #, fuzzy
 #| msgid "Selected"
 msgid "Image Selected"
-msgstr "Wybrany"
+msgstr "Wybrano obraz"
 
 #, fuzzy
 #| msgid "Support"
 msgid "Import"
-msgstr "Wsparcie"
+msgstr "Importuj"
 
 #, fuzzy
 #| msgid "Email Options"
 msgid "Import Options"
-msgstr "Opcje e-mail"
+msgstr "Opcje importu"
 
+#, js-format
 msgid "Importing %1$d of %2$d customers..."
 msgstr "Importowanie %1$d z %2$d klientów..."
 
 msgid "Inactive"
-msgstr "Nieaktywne"
+msgstr "Nieaktywny"
 
 msgid "Incomplete"
 msgstr "Niekompletne"
@@ -1402,38 +1574,47 @@ msgstr "Niekompletne"
 #, fuzzy
 #| msgid "Agent"
 msgid "Info Agent"
-msgstr "Agent"
+msgstr "Agent informacyjny"
 
 #, fuzzy
 #| msgid "Booking"
 msgid "Info Booking"
-msgstr "Rezerwacja"
+msgstr "Informacje dotyczące rezerwacji"
 
 msgid "Information"
-msgstr "Informacja"
+msgstr "Informacje"
+
+msgid "Install"
+msgstr "Zainstaluj"
 
 msgid ""
 "Install Addons and extend your workflow, connect with other tools and "
 "automate your tasks."
 msgstr ""
-"Zainstaluj dodatki i rozszerz swój przepływ pracy, połącz się z innymi "
-"narzędziami i zautomatyzuj swoje zadania."
+"Zainstaluj dodatki i rozszerz swoje możliwości, połącz się z innymi "
+"narzędziami oraz zautomatyzuj swoje zadania."
 
 msgid "Installed"
-msgstr "Zainstalowany"
+msgstr "Zainstalowane"
 
 msgid "Installing addons"
 msgstr "Instalowanie dodatków"
 
+msgid "Installing Brandy Blocks"
+msgstr "Instalacja modułów Brandy Blocks"
+
+msgid "Installing theme"
+msgstr "Instalowanie motywu"
+
 msgid "Installing..."
-msgstr "Instalacja..."
+msgstr "Instalowanie..."
 
 msgid "Integrations"
 msgstr "Integracje"
 
 msgid "Interval between time slots in booking form, time picker and calendar."
 msgstr ""
-"Interwał między przedziałami czasowymi w formularzu rezerwacji, selektorze "
+"Odstępy między przedziałami czasowymi w formularzu rezerwacji, selektorze "
 "czasu i kalendarzu."
 
 msgid "Invalid %(service)s id"
@@ -1444,25 +1625,32 @@ msgstr "Nieprawidłowe argumenty"
 
 #, fuzzy
 #| msgid "Invalid %(service)s id"
-msgid "Invalid License"
-msgstr "Nieprawidłowy identyfikator %(service)s"
-
-#, fuzzy
-#| msgid "Invalid %(service)s id"
 msgid "Invalid license."
-msgstr "Nieprawidłowy identyfikator %(service)s"
+msgstr "Nieprawidłowa licencja."
 
 msgid "Invalid nonce"
-msgstr "Nieprawidłowe nonce"
+msgstr "Nieprawidłowy nonce"
 
 msgid "Invalid response from server"
-msgstr "Nieprawidłowa odpowiedź z serwera"
+msgstr "Nieprawidłowa odpowiedź serwera"
 
 msgid "Invalid response from update server"
 msgstr "Nieprawidłowa odpowiedź z serwera aktualizacji"
 
+msgid "Invalid secret key. Please check your reCAPTCHA secret key."
+msgstr "Nieprawidłowy klucz tajny. Sprawdź swój klucz tajny reCAPTCHA."
+
+msgid "Invalid site key or reCAPTCHA response."
+msgstr "Nieprawidłowy klucz witryny lub nieprawidłowa odpowiedź reCAPTCHA."
+
 msgid "Items"
 msgstr "Produkty"
+
+msgid "Label"
+msgstr "Etykieta"
+
+msgid "Landing Page"
+msgstr "Strona docelowa"
 
 msgid "Last Name"
 msgstr "Nazwisko"
@@ -1470,15 +1658,15 @@ msgstr "Nazwisko"
 #, fuzzy
 #| msgid "Last Name"
 msgid "Last Name Column"
-msgstr "Nazwisko"
+msgstr "Kolumna „Nazwisko”"
 
 #, fuzzy
 #| msgid "Last Name is required"
 msgid "Last Name column is required"
-msgstr "Nazwisko jest wymagane"
+msgstr "Kolumna „Nazwisko” jest obowiązkowa"
 
 msgid "Latest Possible Booking Time"
-msgstr "Ostatni możliwy czas rezerwacji"
+msgstr "Najpóźniejszy możliwy termin rezerwacji"
 
 msgid "Layouts"
 msgstr "Układy"
@@ -1490,25 +1678,25 @@ msgstr "Dowiedz się więcej"
 #| msgctxt "block title"
 #| msgid "Bookster Booking Form"
 msgid "Let's Set Up Your Booking Form"
-msgstr "Formularz rezerwacji Bookstera"
+msgstr "Skonfigurujmy Twój formularz rezerwacyjny"
 
 msgid "License"
 msgstr "Licencja"
 
 msgid "License Expired"
-msgstr "Licencja wygasła"
+msgstr "Wygasła licencja"
 
 msgid "License Expiring Soon"
-msgstr "Licencja wygasa wkrótce"
+msgstr "Licencja wkrótce wygaśnie"
 
 msgid "License Key"
 msgstr "Klucz licencyjny"
 
 msgid "License key is missing"
-msgstr "Brak klucza licencyjnego"
+msgstr "Brakuje klucza licencyjnego"
 
 msgid "Licensed"
-msgstr "Licencjonowany"
+msgstr "Posiada licencję"
 
 msgid "Lifestyle"
 msgstr "Styl życia"
@@ -1517,66 +1705,73 @@ msgid ""
 "Link %(agent)s with WP User to allow them to login and browse Working "
 "Calendar."
 msgstr ""
-"Połącz %(agent)s z użytkownikiem WP, aby umożliwić mu logowanie i "
-"przeglądanie Kalendarza roboczego."
+"Powiąż użytkowników WP z agentami, aby umożliwić im logowanie się i "
+"przeglądanie kalendarza roboczego."
 
 msgid ""
 "Link Customer with WP User to allow them to login and browse Appointment "
 "History."
 msgstr ""
-"Połącz Klienta z Użytkownikiem WP, aby umożliwić mu zalogowanie się i "
-"przeglądanie Historii Spotkań."
+"Powiąż klienta z użytkownikiem WP, aby umożliwić mu logowanie i przeglądanie "
+"historii wizyt."
 
 msgid "Link Now"
-msgstr "Połącz teraz"
+msgstr "Kliknij teraz"
 
 msgid "Linked to the WP User"
-msgstr "Powiązany z użytkownikiem WP"
+msgstr "Powiązane z użytkownikiem WP"
 
 msgid "List"
 msgstr "Lista"
 
 msgid "Load more..."
-msgstr "Załaduj więcej..."
+msgstr "Pobierz więcej..."
 
 msgid "Loading"
 msgstr "Ładowanie"
 
+msgid "Loading reCAPTCHA..."
+msgstr "Ładowanie reCAPTCHA..."
+
 #, fuzzy
 #| msgid "Loading"
 msgid "Loading..."
-msgstr "Ładowanie"
+msgstr "Ładowanie..."
 
 msgid "Location"
 msgstr "Lokalizacja"
 
-#, fuzzy
-#| msgid "Category Description"
+msgid "Location (Singular)"
+msgstr "Lokalizacja (w liczbie pojedynczej)"
+
 msgid "Location Description"
-msgstr "Opis kategorii"
+msgstr "Opis lokalizacji"
 
 #, fuzzy
 #| msgid "Location"
 msgid "Location Name"
-msgstr "Lokalizacja"
+msgstr "Nazwa lokalizacji"
 
 msgid "Locations"
 msgstr "Lokalizacje"
+
+msgid "Locations (Plural)"
+msgstr "Miejsca (liczba mnoga)"
 
 msgid "Login"
 msgstr "Zaloguj się"
 
 msgid "Logout"
-msgstr "Wyloguj"
+msgstr "Wyloguj się"
 
 msgid "Mail Background"
-msgstr "Tło poczty"
+msgstr "Tło wiadomości"
 
 msgid "Mail Footer"
-msgstr "Stopka poczty"
+msgstr "Stopka wiadomości"
 
 msgid "Mail footer must be 500 characters or less"
-msgstr "Stopka wiadomości nie może zawierać więcej niż 500 znaków"
+msgstr "Stopka wiadomości e-mail nie może przekraczać 500 znaków"
 
 msgid "Manage"
 msgstr "Zarządzaj"
@@ -1584,33 +1779,33 @@ msgstr "Zarządzaj"
 #, fuzzy
 #| msgid "Management"
 msgid "Manage Licenses"
-msgstr "Zarządzanie"
+msgstr "Zarządzaj licencjami"
 
 #, fuzzy
 #| msgid "This %(agent)s is available for all %(services)s"
 msgid "Manage the agents available for your services."
-msgstr "Ten %(agent)s jest dostępny dla wszystkich %(services)s"
+msgstr "Zarządzaj agentami dostępnymi do obsługi Twoich usług."
 
 msgid "Management"
-msgstr "Zarządzanie"
+msgstr "Kierownictwo"
 
 msgid "Manual"
-msgstr "Ręcznie"
+msgstr "Instrukcja obsługi"
 
 msgid "Mark all as read"
-msgstr "Oznacz wszystkie jako przeczytane"
+msgstr "Oznacz wszystko jako przeczytane"
 
 msgid "Message"
 msgstr "Wiadomość"
 
 msgid "Message must be 500 characters or less"
-msgstr "Wiadomość nie może zawierać więcej niż 500 znaków"
+msgstr "Wiadomość nie może przekraczać 500 znaków"
 
 msgid "min"
 msgstr "min"
 
 msgid "mins"
-msgstr "miny"
+msgstr "min"
 
 msgid "Missing hash"
 msgstr "Brakujący skrót"
@@ -1619,48 +1814,54 @@ msgid "Month"
 msgstr "Miesiąc"
 
 msgid "Month Schedule"
-msgstr "Harmonogram miesięczny"
+msgstr "Harmonogram na miesiąc"
 
 msgid "More"
 msgstr "Więcej"
 
 msgid "More Actions"
-msgstr "Więcej akcji"
+msgstr "Więcej opcji"
+
+msgid "More templates coming soon!"
+msgstr "Wkrótce pojawi się więcej szablonów!"
 
 msgid "My account"
 msgstr "Moje konto"
 
 msgid "My Appointments"
-msgstr "Moje rezerwacje"
+msgstr "Moje wizyty"
 
 msgid "My Bookster"
-msgstr "Mój Księgarz"
+msgstr "Mój Bookster"
 
 msgid "Name"
-msgstr "Nazwa"
+msgstr "Imię"
 
 #, fuzzy
 #| msgid "Need help? Call Us Now"
 msgid "Need help?"
-msgstr "Potrzebujesz pomocy? Skontaktuj się z nami teraz"
+msgstr "Potrzebujesz pomocy?"
+
+msgid "Network error occurred during verification."
+msgstr "Podczas weryfikacji wystąpił błąd sieciowy."
 
 msgid "New %(agent)s"
-msgstr "Nowy %(agent)s"
+msgstr "Nowi %(agenci)"
 
 msgid "New %(customer)s"
-msgstr "Nowy %(customer)s"
+msgstr "Nowi klienci"
 
 msgid "New %(customer)s "
-msgstr "Nowy %(customer)s "
+msgstr "Nowi klienci "
 
 msgid "New %(service)s"
-msgstr "Nowy %(service)s"
+msgstr "Nowe usługi"
 
 msgid "New %(service)s Category"
-msgstr "Nowa kategoria %(service)s"
+msgstr "Nowa kategoria %(usługi)"
 
 msgid "New Appointment"
-msgstr "Nowa rezerwacja"
+msgstr "Nowe stanowisko"
 
 msgid "New Booking"
 msgstr "Nowa rezerwacja"
@@ -1675,7 +1876,7 @@ msgid "New Customer"
 msgstr "Nowy klient"
 
 msgid "New Customers"
-msgstr "Nowi Klienci"
+msgstr "Nowi klienci"
 
 msgid "New Day Off"
 msgstr "Nowy dzień wolny"
@@ -1684,91 +1885,83 @@ msgid "New Holiday"
 msgstr "Nowe święto"
 
 msgid "New Pending Booking"
-msgstr "Nowa oczekująca rezerwacja"
+msgstr "Nowa rezerwacja w toku"
 
 #, fuzzy
 #| msgid "Next step"
 msgid "Next"
-msgstr "Następny krok"
+msgstr "Dalej"
 
 msgid "Next 30 days"
-msgstr "Następne 30 dni"
+msgstr "Najbliższe 30 dni"
 
 msgid "Next 7 days"
-msgstr "Następne 7 dni"
+msgstr "Najbliższe 7 dni"
 
 msgid "Next step"
-msgstr "Następny krok"
+msgstr "Kolejny krok"
 
 msgid "NO"
 msgstr "NIE"
 
 msgid "No %(agents)s found."
-msgstr "Nie znaleziono %(agents)s."
+msgstr "Nie znaleziono żadnych %(agentów)."
 
 msgid "No %(customer)s found."
-msgstr "Nie znaleziono %(customer)s."
+msgstr "Nie znaleziono żadnego klienta."
 
 msgid "No %(services)s found"
-msgstr "Nie znaleziono %(services)s"
+msgstr "Nie znaleziono żadnych %(usług)"
 
 msgid "No %(services)s found."
-msgstr "Nie znaleziono %(services)s."
+msgstr "Nie znaleziono żadnych %(usług)."
 
 #, fuzzy
 #| msgid "No %(agents)s found."
 msgid "No addons found."
-msgstr "Nie znaleziono %(agents)s."
+msgstr "Nie znaleziono żadnych dodatków."
 
 msgid "No Categories found."
-msgstr "Nie znaleziono kategorii."
+msgstr "Nie znaleziono żadnych kategorii."
 
 msgid "No Data Found"
 msgstr "Nie znaleziono danych"
 
 msgid "No Matched %(agent)s found!"
-msgstr "Nie znaleziono pasujących %(agent)s!"
+msgstr "Nie znaleziono żadnych pasujących agentów!"
 
 msgid "No Matched %(customer)s found!"
-msgstr "Nie znaleziono pasujących %(customer)s!"
+msgstr "Nie znaleziono żadnych pasujących wyników dla %(customer)!"
 
 msgid "No Matched %(service)s found!"
-msgstr "Nie znaleziono pasujących %(service)s!"
+msgstr "Nie znaleziono żadnych pasujących usług!"
 
 #, fuzzy
 #| msgid "New %(customer)s "
 msgid "No new customers imported"
-msgstr "Nowy %(customer)s "
+msgstr "Nie zaimportowano żadnych nowych klientów"
 
 #, fuzzy
 #| msgid "Notifications"
 msgid "No notifications yet"
-msgstr "Powiadomienia"
-
-msgid "No payment method available"
-msgstr "Brak dostępnej metody płatności"
+msgstr "Jeszcze nie ma żadnych powiadomień"
 
 msgid "No results found."
-msgstr "Nic nie znaleziono."
+msgstr "Nie znaleziono żadnych wyników."
 
 msgid "No Schedule"
-msgstr "Brak terminów"
+msgstr "Brak harmonogramu"
 
 msgid "No Separator"
 msgstr "Bez separatora"
 
 #, fuzzy
-#| msgid "No results found."
-msgid "No templates found."
-msgstr "Nic nie znaleziono."
-
-#, fuzzy
 #| msgid "Not Linked"
 msgid "Not installed"
-msgstr "Niepołączone"
+msgstr "Nie zainstalowano"
 
 msgid "Not Linked"
-msgstr "Niepołączone"
+msgstr "Brak powiązania"
 
 msgid "Not Linked to any WP User."
 msgstr "Nie jest powiązany z żadnym użytkownikiem WP."
@@ -1776,13 +1969,13 @@ msgstr "Nie jest powiązany z żadnym użytkownikiem WP."
 #, fuzzy
 #| msgid "Not Linked"
 msgid "Not specified"
-msgstr "Niepołączone"
+msgstr "Nie podano"
 
 msgid "Notes by Staff"
-msgstr "Notatki personelu"
+msgstr "Uwagi redakcji"
 
 msgid "Notice dismissed"
-msgstr "Zawiadomienie oddalone"
+msgstr "Odwołanie oddalone"
 
 msgid "Notification Configuration has been Saved Successfully!"
 msgstr "Konfiguracja powiadomień została pomyślnie zapisana!"
@@ -1797,10 +1990,10 @@ msgid "Offer valid until"
 msgstr "Oferta ważna do"
 
 msgid "Once Monthly"
-msgstr "Raz na miesiąc"
+msgstr "Raz w miesiącu"
 
 msgid "Once Off"
-msgstr "Jednorazowe wolne"
+msgstr "Jednorazowo"
 
 msgid "Options"
 msgstr "Opcje"
@@ -1815,62 +2008,63 @@ msgid "Overview"
 msgstr "Przegląd"
 
 msgid "Paid"
-msgstr "Zapłacone"
+msgstr "Płatne"
 
 msgid "Paid Amount"
-msgstr "Zapłacona kwota"
+msgstr "Wypłacona kwota"
 
 msgid "Password"
 msgstr "Hasło"
 
 msgid "Past dates can't be booked"
-msgstr "Nie można zarezerwować wcześniejszych dat"
+msgstr "Nie można rezerwować terminów, które już minęły"
 
 msgid "Pay easily with PayPal checkout."
-msgstr "Płać łatwo za pomocą kasy PayPal."
+msgstr "Płać wygodnie za pomocą systemu PayPal."
 
 msgid "Pay Later"
 msgstr "Zapłać później"
 
 msgid "Pay Later/Locally"
-msgstr "Zapłać później/lokalnie"
+msgstr "Zapłać później/na miejscu"
 
 msgid "Pay Now"
 msgstr "Zapłać teraz"
 
-#, fuzzy
-#| msgid "Pay Now"
 msgid "Pay now"
 msgstr "Zapłać teraz"
 
 msgid "Payment"
 msgstr "Płatność"
 
+msgid "Payment for booking"
+msgstr "Opłata za rezerwację"
+
 msgid "Payment Gateways"
-msgstr "Bramki płatności"
+msgstr "Bramki płatnicze"
 
 msgid "Payment Incomplete"
-msgstr "Płatność niekompletna"
+msgstr "Płatność nie została zrealizowana"
 
 msgid "Payment Method"
-msgstr "Metoda płatności"
+msgstr "Sposób płatności"
 
 #, fuzzy
 #| msgid "Payment Method"
 msgid "Payment Methods"
-msgstr "Metoda płatności"
+msgstr "Metody płatności"
 
 msgid "Payment Status"
-msgstr "Status Płatności"
+msgstr "Status płatności"
 
 msgid "Paypal"
 msgstr "PayPal"
 
 msgid "Pending"
-msgstr "Oczekujące"
+msgstr "W toku"
 
 msgid "Pending Approval"
-msgstr "Oczekiwanie na zatwierdzenie"
+msgstr "Oczekuje na zatwierdzenie"
 
 msgid "Performance"
 msgstr "Wydajność"
@@ -1878,13 +2072,13 @@ msgstr "Wydajność"
 msgid ""
 "Permanently remove all existing demo or user data before starting fresh."
 msgstr ""
-"Trwale usuń wszystkie istniejące dane demonstracyjne lub dane użytkownika "
-"przed rozpoczęciem od nowa."
+"Przed rozpoczęciem od nowa należy trwale usunąć wszystkie istniejące dane "
+"demonstracyjne lub użytkownika."
 
 #, fuzzy
 #| msgid "Permissions"
 msgid "Permission denied"
-msgstr "Uprawnienia"
+msgstr "Odmowa dostępu"
 
 msgid "Permissions"
 msgstr "Uprawnienia"
@@ -1898,7 +2092,7 @@ msgstr "Telefon"
 #, fuzzy
 #| msgid "Phone Number"
 msgid "Phone Column"
-msgstr "Numer telefonu"
+msgstr "Rubryka telefoniczna"
 
 msgid "Phone Number"
 msgstr "Numer telefonu"
@@ -1907,125 +2101,134 @@ msgid "Pick a Theme"
 msgstr "Wybierz motyw"
 
 msgid "Placeholders"
-msgstr "Placeholdery"
+msgstr "Symbole zastępcze"
 
 msgid "Please change Email from"
-msgstr "Zmień adres e-mail z"
+msgstr "Proszę zmienić adres e-mail z"
 
-#, fuzzy
+msgid "Please complete the reCAPTCHA verification to test your keys."
+msgstr "Przeprowadź weryfikację reCAPTCHA, aby przetestować swoje klucze."
+
+msgid "Please complete the reCAPTCHA verification."
+msgstr "Przeprowadź weryfikację reCAPTCHA."
+
+#, fuzzy, js-format
 #| msgid "Please enter Note"
 msgid "Please enter %s"
-msgstr "Wprowadź notatkę"
+msgstr "Wpisz %s"
 
 #, fuzzy
 #| msgid "Please enter valid email!"
 msgid "Please enter a valid email address"
-msgstr "Podaj prawidłowy adres e-mail!"
+msgstr "Wprowadź poprawny adres e-mail"
 
 #, fuzzy
 #| msgid "Please enter valid email!"
 msgid "Please enter a Valid Phone"
-msgstr "Podaj prawidłowy adres e-mail!"
+msgstr "Wprowadź prawidłowy numer telefonu"
 
 #, fuzzy
 #| msgid "Please enter valid email!"
 msgid "Please enter a valid phone number"
-msgstr "Podaj prawidłowy adres e-mail!"
+msgstr "Wprowadź poprawny numer telefonu"
 
 #, fuzzy
 #| msgid "Please enter valid email!"
 msgid "Please enter a valid URL"
-msgstr "Podaj prawidłowy adres e-mail!"
+msgstr "Wprowadź poprawny adres URL"
+
+msgid "Please enter both Site Key and Secret Key before testing"
+msgstr ""
+"Przed rozpoczęciem testów proszę wprowadzić zarówno klucz serwisu, jak i "
+"klucz tajny"
 
 #, fuzzy
 #| msgid "Please enter Title!"
 msgid "Please enter day off title"
-msgstr "Podaj tytuł!"
+msgstr "Wpisz nazwę dnia wolnego"
 
 msgid "Please enter email"
-msgstr "Proszę wpisać adres e-mail"
+msgstr "Wpisz adres e-mail"
 
 msgid "Please enter first name"
-msgstr "Proszę wpisać swoje imię"
+msgstr "Wpisz imię"
 
 #, fuzzy
 #| msgid "Please enter email"
 msgid "Please enter heading"
-msgstr "Proszę wpisać adres e-mail"
+msgstr "Wpisz nagłówek"
 
 #, fuzzy
 #| msgid "Please enter Title!"
 msgid "Please enter holiday title"
-msgstr "Podaj tytuł!"
+msgstr "Wpisz tytuł wakacji"
 
 msgid "Please enter last name"
-msgstr "Proszę wpisać nazwisko"
+msgstr "Wpisz nazwisko"
 
 #, fuzzy
 #| msgid "Please enter Email"
 msgid "Please enter mail footer"
-msgstr "Podaj adres e-mail"
+msgstr "Wprowadź stopkę wiadomości"
 
 #, fuzzy
 #| msgid "Please enter Email"
 msgid "Please enter message"
-msgstr "Podaj adres e-mail"
+msgstr "Wpisz wiadomość"
 
 msgid "Please enter Note"
-msgstr "Wprowadź notatkę"
+msgstr "Wpisz uwagę"
 
 #, fuzzy
 #| msgid "Please enter last name"
 msgid "Please enter sender name"
-msgstr "Proszę wpisać nazwisko"
+msgstr "Wpisz nazwisko nadawcy"
 
 #, fuzzy
 #| msgid "Please enter Note"
 msgid "Please enter subject"
-msgstr "Wprowadź notatkę"
+msgstr "Wpisz temat"
 
 msgid "Please enter your contact information"
-msgstr "Podaj swoje dane kontaktowe"
+msgstr "Proszę podać swoje dane kontaktowe"
 
 msgid "Please enter your payment information"
-msgstr "Podaj informacje o płatności"
+msgstr "Proszę wprowadzić dane dotyczące płatności"
 
-#, fuzzy
+#, fuzzy, js-format
 #| msgid "Please select"
 msgid "Please select %s"
-msgstr "Proszę wybrać"
-
-#, fuzzy
-#| msgid "Please select a service"
-msgid "Please select a category"
-msgstr "Proszę wybrać usługę"
+msgstr "Wybierz %s"
 
 msgid "Please select a date and time for your appointment"
-msgstr "Wybierz datę i godzinę wizyty"
+msgstr "Proszę wybrać datę i godzinę wizyty"
 
 #, fuzzy
 #| msgid "Please select Currency Position"
 msgid "Please select a payment option"
-msgstr "Proszę wybrać pozycję walutową"
+msgstr "Proszę wybrać metodę płatności"
 
 msgid "Please select a service for your appointment"
-msgstr "Wybierz usługę na swoją wizytę"
+msgstr "Proszę wybrać usługę, na którą chcesz umówić się na wizytę"
 
 msgid "Please select an agent for your appointment"
-msgstr "Wybierz agenta, z którym będziesz się umówić"
+msgstr "Proszę wybrać agenta, z którym chcesz umówić się na spotkanie"
 
 msgid ""
 "Please wait patiently and refrain from refreshing this page. The import "
 "process may require some time."
 msgstr ""
-"Prosimy o cierpliwe oczekiwanie i powstrzymanie się od odświeżania tej "
-"strony. Proces importu może zająć trochę czasu."
+"Prosimy o cierpliwość i nieodświeżanie tej strony. Proces importowania może "
+"chwilę potrwać."
 
 msgid "Plugin installation failed"
-msgstr "Instalacja wtyczki nie powiodła się"
+msgstr "Nie udało się zainstalować wtyczki"
+
+msgid "Plugin update failed"
+msgstr "Nie udało się zaktualizować wtyczki"
 
 msgid "Premium"
-msgstr "Premium"
+msgstr "Klasa Premium"
 
 msgid "Preview"
 msgstr "Podgląd"
@@ -2037,7 +2240,10 @@ msgid "Previous step"
 msgstr "Poprzedni krok"
 
 msgid "Primary Color"
-msgstr "Podstawowy kolor"
+msgstr "Kolor podstawowy"
+
+msgid "Primary menu"
+msgstr "Menu główne"
 
 msgid "Print"
 msgstr "Drukuj"
@@ -2046,13 +2252,13 @@ msgid "Priority"
 msgstr "Priorytet"
 
 msgid "Private"
-msgstr "Prywatny"
+msgstr "Prywatne"
 
 msgid "Private %(agents)s are visible to Staff only."
-msgstr "%(agents)s prywatne są widoczne tylko dla personelu."
+msgstr "Prywatni agenci są widoczni wyłącznie dla pracowników."
 
 msgid "Private %(services)s are visible to Staff only."
-msgstr "%(services)s prywatne są widoczne tylko dla personelu."
+msgstr "Prywatne %(usługi) są widoczne wyłącznie dla pracowników."
 
 msgid "Profile"
 msgstr "Profil"
@@ -2060,33 +2266,47 @@ msgstr "Profil"
 #, fuzzy
 #| msgid "%(service)s has been Saved Successfully!"
 msgid "Profile have been Saved Successfully!"
-msgstr "%(service)s został pomyślnie zapisany!"
+msgstr "Profil został pomyślnie zapisany!"
 
 #, fuzzy
 #| msgid "General Settings"
 msgid "Profile Settings"
-msgstr "Ustawienia główne"
+msgstr "Ustawienia profilu"
 
 msgid "Public"
-msgstr "Publiczny"
+msgstr "Publiczne"
 
 msgid "Purchase a license"
-msgstr "Zakup licencji"
+msgstr "Kup licencję"
 
 msgid "Recalculate"
-msgstr "Przelicz ponownie"
+msgstr "Oblicz ponownie"
+
+msgid "reCAPTCHA"
+msgstr "reCAPTCHA"
+
+msgid "reCAPTCHA keys are valid!"
+msgstr "Klucze reCAPTCHA są ważne!"
+
+msgid "reCAPTCHA verification failed. Please check your keys and try again."
+msgstr ""
+"Weryfikacja reCAPTCHA nie powiodła się. Sprawdź swoje klucze i spróbuj "
+"ponownie."
+
+msgid "reCAPTCHA verification failed. Please try again."
+msgstr "Weryfikacja reCAPTCHA nie powiodła się. Spróbuj ponownie."
 
 msgid "Recipient"
 msgstr "Odbiorca"
 
 msgid "Records"
-msgstr "Rekordy"
+msgstr "Zapisy"
 
 msgid "Redirecting to Bookster Dashboard"
 msgstr "Przekierowanie do pulpitu nawigacyjnego Bookster"
 
 msgid "Refunded"
-msgstr "Zwrócono"
+msgstr "Zwrot kosztów"
 
 msgid "Remember me"
 msgstr "Zapamiętaj mnie"
@@ -2097,34 +2317,37 @@ msgstr "Usuń"
 #, fuzzy
 #| msgid "Remove"
 msgid "Remove agent"
-msgstr "Usuń"
+msgstr "Usuń agenta"
+
+msgid "Renew License"
+msgstr "Odnów licencję"
 
 msgid "Repeat"
 msgstr "Powtórz"
 
 msgid "Repeat Yearly"
-msgstr "Powtarzanie co roku"
-
-msgid "Repeat yearly"
 msgstr "Powtarzaj co roku"
 
+msgid "Repeat yearly"
+msgstr "Powtarzać co roku"
+
 msgid "Resend Appointment"
-msgstr "Wyślij ponownie termin"
+msgstr "Ponowne wysłanie terminu spotkania"
 
 msgid "Resend Email to %(agent)s"
-msgstr "Wyślij ponownie wiadomość e-mail do %(agent)s"
+msgstr "Wyślij ponownie wiadomość e-mail do %(agent)ów"
 
 msgid "Resend Email to %(customer)s"
 msgstr "Wyślij ponownie wiadomość e-mail do %(customer)s"
 
 msgid "Reset To Default"
-msgstr "Przywróć domyślne"
+msgstr "Przywróć ustawienia domyślne"
 
 msgid "Restrictions"
-msgstr "Restrykcje"
+msgstr "Ograniczenia"
 
 msgid "Revenue"
-msgstr "Dochód"
+msgstr "Przychody"
 
 msgid "Save"
 msgstr "Zapisz"
@@ -2137,11 +2360,14 @@ msgstr "Zapisz zmiany"
 msgid "Save changes"
 msgstr "Zapisz zmiany"
 
+msgid "Saved"
+msgstr "Zapisano"
+
 msgid "Saving"
-msgstr "Oszczędzanie"
+msgstr "Zapisywanie"
 
 msgid "Saving..."
-msgstr "Oszczędzanie..."
+msgstr "Zapisywanie..."
 
 msgid "Say hello"
 msgstr "Przywitaj się"
@@ -2150,50 +2376,58 @@ msgid "Schedule"
 msgstr "Harmonogram"
 
 msgid "Search"
-msgstr "Szukaj"
+msgstr "Wyszukiwanie"
 
 msgid "Search by ID"
-msgstr "Szukaj według identyfikatora"
+msgstr "Wyszukaj według identyfikatora"
 
 msgid "Search categories..."
-msgstr "Szukaj kategorii..."
+msgstr "Kategorie wyszukiwania..."
+
+msgid "Secret Key"
+msgstr "Tajny klucz"
+
+msgid "Secret key"
+msgstr "Klucz tajny"
 
 msgid "Secure checkout via Stripe payment"
-msgstr "Bezpieczna realizacja transakcji za pomocą płatności Stripe"
+msgstr ""
+"Bezpieczna realizacja transakcji za pośrednictwem systemu płatności Stripe"
 
 msgid "Select"
 msgstr "Wybierz"
 
 #. translators: %s: day off or working day.
-#, fuzzy
+#, fuzzy, js-format
 #| msgid "Select “Repeat yearly” to apply the chosen %s to every year."
 msgid "Select \"Repeat yearly\" to apply the chosen %s to every year."
 msgstr ""
-"Wybierz opcję \"Powtarzaj co roku\", aby zastosować wybrane %s do każdego "
-"roku."
+"Wybierz opcję „Powtarzaj co roku”, aby zastosować wybraną wartość %s do "
+"każdego roku."
 
 msgid "Select a %(service)s name"
 msgstr "Wybierz nazwę %(service)s"
 
 msgid "Select a %(service)s to begin edit datetime, price, payment..."
 msgstr ""
-"Wybierz %(service)s, aby rozpocząć edycję daty/godziny, ceny, płatności..."
+"Wybierz usługę, aby rozpocząć edycję daty i godziny, ceny, sposobu płatności."
+".."
 
 #, fuzzy
 #| msgid "Selected"
 msgid "Select Add-on"
-msgstr "Wybrany"
+msgstr "Wybierz dodatek"
 
 msgid "Select Add-on & Demo Data"
-msgstr "Wybierz dodatek i dane demonstracyjne"
+msgstr "Wybierz dodatki i dane demonstracyjne"
 
 msgid "Select additional features or services clients can book."
-msgstr "Wybierz dodatkowe funkcje lub usługi, które klienci mogą zarezerwować."
+msgstr "Wybierz dodatkowe funkcje lub usługi, które klienci mogą rezerwować."
 
 #, fuzzy
 #| msgid "Pick Appointment Time"
 msgid "Select Appointment Time"
-msgstr "Wybierz godzinę spotkania"
+msgstr "Wybierz termin wizyty"
 
 msgid "Select Bookster Demo Data"
 msgstr "Wybierz dane demonstracyjne Bookster"
@@ -2204,83 +2438,89 @@ msgstr "Wybierz kategorię"
 #, fuzzy
 #| msgid "Select Customer"
 msgid "Select column"
-msgstr "Wybierz klienta"
+msgstr "Wybierz kolumnę"
 
 msgid "Selected"
-msgstr "Wybrany"
+msgstr "Wybrane"
 
 msgid "Selected %(agents)s"
-msgstr "Wybrane %(agents)s"
+msgstr "Wybrani %(agenci)"
 
 msgid "Selected %(services)s"
-msgstr "Wybrane %(services)s"
+msgstr "Wybrane %(usługi)"
 
 msgid "Send"
 msgstr "Wyślij"
 
 msgid "Send Test Email"
-msgstr "Wyślij testowy email"
+msgstr "Wyślij wiadomość testową"
 
 msgid "Sender Email"
-msgstr "Email nadawcy"
+msgstr "Adres e-mail nadawcy"
 
 msgid "Sender Name"
 msgstr "Nazwa nadawcy"
 
 msgid "Sender name must be 100 characters or less"
-msgstr "Nazwa nadawcy nie może zawierać więcej niż 100 znaków"
+msgstr "Nazwa nadawcy nie może przekraczać 100 znaków"
 
 msgid "Service"
-msgstr "Usługa"
+msgstr "Usługi"
+
+msgid "Service (Singular)"
+msgstr "Usługa (w liczbie pojedynczej)"
 
 #, fuzzy
 #| msgid "Step booking"
 msgid "Service booking"
-msgstr "Rezerwacja kroków"
+msgstr "Rezerwacja usługi"
 
 #, fuzzy
 #| msgid "%(service)s Category"
 msgid "Service Category"
-msgstr "%(service)s Kategoria"
+msgstr "Kategoria usługi"
 
 #, fuzzy
 #| msgid "%(service)s Description"
 msgid "Service Description"
-msgstr "%(service)s Opis"
+msgstr "Opis usługi"
 
 #, fuzzy
 #| msgid "%(service)s Duration must be greater than 0"
 msgid "Service Duration must be greater than 0"
-msgstr "%(service)s Czas trwania musi być większy niż 0"
+msgstr "Czas trwania usługi musi być większy od 0"
 
 #, fuzzy
 #| msgid "Service name"
 msgid "Service Name"
-msgstr "Nazwa serwisu"
+msgstr "Nazwa usługi"
 
 msgid "Service name"
-msgstr "Nazwa serwisu"
+msgstr "Nazwa usługi"
 
 #, fuzzy
 #| msgid "%(service)s Price can not be negative"
 msgid "Service Price must not be negative"
-msgstr "%(service)s Cena nie może być ujemna"
+msgstr "Cena usługi nie może być ujemna"
 
 msgid "Service Selection"
-msgstr "Wybór usług"
+msgstr "Wybór usługi"
 
 msgid "Services"
 msgstr "Usługi"
 
+msgid "Services (Plural)"
+msgstr "Usługi (liczba mnoga)"
+
 #, fuzzy
 #| msgid "Set up your %(agents)s"
 msgid "Setting up agents"
-msgstr "Skonfiguruj swój %(agents)s"
+msgstr "Konfiguracja agentów"
 
 #, fuzzy
 #| msgid "Settings"
 msgid "Setting up coupons"
-msgstr "Ustawienia"
+msgstr "Konfigurowanie kuponów"
 
 msgid "Setting up custom fields"
 msgstr "Konfigurowanie pól niestandardowych"
@@ -2288,7 +2528,10 @@ msgstr "Konfigurowanie pól niestandardowych"
 #, fuzzy
 #| msgid "Settings"
 msgid "Setting up extras"
-msgstr "Ustawienia"
+msgstr "Konfiguracja dodatków"
+
+msgid "Setting up landing page"
+msgstr "Konfiguracja strony docelowej"
 
 msgid "Setting up locations"
 msgstr "Konfigurowanie lokalizacji"
@@ -2296,7 +2539,7 @@ msgstr "Konfigurowanie lokalizacji"
 #, fuzzy
 #| msgid "Set up your %(services)s"
 msgid "Setting up services"
-msgstr "Skonfiguruj swój %(services)s"
+msgstr "Konfiguracja usług"
 
 msgid "Settings"
 msgstr "Ustawienia"
@@ -2304,10 +2547,10 @@ msgstr "Ustawienia"
 #, fuzzy
 #| msgid "%(agent)s has been Saved Successfully!"
 msgid "Settings have been Saved Successfully!"
-msgstr "%(agent)s został pomyślnie zapisany!"
+msgstr "Ustawienia zostały pomyślnie zapisane!"
 
 msgid "Shop Day Off"
-msgstr "Sklep dzień wolny"
+msgstr "Dzień wolny od zakupów"
 
 msgid "Show navigation"
 msgstr "Pokaż nawigację"
@@ -2318,55 +2561,66 @@ msgstr "Zaloguj się na swoje konto"
 msgid "Site"
 msgstr "Strona"
 
+msgid "Site Key"
+msgstr "Klucz strony"
+
+msgid "Site key"
+msgstr "Klucz strony"
+
 msgid "Skip"
 msgstr "Pomiń"
 
 msgid "Some of the Premium addons is not enabled. Click to enter license key."
 msgstr ""
-"Niektóre dodatki Premium nie są włączone. Kliknij, aby wprowadzić klucz "
+"Niektóre dodatki Premium nie są aktywne. Kliknij, aby wprowadzić klucz "
 "licencyjny."
 
 msgid "Some Work Periods are overlapping"
-msgstr "Niektóre okresy pracy nakładają się na siebie"
+msgstr "Niektóre okresy pracy pokrywają się"
+
+msgid "Sorry! Failed to create account. Please contact us for support."
+msgstr ""
+"Przepraszamy! Nie udało się utworzyć konta. Skontaktuj się z nami, aby "
+"uzyskać pomoc."
 
 #, fuzzy
 #| msgid "Sorry, you don't have Permission to do this!!!."
 msgid "Sorry, do not have permission to create account."
-msgstr "Niestety, nie masz na to uprawnień!!."
+msgstr "Przepraszamy, nie masz uprawnień do utworzenia konta."
 
 msgid "Sorry, you don't have Permission to do this!!!."
-msgstr "Niestety, nie masz na to uprawnień!!."
+msgstr "Przepraszamy, nie masz uprawnień, aby to zrobić!!!"
 
 msgid "Sorry, you need to be Agent to do this!!!."
-msgstr "Przepraszamy, ale aby to zrobić, musisz być agentem!!."
+msgstr "Przepraszam, ale żeby to zrobić, musisz być agentem!!!"
 
 msgid "Sorry, you need to be Manager to do this!!!."
-msgstr "Przepraszamy, ale aby to zrobić, musisz być menedżerem!!."
+msgstr "Przepraszam, ale żeby to zrobić, musisz mieć uprawnienia menedżera!!!"
 
 msgid "Sorry, you need to Login to do this!!!."
-msgstr "Przepraszamy, ale w tym celu musisz się zalogować!!."
+msgstr "Przepraszamy, ale aby to zrobić, musisz się zalogować!!!"
 
 msgid "Sorry, Your %(agent)s Record is Not Existed."
-msgstr "Przepraszamy, Twój rekord %(agent)s nie istnieje."
+msgstr "Przepraszamy, nie znaleziono danych dotyczących Twojego %(agenta)."
 
 msgid "Sorry. Invalid datetime format!"
-msgstr "Przepraszam. Nieprawidłowy format daty/godziny!"
+msgstr "Przepraszamy. Nieprawidłowy format daty i godziny!"
 
 msgid "Sorry. The Agent is not available for Booking!"
-msgstr "Przepraszam. Agent nie jest dostępny do rezerwacji!"
+msgstr "Przepraszamy. Agent nie jest dostępny do rezerwacji!"
 
 msgid "Sorry. The Service is not available for Booking!"
-msgstr "Przepraszam. Usługa nie jest dostępna dla Rezerwacji!"
+msgstr "Przepraszamy. Usługa nie jest dostępna do rezerwacji!"
 
 msgid ""
 "Sorry. Your Booking Time is no longer Valid. Please select another "
 "Appointment Time!"
 msgstr ""
-"Przepraszam. Twój czas rezerwacji nie jest już ważny. Wybierz inną godzinę "
-"spotkania!"
+"Przepraszamy. Wybrany termin rezerwacji stracił już ważność. Prosimy o "
+"wybranie innego terminu wizyty!"
 
 msgid "Special Day"
-msgstr "Dzień specjalny"
+msgstr "Wyjątkowy dzień"
 
 msgid "Start date"
 msgstr "Data rozpoczęcia"
@@ -2374,7 +2628,7 @@ msgstr "Data rozpoczęcia"
 #, fuzzy
 #| msgid "Date & Time"
 msgid "Start Time"
-msgstr "Data i Czas"
+msgstr "Godzina rozpoczęcia"
 
 msgid "Status"
 msgstr "Status"
@@ -2383,106 +2637,140 @@ msgid "Step"
 msgstr "Krok"
 
 msgid "Step booking"
-msgstr "Rezerwacja kroków"
+msgstr "Rezerwacja etapowa"
 
 #, fuzzy
 #| msgid "Description"
 msgid "Step Description"
-msgstr "Opis"
+msgstr "Opis kroku"
 
 #, fuzzy
 #| msgid "Title"
 msgid "Step Title"
-msgstr "Tytuł"
+msgstr "Tytuł kroku"
 
 msgid "Steps"
 msgstr "Kroki"
 
 msgid "Stripe"
-msgstr "Stripe"
+msgstr "Pasek"
 
 msgid "Style"
 msgstr "Styl"
 
 msgid "Styler"
-msgstr "Styler"
+msgstr "Lokówka"
 
 msgid "Subject"
 msgstr "Temat"
 
 msgid "Subject must be 100 characters or less"
-msgstr "Temat nie może zawierać więcej niż 100 znaków"
+msgstr "Temat nie może przekraczać 100 znaków"
 
 msgid "Submit"
 msgstr "Wyślij"
 
 msgid "Subtotal"
-msgstr "Razem"
+msgstr "Suma częściowa"
 
+#, js-format
 msgid "Successfully imported %1$d customer(s), %2$d skipped"
 msgstr "Pomyślnie zaimportowano %1$d klientów, %2$d pominięto"
 
 msgid "Successfully updated:"
-msgstr "Aktualizacja powiodła się:"
+msgstr "Aktualizacja zakończona sukcesem:"
 
 msgid "Summary"
 msgstr "Podsumowanie"
 
 msgid "Support"
-msgstr "Wsparcie"
+msgstr "Pomoc techniczna"
 
 msgid "Technology"
 msgstr "Technologia"
 
+msgid "Test Connection"
+msgstr "Sprawdź połączenie"
+
 msgid "Test Email has been Sent Successfully!"
-msgstr "Testowa wiadomość e-mail została pomyślnie wysłana!"
+msgstr "Wiadomość testowa została pomyślnie wysłana!"
 
 msgid "Text Color"
 msgstr "Kolor tekstu"
 
 #. translators: %s: link to Bookster Core Pro
+#, php-format
 msgid ""
 "Thanks for being an early Bookster user! Upgrade to %s and get 80%% OFF your "
 "first year and renewals."
 msgstr ""
-"Dziękujemy za bycie pierwszym użytkownikiem Bookster! Uaktualnij do %s i "
-"uzyskaj 80% ZNIŻKI na pierwszy rok i odnowienia."
+"Dziękujemy za to, że jesteś jednym z pierwszych użytkowników Bookster! "
+"Przejdź na plan %s i skorzystaj z 80%% zniżki na pierwszy rok oraz na "
+"kolejne okresy przedłużenia."
 
 #, fuzzy
 #| msgid "Your appointment has been booked"
 msgid "The appointment is not found!"
-msgstr "Twoja wizyta została zarezerwowana"
+msgstr "Nie znaleziono terminu!"
 
 msgid "The default notifications channel for Bookster."
-msgstr "Domyślny kanał powiadomień dla Bookstera."
+msgstr "Domyślny kanał powiadomień w Bookster."
 
 msgid "The expiration date of this product is"
-msgstr "Data ważności tego produktu to"
+msgstr "Termin ważności tego produktu upływa"
 
 msgid ""
 "The Form is not working correctly. %(agent)s and %(service)s need to be "
 "selected first!"
 msgstr ""
-"Formularz nie działa poprawnie. %(agent)s i %(service)s muszą być najpierw "
-"wybrane!"
+"Formularz nie działa poprawnie. Najpierw należy wybrać %(agent) i %(usługę)!"
 
 msgid "The notifications from Bookster are listed below."
-msgstr "Powiadomienia od Bookstera są wymienione poniżej."
+msgstr "Poniżej przedstawiono powiadomienia od Bookster."
 
 msgid "The payment will be done on-site."
 msgstr "Płatność zostanie dokonana na miejscu."
 
+msgid "The private secret key from your Google reCAPTCHA configuration."
+msgstr "Prywatny klucz tajny z konfiguracji Google reCAPTCHA."
+
+msgid "The public site key from your Google reCAPTCHA configuration."
+msgstr "Publiczny klucz serwisu z konfiguracji Google reCAPTCHA."
+
+msgid "The request is invalid or malformed."
+msgstr "Żądanie jest nieprawidłowe lub zawiera błędy."
+
+msgid ""
+"The response is no longer valid: either is too old or has been used "
+"previously."
+msgstr ""
+"Odpowiedź jest już nieaktualna: albo jest zbyt stara, albo została już "
+"wcześniej wykorzystana."
+
+msgid "The response parameter is invalid or malformed."
+msgstr "Parametr odpowiedzi jest nieprawidłowy lub zawiera błędy."
+
+msgid "The response parameter is missing."
+msgstr "Brakuje parametru odpowiedzi."
+
+msgid "The secret parameter is invalid or malformed."
+msgstr "Parametr ukryty jest nieprawidłowy lub zawiera błędy."
+
+msgid "The secret parameter is missing."
+msgstr "Brakuje parametru „secret”."
+
 #. translators: the plugin name.
+#, php-format
 msgid "There is a new version of %1$s available."
 msgstr "Dostępna jest nowa wersja %1$s."
 
 msgid "This %(agent)s is available for all %(services)s"
-msgstr "Ten %(agent)s jest dostępny dla wszystkich %(services)s"
+msgstr "Ta usługa %(agent) jest dostępna dla wszystkich usług %(services)"
 
 msgid "This %(service)s is available for all %(agents)s"
-msgstr "Ten %(service)s jest dostępny dla wszystkich %(agents)s"
+msgstr "Ta usługa jest dostępna dla wszystkich agentów"
 
-#, fuzzy
+#, fuzzy, js-format
 #| msgid ""
 #| "This action cannot be undone. This will permanently delete %s agents and "
 #| "their %s appointments."
@@ -2490,10 +2778,10 @@ msgid ""
 "This action cannot be undone. This will permanently delete %1$s agents and "
 "their %2$s appointments."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %s agentów i "
-"ich %s terminów."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %1$s agentów "
+"oraz ich %2$s spotkań."
 
-#, fuzzy
+#, fuzzy, js-format
 #| msgid ""
 #| "This action cannot be undone. This will permanently delete %s customers "
 #| "and their %s appointments."
@@ -2501,15 +2789,16 @@ msgid ""
 "This action cannot be undone. This will permanently delete %1$s customers "
 "and their %2$s appointments."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %s klientów i "
-"ich %s terminów."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %1$s klientów "
+"oraz ich %2$s spotkań."
 
+#, js-format
 msgid ""
 "This action cannot be undone. This will permanently delete %s appointments."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %s spotkań."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie spotkań %s."
 
-#, fuzzy
+#, fuzzy, js-format
 #| msgid ""
 #| "This action cannot be undone. This will permanently delete this %s and %s "
 #| "appointments."
@@ -2517,8 +2806,8 @@ msgid ""
 "This action cannot be undone. This will permanently delete this %1$s and "
 "%2$s appointments."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie tego %s i %s "
-"spotkań."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie spotkań %1$s i "
+"%2$s."
 
 #, fuzzy
 #| msgid ""
@@ -2527,7 +2816,7 @@ msgstr ""
 msgid ""
 "This action cannot be undone. This will permanently delete this appointment."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %s spotkań."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie tego terminu."
 
 #, fuzzy
 #| msgid ""
@@ -2536,28 +2825,20 @@ msgstr ""
 msgid ""
 "This action cannot be undone. This will permanently delete this category."
 msgstr ""
-"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie %s spotkań."
+"Tej czynności nie można cofnąć. Spowoduje to trwałe usunięcie tej kategorii."
 
 #. translators: the plugin name
+#, php-format
 msgid "This appears to be an invalid license key for %s."
-msgstr "Wydaje się, że jest to nieprawidłowy klucz licencyjny dla %s."
+msgstr "Wygląda na to, że ten klucz licencyjny dla %s jest nieprawidłowy."
 
 msgid "This day can't be booked"
-msgstr "Tego dnia nie można zarezerwować"
+msgstr "Tego dnia nie można dokonać rezerwacji"
 
 #, fuzzy
 #| msgid "This week"
 msgid "This field"
-msgstr "W tym tygodniu"
-
-msgid "This means a WP User is created simultaneously with the Agent"
-msgstr "Oznacza to, że Użytkownik WP jest tworzony jednocześnie z Agentem"
-
-msgid "This means the WP User is created separately"
-msgstr "Oznacza to, że użytkownik WP jest tworzony osobno"
-
-msgid "This means WP User is created together with %(customer)s"
-msgstr "Oznacza to, że użytkownik WP jest tworzony razem z %(customer)s"
+msgstr "To pole"
 
 msgid "This month"
 msgstr "W tym miesiącu"
@@ -2565,17 +2846,22 @@ msgstr "W tym miesiącu"
 msgid "This week"
 msgstr "W tym tygodniu"
 
+msgid "This will test both your site key and secret key with Google's servers."
+msgstr ""
+"Spowoduje to sprawdzenie zarówno klucza witryny, jak i klucza tajnego na "
+"serwerach Google."
+
 msgid "Thousand separator:"
-msgstr "Separator tysięcy:"
+msgstr "Oddzielacz tysięcy:"
 
 msgid "Time Format"
-msgstr "Format czasu"
+msgstr "Format godziny"
 
 msgid "Time Slots after this time will not be available for booking."
-msgstr "Przedziały czasowe po tym czasie nie będą dostępne do rezerwacji."
+msgstr "Terminy po tej godzinie nie będą dostępne do rezerwacji."
 
 msgid "Time Slots before this time will not be available for booking."
-msgstr "Przedziały czasowe przed tym czasem nie będą dostępne do rezerwacji."
+msgstr "Terminy przed tą godziną nie będą dostępne do rezerwacji."
 
 msgid "Timezone"
 msgstr "Strefa czasowa"
@@ -2584,23 +2870,23 @@ msgid ""
 "Timezone of the business. All time in Bookster will be converted to this "
 "timezone."
 msgstr ""
-"Strefa czasowa firmy. Cały czas w Bookster będzie konwertowany do tej strefy "
-"czasowej."
+"Strefa czasowa firmy. Wszystkie godziny w Booksterze zostaną przeliczone na "
+"tę strefę czasową."
 
 msgid "Title"
 msgstr "Tytuł"
 
 msgid "to %(agent)s"
-msgstr ", aby %(agent)s"
+msgstr "do %(agent)ów"
 
 msgid "TO %(customer)s"
-msgstr "DO %(customer)s"
+msgstr "Do %(klienta)"
 
 msgid "to %(customer)s"
-msgstr ", aby %(customer)s"
+msgstr "do %(klient)ów"
 
 msgid "to Manager"
-msgstr "do Kierownika"
+msgstr "do kierownika"
 
 msgid "Today"
 msgstr "Dzisiaj"
@@ -2609,32 +2895,32 @@ msgid "Total"
 msgstr "Razem"
 
 msgid "Total New %(customers)s in the Last 30 Days"
-msgstr "Łączna liczba nowych %(customers)s w ciągu ostatnich 30 dni"
+msgstr "Łączna liczba nowych klientów w ciągu ostatnich 30 dni"
 
 msgid "Total Paid"
-msgstr "Suma wpłat"
+msgstr "Łączna kwota do zapłaty"
 
 #, fuzzy
 #| msgid "Total Paid"
 msgid "Total pay"
-msgstr "Suma wpłat"
+msgstr "Wynagrodzenie ogółem"
 
 #, fuzzy
 #| msgid "Payment"
 msgid "Total Payment"
-msgstr "Płatność"
+msgstr "Łączna kwota płatności"
 
 msgid "Total revenue"
-msgstr "Łączne przychody"
+msgstr "Przychody ogółem"
 
 msgid "Turn on to send this notification"
-msgstr "Włącz tę opcję, aby wysłać to powiadomienie"
+msgstr "Włącz, aby wysłać to powiadomienie"
 
 msgid "Type adjustment name"
-msgstr "Nazwa korekty typu"
+msgstr "Wpisz nazwę korekty"
 
 msgid "Unlink Now"
-msgstr "Odłącz teraz"
+msgstr "Usuń połączenie teraz"
 
 msgid "Unpaid"
 msgstr "Niezapłacone"
@@ -2642,10 +2928,10 @@ msgstr "Niezapłacone"
 #, fuzzy
 #| msgid "Save Changes"
 msgid "Unsaved Changes"
-msgstr "Zapisz zmiany"
+msgstr "Niezapisane zmiany"
 
 msgid "Upcoming"
-msgstr "Nadchodzące"
+msgstr "Wkrótce"
 
 msgid "Update"
 msgstr "Aktualizacja"
@@ -2656,22 +2942,41 @@ msgstr "Zaktualizuj wszystko"
 msgid "Update now."
 msgstr "Zaktualizuj teraz."
 
+msgid "Update Pro"
+msgstr "Wersja Pro"
+
 msgid "Updates available for"
-msgstr "Aktualizacje dostępne dla"
+msgstr "Dostępne aktualizacje dla"
+
+msgid "Updating"
+msgstr "Aktualizacja"
+
+msgid "Upgrade"
+msgstr "Aktualizacja"
+
+msgid ""
+"Upgrade to Pro to unlock mapping which %(service)s is available for which "
+"%(agent)s."
+msgstr ""
+"Przejdź na wersję Pro, aby sprawdzić, które usługi są dostępne dla "
+"poszczególnych agentów."
+
+msgid "Upgrading"
+msgstr "Modernizacja"
 
 msgid "Upload a 256x256 Jpeg or Png (max 2MB)"
-msgstr "Prześlij plik JPEG lub PNG o wymiarach 256x256 (maks. 2MB)"
+msgstr "Prześlij plik w formacie JPEG lub PNG o wymiarach 256x256 (maks. 2 MB)"
 
 msgid "Upload Image"
-msgstr "Załaduj obrazek"
+msgstr "Prześlij zdjęcie"
 
 msgid "Use coupon:"
-msgstr "Użyj kuponu:"
+msgstr "Skorzystaj z kuponu:"
 
 #, fuzzy
 #| msgid "Use Custom Weekly Schedule for this Agent"
 msgid "Use Custom Weekly Schedule"
-msgstr "Użyj niestandardowego harmonogramu tygodniowego dla tego agenta"
+msgstr "Użyj niestandardowego harmonogramu tygodniowego"
 
 msgid "Use Custom Weekly Schedule for this Agent"
 msgstr "Użyj niestandardowego harmonogramu tygodniowego dla tego agenta"
@@ -2679,71 +2984,82 @@ msgstr "Użyj niestandardowego harmonogramu tygodniowego dla tego agenta"
 #, fuzzy
 #| msgid "Use Custom Weekly Schedule for this Agent"
 msgid "Use Custom Weekly Schedule for this Service"
-msgstr "Użyj niestandardowego harmonogramu tygodniowego dla tego agenta"
+msgstr ""
+"W przypadku tej usługi należy skorzystać z niestandardowego harmonogramu "
+"tygodniowego"
+
+msgid ""
+"Use our pre-built landing page with the Brandy theme to show Booking Form."
+msgstr ""
+"Skorzystaj z naszej gotowej strony docelowej opartej na motywie Brandy, aby "
+"wyświetlić formularz rezerwacji."
 
 #, fuzzy
 #| msgid "Addons"
 msgid "Useful Addons"
-msgstr "Dodatki"
+msgstr "Przydatne dodatki"
 
 #, fuzzy
 #| msgid "Service name"
 msgid "Username"
-msgstr "Nazwa serwisu"
+msgstr "Nazwa użytkownika"
 
 msgid "Username or Email Address"
 msgstr "Nazwa użytkownika lub adres e-mail"
 
 msgid "View Appointment"
-msgstr "Zobacz rezerwacje"
+msgstr "Wyświetl termin"
 
 msgid "View Calendar"
-msgstr "Wyświetl Kalendarz"
+msgstr "Wyświetl kalendarz"
 
 msgid "View Customers"
-msgstr "Zobacz klientów"
+msgstr "Wyświetl klientów"
 
 #, fuzzy
 #| msgid "View Customers"
 msgid "View docs"
-msgstr "Zobacz klientów"
+msgstr "Zobacz dokumenty"
 
 #, fuzzy
 #| msgid "View Appointment"
 msgid "View Site"
-msgstr "Zobacz rezerwacje"
+msgstr "Przejdź do strony"
 
 msgid "Visibility"
 msgstr "Widoczność"
 
 msgid "Want to explore without setting up everything? Try a demo dataset."
 msgstr ""
-"Chcesz zapoznać się z aplikacją bez konfigurowania wszystkiego? Wypróbuj "
-"demonstracyjny zestaw danych."
+"Chcesz zapoznać się z platformą bez konieczności konfigurowania wszystkiego "
+"od podstaw? Wypróbuj przykładowy zbiór danych."
 
 msgid "We really appreciate your time and rating!"
-msgstr "Naprawdę doceniamy Twój czas i ocenę!"
+msgstr "Bardzo dziękujemy za poświęcony czas i wystawioną ocenę!"
 
 msgid "Week"
 msgstr "Tydzień"
 
 msgid "Week Schedule"
-msgstr "Harmonogram tygodnia"
+msgstr "Harmonogram tygodniowy"
 
 msgid "Welcome"
 msgstr "Witamy"
 
 msgid "With"
-msgstr "Z"
+msgstr "Wraz z"
+
+msgid "with %(firstName)s %(lastName)s"
+msgstr "z %(firstName)s %(lastName)s"
 
 msgid "Wordpress Profile"
-msgstr "Profil Wordpress"
+msgstr "Profil WordPress"
 
 msgid "Wordpress User"
-msgstr "Użytkownik Wordpress"
+msgstr "Użytkownik WordPressa"
 
 msgid "Work Schedule"
-msgstr "Harmonogram"
+msgstr "Harmonogram pracy"
 
 #, fuzzy
 #| msgid "Working day"
@@ -2756,7 +3072,7 @@ msgid "working Day"
 msgstr "dzień roboczy"
 
 msgid "Working Schedule"
-msgstr "Plan Pracy"
+msgstr "Harmonogram pracy"
 
 msgid "WP User"
 msgstr "Użytkownik WP"
@@ -2766,91 +3082,104 @@ msgid "WPBookster"
 msgstr "WPBookster"
 
 msgid "Wrapping up"
-msgstr "Zakończenie"
+msgstr "Podsumowanie"
 
 #, fuzzy
 #| msgid "Already have an account?"
 msgid "You already have an account!"
-msgstr "Posiadasz już konto?"
+msgstr "Masz już konto!"
 
 msgid "You can change your personal information here. "
 msgstr "Tutaj możesz zmienić swoje dane osobowe. "
 
 msgid "You can pay now in the next step."
-msgstr "Możesz zapłacić teraz w następnym kroku."
+msgstr "W następnym kroku możesz dokonać płatności."
 
 msgid "You do not have permission to install plugin updates"
 msgstr "Nie masz uprawnień do instalowania aktualizacji wtyczek"
 
 msgid "You have unsaved changes. Do you want to save them before leaving?"
-msgstr "Masz niezapisane zmiany. Czy chcesz je zapisać przed wyjściem?"
+msgstr ""
+"Masz niezapisane zmiany. Czy chcesz je zapisać przed zamknięciem strony?"
 
 #, fuzzy
 #| msgid "Pay Later"
 msgid "You will Pay Later"
-msgstr "Zapłać później"
+msgstr "Zapłacisz później"
 
-msgid "You're in! Enjoy everything Premium features."
-msgstr "Jesteś w grze! Ciesz się wszystkimi funkcjami Premium."
+msgid "You're in! Enjoy all Premium features!"
+msgstr "Gotowe! Korzystaj ze wszystkich funkcji Premium!"
 
-msgid "You're Premium Now"
-msgstr "Jesteś teraz Premium"
+msgid "You're in! Enjoy the Pro features!"
+msgstr "Udało się! Korzystaj z funkcji wersji Pro!"
+
+msgid "You're now a Pro user"
+msgstr "Jesteś teraz użytkownikiem wersji Pro"
+
+msgid "You're now an All Access user"
+msgstr "Jesteś teraz użytkownikiem All Access"
 
 #. translators: %s: License name
+#, php-format
 msgid "Your %s license has expired and system features may be restricted."
-msgstr "Licencja %s wygasła i funkcje systemu mogą być ograniczone."
+msgstr ""
+"Twoja licencja %s wygasła i niektóre funkcje systemu mogą być ograniczone."
 
 #. translators: %s: License name
+#, php-format
 msgid "Your %s license will expire soon. Renew now to avoid interruption."
 msgstr ""
-"Twoja licencja %s wkrótce wygaśnie. Odnów ją teraz, aby uniknąć przerwy."
+"Twoja licencja %s wkrótce wygaśnie. Odnów ją teraz, aby uniknąć przerw w "
+"działaniu."
 
 #, fuzzy
 #| msgid "Your appointment has been booked"
 msgid "Your appointment has been successfully booked."
-msgstr "Twoja wizyta została zarezerwowana"
+msgstr "Twoja wizyta została pomyślnie zarezerwowana."
 
 msgid "Your Bookster All Access license is deactivated on this site."
-msgstr "Licencja Bookster All Access jest nieaktywna na tej stronie."
+msgstr "Twoja licencja Bookster All Access została wyłączona na tej stronie."
 
 msgid "Your Bookster All Access license key is invalid."
 msgstr "Twój klucz licencyjny Bookster All Access jest nieprawidłowy."
 
 #. translators: %s: expiry date
+#, php-format
 msgid "Your Bookster All Access license will expire on %s."
-msgstr "Licencja Bookster All Access wygaśnie w dniu %s."
+msgstr "Twoja licencja Bookster All Access wygaśnie %s."
 
 #, fuzzy
 #| msgid "Contact"
 msgid "Your Contact"
-msgstr "Kontakt"
+msgstr "Osoba kontaktowa"
 
 msgid "Your Email Address"
-msgstr "Twój adres email"
+msgstr "Twój adres e-mail"
 
 msgid "Your First Name"
-msgstr "Twoje Imię"
+msgstr "Twoje imię"
 
 msgid "Your Last Name"
-msgstr "Twoje Nazwisko"
+msgstr "Twoje nazwisko"
 
 msgid "Your license expired on"
-msgstr "Twoja licencja wygasła w dniu"
+msgstr "Twoja licencja wygasła"
 
 msgid "Your license is"
-msgstr "Licencja jest"
+msgstr "Twoja licencja to"
 
 msgid "Your license is not active for this URL."
-msgstr "Licencja nie jest aktywna dla tego adresu URL."
+msgstr "Twoja licencja nie jest aktywna dla tego adresu URL."
 
 #. translators: the license key expiration date
+#, php-format
 msgid "Your license key expired on %s."
-msgstr "Klucz licencyjny wygasł w dniu %s."
+msgstr "Twój klucz licencyjny stracił ważność w dniu %s."
 
 #, fuzzy
 #| msgid "Your appointment has been booked"
 msgid "Your license key has been disabled."
-msgstr "Twoja wizyta została zarezerwowana"
+msgstr "Twój klucz licencyjny został zablokowany."
 
 msgid "Your license key has reached its activation limit."
 msgstr "Twój klucz licencyjny osiągnął limit aktywacji."
@@ -2858,18 +3187,18 @@ msgstr "Twój klucz licencyjny osiągnął limit aktywacji."
 #, fuzzy
 #| msgid "Your appointment has been booked"
 msgid "Your yoga appointment has been successfully book."
-msgstr "Twoja wizyta została zarezerwowana"
+msgstr "Twoja rezerwacja na zajęcia jogi została pomyślnie dokonana."
 
 #, fuzzy
 #| msgid "Your {site_title} appointment has been confirmed!"
 msgid "Your {site_title} appointment has been canceled!"
-msgstr "Twoja {site_title} wizyta została potwierdzona!"
+msgstr "Twoja wizyta w {site_title} została odwołana!"
 
 msgid "Your {site_title} appointment has been confirmed!"
-msgstr "Twoja {site_title} wizyta została potwierdzona!"
+msgstr "Twoja rezerwacja w {site_title} została potwierdzona!"
 
 msgid "Your {site_title} booking has been received!"
-msgstr "Twoja rezerwacja {site_title} została odebrana!"
+msgstr "Otrzymaliśmy Twoją rezerwację w {site_title}!"
 
 msgid "🎁 Early User Offer – 80% OFF Bookster Pro"
-msgstr "Oferta dla pierwszych użytkowników - 80% zniżki na Bookster Pro"
+msgstr "🎁 Oferta dla pierwszych użytkowników – 80% zniżki na Bookster Pro"

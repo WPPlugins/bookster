@@ -6,6 +6,7 @@ use Bookster\Features\Auth\Caps;
 use Bookster\Models\CustomerModel;
 use Bookster\Models\AgentModel;
 use Bookster\Features\Errors\WpErrorException;
+use Bookster\Features\Errors\ForbiddenException;
 
 /**
  * Auth Service
@@ -17,7 +18,7 @@ class AuthService extends BaseService {
 
     /** @var AgentsService */
     private $agents_service;
-    /** @var customersservice */
+    /** @var CustomersService */
     private $customers_service;
     /** @var AgentModel|null|false */
     private $agent_record_of_current_user = false;
@@ -38,6 +39,128 @@ class AuthService extends BaseService {
 
         if ( is_wp_error( $wp_user ) ) {
             throw new WpErrorException( $wp_user );
+        }
+
+        wp_set_current_user( $wp_user->ID );
+        wp_set_auth_cookie( $wp_user->ID, true );
+        return $wp_user;
+    }
+
+    public function login_with_google( string $code ) {
+        $credentials = apply_filters(
+            'bookster_google_oauth_credentials',
+            [
+                'client_id'     => '',
+                'client_secret' => '',
+            ]
+        );
+
+        $token_response = wp_remote_post(
+            'https://oauth2.googleapis.com/token',
+            [
+                'body' => [
+                    'code'          => $code,
+                    'client_id'     => $credentials['client_id'],
+                    'client_secret' => $credentials['client_secret'],
+                    'redirect_uri'  => 'postmessage',
+                    'grant_type'    => 'authorization_code',
+                ],
+            ]
+        );
+
+        if ( is_wp_error( $token_response ) ) {
+            throw new ForbiddenException( __( 'Could not connect to Google.', 'bookster' ) );
+        }
+
+        $token_body = json_decode( wp_remote_retrieve_body( $token_response ), true );
+
+        if ( empty( $token_body['access_token'] ) ) {
+            throw new ForbiddenException( __( 'Google authorization failed.', 'bookster' ) );
+        }
+
+        $userinfo_response = wp_remote_get(
+            'https://www.googleapis.com/oauth2/v1/userinfo?access_token=' . rawurlencode( $token_body['access_token'] )
+        );
+
+        if ( is_wp_error( $userinfo_response ) ) {
+            throw new ForbiddenException( __( 'Could not retrieve Google user info.', 'bookster' ) );
+        }
+
+        $userinfo = json_decode( wp_remote_retrieve_body( $userinfo_response ), true );
+
+        if ( empty( $userinfo['email'] ) || empty( $userinfo['verified_email'] ) ) {
+            throw new ForbiddenException( __( 'Google account email not verified.', 'bookster' ) );
+        }
+
+        $email      = sanitize_email( $userinfo['email'] );
+        $first_name = $userinfo['given_name'] ?? '';
+        $last_name  = $userinfo['family_name'] ?? '';
+
+        $wp_user = get_user_by( 'email', $email );
+        if ( ! $wp_user ) {
+            $wp_user_id = $this->customers_service->connect( $email, $first_name, $last_name );
+            $wp_user    = get_user_by( 'id', $wp_user_id );
+        }
+
+        wp_set_current_user( $wp_user->ID );
+        wp_set_auth_cookie( $wp_user->ID, true );
+        return $wp_user;
+    }
+
+    public function login_with_facebook( string $access_token ) {
+        $fb_credentials = apply_filters( 'bookster_facebook_oauth_credentials', [] );
+        if ( ! empty( $fb_credentials['client_id'] ) && ! empty( $fb_credentials['client_secret'] ) ) {
+            $app_token      = $fb_credentials['client_id'] . '|' . $fb_credentials['client_secret'];
+            $debug_response = wp_remote_get(
+                add_query_arg(
+                    [
+                        'input_token'  => $access_token,
+                        'access_token' => $app_token,
+                    ],
+                    'https://graph.facebook.com/debug_token'
+                )
+            );
+            if ( is_wp_error( $debug_response ) ) {
+                throw new ForbiddenException( __( 'Could not verify Facebook token.', 'bookster' ) );
+            }
+            $debug_data = json_decode( wp_remote_retrieve_body( $debug_response ), true );
+            if ( empty( $debug_data['data']['is_valid'] ) || $debug_data['data']['app_id'] !== $fb_credentials['client_id'] ) {
+                throw new ForbiddenException( __( 'Invalid Facebook access token.', 'bookster' ) );
+            }
+        }
+
+        $userinfo_response = wp_remote_get(
+            add_query_arg(
+                [
+                    'fields'       => 'id,first_name,last_name,email',
+                    'access_token' => $access_token,
+                ],
+                'https://graph.facebook.com/me'
+            )
+        );
+
+        if ( is_wp_error( $userinfo_response ) ) {
+            throw new ForbiddenException( __( 'Could not retrieve Facebook user info.', 'bookster' ) );
+        }
+
+        $userinfo = json_decode( wp_remote_retrieve_body( $userinfo_response ), true );
+
+        if ( ! empty( $userinfo['error']['message'] ) ) {
+            throw new ForbiddenException( $userinfo['error']['message'] );
+        }
+
+        if ( empty( $userinfo['email'] ) ) {
+            throw new ForbiddenException( __( 'Facebook account email not available.', 'bookster' ) );
+        }
+
+        $email      = sanitize_email( $userinfo['email'] );
+        $first_name = sanitize_text_field( $userinfo['first_name'] ?? '' );
+        $last_name  = sanitize_text_field( $userinfo['last_name'] ?? '' );
+
+        $wp_user = get_user_by( 'email', $email );
+        if ( ! $wp_user ) {
+            $wp_user_id = $this->customers_service->connect( $email, $first_name, $last_name );
+            $wp_user    = get_user_by( 'id', $wp_user_id );
         }
 
         wp_set_current_user( $wp_user->ID );

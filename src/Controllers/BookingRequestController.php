@@ -7,6 +7,7 @@ use Bookster\Services\BookingsService;
 use Bookster\Services\CustomersService;
 use Bookster\Services\TransactionsService;
 use Bookster\Services\BookingRequestService;
+use Bookster\Services\BookingEventService;
 use Bookster\Services\AppointmentMetasService;
 use Bookster\Services\BookingMetasService;
 use Bookster\Features\Utils\SingletonTrait;
@@ -41,6 +42,8 @@ class BookingRequestController extends BaseRestController {
     private $booking_metas_service;
     /** @var BookingRequestService */
     private $booking_request_service;
+    /** @var BookingEventService */
+    private $booking_event_service;
 
     protected function __construct() {
         $this->settings_service          = SettingsService::get_instance();
@@ -49,6 +52,7 @@ class BookingRequestController extends BaseRestController {
         $this->customers_service         = CustomersService::get_instance();
         $this->transactions_service      = TransactionsService::get_instance();
         $this->appointment_metas_service = AppointmentMetasService::get_instance();
+        $this->booking_event_service     = BookingEventService::get_instance();
         $this->booking_metas_service     = BookingMetasService::get_instance();
         $this->booking_request_service   = BookingRequestService::get_instance();
         $this->init_hooks();
@@ -106,7 +110,8 @@ class BookingRequestController extends BaseRestController {
          */
         $appointment = apply_filters( 'bookster_booking_appointment', null, $appt_input, $booking_input );
         if ( null === $appointment ) {
-            $appointment = $this->appointments_service->insert( $appt_input );
+            $appointment         = $this->appointments_service->insert( $appt_input );
+            $created_appointment = $appointment;
         }
 
         $booking_input['appointment_id'] = $appointment->appointment_id;
@@ -139,6 +144,11 @@ class BookingRequestController extends BaseRestController {
          * Do something after new booking, blocking the response, e.g: save meta, validate ...
          */
         do_action( 'bookster_request_booking_success', $appointment, $booking, $transaction, $customer, $booking_request_input );
+        if ( isset( $created_appointment ) ) {
+            $this->booking_event_service->fire_appointment_created( $appointment, [ 'trigger_by' => [ 'bookster', 'customer' ] ] );
+        } else {
+            $this->booking_event_service->fire_booking_created( $booking, $appointment, [ 'trigger_by' => [ 'bookster', 'customer' ] ] );
+        }
 
         $response = [
             'appointment' => $appointment->to_array_for_customer_role( $customer->customer_id ),
@@ -153,10 +163,11 @@ class BookingRequestController extends BaseRestController {
         return $response;
     }
 
-    private function validate_payload_allowed_keys( $booking_input ) {
+    private function validate_payload_allowed_keys( array $booking_request_input ) {
         $allowed_keys = [
             'apptInput'        => [
                 'service_id',
+                'advanced_duration_id',
                 'agent_ids',
                 'datetime_start',
                 'customer_note',
@@ -167,7 +178,7 @@ class BookingRequestController extends BaseRestController {
         ];
         $allowed_keys = apply_filters( 'bookster_booking_payload_allowed_keys', $allowed_keys );
 
-        foreach ( $booking_input as $input_key => $input_values ) {
+        foreach ( $booking_request_input as $input_key => $input_values ) {
             if ( ! array_key_exists( $input_key, $allowed_keys ) ) {
                 throw new \InvalidArgumentException( esc_html( "Invalid booking input key: $input_key" ) );
             }
@@ -182,8 +193,8 @@ class BookingRequestController extends BaseRestController {
 
         $allowed_contact_fields = [ 'first_name', 'last_name', 'email', 'phone', 'customer_id', 'customer_note' ];
         $allowed_contact_fields = apply_filters( 'bookster_booking_contact_allowed_fields', $allowed_contact_fields );
-        if ( isset( $booking_input['contactInput']['values'] ) ) {
-            $contact_values = $booking_input['contactInput']['values'];
+        if ( isset( $booking_request_input['contactInput']['values'] ) ) {
+            $contact_values = $booking_request_input['contactInput']['values'];
             foreach ( $contact_values as $field_key => $field_value ) {
                 if ( ! in_array( $field_key, $allowed_contact_fields, true ) ) {
                     throw new \InvalidArgumentException( esc_html( "Invalid booking contact field: $field_key" ) );
@@ -191,7 +202,7 @@ class BookingRequestController extends BaseRestController {
             }
         }
 
-        return $booking_input;
+        return $booking_request_input;
     }
 
     public function user_can_book_appointment( \WP_REST_Request $request ) {
@@ -267,7 +278,7 @@ class BookingRequestController extends BaseRestController {
         return $customer;
     }
 
-    public function exec_request_booking( $request ) {
+    public function exec_request_booking( \WP_REST_Request $request ) {
         return $this->exec_write( [ $this, 'request_booking' ], $request );
     }
 }

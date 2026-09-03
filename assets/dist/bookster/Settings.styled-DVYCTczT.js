@@ -1,1 +1,0 @@
-import{a as e,c as t}from"./prefetch.helper-CU5zNVj1.js";e.styled.div("bw:mb-6 bw:mt-2 bw:flex bw:items-center bw:gap-3");const a=({disabled:a})=>React.createElement("div",{className:"bw:flex"},React.createElement(e.Button,{size:"large",type:"submit",disabled:a},t.__("Save Changes","bookster")));export{a as S};

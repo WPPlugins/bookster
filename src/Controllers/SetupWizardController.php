@@ -6,6 +6,7 @@ use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SetupWizardService;
 use Bookster\Services\SettingsService;
 use Bookster\Services\CleanService;
+use Bookster\Services\InAppNotificationService;
 
 /**
  * Setup Wizard Controller
@@ -21,11 +22,14 @@ class SetupWizardController extends BaseRestController {
     private $settings_service;
     /** @var CleanService */
     private $clean_service;
+    /** @var InAppNotificationService */
+    private $notification_service;
 
     protected function __construct() {
         $this->setup_wizard_service = SetupWizardService::get_instance();
         $this->settings_service     = SettingsService::get_instance();
         $this->clean_service        = CleanService::get_instance();
+        $this->notification_service = InAppNotificationService::get_instance();
         $this->init_hooks();
     }
 
@@ -472,7 +476,12 @@ class SetupWizardController extends BaseRestController {
         $args    = $request->get_json_params();
         $skipped = isset( $args['skipped'] ) && true === $args['skipped'];
 
-        $this->settings_service->mark_setup_wizard_completed( $skipped );
+        if ( $skipped ) {
+            $this->settings_service->skip_setup_wizard();
+        } else {
+            $this->settings_service->mark_setup_wizard_completed();
+        }
+        $this->notification_service->mark_as_read_or_unread( get_current_user_id(), -1, false );
 
         return [
             'success' => true,

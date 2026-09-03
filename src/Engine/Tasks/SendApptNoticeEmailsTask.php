@@ -18,7 +18,7 @@ use Bookster\Features\Errors\InvalidArgumentException;
 class SendApptNoticeEmailsTask extends BaseTask {
     use SingletonTrait;
 
-    protected $task_name = 'bookster_task_send_appt_notice_emails';
+    public const TASK_NAME = 'bookster_task_send_appt_notice_emails';
 
     /** @var EmailService */
     private $email_service;
@@ -28,11 +28,12 @@ class SendApptNoticeEmailsTask extends BaseTask {
     private $bookings_service;
 
     protected function __construct() {
-        parent::init_hooks();
-
+        $this->task_name            = static::TASK_NAME;
         $this->email_service        = EmailService::get_instance();
         $this->appointments_service = AppointmentsService::get_instance();
         $this->bookings_service     = BookingsService::get_instance();
+
+        parent::init_hooks();
     }
 
     public function task_callback( $args ) {

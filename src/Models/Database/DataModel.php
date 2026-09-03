@@ -136,7 +136,7 @@ abstract class DataModel {
                 $this->tablename,
                 array_filter(
                     $this->attributes,
-                    function( $key ) use( $protected ) {
+                    function( $key ) use ( $protected ) {
                         return ! in_array( $key, $protected, true );
                     },
                     ARRAY_FILTER_USE_KEY
@@ -144,6 +144,7 @@ abstract class DataModel {
                 [ $this->primary_key => $this->attributes[ $this->primary_key ] ]
             );
             if ( $success ) {
+                $this->cast_attributes();
                 do_action( 'bookster_data_model_' . static::TABLE . '_updated', $this );
             }
         } else {
@@ -152,7 +153,7 @@ abstract class DataModel {
                 $this->tablename,
                 array_filter(
                     $this->attributes,
-                    function( $key ) use( $protected ) {
+                    function( $key ) use ( $protected ) {
                         return ! in_array( $key, $protected, true );
                     },
                     ARRAY_FILTER_USE_KEY
@@ -163,6 +164,7 @@ abstract class DataModel {
             $this->created_at           = $date;
             $this->updated_at           = $date;
             if ( $success ) {
+                $this->cast_attributes();
                 do_action( 'bookster_data_model_' . static::TABLE . '_inserted', $this );
             }
         }//end if
@@ -189,7 +191,7 @@ abstract class DataModel {
                 $this->tablename,
                 array_filter(
                     $data,
-                    function( $key ) use( $protected ) {
+                    function( $key ) use ( $protected ) {
                         return ! in_array( $key, $protected, true );
                     },
                     ARRAY_FILTER_USE_KEY
@@ -200,6 +202,7 @@ abstract class DataModel {
                 foreach ( $data as $key => $value ) {
                     $this->$key = $value;
                 }
+                $this->cast_attributes();
                 do_action( 'bookster_data_model_' . static::TABLE . '_updated', $this );
             }
             do_action( 'bookster_data_model_' . static::TABLE . '_saved', $this, $success );
@@ -277,7 +280,7 @@ abstract class DataModel {
      *
      * @param array $set   Set of column => data to update.
      * @param array $where Where condition.
-     * @return bool True if success, false otherwise.
+     * @return int|bool False on failure, number of affected rows on success.
      */
     public static function update_where( $set, $where = [] ) {
         $builder = new QueryBuilder( static::TABLE . '_update_where' );

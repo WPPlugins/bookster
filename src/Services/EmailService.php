@@ -149,7 +149,6 @@ class EmailService extends BaseService {
         $appt = new AppointmentModel(
             [
                 'appointment_id' => 12345,
-                'book_status'    => BookStatusEnum::APPROVED,
                 'datetime_start' => $next_week . ' 10:00:00',
                 'datetime_end'   => $next_week . ' 10:30:00',
 
@@ -179,6 +178,7 @@ class EmailService extends BaseService {
         $booking = new BookingModel(
             [
                 'booking_id'      => 123123,
+                'book_status'     => BookStatusEnum::APPROVED,
                 'payment_status'  => PaymentStatusEnum::COMPLETE,
                 'total_amount'    => 189,
                 'paid_amount'     => 189,

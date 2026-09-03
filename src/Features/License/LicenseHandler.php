@@ -62,6 +62,10 @@ class LicenseHandler {
         $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
 
         if ( empty( $license_key ) ) {
+            $license_key = LicenseHelper::get_raw_addon_license_key( $this->edd_item_id );
+        }
+
+        if ( empty( $license_key ) ) {
             return;
         }
 

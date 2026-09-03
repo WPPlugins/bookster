@@ -269,23 +269,23 @@ class AnalyticsController extends BaseRestController {
         return $performance_report;
     }
 
-    public function exec_query_overview( $request ) {
+    public function exec_query_overview( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_overview' ], $request );
     }
-    public function exec_query_performance( $request ) {
+    public function exec_query_performance( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_performance' ], $request );
     }
-    public function exec_query_leaderboard_agents( $request ) {
+    public function exec_query_leaderboard_agents( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_leaderboard_agents' ], $request );
     }
-    public function exec_query_leaderboard_services( $request ) {
+    public function exec_query_leaderboard_services( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_leaderboard_services' ], $request );
     }
 
-    public function exec_query_overview_by_agent( $request ) {
+    public function exec_query_overview_by_agent( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_overview_by_agent' ], $request );
     }
-    public function exec_query_performance_by_agent( $request ) {
+    public function exec_query_performance_by_agent( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_performance_by_agent' ], $request );
     }
 }

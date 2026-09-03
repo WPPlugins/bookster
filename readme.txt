@@ -1,14 +1,15 @@
-=== Bookster - WordPress Appointment Booking Plugin ===
+=== Bookster - Appointment Booking Management System ===
 Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, appointment calendar, contact form, appointments, appointment booking
-Requires at least: 5.2
+Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 3.2.2
+Requires PHP: 7.4
+Stable tag: 3.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Manage real-time bookings with ease. Multi-step booking form, multiple services and locations, built-in customer dashboard. Accept online or in-person payments seamlessly on your WordPress site.
+Manage real-time bookings with ease. Multi-step booking form, multiple services and locations, built-in customer dashboard.
 
 ## Description
 
@@ -20,7 +21,7 @@ You lose track of bookings, double-book appointments, and spend hours on schedul
 
 🌐 **[View All Demos](https://demo.wpbookster.com/)**
 
-Customers book appointments themselves, see real-time availability, and receive automatic confirmations. 
+Customers book appointments themselves, see real-time availability, and receive automatic confirmations. Accept online or in-person payments seamlessly on your WordPress site.
 
 You manage everything from one dashboard.
 
@@ -440,6 +441,14 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Sep 2, 2026 - Version 3.3.0 =
+- New: Logs tool page for tracking system activity
+- New: Add customer note placeholder for email templates
+- Improvement: Redesigned UI for Service page and Addon page
+- Improvement: Enhanced mobile UI
+- Fix: Timezone daylight saving time handling
+- Fix: Optimized breaking changes related to Book Status data and JavaScript module loading
 
 = May 11, 2026 – Version 3.2.2 =
 - Updated: Hide My Bookster menu from users that don't have agent record

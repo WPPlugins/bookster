@@ -150,7 +150,17 @@ class SettingsController extends BaseRestController {
 
     public function patch_general_settings( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
-        $this->settings_service->update_general_settings( $json_params['general'] );
+        $general     = $json_params['general'];
+
+        // Sync to WP options (source of truth for date/time display)
+        if ( isset( $json_params['wp_date_format'] ) && 'custom' !== $json_params['wp_date_format'] ) {
+            update_option( 'date_format', $json_params['wp_date_format'] );
+        }
+        if ( isset( $json_params['wp_time_format'] ) && 'custom' !== $json_params['wp_time_format'] ) {
+            update_option( 'time_format', $json_params['wp_time_format'] );
+        }
+
+        $this->settings_service->update_general_settings( $general );
         do_action( 'bookster_update_general_settings', $json_params );
     }
 
@@ -188,6 +198,7 @@ class SettingsController extends BaseRestController {
         $json_params = $request->get_json_params();
         $this->email_settings_service->update_general_options( $json_params['general_options'] );
         do_action( 'bookster_update_email_general_options', $json_params );
+        return $this->email_settings_service->get_email_settings();
     }
 
     public function patch_email_notice_options( \WP_REST_Request $request ) {
@@ -195,11 +206,14 @@ class SettingsController extends BaseRestController {
         $manager_email = isset( $json_params['manager_email'] ) ? $json_params['manager_email'] : null;
         $this->email_settings_service->update_notice_options( $json_params['notice_event'], $json_params['notice_options'], $manager_email );
         do_action( 'bookster_update_email_notice_options', $json_params );
+
+        return $this->email_settings_service->get_email_settings();
     }
 
     public function patch_email_notice_enabled( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
         $this->email_settings_service->update_notice_enabled( $json_params['notice_event'], $json_params['enabled'] );
+        return $this->email_settings_service->get_email_settings();
     }
 
     public function send_preview_email( \WP_REST_Request $request ) {

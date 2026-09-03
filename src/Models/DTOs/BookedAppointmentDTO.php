@@ -16,7 +16,6 @@ class BookedAppointmentDTO extends AppointmentModel {
         'service_id',
         'location_id',
 
-        'book_status',
         'datetime_start',
         'datetime_end',
 
@@ -31,5 +30,20 @@ class BookedAppointmentDTO extends AppointmentModel {
         'busy_datetime_end',
 
         'agent_ids',
+        'bookings',
     ];
+
+    protected function getBookingsAlias() {
+        if ( isset( $this->attributes['bookings'] ) ) {
+            return $this->attributes['bookings'];
+        }
+        if ( ! $this->_bookings ) {
+            return [];
+        }
+
+        $booking_infos = $this->_bookings;
+
+        $this->attributes['bookings'] = $booking_infos;
+        return $this->attributes['bookings'];
+    }
 }

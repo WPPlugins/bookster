@@ -13,8 +13,6 @@ class SettingsData {
         'default_appointment_status' => BookStatusEnum::PENDING,
         'items_per_page'             => 20,
         'phone_country_code'         => 'us',
-        'time_system'                => '12h',
-        'date_format'                => 'YYYY-MM-DD',
         'book_restriction_earliest'  => [ 'no_restriction' ],
         'book_restriction_latest'    => [ 'no_restriction' ],
     ];

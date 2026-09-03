@@ -83,6 +83,19 @@ class ServicesCategoriesController extends BaseRestController {
                 ],
             ]
         );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/services_categories/(?P<service_category_id>\d+)/move_all_services_to_another_category',
+            [
+                [
+                    'methods'             => 'PATCH',
+                    'callback'            => [ $this, 'exec_patch_move_all_services_to_another_category' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => $category_id_args,
+                ],
+            ]
+        );
     }
 
     public function get_categories() {
@@ -126,6 +139,14 @@ class ServicesCategoriesController extends BaseRestController {
         );
     }
 
+    public function patch_move_all_services_to_another_category( \WP_REST_Request $request ) {
+        $args = $request->get_json_params();
+        return $this->categories_service->move_all_service_to_another_category(
+            $request->get_param( 'service_category_id' ),
+            (int) $args['new_service_category_id']
+        );
+    }
+
     public function exec_get_categories( $request ) {
         return $this->exec_read( [ $this, 'get_categories' ], $request );
     }
@@ -148,5 +169,9 @@ class ServicesCategoriesController extends BaseRestController {
 
     public function exec_patch_category_update_position( $request ) {
         return $this->exec_write( [ $this, 'patch_category_update_position' ], $request );
+    }
+
+    public function exec_patch_move_all_services_to_another_category( $request ) {
+        return $this->exec_write( [ $this, 'patch_move_all_services_to_another_category' ], $request );
     }
 }

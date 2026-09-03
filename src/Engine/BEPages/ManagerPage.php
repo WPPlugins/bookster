@@ -11,11 +11,12 @@ use Bookster\Features\Scripts\EnqueueLogic;
 class ManagerPage {
     use SingletonTrait;
 
+    public const MENU_SLUG = 'bookster-manager';
+
     /** @var EnqueueLogic */
     private $enqueue_logic;
-
-    public const MENU_SLUG = 'bookster-manager';
-    private $page_suffix   = null;
+    /** @var string */
+    private $page_suffix = null;
 
     /** Hooks Initialization */
     protected function __construct() {

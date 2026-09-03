@@ -33,118 +33,101 @@ class EnqueueLogic {
     }
 
     public function enqueue_page_manager() {
-        wp_enqueue_script( ScriptName::PAGE_MANAGER );
-        wp_enqueue_media();
-        wp_enqueue_editor();
+        wp_enqueue_script_module( ScriptName::PAGE_MANAGER );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
-        if ( $this->is_prod ) {
-            wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
-        }
-
-        $this->localize_service->localize_public_data( ScriptName::PAGE_MANAGER );
-        $this->localize_service->localize_manager_data( ScriptName::PAGE_MANAGER );
-        $this->localize_service->localize_meta( ScriptName::PAGE_MANAGER );
-        $this->localize_service->localize_addons( ScriptName::PAGE_MANAGER );
-
+        $this->localize_service->localize_manager_data();
+        wp_enqueue_media();
         remove_all_actions( 'admin_notices' );
 
         do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_MANAGER, $this->is_prod );
     }
 
     public function enqueue_page_agent() {
-        wp_enqueue_script( ScriptName::PAGE_AGENT );
-        wp_enqueue_media();
+        wp_enqueue_script_module( ScriptName::PAGE_AGENT );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
-        if ( $this->is_prod ) {
-            wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
-        }
-
-        $this->localize_service->localize_public_data( ScriptName::PAGE_AGENT );
-        $this->localize_service->localize_meta( ScriptName::PAGE_AGENT );
-        $this->localize_service->localize_addons( ScriptName::PAGE_AGENT );
-
+        wp_enqueue_media();
         remove_all_actions( 'admin_notices' );
 
         do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_AGENT, $this->is_prod );
     }
 
     public function enqueue_page_setup_wizard() {
-        wp_enqueue_script( ScriptName::PAGE_SETUP_WIZARD );
-        wp_enqueue_media();
+        wp_enqueue_script_module( ScriptName::PAGE_SETUP_WIZARD );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_ADMIN_HIDDEN );
-        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
-        if ( $this->is_prod ) {
-            wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
-        }
-
-        $this->localize_service->localize_public_data( ScriptName::PAGE_SETUP_WIZARD );
-        $this->localize_service->localize_manager_data( ScriptName::PAGE_SETUP_WIZARD );
-        $this->localize_service->localize_meta( ScriptName::PAGE_SETUP_WIZARD );
-        $this->localize_service->localize_addons( ScriptName::PAGE_SETUP_WIZARD );
-
+        $this->localize_service->localize_manager_data();
+        wp_enqueue_media();
         remove_all_actions( 'admin_notices' );
 
         do_action( 'bookster_after_enqueue_script', ScriptName::PAGE_SETUP_WIZARD, $this->is_prod );
     }
 
     public function enqueue_block_booking_button() {
-        wp_enqueue_script( ScriptName::BLOCK_BOOKING_BUTTON );
-
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
-        wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
-        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
-        if ( $this->is_prod ) {
-            wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
-        }
-
-        $this->localize_service->localize_public_data( ScriptName::BLOCK_BOOKING_BUTTON );
-        $this->localize_service->localize_meta( ScriptName::BLOCK_BOOKING_BUTTON );
-        $this->localize_service->localize_addons( ScriptName::BLOCK_BOOKING_BUTTON );
+        wp_enqueue_script_module( ScriptName::BLOCK_BOOKING_BUTTON );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
         do_action( 'bookster_after_enqueue_script', ScriptName::BLOCK_BOOKING_BUTTON, $this->is_prod );
     }
 
+    public function enqueue_block_booking_button_lazy() {
+        wp_enqueue_script_module( ScriptName::LAZY_LOAD_BOOKING_BUTTON );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
+
+        do_action( 'bookster_after_enqueue_script', ScriptName::LAZY_LOAD_BOOKING_BUTTON, $this->is_prod );
+    }
+
     public function enqueue_block_booking_form() {
-        wp_enqueue_script( ScriptName::BLOCK_BOOKING_FORM );
-
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
-        wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
-        wp_enqueue_style( ScriptName::STYLE_INCLUDE );
-        if ( $this->is_prod ) {
-            wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
-        }
-
-        $this->localize_service->localize_public_data( ScriptName::BLOCK_BOOKING_FORM );
-        $this->localize_service->localize_meta( ScriptName::BLOCK_BOOKING_FORM );
-        $this->localize_service->localize_addons( ScriptName::BLOCK_BOOKING_FORM );
+        wp_enqueue_script_module( ScriptName::BLOCK_BOOKING_FORM );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
         do_action( 'bookster_after_enqueue_script', ScriptName::BLOCK_BOOKING_FORM, $this->is_prod );
     }
 
     public function enqueue_block_customer_dashboard() {
-        wp_enqueue_script( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
+        wp_enqueue_script_module( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
+        $this->enqueue_bookster_style();
+        $this->enqueue_classic_scripts_and_localize_meta();
 
+        $this->check_customer_dashboard_preview_appt();
+
+        do_action( 'bookster_after_enqueue_script', ScriptName::BLOCK_CUSTOMER_DASHBOARD, $this->is_prod );
+    }
+
+    public function enqueue_bookster_style() {
         wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
-        wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
         wp_enqueue_style( ScriptName::STYLE_INCLUDE );
+        if ( ! is_admin() ) {
+            wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
+        }
         if ( $this->is_prod ) {
             wp_enqueue_style( ScriptName::STYLE_BOOKSTER );
         }
 
-        $this->localize_service->localize_public_data( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
-        $this->localize_service->localize_meta( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
-        $this->localize_service->localize_addons( ScriptName::BLOCK_CUSTOMER_DASHBOARD );
-        $this->check_customer_dashboard_preview_appt();
+        do_action( 'bookster_after_enqueue_style', $this->is_prod );
+    }
 
-        do_action( 'bookster_after_enqueue_script', ScriptName::BLOCK_CUSTOMER_DASHBOARD, $this->is_prod );
+    public function enqueue_classic_scripts_and_localize_meta() {
+        $script_deps = [ 'react', 'react-dom', 'wp-hooks', 'wp-i18n', 'wp-date' ];
+        $script_deps = apply_filters( 'bookster_scripts_dependencies', $script_deps );
+        wp_register_script( ScriptName::CLASSIC_SCRIPT_LIBS, '', $script_deps, BOOKSTER_VERSION, true );
+        wp_enqueue_script( ScriptName::CLASSIC_SCRIPT_LIBS );
+
+        $this->localize_service->localize_public_data();
+        $this->localize_service->localize_meta();
+        $this->localize_service->localize_addons();
+
+        do_action( 'bookster_after_localize_meta', $this->is_prod );
     }
 
     private function check_customer_dashboard_preview_appt() {
@@ -173,7 +156,7 @@ class EnqueueLogic {
         }
 
         wp_localize_script(
-            ScriptName::BLOCK_CUSTOMER_DASHBOARD,
+            ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_PREVIEW_APPT,
             [
                 'previewAppt' => $appointment->to_array_for_customer_role( $customer_id ),

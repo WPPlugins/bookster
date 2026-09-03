@@ -51,7 +51,7 @@ class Decimal {
     }
 
     public function clone() {
-        return new Decimal( $this->int_value );
+        return new Decimal( $this->int_value, $this->number_of_decimals );
     }
 
     public function to_number() {
