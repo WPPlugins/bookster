@@ -1,0 +1,961 @@
+{
+  "format": "bookster-site",
+  "version": 1,
+  "pluginVersion": "3.4.0",
+  "sourceUrl": "https://demo.wpbookster.com/fitness-gym-yoga/",
+  "sections": {
+    "services": [
+      {
+        "ref": "cat-1",
+        "name": "🏋 Gym & Cardio",
+        "description": "",
+        "services": [
+          {
+            "ref": "svc-personal-training-pt-1-1",
+            "name": "Personal Training (PT 1-1)",
+            "activated": true,
+            "visibility": "public",
+            "price": "80.00",
+            "duration": 90,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "One-to-one sessions with a certified trainer, built around your goals, level and schedule.",
+            "tagline": "A coach, a plan and a session built only for you.",
+            "highlights": [
+              "Goal and movement assessment in the first session",
+              "Program updated as you progress",
+              "Form coaching on every lift",
+              "Nutrition and recovery guidance"
+            ],
+            "tags": [
+              "Strength",
+              "Personal training",
+              "One-to-one"
+            ],
+            "badges": [
+              "Popular"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-personal-training-pt-1-1-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/facility-photo-4-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/location-photo-2-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/facility-photo-1-plain.webp"
+            ]
+          },
+          {
+            "ref": "svc-cardio-zone",
+            "name": "Cardio Zone",
+            "activated": true,
+            "visibility": "public",
+            "price": "20.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "Open access to treadmills, bikes and rowers, with a coach on the floor to help you pace your workout.",
+            "tagline": "Open cardio floor time at your own pace.",
+            "highlights": [
+              "Treadmills, bikes and rowers",
+              "Pacing and heart-rate tips from staff",
+              "Towel and water station"
+            ],
+            "tags": [
+              "Cardio",
+              "Endurance"
+            ],
+            "compare_at_price": "25.00",
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-cardio-zone-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/location-photo-1-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/facility-photo-3-plain.webp"
+            ]
+          },
+          {
+            "ref": "svc-guided-weights-machines",
+            "name": "Guided Weights & Machines",
+            "activated": true,
+            "visibility": "public",
+            "price": "30.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "Learn safe form on free weights and machines with a coach who builds a plan you can follow on your own.",
+            "tagline": "Learn to train with weights safely and confidently.",
+            "highlights": [
+              "Machine setup and form check",
+              "Free-weight technique basics",
+              "A printed plan to follow on your own"
+            ],
+            "tags": [
+              "Strength",
+              "Beginner"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-guided-weights-machines-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/facility-photo-1-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/location-photo-3-plain.webp"
+            ]
+          },
+          {
+            "ref": "svc-functional-training",
+            "name": "Functional Training",
+            "activated": true,
+            "visibility": "public",
+            "price": "30.00",
+            "duration": 60,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "Strength and conditioning with kettlebells, ropes and body weight for everyday strength and mobility.",
+            "tagline": "Strength you can use in everyday life.",
+            "highlights": [
+              "Kettlebell, rope and body-weight circuits",
+              "Mobility warm-up and cooldown",
+              "Scaled for every fitness level"
+            ],
+            "tags": [
+              "Strength",
+              "Conditioning",
+              "Mobility"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-functional-training-cover.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-2",
+        "name": "🧘🏻 Yoga & Mindfulness",
+        "description": "",
+        "services": [
+          {
+            "ref": "svc-hatha-vinyasa-yoga",
+            "name": "Hatha/Vinyasa Yoga",
+            "activated": true,
+            "visibility": "public",
+            "price": "25.00",
+            "duration": 90,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "A flow-based session led by an experienced yogi, focusing on breath-to-movement synchronization and proper alignment",
+            "tagline": "Flowing sequences linked to the breath.",
+            "highlights": [
+              "Breath-led flow for all levels",
+              "Alignment cues and hands-on adjustments",
+              "Mats and props provided"
+            ],
+            "tags": [
+              "Yoga",
+              "Flexibility"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-hatha-vinyasa-yoga-cover.webp"
+          },
+          {
+            "ref": "svc-aerial-yoga",
+            "name": "Aerial Yoga",
+            "activated": true,
+            "visibility": "public",
+            "price": "35.00",
+            "duration": 90,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "Yoga in a soft fabric hammock that supports your body, for deeper stretches and playful inversions.",
+            "tagline": "Stretch deeper and invert safely with hammock support.",
+            "highlights": [
+              "Ceiling-rigged fabric hammocks",
+              "Guided inversions for beginners",
+              "Small class size for close attention"
+            ],
+            "tags": [
+              "Yoga",
+              "Flexibility",
+              "Core"
+            ],
+            "badges": [
+              "New"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-aerial-yoga-cover.webp"
+          },
+          {
+            "ref": "svc-meditation-breathing",
+            "name": "Meditation & Breathing",
+            "activated": true,
+            "visibility": "public",
+            "price": "20.00",
+            "duration": 60,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "Guided breathing and meditation to calm the mind, ease stress and improve focus.",
+            "tagline": "An hour to slow down, breathe and reset.",
+            "highlights": [
+              "Guided breathing techniques",
+              "Seated and lying meditation",
+              "Tips for a daily home practice"
+            ],
+            "tags": [
+              "Mindfulness",
+              "Stress relief"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-meditation-breathing-cover.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-3",
+        "name": "🏊🏻 Swimming",
+        "description": "",
+        "services": [
+          {
+            "ref": "svc-private-swimming-lessons",
+            "name": "Private swimming lessons",
+            "activated": true,
+            "visibility": "public",
+            "price": "80.00",
+            "duration": 90,
+            "buffer_before": 60,
+            "buffer_after": 0,
+            "description": "One-to-one lessons for every level, from first strokes to refining your technique.",
+            "tagline": "One-to-one swim coaching at your own pace.",
+            "highlights": [
+              "Lesson plan for your level",
+              "Stroke and breathing technique",
+              "Lane reserved for your session"
+            ],
+            "tags": [
+              "Swimming",
+              "One-to-one"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-private-swimming-lessons-cover.webp"
+          },
+          {
+            "ref": "svc-group-swimming-lessons",
+            "name": "Group swimming lessons",
+            "activated": true,
+            "visibility": "public",
+            "price": "60.00",
+            "duration": 90,
+            "buffer_before": 60,
+            "buffer_after": 0,
+            "description": "Small-group lessons with a qualified instructor, grouped by level so everyone progresses.",
+            "tagline": "Learn and improve alongside swimmers at your level.",
+            "highlights": [
+              "Groups sorted by ability",
+              "Qualified instructor in the water",
+              "Progress check every four weeks"
+            ],
+            "tags": [
+              "Swimming",
+              "Group class"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-group-swimming-lessons-cover.webp",
+            "addonGroup": {
+              "groupBookingEnabled": true,
+              "bookingMinPeople": 3,
+              "bookingMaxPeople": 6,
+              "multipleCustomersEnabled": true,
+              "totalPeopleCapacity": 18,
+              "serviceAmountFormula": [
+                "multiply"
+              ],
+              "extraServiceAmountFormula": [
+                "multiply"
+              ]
+            }
+          },
+          {
+            "ref": "svc-aqua-aerobics",
+            "name": "Aqua aerobics",
+            "activated": true,
+            "visibility": "public",
+            "price": "30.00",
+            "duration": 60,
+            "buffer_before": 30,
+            "buffer_after": 0,
+            "description": "A low-impact, full-body workout in the water, easy on the joints and great fun.",
+            "tagline": "A full-body workout that is gentle on the joints.",
+            "highlights": [
+              "Low-impact cardio and toning",
+              "Upbeat music-led class",
+              "Suitable for all ages"
+            ],
+            "tags": [
+              "Swimming",
+              "Low impact",
+              "Cardio"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/svc-aqua-aerobics-cover.webp"
+          }
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "ref": "agent-anna-tran",
+        "first_name": "Anna",
+        "last_name": "Tran",
+        "email": "anna.tran@example.com",
+        "phone": "+15550107766",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Yoga Instructor",
+        "bio": "Anna teaches flowing Hatha and Vinyasa classes, aerial yoga and guided meditation. Her classes focus on breath, alignment and steady progress.",
+        "tags": [
+          "Vinyasa",
+          "Aerial yoga",
+          "Meditation"
+        ],
+        "highlights": [
+          "3 years teaching yoga",
+          "RYT-200 certified yoga teacher",
+          "Aerial yoga instructor certification"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/annatran.yoga"
+          }
+        ],
+        "available_services": [
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": true
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": true
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": true
+          },
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": false
+          },
+          {
+            "service": "svc-cardio-zone",
+            "available": false
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": false
+          },
+          {
+            "service": "svc-functional-training",
+            "available": false
+          },
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-1-plain.webp"
+      },
+      {
+        "ref": "agent-marcus-hale",
+        "first_name": "Marcus",
+        "last_name": "Hale",
+        "email": "marcus.hale@example.com",
+        "phone": "+1555555434",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Fitness Trainer",
+        "bio": "Marcus coaches strength and conditioning for members at every level. He builds programs around clean technique and steady progress.",
+        "tags": [
+          "Strength",
+          "Functional training",
+          "Weight loss"
+        ],
+        "highlights": [
+          "6 years coaching",
+          "NASM Certified Personal Trainer",
+          "Kettlebell instructor certification"
+        ],
+        "available_services": [
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": true
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": true
+          },
+          {
+            "service": "svc-functional-training",
+            "available": true
+          },
+          {
+            "service": "svc-cardio-zone",
+            "available": true
+          },
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": false
+          },
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-2-plain.webp"
+      },
+      {
+        "ref": "agent-sophia-miller",
+        "first_name": "Sophia",
+        "last_name": "Miller",
+        "email": "sophia.miller@example.com",
+        "phone": "+15553568933",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Fitness Coach",
+        "bio": "Sophia coaches conditioning on land and in the pool. She is a strong choice for members returning to training after a break.",
+        "tags": [
+          "Conditioning",
+          "Swimming",
+          "Low impact"
+        ],
+        "highlights": [
+          "5 years coaching",
+          "ACE Certified Group Fitness Instructor",
+          "Certified swim instructor"
+        ],
+        "available_services": [
+          {
+            "service": "svc-functional-training",
+            "available": true
+          },
+          {
+            "service": "svc-cardio-zone",
+            "available": true
+          },
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": true
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": true
+          },
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": false
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": false
+          },
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": false
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-3-plain.webp"
+      },
+      {
+        "ref": "agent-james-carter",
+        "first_name": "James",
+        "last_name": "Carter",
+        "email": "james.carter@example.com",
+        "phone": "+15556535569",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Personal Trainer",
+        "bio": "James is our most experienced personal trainer, focused on strength and body composition. He sets clear goals and tracks them every session.",
+        "tags": [
+          "Strength",
+          "Body composition",
+          "Personal training"
+        ],
+        "highlights": [
+          "7 years coaching",
+          "NSCA Certified Strength and Conditioning Specialist",
+          "Precision Nutrition Level 1"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/jamescarter.pt"
+          }
+        ],
+        "available_services": [
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": true
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": true
+          },
+          {
+            "service": "svc-functional-training",
+            "available": true
+          },
+          {
+            "service": "svc-cardio-zone",
+            "available": false
+          },
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": false
+          },
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-4-plain.webp"
+      },
+      {
+        "ref": "agent-emily-johnson",
+        "first_name": "Emily",
+        "last_name": "Johnson",
+        "email": "emily.johnson@example.com",
+        "phone": "+15555546784",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Fitness Trainer",
+        "bio": "Emily leads our swim program, from first strokes to lap technique. She also runs the aqua aerobics classes.",
+        "tags": [
+          "Swimming",
+          "Aqua aerobics",
+          "Beginners"
+        ],
+        "highlights": [
+          "5 years coaching",
+          "Certified swim instructor",
+          "Lifeguard and CPR certified"
+        ],
+        "available_services": [
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": true
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": true
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": true
+          },
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": false
+          },
+          {
+            "service": "svc-cardio-zone",
+            "available": false
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": false
+          },
+          {
+            "service": "svc-functional-training",
+            "available": false
+          },
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-5-plain.webp"
+      },
+      {
+        "ref": "agent-michael-thompson",
+        "first_name": "Michael",
+        "last_name": "Thompson",
+        "email": "michael.thompson@example.com",
+        "phone": "+15555546785",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Fitness Trainer",
+        "bio": "Michael helps new members find their footing on the gym floor and in the pool. He keeps sessions simple, safe and consistent.",
+        "tags": [
+          "Beginners",
+          "Cardio",
+          "Swimming"
+        ],
+        "highlights": [
+          "4 years coaching",
+          "ACE Certified Personal Trainer",
+          "Lifeguard and CPR certified"
+        ],
+        "available_services": [
+          {
+            "service": "svc-cardio-zone",
+            "available": true
+          },
+          {
+            "service": "svc-guided-weights-machines",
+            "available": true
+          },
+          {
+            "service": "svc-group-swimming-lessons",
+            "available": true
+          },
+          {
+            "service": "svc-personal-training-pt-1-1",
+            "available": false
+          },
+          {
+            "service": "svc-functional-training",
+            "available": false
+          },
+          {
+            "service": "svc-hatha-vinyasa-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-aerial-yoga",
+            "available": false
+          },
+          {
+            "service": "svc-meditation-breathing",
+            "available": false
+          },
+          {
+            "service": "svc-private-swimming-lessons",
+            "available": false
+          },
+          {
+            "service": "svc-aqua-aerobics",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/trainer-photo-6-plain.webp"
+      }
+    ],
+    "locations": [
+      {
+        "ref": "loc-empire-west-side-heights",
+        "name": "Empire - West Side Heights",
+        "address": "882 West 52nd Street, New York, NY 10019, USA",
+        "description": "Our Midtown West club on 52nd Street, with a full free-weight floor, a cardio deck and a yoga studio.",
+        "highlights": [
+          "Free-weight floor and machines",
+          "Yoga and aerial studio",
+          "Locker rooms with showers",
+          "Smoothie bar"
+        ],
+        "phone": "+15553456789",
+        "map_link": "https://maps.app.goo.gl/h56SKPyEZanWbiHz7?g_st=ic",
+        "activated": true,
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/loc-empire-west-side-heights-cover.webp"
+      },
+      {
+        "ref": "loc-empire-riverside-plaza",
+        "name": "Empire - Riverside Plaza",
+        "address": "415 Hudson River Road, New York, NY 10014, USA",
+        "description": "Our riverside club near the Hudson, home to the indoor pool and a bright open training hall.",
+        "highlights": [
+          "Indoor 25-meter pool",
+          "Open training hall",
+          "Locker rooms with showers",
+          "Bike storage"
+        ],
+        "phone": "+15553456347",
+        "map_link": "https://maps.app.goo.gl/h56SKPyEZanWbiHz7?g_st=ic",
+        "activated": true,
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/loc-empire-riverside-plaza-cover.webp"
+      }
+    ],
+    "extras": [
+      {
+        "ref": "extra-towel-locker",
+        "name": "Towel & locker",
+        "description": "A fresh towel and a private locker for your visit.",
+        "activated": true,
+        "type": "yes_no",
+        "price": 5,
+        "duration": 0,
+        "quantity": {
+          "max": 1
+        },
+        "unit_label": "",
+        "fee": null,
+        "choices": [],
+        "unavailable_services": []
+      },
+      {
+        "ref": "extra-protein-shake",
+        "name": "Protein shake",
+        "description": "A whey or plant protein shake, ready at the bar after your session.",
+        "activated": true,
+        "type": "quantity",
+        "price": 6,
+        "duration": 0,
+        "quantity": {
+          "max": 2
+        },
+        "unit_label": "Shake",
+        "fee": null,
+        "choices": [],
+        "unavailable_services": [
+          "svc-hatha-vinyasa-yoga",
+          "svc-aerial-yoga",
+          "svc-meditation-breathing",
+          "svc-private-swimming-lessons",
+          "svc-group-swimming-lessons",
+          "svc-aqua-aerobics"
+        ]
+      }
+    ],
+    "customFields": {
+      "customer": [
+        {
+          "id": "bcf_fitnesslevel",
+          "label": "Fitness Level",
+          "inputType": "select",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [
+            {
+              "value": "beginner",
+              "label": "Beginner"
+            },
+            {
+              "value": "intermediate",
+              "label": "Intermediate"
+            },
+            {
+              "value": "advanced",
+              "label": "Advanced"
+            }
+          ],
+          "required": false
+        },
+        {
+          "id": "bcf_healthconditions",
+          "label": "Health Conditions",
+          "inputType": "text",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [],
+          "required": false
+        },
+        {
+          "id": "bcf_addonservices",
+          "label": "Addon Services",
+          "inputType": "radio",
+          "enabled": true,
+          "columnWidth": "100%",
+          "options": [
+            {
+              "value": "locker_rental_",
+              "label": "Locker Rental"
+            },
+            {
+              "value": "towel_service",
+              "label": "Towel Service"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "required": true
+        }
+      ],
+      "appointment": []
+    },
+    "settings": {
+      "bookster_template_settings": {
+        "templates": {
+          "container": {
+            "width": "fullWidth",
+            "breaks": "none",
+            "surface": "all"
+          },
+          "themeSlug": "petCare",
+          "containerSlug": "fullWidth"
+        },
+        "settingsColor": {
+          "presetName": "orange",
+          "bindingPalette": {
+            "primary": [
+              "preset"
+            ],
+            "primary2": [
+              "preset"
+            ],
+            "foreground": [
+              "preset"
+            ],
+            "foreground2": [
+              "preset"
+            ],
+            "foreground3": [
+              "preset"
+            ],
+            "foreground4": [
+              "preset"
+            ],
+            "background4": [
+              "preset"
+            ],
+            "background3": [
+              "preset"
+            ],
+            "background2": [
+              "preset"
+            ],
+            "background": [
+              "preset"
+            ]
+          },
+          "templateColors": {
+            "primary": [
+              "binding",
+              "primary"
+            ],
+            "primaryHover": [
+              "binding",
+              "primary2"
+            ],
+            "primaryActive": [
+              "binding",
+              "primary2"
+            ],
+            "surfaceHeading": [
+              "binding",
+              "foreground"
+            ],
+            "surfaceBody": [
+              "binding",
+              "foreground2"
+            ],
+            "surfaceBackground": [
+              "binding",
+              "background"
+            ],
+            "surfaceBackgroundHover": [
+              "binding",
+              "background"
+            ],
+            "surfaceBorder": [
+              "binding",
+              "background2"
+            ],
+            "surfaceBorderHover": [
+              "binding",
+              "primary2"
+            ],
+            "dropHeading": [
+              "binding",
+              "foreground3"
+            ],
+            "dropBody": [
+              "binding",
+              "foreground4"
+            ],
+            "dropBackground": [
+              "binding",
+              "background3"
+            ],
+            "dropBorder": [
+              "binding",
+              "background4"
+            ]
+          }
+        },
+        "settingsStyler": {
+          "borderRadius": "default",
+          "fontSize": "default",
+          "shadow": "default",
+          "stepper": "thumbnail",
+          "oneTapSelect": true
+        },
+        "byStep": {
+          "step": {
+            "location": {
+              "layout": "gridWithImage"
+            },
+            "service": {
+              "layout": "gridWithImage"
+            },
+            "agent": {
+              "layout": "gridWithImage"
+            },
+            "datetime": {
+              "layout": "monthWithSquareCell"
+            },
+            "contact": {},
+            "checkout": {},
+            "confirmation": {}
+          }
+        },
+        "advanced": {
+          "customCss": "/* Avalailable time slot color */\ndiv.bookster-template {\n  --btr-template-available-timeslot: #d9a79f;\n}\n\n/* Large Timeslot Button */\ndiv[data-element=\"time-slot-picker\"] {\n\tgrid-template-columns: repeat(4, minmax(0, 1fr));\n\t\n\t& button {\n\t\theight: 40px;\n\t\tfont-size: 13px;\n\t\tfont-weight: 400;\n\t}\n}"
+        }
+      }
+    }
+  }
+}

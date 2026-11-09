@@ -4,6 +4,7 @@ namespace Bookster\Controllers;
 use Bookster\Services\InAppNotificationService;
 use Bookster\Services\AuthService;
 use Bookster\Features\Auth\RestAuth;
+use Bookster\Services\MobileNotificationSettingsService;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
@@ -20,9 +21,13 @@ class InAppNotificationController extends BaseRestController {
     /** @var AuthService */
     private $auth_service;
 
+    /** @var MobileNotificationSettingsService */
+    private $mobile_settings_service;
+
     protected function __construct() {
-        $this->notification_service = InAppNotificationService::get_instance();
-        $this->auth_service         = AuthService::get_instance();
+        $this->notification_service    = InAppNotificationService::get_instance();
+        $this->auth_service            = AuthService::get_instance();
+        $this->mobile_settings_service = MobileNotificationSettingsService::get_instance();
         $this->init_hooks();
     }
 
@@ -35,7 +40,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::READABLE,
                     'callback'            => [ $this, 'exec_get_noti_data' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                 ],
             ]
         );
@@ -48,7 +53,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_dismiss_system_notice' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                     'args'                => [
                         'key' => [
                             'type'     => 'string',
@@ -67,7 +72,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_mark_as_read' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                     'args'                => [
                         'id' => [
                             'type'     => 'integer',
@@ -86,7 +91,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_mark_all_as_read' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                 ],
             ]
         );
@@ -99,7 +104,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::DELETABLE,
                     'callback'            => [ $this, 'exec_delete_notification' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
                     'args'                => [
                         'id' => [
                             'type'     => 'integer',
@@ -118,7 +123,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::READABLE,
                     'callback'            => [ $this, 'exec_get_agent_notifications' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
                     'args'                => [
                         'is_read' => [
                             'type'              => 'boolean',
@@ -143,7 +148,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_mark_agent_notification_as_read' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
                     'args'                => [
                         'id' => [
                             'type'     => 'integer',
@@ -162,7 +167,7 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => 'PATCH',
                     'callback'            => [ $this, 'exec_mark_all_agent_notifications_as_read' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
                 ],
             ]
         );
@@ -175,13 +180,30 @@ class InAppNotificationController extends BaseRestController {
                 [
                     'methods'             => \WP_REST_Server::DELETABLE,
                     'callback'            => [ $this, 'exec_delete_agent_notification' ],
-                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
                     'args'                => [
                         'id' => [
                             'type'     => 'integer',
                             'required' => true,
                         ],
                     ],
+                ],
+            ]
+        );
+        // GET|PUT /bookster/v1/mobile/notification-settings - Current user's mobile notification settings
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/mobile/notification-settings',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_mobile_settings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
+                ],
+                [
+                    'methods'             => 'PUT',
+                    'callback'            => [ $this, 'exec_put_mobile_settings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
                 ],
             ]
         );
@@ -402,5 +424,38 @@ class InAppNotificationController extends BaseRestController {
      */
     public function exec_delete_agent_notification( $request ) {
         return $this->exec_write( [ $this, 'delete_agent_notification' ], $request );
+    }
+
+    // ========== MOBILE NOTIFICATION SETTINGS ==========
+
+    /**
+     * @return array
+     */
+    public function get_mobile_settings() {
+        return $this->mobile_settings_service->get( get_current_user_id() );
+    }
+
+    /**
+     * @param \WP_REST_Request $request
+     * @return \WP_REST_Response
+     */
+    public function exec_get_mobile_settings( $request ) {
+        return $this->exec_read( [ $this, 'get_mobile_settings' ], $request );
+    }
+
+    /**
+     * @param \WP_REST_Request $request
+     * @return array Saved settings.
+     */
+    public function put_mobile_settings( \WP_REST_Request $request ) {
+        return $this->mobile_settings_service->update( get_current_user_id(), $request->get_json_params() );
+    }
+
+    /**
+     * @param \WP_REST_Request $request
+     * @return \WP_REST_Response
+     */
+    public function exec_put_mobile_settings( $request ) {
+        return $this->exec_write( [ $this, 'put_mobile_settings' ], $request );
     }
 }

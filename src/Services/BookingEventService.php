@@ -3,6 +3,7 @@ namespace Bookster\Services;
 
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\BookingModel;
+use Bookster\Models\OrderModel;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
@@ -144,6 +145,26 @@ class BookingEventService extends BaseService {
      */
     public function fire_booking_deleted( BookingModel $old_booking, AppointmentModel $old_appointment, array $context = [ 'trigger_by' => [] ] ) {
         do_action( 'bookster_booking_deleted', $old_booking, $old_appointment, $context );
+    }
+
+    /**
+     * Fire after the order and its bookings are saved; the order's booking events fire separately.
+     *
+     * @param OrderModel                  $order   Order row.
+     * @param array{trigger_by: string[]} $context Optional. List of dependencies.
+     */
+    public function fire_order_created( OrderModel $order, array $context = [ 'trigger_by' => [] ] ) {
+        do_action( 'bookster_order_created', $order, $context );
+    }
+
+    /**
+     * Fire once per order-level change (status, payment), after its booking events.
+     *
+     * @param OrderModel                  $order   Order row.
+     * @param array{trigger_by: string[]} $context Optional. List of dependencies; `action` names the change.
+     */
+    public function fire_order_updated( OrderModel $order, array $context = [ 'trigger_by' => [] ] ) {
+        do_action( 'bookster_order_updated', $order, $context );
     }
 
     /**

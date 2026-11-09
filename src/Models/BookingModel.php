@@ -6,16 +6,21 @@ use Bookster\Models\Database\DataModel;
 /**
  * Appointment => Customer, One To Many Model => save booking, payment
  *
- * @property int $booking_id
- * @property int $appointment_id
- * @property int $customer_id
- * @property string $book_status
- * @property string $total_amount
- * @property string $paid_amount
- * @property string $payment_status
- * @property string $customer_note
- * @property mixed[] $booking_details
- * @property CustomerModel $customer
+ * @property int                $booking_id
+ * @property int                $appointment_id
+ * @property ?int               $customer_id
+ * @property ?int               $order_id       Order this booking belongs to; null for a standalone booking.
+ * @property ?string            $order_policy   Read-only, joined from the order: its stored policy.
+ * @property ?string            $order_kind     Read-only, joined from the order: what it is (`series`, `stay`, `bundle`…), '' for none.
+ * @property ?string            $book_status
+ * @property int                $seats          Places this booking takes in its appointment; 1 unless the group addon sets it.
+ * @property string             $total_amount
+ * @property string             $paid_amount
+ * @property string             $payment_status
+ * @property ?string            $customer_note
+ * @property array              $booking_details
+ * @property ?array             $guest_info
+ * @property CustomerModel|null $customer
  */
 class BookingModel extends DataModel {
 
@@ -26,8 +31,12 @@ class BookingModel extends DataModel {
         'booking_id',
         'appointment_id',
         'customer_id',
+        'order_id',
+        'order_policy',
+        'order_kind',
 
         'book_status',
+        'seats',
         'total_amount',
         'paid_amount',
         'payment_status',
@@ -44,6 +53,8 @@ class BookingModel extends DataModel {
 
         '_customer',
         'customer',
+        'order_policy',
+        'order_kind',
     ];
 
     public static function get_schema() {
@@ -55,7 +66,9 @@ class BookingModel extends DataModel {
             booking_id bigint(20) unsigned NOT NULL auto_increment,
             appointment_id bigint(20) unsigned NOT NULL,
             customer_id bigint(20) unsigned,
+            order_id bigint(20) unsigned,
             book_status varchar(10),
+            seats smallint(5) unsigned NOT NULL default 1,
             total_amount decimal(13,2) NOT NULL default 0,
             paid_amount decimal(13,2) NOT NULL default 0,
             payment_status varchar(10) NOT NULL default 'incomplete',
@@ -66,6 +79,7 @@ class BookingModel extends DataModel {
             updated_at timestamp NOT NULL default CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY  (booking_id),
             UNIQUE KEY appt_customer_idx (appointment_id, customer_id),
+            KEY order_id_idx (order_id),
             KEY payment_status_idx (payment_status),
             KEY book_status_idx (book_status)
         ) $charset_collate;";
@@ -75,6 +89,8 @@ class BookingModel extends DataModel {
         'booking_id',
         'appointment_id',
         'customer_id',
+        'order_id',
+        'seats',
     ];
 
     protected static $jsonarr_attributes = [
@@ -82,6 +98,19 @@ class BookingModel extends DataModel {
         '_customer',
         'guest_info',
     ];
+
+    /**
+     * Seats is at least 1 and fits the smallint column, whatever the payload sends.
+     *
+     * @param  mixed[] $data
+     * @return mixed[]
+     */
+    public static function prepare_saved_data( array $data ) {
+        if ( isset( $data['seats'] ) ) {
+            $data['seats'] = min( 65535, max( 1, (int) $data['seats'] ) );
+        }
+        return parent::prepare_saved_data( $data );
+    }
 
     protected function getCustomerAlias() {
         if ( isset( $this->attributes['customer'] ) ) {

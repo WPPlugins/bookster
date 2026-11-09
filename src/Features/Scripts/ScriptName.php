@@ -7,6 +7,7 @@ namespace Bookster\Features\Scripts;
 class ScriptName {
 
     public const STYLE_BOOKSTER      = 'bookster/style/bookster';
+    /** @deprecated no longer registered; the booking form uses the theme's font */
     public const STYLE_BOOKSTER_FONT = 'bookster/style/bookster-font';
     public const STYLE_ADMIN_HIDDEN  = 'bookster/style/admin-hidden';
     public const STYLE_INCLUDE       = 'bookster/style/include-style';

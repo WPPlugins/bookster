@@ -1,0 +1,168 @@
+<?php
+/**
+ * Sport (Playvora) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder equivalent is sample-data/sample-footer.json; this file is
+ * only reached when the active theme has no builder support.
+ *
+ * Two stacked bands (Figma 120:5696, 1920x404):
+ *   1. #0B0B0D, paddingTop 100, a 1440 content row of three 250-wide link
+ *      columns on a 77 gutter plus a 460-wide newsletter column;
+ *   2. a full-bleed 60px #F8F9F5 strip carrying four socials at the left, the
+ *      copyright near centre and the locale pair at the right.
+ *
+ * THE FOOTER DRAWS NO LOGO LOCKUP - there is no mark and no wordmark anywhere
+ * in 120:5696, and none is substituted here. Column headings and links are the
+ * display face (Fredoka), not the body face.
+ *
+ * Copy follows the run's copyDecisions: the drawn "Office" column and the
+ * newsletter blurb are unedited library copy from other niches and ship
+ * replaced; the copyright line ships verbatim, hard-coded year included.
+ *
+ * The wrapper carries the `brandy-footer` anchor so the header's "Contacts"
+ * link resolves in this mode too - the builder footer renders that id itself.
+ *
+ * @package Bookster
+ */
+
+?>
+<!-- wp:group {"align":"full","anchor":"brandy-footer","backgroundColor":"brandy-foreground","style":{"spacing":{"padding":{"top":"100px","bottom":"68px"},"blockGap":"0px"},"elements":{"link":{"color":{"text":"var:preset|color|brandy-gray-7"},":hover":{"color":{"text":"var:preset|color|brandy-primary"}}}}},"layout":{"type":"constrained"}} -->
+<div id="brandy-footer" class="wp-block-group alignfull has-brandy-foreground-background-color has-background has-link-color" style="padding-top:100px;padding-bottom:68px">
+	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"76px"}}}} -->
+	<div class="wp-block-columns alignwide">
+		<!-- wp:column {"width":"250px"} -->
+		<div class="wp-block-column" style="flex-basis:250px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"21px","fontWeight":"500","lineHeight":"1.21"},"spacing":{"margin":{"top":"0px","bottom":"20px"}},"color":{"text":"var:preset|color|brandy-gray-6"}},"fontFamily":"fredoka"} -->
+			<p class="has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-6);margin-top:0px;margin-bottom:20px;font-size:21px;font-weight:500;line-height:1.21"><?php esc_html_e( 'Quick Links', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"17px"},"typography":{"fontSize":"16px","lineHeight":"1.21"}},"layout":{"type":"default"},"fontFamily":"fredoka"} -->
+			<div class="wp-block-group has-fredoka-font-family" style="font-size:16px;line-height:1.21">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#"><?php esc_html_e( 'About us', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#"><?php esc_html_e( 'Our services', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#"><?php esc_html_e( 'Get support', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#"><?php esc_html_e( 'Careers', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"250px"} -->
+		<div class="wp-block-column" style="flex-basis:250px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"21px","fontWeight":"500","lineHeight":"1.21"},"spacing":{"margin":{"top":"0px","bottom":"20px"}},"color":{"text":"var:preset|color|brandy-gray-6"}},"fontFamily":"fredoka"} -->
+			<p class="has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-6);margin-top:0px;margin-bottom:20px;font-size:21px;font-weight:500;line-height:1.21"><?php esc_html_e( 'Office', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"17px"},"typography":{"fontSize":"16px","lineHeight":"1.5"},"color":{"text":"var:preset|color|brandy-gray-7"}},"layout":{"type":"default"},"fontFamily":"fredoka"} -->
+			<div class="wp-block-group has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-7);font-size:16px;line-height:1.5">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'Playvora Sports Centre', 'bookster' ); ?><br /><?php esc_html_e( '123 Stadium Way, Westbrook City, ST.45678', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="mailto:contact@playvora.com">contact@playvora.com</a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="tel:+11234567890">(123) 456-7890</a></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"250px"} -->
+		<div class="wp-block-column" style="flex-basis:250px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"21px","fontWeight":"500","lineHeight":"1.21"},"spacing":{"margin":{"top":"0px","bottom":"20px"}},"color":{"text":"var:preset|color|brandy-gray-6"}},"fontFamily":"fredoka"} -->
+			<p class="has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-6);margin-top:0px;margin-bottom:20px;font-size:21px;font-weight:500;line-height:1.21"><?php esc_html_e( 'Work-time', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"17px"},"typography":{"fontSize":"16px","lineHeight":"1.21"},"color":{"text":"var:preset|color|brandy-gray-7"}},"layout":{"type":"default"},"fontFamily":"fredoka"} -->
+			<div class="wp-block-group has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-7);font-size:16px;line-height:1.21">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'Mon–Fri: 8:00 AM – 6:00 PM', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'Sat-Sun: 9:00 AM – 2:00 PM', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'Holiday: Closed', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'Book Online Anytime', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"460px"} -->
+		<div class="wp-block-column" style="flex-basis:460px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"21px","fontWeight":"500","lineHeight":"1.21"},"spacing":{"margin":{"top":"0px","bottom":"20px"}},"color":{"text":"var:preset|color|brandy-gray-6"}},"fontFamily":"fredoka"} -->
+			<p class="has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-6);margin-top:0px;margin-bottom:20px;font-size:21px;font-weight:500;line-height:1.21"><?php esc_html_e( 'Newsletter', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"16px","lineHeight":"1.5"},"spacing":{"margin":{"top":"0px","bottom":"25px"}},"color":{"text":"var:preset|color|brandy-gray-7"}},"fontFamily":"fredoka"} -->
+			<p class="has-text-color has-fredoka-font-family" style="color:var(--wp--preset--color--brandy-gray-7);margin-top:0px;margin-bottom:25px;font-size:16px;line-height:1.5"><?php esc_html_e( 'Enter your email to hear first about new venues, sessions and seasonal activities.', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:html -->
+			<form class="playvora-subscribe" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" style="display:flex;align-items:center;gap:8px;width:100%;max-width:460px;height:58px;padding:8px 8px 8px 20px;border-radius:12px;background:rgba(255,255,255,.2)">
+				<label class="screen-reader-text" for="playvora-newsletter-email"><?php echo esc_attr__( 'Email address', 'bookster' ); ?></label>
+				<svg width="20" height="18" viewBox="0 0 22 20" fill="none" aria-hidden="true" focusable="false" style="flex:none"><path stroke="#C9C9CA" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.902 6.851l-4.443 3.613c-.84.666-2.02.666-2.86 0l-4.48-3.613"></path><path stroke="#C9C9CA" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.909 19C18.95 19.008 21 16.51 21 13.438V6.57C21 3.499 18.95 1 15.909 1H6.09C3.05 1 1 3.499 1 6.57v6.868C1 16.51 3.05 19.008 6.091 19h9.818z" clip-rule="evenodd"></path></svg>
+				<input id="playvora-newsletter-email" type="email" name="email" autocomplete="off" placeholder="<?php echo esc_attr__( 'Enter your email', 'bookster' ); ?>" style="flex:1;min-width:0;padding:0;background:transparent;border:0;outline:none;color:#ffffff;font-size:16px;line-height:26px"/>
+				<button type="submit" style="flex:none;border:0;cursor:pointer;width:90px;height:42px;border-radius:8px;background:var(--wp--preset--color--brandy-primary);color:#232325;font-family:var(--wp--preset--font-family--montserrat);font-size:16px;font-weight:600;line-height:18px"><?php echo esc_html__( 'Submit', 'bookster' ); ?></button>
+			</form>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"brandy-gray-1","style":{"spacing":{"padding":{"top":"21px","bottom":"21px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-brandy-gray-1-background-color has-background" style="padding-top:21px;padding-bottom:21px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"30px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide">
+		<!-- wp:social-links {"iconColorValue":"#495C70","className":"is-style-logos-only","style":{"spacing":{"blockGap":{"left":"30px"}}}} -->
+		<ul class="wp-block-social-links has-icon-color is-style-logos-only">
+			<!-- wp:social-link {"url":"https://www.facebook.com/","service":"facebook"} /-->
+			<!-- wp:social-link {"url":"https://www.instagram.com/","service":"instagram"} /-->
+			<!-- wp:social-link {"url":"https://www.tiktok.com/","service":"tiktok"} /-->
+			<!-- wp:social-link {"url":"https://www.youtube.com/","service":"youtube"} /-->
+		</ul>
+		<!-- /wp:social-links -->
+
+		<!-- wp:paragraph {"style":{"typography":{"fontSize":"16px","lineHeight":"1.21"},"spacing":{"margin":{"top":"0px","bottom":"0px"}},"color":{"text":"#495C70"}},"fontFamily":"fredoka"} -->
+		<p class="has-text-color has-fredoka-font-family" style="color:#495C70;margin-top:0px;margin-bottom:0px;font-size:16px;line-height:1.21">&copy; 2026 Playvora.</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:html -->
+		<div style="display:flex;align-items:center;gap:40px;font-family:var(--wp--preset--font-family--fredoka);font-size:14px;line-height:16.94px;text-transform:uppercase;color:#495C70">
+			<span style="display:inline-flex;align-items:center;gap:7px"><?php echo esc_html__( 'English', 'bookster' ); ?><svg width="8" height="4" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false"><path d="M8.75 0.75L4.75 4.75L0.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+			<span style="display:inline-flex;align-items:center;gap:7px">Usd<svg width="8" height="4" viewBox="0 0 10 6" fill="none" aria-hidden="true" focusable="false"><path d="M8.75 0.75L4.75 4.75L0.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+		</div>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

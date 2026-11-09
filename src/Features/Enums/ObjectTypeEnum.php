@@ -12,6 +12,7 @@ class ObjectTypeEnum {
     const ASSIGNMENT  = 'assignment';
     const BOOKING     = 'booking';
     const TRANSACTION = 'transaction';
+    const ORDER       = 'order';
 
     const SERVICE          = 'service';
     const SERVICE_CATEGORY = 'serviceCategory';

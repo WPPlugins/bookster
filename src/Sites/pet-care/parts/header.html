@@ -1,0 +1,72 @@
+<?php
+/**
+ * Remit (Bookster Pet Care V2) niche header for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `header` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder JSON in sample-data/sample-header.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file. This part
+ * exists so the same design survives on a child theme that has no builder.
+ *
+ * One full-bleed 1920x80 bar on #EEE9DE (brandy-gray-2), contained to the 1440
+ * column (x=240..1680 at 1920): the lockup at 240, five nav items centred on
+ * the viewport with a 50px gap, and a 157x46 filled CTA ending flush on 1680.
+ * The topbar the design carries at 73:2342 is `visible:false` and is not built,
+ * and neither are the hidden cart/wishlist/account cluster (73:2400), the
+ * second button (73:2414), the socials (73:2415) or the search bar (73:2423).
+ *
+ * The lockup ships as ONE image: it renders two-tone (#A0714A "re" over
+ * #41362C "mit") while the node reports a single #41362C fill, and the builder
+ * `logo` element prints a title through esc_html(), so no span survives. Its
+ * drawn box is 101x28 at y=20 in an 80px bar — 20 above and 32 below — so the
+ * 12px bottom margin carries the 6px optical lift the design draws.
+ *
+ * "Download Bookster" links to wpbookster.com in a new tab.
+ *
+ * The theme button profile carries `line-height: 0.625` (a 10px line box),
+ * which is right for this single-line label but would overlap a wrapped one.
+ * The label does not wrap at any rung here — the CTA is 157px inside a 351px
+ * mobile bar — and the `white-space: nowrap` below makes that structural
+ * rather than incidental.
+ *
+ * There is no WooCommerce on this target: no cart, no mini-cart. The design
+ * draws no account control either, so none is placed. `ignoredHookedBlocks`
+ * keeps core/navigation from growing one if the plugin is ever installed
+ * alongside.
+ *
+ * @package Bookster
+ */
+
+$brandy_remit_nav = \Bookster\Sites\PetCareNicheSetup::nav_links();
+?>
+<!-- wp:group {"align":"full","backgroundColor":"brandy-gray-2","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px"},"dimensions":{"minHeight":"80px"},"position":{"type":"sticky","top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-brandy-gray-2-background-color has-background" style="min-height:80px;padding-top:0px;padding-bottom:0px">
+	<!-- wp:html -->
+	<style>.brandy-remit-cta .wp-element-button{white-space:nowrap}.brandy-remit-logo img{margin-bottom:12px}</style>
+	<!-- /wp:html -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"12px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"80px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="min-height:80px;padding-top:0px;padding-bottom:0px">
+		<!-- wp:image {"width":"101px","sizeSlug":"full","linkDestination":"custom","className":"brandy-remit-logo"} -->
+		<figure class="wp-block-image size-full is-resized brandy-remit-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/header-logo-lockup.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:101px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"brandy-gray-2","overlayTextColor":"brandy-foreground","metadata":{"ignoredHookedBlocks":["woocommerce/mini-cart","woocommerce/customer-account"]},"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"50px"},"typography":{"fontSize":"16px","fontWeight":"500","textTransform":"none"},"color":{"text":"var:preset|color|brandy-foreground"}}} -->
+		<?php foreach ( $brandy_remit_nav as $brandy_remit_item ) : ?>
+	<!-- wp:navigation-link {"label":<?php echo wp_json_encode( $brandy_remit_item[0] ); ?>,"url":"<?php echo esc_url( $brandy_remit_item[1] ); ?>"} /-->
+		<?php endforeach; ?>
+		<!-- /wp:navigation -->
+
+		<!-- wp:buttons {"className":"brandy-remit-cta","style":{"spacing":{"blockGap":"0px"}}} -->
+		<div class="wp-block-buttons brandy-remit-cta">
+			<!-- wp:button {"style":{"border":{"radius":"18px"},"spacing":{"padding":{"top":"18px","bottom":"18px","left":"22px","right":"22px"}}},"url":"https://wpbookster.com","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wpbookster.com" style="border-radius:18px;padding-top:18px;padding-right:22px;padding-bottom:18px;padding-left:22px" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Download Bookster', 'bookster' ); ?></a></div>
+			<!-- /wp:button -->
+		</div>
+		<!-- /wp:buttons -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

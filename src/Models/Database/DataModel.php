@@ -175,7 +175,7 @@ abstract class DataModel {
      * Updates specific columns of the model (not the whole object like save()).
      *
      * @param array $data Data to update.
-     * @return bool
+     * @return int|false Rows changed, or false on a database error.
      */
     public function update( $data = [] ) {
         // If not data, let save() handle this
@@ -186,21 +186,24 @@ abstract class DataModel {
         $success   = false;
         $protected = $this->protected_properties;
         if ( $this->{$this->primary_key} ) {
-            // Update
-            $success = $wpdb->update( // phpcs:ignore
-                $this->tablename,
-                array_filter(
-                    $data,
-                    function( $key ) use ( $protected ) {
-                        return ! in_array( $key, $protected, true );
-                    },
-                    ARRAY_FILTER_USE_KEY
-                ),
-                [ $this->primary_key => $this->attributes[ $this->primary_key ] ]
+            $columns = array_filter(
+                $data,
+                function( $key ) use ( $protected ) {
+                    return ! in_array( $key, $protected, true );
+                },
+                ARRAY_FILTER_USE_KEY
             );
+            // Add-on fields are excluded from the columns and saved by the `_updated` / `_saved` hooks.
+            // With only those there is no column to write, and `UPDATE … SET WHERE` is a syntax error.
+            $success = empty( $columns )
+                ? 0
+                : $wpdb->update( $this->tablename, $columns, [ $this->primary_key => $this->attributes[ $this->primary_key ] ] ); // phpcs:ignore
             if ( false !== $success ) {
                 foreach ( $data as $key => $value ) {
-                    $this->$key = $value;
+                    // The hooks save add-on fields under this id; a payload must not move them to another record.
+                    if ( $key !== $this->primary_key ) {
+                        $this->$key = $value;
+                    }
                 }
                 $this->cast_attributes();
                 do_action( 'bookster_data_model_' . static::TABLE . '_updated', $this );
@@ -258,13 +261,29 @@ abstract class DataModel {
         unset( $args['offset'] );
         $keywords = isset( $args['keywords'] ) ? sanitize_text_field( $args['keywords'] ) : null;
         unset( $args['keywords'] );
+        $in_args = isset( $args['in_args'] ) ? $args['in_args'] : [];
+        unset( $args['in_args'] );
         // Build query and retrieve
         $builder = new QueryBuilder( static::TABLE . '_count' );
-        return $builder->from( static::TABLE . ' as `' . static::TABLE . '`' )
+        $builder->from( static::TABLE . ' as `' . static::TABLE . '`' )
             ->keywords( $keywords, static::$keywords )
-            ->where( $args )
-            ->count();
+            ->where( $args );
+        foreach ( $in_args as $column => $in_arg ) {
+            $builder->where( [ 'raw' => static::build_in_query( $in_arg['values'], $in_arg['placeholder'], $column, $in_arg['alias'] ?? static::TABLE ) ] );
+        }
+        return $builder->count();
     }
+    /**
+     * Keeps only the model's properties, so keys a request carries for other purposes cannot fail a save.
+     *
+     * @param array $attributes
+     * @return array
+     */
+    public static function pick_properties( array $attributes ): array {
+        $model = new static();
+        return array_intersect_key( $attributes, array_flip( $model->properties ) );
+    }
+
     /**
      * Static constructor that inserts record in database and fills model.
      *
@@ -406,6 +425,11 @@ abstract class DataModel {
 
     public static function build_in_query( $values, $placeholder, $column, $table_alias = false ) {
         global $wpdb;
+        if ( ! in_array( $placeholder, WhereArgs::PLACEHOLDERS, true )
+            || ! WhereArgs::is_identifier( $column, false === $table_alias )
+            || ( false !== $table_alias && ! WhereArgs::is_identifier( $table_alias, false ) ) ) {
+            throw new \Exception( 'Invalid IN clause.' );
+        }
         if ( false === $table_alias ) {
             $table_column = $column;
         } else {

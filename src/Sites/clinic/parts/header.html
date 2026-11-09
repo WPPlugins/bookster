@@ -1,0 +1,90 @@
+<?php
+/**
+ * SmileClinic (Bookster Clinic V2) niche header for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `header` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder JSON in sample-data/sample-header.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file. This part
+ * exists so the same design survives on a child theme that has no builder.
+ *
+ * One full-bleed 1920x96 bar contained to the 1440 column (x=240..1680 at 1920,
+ * node 120:12388: padding 25/240, SPACE_BETWEEN): the lockup at 240, six nav
+ * items on a 30px gap, then a 181x46 dark CTA and a 46x46 #F7F9FC chip holding
+ * an 18px person glyph, ending flush on 1680.
+ *
+ * Ground: the bar's own white fill is `visible:false`; what shows through is the
+ * wrapper gradient 120:12386, which is #FFFFFF..#EEFCFF..#FFFFFF over 1250px and
+ * is therefore within half a step of white across the header's first 96px. It is
+ * painted as white here, with the drawn 1px bottom rule (#F7F9FC, INSIDE, bottom
+ * only) as a real border.
+ *
+ * The lockup ships as ONE image. Both wordmarks in this design are FREDOKA in two
+ * weights (400 "Smile" + 500 "Clinic") applied through characterStyleOverrides —
+ * the node's base style block reports Lexend and is not what is drawn — and no
+ * site-title block can express two weights, so node 120:12389 was exported with
+ * `svg_outline_text=true` and rasterised. The Figma frame is 249x36 but 45px of
+ * that is trailing padding, so the delivered file is trimmed to ink: 202.75x37.
+ *
+ * The nav labels are the drawn six. Their targets come from the run's ruled
+ * nav-anchor contract: the header names Treatments / Results / Supports and no
+ * section carries those names, but the bands exist under others — `services` IS
+ * the treatments band, `testimonials` IS patient results, and `#brandy-footer`
+ * is the id the theme's own footer-layout.php gives <footer>. The list lives in
+ * ClinicNicheSetup::nav_items(), shared with the Header Builder's Primary menu
+ * (NicheNav).
+ *
+ * "Download Bookster" is drawn verbatim (120:12406): the Bookster product pitch,
+ * linking to wpbookster.com in a new tab.
+ *
+ * The row carries core position support so it pins on scroll, matching the
+ * builder template's `sticky_on: "middle"`. The header STACKS above the hero — it
+ * is a 96px band that occupies its own height, not an overlay, which is why the
+ * builder template's `transparent.enabled` is false.
+ *
+ * There is no WooCommerce on this target: no cart, no mini-cart, no customer
+ * account. `ignoredHookedBlocks` keeps core/navigation from growing one if the
+ * plugin is ever installed alongside.
+ *
+ * @package Bookster
+ */
+
+$brandy_clinic_v2_icon_chip = 'display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--wp--preset--color--brandy-gray-3);color:var(--wp--preset--color--brandy-foreground)';
+
+$brandy_clinic_v2_nav = \Bookster\Sites\ClinicNicheSetup::nav_links();
+?>
+<!-- wp:group {"align":"full","backgroundColor":"white","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px"},"dimensions":{"minHeight":"96px"},"position":{"type":"sticky","top":"0px"},"border":{"bottom":{"color":"var(--wp--preset--color--brandy-gray-3)","width":"1px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-white-background-color has-background" style="border-bottom-color:var(--wp--preset--color--brandy-gray-3);border-bottom-width:1px;min-height:96px;padding-top:0px;padding-bottom:0px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"30px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"95px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="min-height:95px;padding-top:0px;padding-bottom:0px">
+		<!-- wp:image {"width":"203px","sizeSlug":"full","linkDestination":"custom","className":"brandy-clinic-v2-logo"} -->
+		<figure class="wp-block-image size-full is-resized brandy-clinic-v2-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/header-logo.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:203px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"white","overlayTextColor":"brandy-foreground","metadata":{"ignoredHookedBlocks":["woocommerce/mini-cart","woocommerce/customer-account"]},"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"30px"},"typography":{"fontSize":"16px","fontWeight":"400","lineHeight":"1.21","textTransform":"none"},"color":{"text":"var:preset|color|brandy-foreground"}}} -->
+		<?php foreach ( $brandy_clinic_v2_nav as $brandy_clinic_v2_nav_item ) : ?>
+	<!-- wp:navigation-link {"label":<?php echo wp_json_encode( $brandy_clinic_v2_nav_item[0] ); ?>,"url":"<?php echo esc_url( $brandy_clinic_v2_nav_item[1] ); ?>"} /-->
+		<?php endforeach; ?>
+		<!-- /wp:navigation -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+		<div class="wp-block-group">
+			<!-- wp:buttons {"style":{"spacing":{"blockGap":"0px"}}} -->
+			<div class="wp-block-buttons">
+				<!-- wp:button {"textColor":"white","style":{"color":{"background":"var:preset|color|brandy-foreground"},"border":{"radius":"12px"},"spacing":{"padding":{"top":"13.32px","bottom":"13.32px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px","fontWeight":"500","lineHeight":"1.21","textTransform":"none"},"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"url":"https://wpbookster.com","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+				<div class="wp-block-button"><a class="wp-block-button__link has-white-color has-text-color has-background has-link-color has-custom-font-size wp-element-button" href="https://wpbookster.com" style="border-radius:12px;background-color:var(--wp--preset--color--brandy-foreground);padding-top:13.32px;padding-right:20px;padding-bottom:13.32px;padding-left:20px;font-size:16px;font-weight:500;line-height:1.21;text-transform:none" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Download Bookster', 'bookster' ); ?></a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+
+			<!-- wp:html -->
+			<a href="<?php echo esc_url( \brandy_get_login_url() ); ?>" aria-label="<?php echo esc_attr__( 'Log in', 'bookster' ); ?>" style="<?php echo esc_attr( $brandy_clinic_v2_icon_chip ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M17 8C17 10.7614 14.7614 13 12 13C9.23858 13 7 10.7614 7 8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8Z" stroke="currentColor" stroke-width="2"/><path d="M3 21C3.95728 17.9237 6.41998 17 12 17C17.58 17 20.0427 17.9237 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

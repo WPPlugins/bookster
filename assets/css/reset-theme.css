@@ -18,8 +18,18 @@ div.bookster-root table tr th {
   background-color: unset;
   border: unset;
 }
+div.bookster-root .rdp-month table tbody tr td {
+  border: 0;
+  padding: 0;
+}
+div.bookster-root .rdp-month table thead tr th {
+  padding: 0;
+}
 div.bookster-root svg {
   display: inline;
+}
+div.bookster-root svg[fill=none] {
+  fill: none;
 }
 
 html body[data-scroll-locked] {
@@ -28,8 +38,12 @@ html body[data-scroll-locked] {
   overflow-y: auto !important;
 }
 
-div.bookster-root * {
-  font-family: var(--btr-font-body);
+div.bookster-root :is(input, button, select, optgroup, textarea, label, legend) {
+  font-family: inherit;
+}
+
+div.bookster-root :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
 }
 
 .bookster-root h2,
@@ -40,18 +54,21 @@ div.bookster-root * {
   text-transform: none;
   color: var(--btr-foreground);
 }
-.bookster-root [type='button'],
-.bookster-root [type='submit'],
+.bookster-root [type=button],
+.bookster-root [type=submit],
 .bookster-root button {
   text-transform: none;
 }
-.bookster-root [type='button']:focus,
-.bookster-root [type='button']:hover,
-.bookster-root [type='submit']:focus,
-.bookster-root [type='submit']:hover,
+.bookster-root [type=button]:focus, .bookster-root [type=button]:hover,
+.bookster-root [type=submit]:focus,
+.bookster-root [type=submit]:hover,
 .bookster-root button:focus,
 .bookster-root button:hover {
   outline: unset;
+}
+.bookster-root button:not([class*="bw:before:"])::before,
+.bookster-root button:not([class*="bw:after:"])::after {
+  content: none;
 }
 .bookster-root article,
 .bookster-root aside,
@@ -93,14 +110,7 @@ div.bookster-root * {
 .bookster-root ul {
   color: var(--btr-foreground);
 }
-.bookster-root :where(input)[type='email'],
-.bookster-root :where(input)[type='number'],
-.bookster-root :where(input)[type='password'],
-.bookster-root :where(input)[type='reset'],
-.bookster-root :where(input)[type='search'],
-.bookster-root :where(input)[type='tel'],
-.bookster-root :where(input)[type='text'],
-.bookster-root :where(input)[type='url'] {
+.bookster-root :where(input)[type=email], .bookster-root :where(input)[type=number], .bookster-root :where(input)[type=password], .bookster-root :where(input)[type=reset], .bookster-root :where(input)[type=search], .bookster-root :where(input)[type=tel], .bookster-root :where(input)[type=text], .bookster-root :where(input)[type=url] {
   border: initial;
 }
 .bookster-root select,

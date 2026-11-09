@@ -10,4 +10,6 @@ class PaymentGatewayEnum {
     const LATER  = 'payment-later';
     const STRIPE = 'payment-stripe';
     const PAYPAL = 'payment-paypal';
+    /** Recorded by staff, e.g. "Complete Payment" on an order. */
+    const MANUAL = 'payment-manual';
 }

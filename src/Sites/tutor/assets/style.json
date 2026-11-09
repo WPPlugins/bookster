@@ -1,0 +1,264 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/theme.json",
+ "version": 3,
+ "title": "Bookster Tutor styles",
+ "description": "LeaBloom - online tutoring and course booking",
+ "settings": {
+  "color": {
+   "palette": [
+    {
+     "color": "#DB6398",
+     "slug": "brandy-primary",
+     "name": "Brandy Primary"
+    },
+    {
+     "color": "#DB63981A",
+     "slug": "brandy-primary-10",
+     "name": "Brandy Primary 10%"
+    },
+    {
+     "color": "#1F2937",
+     "slug": "brandy-secondary",
+     "name": "Brandy Secondary"
+    },
+    {
+     "color": "#1F2937",
+     "slug": "brandy-foreground",
+     "name": "Brandy Primary Foreground"
+    },
+    {
+     "color": "#6B7280",
+     "slug": "brandy-muted-foreground",
+     "name": "Brandy Muted Foreground"
+    },
+    {
+     "color": "#EAE2E6",
+     "slug": "brandy-border",
+     "name": "Brandy Border"
+    },
+    {
+     "color": "#EAE2E6",
+     "slug": "brandy-gray-4",
+     "name": "Brandy Gray 4"
+    }
+   ],
+   "gradients": [
+    {
+     "slug": "gradient-1",
+     "name": "Gradient 1",
+     "gradient": "linear-gradient(242deg, rgba(255,255,255,0) 0%, rgba(172,172,172,0.33) 33%, #000000 100%)"
+    }
+   ]
+  },
+  "typography": {
+   "fontFamilies": [
+    {
+     "fontFamily": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+     "slug": "system-fonts",
+     "name": "System fonts"
+    },
+    {
+     "fontFace": [
+      {
+       "fontFamily": "Outfit",
+       "fontStyle": "normal",
+       "fontWeight": "100 900",
+       "src": [
+        "file:./assets/fonts/outfit/outfit-regular.woff2"
+       ]
+      }
+     ],
+     "fontFamily": "\"Outfit\", sans-serif",
+     "name": "Outfit",
+     "slug": "outfit"
+    },
+    {
+     "fontFace": [
+      {
+       "fontFamily": "Baloo 2",
+       "fontStyle": "normal",
+       "fontWeight": "400 800",
+       "fontDisplay": "swap",
+       "src": [
+        "[bookster_sites_url]fonts/baloo-2/baloo-2-regular.woff2"
+       ]
+      }
+     ],
+     "fontFamily": "\"Baloo 2\", system-ui, sans-serif",
+     "name": "Baloo 2",
+     "slug": "baloo-2"
+    },
+    {
+     "fontFace": [
+      {
+       "fontFamily": "Lora",
+       "fontStyle": "normal",
+       "fontWeight": "400 700",
+       "fontDisplay": "swap",
+       "src": [
+        "[bookster_sites_url]fonts/lora/lora-regular.woff2"
+       ]
+      }
+     ],
+     "fontFamily": "\"Lora\", Georgia, serif",
+     "name": "Lora",
+     "slug": "lora"
+    }
+   ]
+  },
+  "shadow": {
+   "presets": [
+    {
+     "slug": "sm",
+     "name": "Small",
+     "shadow": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)"
+    },
+    {
+     "slug": "md",
+     "name": "Medium",
+     "shadow": "0 4px  10px 0 rgba( 0, 0, 0, 0.3 )"
+    },
+    {
+     "slug": "base",
+     "name": "Base",
+     "shadow": "0 4px  20px 0 #00000026"
+    },
+    {
+     "slug": "lg",
+     "name": "Large",
+     "shadow": "0 8px  15px 0 rgba( 0, 0, 0, 0.3 )"
+    },
+    {
+     "slug": "shadow-1",
+     "name": "Shadow 1",
+     "shadow": "0 5px 35px 0 rgba(0, 0, 0, 0.05)"
+    },
+    {
+     "slug": "shadow-2",
+     "name": "Shadow 2",
+     "shadow": "0 1px 2px 0 rgba(0, 0, 0, 0.05)"
+    },
+    {
+     "slug": "shadow-3",
+     "name": "Shadow 3",
+     "shadow": "0 1px 2px 0 rgba(0, 0, 0, 0.03)"
+    },
+    {
+     "slug": "shadow-4",
+     "name": "Shadow 4",
+     "shadow": "0 7px 35px 0 rgba(0, 0, 0, 0.05)"
+    },
+    {
+     "slug": "shadow-5",
+     "name": "Shadow 5",
+     "shadow": "0 10px 35px 0 rgba(0, 0, 0, 0.1)"
+    }
+   ]
+  },
+  "layout": {
+   "wideSize": "1440px"
+  },
+  "custom": {
+   "radius": "30px",
+   "input": {
+    "borderRadius": "14px"
+   },
+   "color": {
+    "button": {
+     "outline": {
+      "hoverForeground": "var:preset|color|white",
+      "hoverBackground": "var:preset|color|brandy-foreground",
+      "hoverBorder": "var:preset|color|brandy-foreground"
+     }
+    }
+   }
+  }
+ },
+ "styles": {
+  "color": {
+   "background": "var:preset|color|white",
+   "text": "var:preset|color|brandy-foreground"
+  },
+  "typography": {
+   "fontFamily": "var:preset|font-family|baloo-2",
+   "fontSize": "16px",
+   "lineHeight": "1.6"
+  },
+  "elements": {
+   "heading": {
+    "typography": {
+     "fontFamily": "var:preset|font-family|lora",
+     "fontWeight": "600",
+     "lineHeight": "1.25"
+    },
+    "color": {
+     "text": "var:preset|color|brandy-foreground"
+    }
+   },
+   "button": {
+    "color": {
+     "text": "var:preset|color|white",
+     "background": "var:preset|color|brandy-primary"
+    },
+    ":hover": {
+     "color": {
+      "text": "var:preset|color|white",
+      "background": "#c15786"
+     }
+    },
+    "border": {
+     "radius": "14px"
+    },
+    "typography": {
+     "fontFamily": "var:preset|font-family|baloo-2",
+     "fontSize": "16px",
+     "fontWeight": "500",
+     "lineHeight": "1.25"
+    },
+    "spacing": {
+     "padding": {
+      "left": "18px",
+      "right": "18px",
+      "top": "11px",
+      "bottom": "11px"
+     }
+    }
+   },
+   "link": {
+    "color": {
+     "text": "var:preset|color|brandy-foreground"
+    },
+    ":hover": {
+     "color": {
+      "text": "var:preset|color|brandy-primary"
+     }
+    }
+   }
+  },
+  "blocks": {
+   "core/button": {
+    "variations": {
+     "outline": {
+      "color": {
+       "text": "var:preset|color|brandy-foreground",
+       "background": "var:preset|color|white"
+      },
+      "border": {
+       "width": "1.5px",
+       "color": "var:preset|color|brandy-foreground"
+      },
+      "shadow": "none",
+      "spacing": {
+       "padding": {
+        "left": "16.5px",
+        "right": "16.5px",
+        "top": "9.5px",
+        "bottom": "9.5px"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

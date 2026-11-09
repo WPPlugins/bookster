@@ -3,6 +3,7 @@ namespace Bookster\Features\Errors;
 
 use Bookster\Features\Errors\Interfaces\ResponsableException;
 use Bookster\Features\Errors\Interfaces\LoggableException;
+use Bookster\Features\Enums\LogLevelEnum;
 use Bookster\Models\LogModel;
 
 /**
@@ -23,6 +24,7 @@ class GeneralException extends \Exception implements ResponsableException, Logga
 
     public function get_log_model(): LogModel {
         $log              = new LogModel();
+        $log->log_level   = $this->status_code >= 500 ? LogLevelEnum::ERROR : LogLevelEnum::WARNING;
         $log->log_message = $this->getMessage();
         $log->log_detail  = [
             'trace' => $this->getTrace(),

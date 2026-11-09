@@ -1,0 +1,190 @@
+<?php
+/**
+ * Tutor (LeaBloom) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Footer Builder equivalent is sample-data/sample-footer.json; this file is
+ * only reached when the active theme has no builder support.
+ *
+ * Figma 120:9948, 1920x422 on a 1440 content column with a 240 side gutter,
+ * painting a real visible #FFFFFF. It owns the 60px above it (the wrapper
+ * 120:9938 carries that as itemSpacing) and 100px between its two rows.
+ *
+ * Top row 120:9949: four columns 338 / 215 / 213 / 338 with three 112 gutters.
+ * Column 1 is the footer lockup (155x36 - its own export, RMSE 0.134 against
+ * the header's 178x42, so not a scale of it), a blurb and four 44px social
+ * discs filled #151619 at 6%. Bottom bar 120:10041 carries a 1px TOP-ONLY
+ * #ECF0FF rule across the 1440 column, copyright left and legal links right.
+ *
+ * Every visible string in the top row is #151619 and the bottom bar is
+ * #495C70. Neither is a palette entry on this run, so both stay literal.
+ *
+ * Figma trims text boxes to CAP_HEIGHT, so drawn gaps that start or end on type
+ * are short of the CSS line box by the half-leading; the values here are the
+ * compensated ones, measured against the render (Baloo 2 20/30 sits 8.74 below
+ * its box top, 16/26 sits 7.69, Lora 18/23.04 sits 5.42).
+ *
+ * Copy follows the run's copyDecisions: the clinic blurb, the gym Office block,
+ * "Transformation Gallery" and the mis-slotted "Terms & Conditions" all ship
+ * replaced, and the drawn "(c) 2025" ships as the live year because a stale one
+ * dates the site on the day the buyer installs it.
+ *
+ * The wrapper carries the `brandy-footer` anchor so a nav item pointing at
+ * #brandy-footer resolves in this mode too - the builder footer renders that id
+ * itself.
+ *
+ * @package Bookster
+ */
+
+?>
+<!-- wp:group {"align":"full","anchor":"brandy-footer","backgroundColor":"white","style":{"spacing":{"padding":{"top":"60px","bottom":"0px"},"blockGap":"0px"},"elements":{"link":{"color":{"text":"#151619"},":hover":{"color":{"text":"var:preset|color|brandy-primary"}}}}},"layout":{"type":"constrained"}} -->
+<div id="brandy-footer" class="wp-block-group alignfull has-white-background-color has-background has-link-color" style="padding-top:60px;padding-bottom:0px">
+	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"112px"},"margin":{"bottom":"89px"}}}} -->
+	<div class="wp-block-columns alignwide" style="margin-bottom:89px">
+		<!-- wp:column {"width":"338px","style":{"spacing":{"blockGap":"21px"}}} -->
+		<div class="wp-block-column" style="flex-basis:338px">
+			<!-- wp:image {"width":"155px","href":"<?php echo esc_url( home_url( '/' ) ); ?>","linkDestination":"custom","sizeSlug":"full","style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<figure class="wp-block-image size-full is-resized" style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/tutor/footer-logo.webp" alt="<?php echo esc_attr__( 'LeaBloom', 'bookster' ); ?>" style="width:155px"/></a></figure>
+			<!-- /wp:image -->
+
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"20px","fontWeight":"400","lineHeight":"1.5"},"spacing":{"margin":{"top":"0px","bottom":"0px"}},"color":{"text":"#151619"}},"fontFamily":"baloo-2"} -->
+			<p class="has-text-color has-baloo-2-font-family" style="color:#151619;margin-top:0px;margin-bottom:0px;font-size:20px;font-weight:400;line-height:1.5"><?php esc_html_e( 'Start your learning journey with expert tutors, flexible scheduling, and support built around you.', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:social-links {"iconColorValue":"#495C70","iconBackgroundColorValue":"#1516190F","size":"has-normal-icon-size","style":{"spacing":{"blockGap":{"left":"20px"},"margin":{"top":"20px","bottom":"0px"}}}} -->
+			<ul class="wp-block-social-links has-normal-icon-size has-icon-color has-icon-background-color" style="margin-top:20px;margin-bottom:0px">
+				<!-- wp:social-link {"url":"https://www.facebook.com/","service":"facebook"} /-->
+				<!-- wp:social-link {"url":"https://www.instagram.com/","service":"instagram"} /-->
+				<!-- wp:social-link {"url":"https://www.tiktok.com/","service":"tiktok"} /-->
+				<!-- wp:social-link {"url":"https://www.youtube.com/","service":"youtube"} /-->
+			</ul>
+			<!-- /wp:social-links -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"215px"} -->
+		<div class="wp-block-column" style="flex-basis:215px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","fontWeight":"600","lineHeight":"1.28"},"spacing":{"margin":{"top":"0px","bottom":"32px"}},"color":{"text":"#151619"}},"fontFamily":"lora"} -->
+			<p class="has-text-color has-lora-font-family" style="color:#151619;margin-top:0px;margin-bottom:32px;font-size:18px;font-weight:600;line-height:1.28"><?php esc_html_e( 'Quick Links', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"14px"},"typography":{"fontSize":"16px","lineHeight":"1.625"},"color":{"text":"#151619"}},"layout":{"type":"default"},"fontFamily":"baloo-2"} -->
+			<div class="wp-block-group has-text-color has-baloo-2-font-family" style="color:#151619;font-size:16px;line-height:1.625">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_about_us_page_url() ); ?>"><?php esc_html_e( 'About Us', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#our-courses"><?php esc_html_e( 'Class Schedule', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#our-courses"><?php esc_html_e( 'Pricing Plans', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_blog_page_url() ); ?>"><?php esc_html_e( 'Blog', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_contact_us_page_url() ); ?>"><?php esc_html_e( 'Contact', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"213px"} -->
+		<div class="wp-block-column" style="flex-basis:213px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","fontWeight":"600","lineHeight":"1.28"},"spacing":{"margin":{"top":"0px","bottom":"32px"}},"color":{"text":"#151619"}},"fontFamily":"lora"} -->
+			<p class="has-text-color has-lora-font-family" style="color:#151619;margin-top:0px;margin-bottom:32px;font-size:18px;font-weight:600;line-height:1.28"><?php esc_html_e( 'Programs', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"14px"},"typography":{"fontSize":"16px","lineHeight":"1.625"},"color":{"text":"#151619"}},"layout":{"type":"default"},"fontFamily":"baloo-2"} -->
+			<div class="wp-block-group has-text-color has-baloo-2-font-family" style="color:#151619;font-size:16px;line-height:1.625">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#programs"><?php esc_html_e( 'Group Classes', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#our-courses"><?php esc_html_e( 'Classes &amp; Schedule', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#testimonial"><?php esc_html_e( 'Student Results', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="#our-courses"><?php esc_html_e( 'Online Programs', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_contact_us_page_url() ); ?>"><?php esc_html_e( 'Help &amp; FAQs', 'bookster' ); ?></a></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+
+		<!-- wp:column {"width":"338px"} -->
+		<div class="wp-block-column" style="flex-basis:338px">
+			<!-- wp:paragraph {"style":{"typography":{"fontSize":"18px","fontWeight":"600","lineHeight":"1.28"},"spacing":{"margin":{"top":"0px","bottom":"32px"}},"color":{"text":"#151619"}},"fontFamily":"lora"} -->
+			<p class="has-text-color has-lora-font-family" style="color:#151619;margin-top:0px;margin-bottom:32px;font-size:18px;font-weight:600;line-height:1.28"><?php esc_html_e( 'Office', 'bookster' ); ?></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:group {"style":{"spacing":{"blockGap":"29px"},"typography":{"fontSize":"16px","lineHeight":"1.625"},"color":{"text":"#151619"}},"layout":{"type":"default"},"fontFamily":"baloo-2"} -->
+			<div class="wp-block-group has-text-color has-baloo-2-font-family" style="color:#151619;font-size:16px;line-height:1.625">
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><?php esc_html_e( 'A: LeaBloom Learning Centre', 'bookster' ); ?><br /><?php esc_html_e( '123 Learning Lane, Riverside, CA 92501', 'bookster' ); ?><br /><?php esc_html_e( 'California, USA', 'bookster' ); ?></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="mailto:contact@leabloom.com">E: contact@leabloom.com</a></p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+				<p style="margin-top:0px;margin-bottom:0px"><a href="tel:+15550182240">P: (555) 018-2240</a></p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"33px","bottom":"32px"},"blockGap":"30px"},"border":{"top":{"color":"#ECF0FF","width":"1px"}},"elements":{"link":{"color":{"text":"#495C70"},":hover":{"color":{"text":"var:preset|color|brandy-primary"}}}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide has-link-color" style="border-top-color:#ECF0FF;border-top-width:1px;padding-top:33px;padding-bottom:32px">
+		<!-- wp:paragraph {"style":{"typography":{"fontSize":"16px","lineHeight":"1.574"},"spacing":{"margin":{"top":"0px","bottom":"0px"}},"color":{"text":"#495C70"}},"fontFamily":"baloo-2"} -->
+		<p class="has-text-color has-baloo-2-font-family" style="color:#495C70;margin-top:0px;margin-bottom:0px;font-size:16px;line-height:1.574">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php esc_html_e( 'LeaBloom. All rights reserved.', 'bookster' ); ?></p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"12px"},"typography":{"fontSize":"16px","lineHeight":"1.574"},"color":{"text":"#495C70"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"},"fontFamily":"baloo-2"} -->
+		<div class="wp-block-group has-text-color has-baloo-2-font-family" style="color:#495C70;font-size:16px;line-height:1.574">
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_privacy_policy_page_url() ); ?>"><?php esc_html_e( 'Privacy Policy', 'bookster' ); ?></a></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<p style="margin-top:0px;margin-bottom:0px" aria-hidden="true">//</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_terms_and_conditions_page_url() ); ?>"><?php esc_html_e( 'Terms of Use', 'bookster' ); ?></a></p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<p style="margin-top:0px;margin-bottom:0px" aria-hidden="true">//</p>
+			<!-- /wp:paragraph -->
+
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"0px","bottom":"0px"}}}} -->
+			<p style="margin-top:0px;margin-bottom:0px"><a href="<?php echo esc_url( brandy_get_privacy_policy_page_url() ); ?>"><?php esc_html_e( 'Cookies', 'bookster' ); ?></a></p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

@@ -6,6 +6,7 @@ use Bookster\Features\Logger;
 use Bookster\Features\Email\DTOs\TemplateOptions;
 use Bookster\Features\Email\DTOs\GeneralOptions;
 use Bookster\Features\Email\EmailLoader\ApptNoticeEmailLoader;
+use Bookster\Features\Notice\NoticeScope;
 use Bookster\Models\AppointmentModel;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
@@ -59,8 +60,9 @@ class EmailService extends BaseService {
      * @param AppointmentModel $appt
      * @param BookingModel     $booking
      * @param string           $notice_event
+     * @param NoticeScope|null $scope        Several bookings; null for one.
      */
-    public function send_appt_notice_manager( $appt, $booking, $notice_event ) {
+    public function send_appt_notice_manager( $appt, $booking, $notice_event, $scope = null ) {
         $email_settings    = $this->settings_service->get_manager_data()['emailSettings'];
         $manager_email     = $email_settings['manager_email']['recipient'];
         $manager_cc_emails = $email_settings['manager_email']['cc_emails'];
@@ -71,7 +73,9 @@ class EmailService extends BaseService {
             GeneralOptions::from_json( $email_settings['general_options'] ),
             TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
             [ $manager_email ],
-            $manager_cc_emails
+            $manager_cc_emails,
+            [],
+            $scope
         );
         return $this->send_mail_loader( $mail_loader );
     }
@@ -80,17 +84,24 @@ class EmailService extends BaseService {
      * @param AppointmentModel $appt
      * @param BookingModel     $booking
      * @param string           $notice_event
+     * @param NoticeScope|null $scope        Several bookings; null for one.
      */
-    public function send_appt_notice_customer( $appt, $booking, $notice_event ) {
+    public function send_appt_notice_customer( $appt, $booking, $notice_event, $scope = null ) {
         $email_settings = $this->settings_service->get_manager_data()['emailSettings'];
-        $customer_email = $booking->customer->email;
+        $customer_email = $booking->customer->email ?? '';
+        if ( empty( $customer_email ) ) {
+            return;
+        }
 
         $mail_loader = new ApptNoticeEmailLoader(
             $appt,
             $booking,
             GeneralOptions::from_json( $email_settings['general_options'] ),
             TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
-            [ $customer_email ]
+            [ $customer_email ],
+            [],
+            [],
+            $scope
         );
         return $this->send_mail_loader( $mail_loader );
     }
@@ -99,22 +110,27 @@ class EmailService extends BaseService {
      * @param AppointmentModel $appt
      * @param BookingModel     $booking
      * @param string           $notice_event
+     * @param NoticeScope|null $scope        Several bookings; null for one.
+     * @param int[]|null       $agent_ids    Only these agents of the appointment; null for all.
      */
-    public function send_appt_notice_agent( $appt, $booking, $notice_event ) {
+    public function send_appt_notice_agent( $appt, $booking, $notice_event, $scope = null, $agent_ids = null ) {
         $email_settings = $this->settings_service->get_manager_data()['emailSettings'];
-        $agent_emails   = array_map(
-            function( $agent ) {
-                return $agent->email;
-            },
-            $appt->agents
-        );
+        $agent_emails   = [];
+        foreach ( $appt->agents as $agent ) {
+            if ( null === $agent_ids || in_array( (int) $agent->agent_id, $agent_ids, true ) ) {
+                $agent_emails[] = $agent->email;
+            }
+        }
 
         $mail_loader = new ApptNoticeEmailLoader(
             $appt,
             $booking,
             GeneralOptions::from_json( $email_settings['general_options'] ),
             TemplateOptions::from_json( $email_settings['notifications'][ $notice_event ], $notice_event ),
-            $agent_emails
+            $agent_emails,
+            [],
+            [],
+            $scope
         );
         return $this->send_mail_loader( $mail_loader );
     }
@@ -157,15 +173,13 @@ class EmailService extends BaseService {
                         'name' => 'Greatest Service Ever',
                     ]
                 ),
-                '_agents'        => wp_json_encode(
+                '_agents'        => [
                     [
-                        [
-                            'agent_id'   => -1,
-                            'first_name' => 'Emma',
-                            'last_name'  => 'Harper',
-                        ],
-                    ]
-                ),
+                        'agent_id'   => -1,
+                        'first_name' => 'Emma',
+                        'last_name'  => 'Harper',
+                    ],
+                ],
 
             ]
         );

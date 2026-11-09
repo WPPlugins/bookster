@@ -3,6 +3,7 @@ namespace Bookster\Engine\Register;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Scripts\EnqueueLogic;
+use Bookster\Features\Scripts\ScriptLocaleData;
 use Bookster\Features\Scripts\ScriptName;
 
 /**
@@ -18,7 +19,8 @@ class RegisterFacade {
         $is_prod = EnqueueLogic::get_instance()->is_prod();
 
         add_action( 'init', [ $this, 'register_all_assets' ] );
-        add_filter( 'pre_load_script_translations', [ $this, 'use_mo_file_for_script_translations' ], 10, 4 );
+        // After the add-ons' own filters, which build the same data from `entries`.
+        add_filter( 'pre_load_script_translations', [ $this, 'use_mo_file_for_script_translations' ], 20, 4 );
 
         if ( $is_prod && class_exists( '\Bookster\Engine\Register\RegisterProd' ) ) {
             \Bookster\Engine\Register\RegisterProd::get_instance();
@@ -29,7 +31,6 @@ class RegisterFacade {
 
     public function register_all_assets() {
         wp_register_style( ScriptName::STYLE_BOOKSTER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/style.css', [], BOOKSTER_VERSION );
-        wp_register_style( ScriptName::STYLE_BOOKSTER_FONT, 'https://fonts.googleapis.com/css2?family=Roboto:wght@400..700&display=swap', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ADMIN_HIDDEN, BOOKSTER_PLUGIN_URL . 'assets/css/admin-hidden.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_RESET_THEME, BOOKSTER_PLUGIN_URL . 'assets/css/reset-theme.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_INCLUDE, BOOKSTER_PLUGIN_URL . 'assets/css/include-style.min.css', [], BOOKSTER_VERSION );
@@ -95,25 +96,26 @@ class RegisterFacade {
         $all_handles = [
             ScriptName::PAGE_MANAGER,
             ScriptName::PAGE_AGENT,
+            ScriptName::PAGE_SETUP_WIZARD,
             ScriptName::BLOCK_BOOKING_BUTTON,
             ScriptName::BLOCK_BOOKING_FORM,
             ScriptName::BLOCK_CUSTOMER_DASHBOARD,
         ];
 
-        if ( 'bookster' !== $domain || ! in_array( $handle, $all_handles, true ) ) {
+        $is_core_module = 'bookster' === $domain && in_array( $handle, $all_handles, true );
+        $is_addon_data  = null !== $json_translations && 0 === strpos( $domain, 'bookster-' );
+        if ( ! $is_core_module && ! $is_addon_data ) {
             return $json_translations;
         }
 
-        $translations = get_translations_for_domain( 'bookster' );
-        $messages     = [
-            '' => [
-                'domain' => 'messages',
+        $messages = array_merge(
+            [
+                '' => [
+                    'domain' => 'messages',
+                ],
             ],
-        ];
-        $entries      = $translations->entries;
-        foreach ( $entries as $key => $entry ) {
-            $messages[ $entry->singular ] = $entry->translations;
-        }
+            ScriptLocaleData::for_domain( $domain )
+        );
 
         return wp_json_encode(
             [

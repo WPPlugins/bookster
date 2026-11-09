@@ -89,8 +89,18 @@ class TransactionsService extends BaseService {
         return $transaction;
     }
 
+    /**
+     * Order payments stay with their order: they are removed with the order, not with one of its appointments.
+     *
+     * @param int $appointment_id
+     */
     public function delete_by_appt_id( $appointment_id ) {
-        $success = TransactionModel::delete_where( [ 'appointment_id' => $appointment_id ] );
+        $success = TransactionModel::delete_where(
+            [
+                'appointment_id' => $appointment_id,
+                'order_id'       => null,
+            ]
+        );
 
         if ( false === $success ) {
             global $wpdb;

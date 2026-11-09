@@ -1,1 +1,0 @@
-import{styled as e,LoadingButton as t}from"@bookster/components";import{_ as a}from"./prefetch.helper-B1BSJBT9.js";e.div("bw:mb-6 bw:mt-2 bw:flex bw:items-center bw:gap-3");const o=({loading:e})=>React.createElement("div",{className:"bw:flex"},React.createElement(t,{size:"large",type:"submit",loading:e??!1},a.__("Save Changes","bookster")));export{o as S};

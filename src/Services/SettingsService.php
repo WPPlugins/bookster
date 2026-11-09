@@ -1,11 +1,14 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Order\OrderKinds;
 use Bookster\Features\Constants\SettingsData;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Auth\AgentPermissions;
 use Bookster\Features\Auth\AuthFns;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\Roles;
+use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentGatewayEnum;
 use Bookster\Features\License\LicenseHelper;
 /**
@@ -33,6 +36,9 @@ class SettingsService extends BaseService {
     /** @var EmailSettingsService */
     private $email_settings_service;
 
+    /** General settings keys only the admin app reads. */
+    private const ADMIN_ONLY_GENERAL_KEYS = [ 'show_feature_tips' ];
+
     protected function __construct() {
         $this->email_settings_service = EmailSettingsService::get_instance();
     }
@@ -50,18 +56,23 @@ class SettingsService extends BaseService {
         $public_license_info                   = LicenseHelper::get_public_license_info( $license_info );
 
         $this->public_data = [
-            'generalSettings'     => $general_settings,
-            'scheduleSettings'    => $schedule_settings,
-            'holidaysSettings'    => $holidays_settings,
-            'permissionsSettings' => $permissions_settings,
-            'paymentSettings'     => $payment_settings,
-            'customizeSettings'   => $customize_settings,
-            'licenseInfo'         => $public_license_info,
+            // Admin-only preferences stay out of the payload every booking form loads.
+            'generalSettings'            => array_diff_key( $general_settings, array_flip( self::ADMIN_ONLY_GENERAL_KEYS ) ),
+            'scheduleSettings'           => $schedule_settings,
+            'holidaysSettings'           => $holidays_settings,
+            'permissionsSettings'        => $permissions_settings,
+            'paymentSettings'            => $payment_settings,
+            'customizeSettings'          => $customize_settings,
+            'licenseInfo'                => $public_license_info,
 
-            'paymentGateway'      => [
+            'paymentGateway'             => [
                 'later' => true === $payment_settings['payment-later']['enabled'] ? PaymentGatewayEnum::LATER : null,
                 'now'   => null,
             ],
+
+            'agentBookingEditableFields' => $this->get_agent_booking_editable_fields(),
+            // An object even when empty, so the client reads it by kind.
+            'orderKinds'                 => (object) OrderKinds::registered(),
         ];
 
         $this->manager_data = [
@@ -75,6 +86,7 @@ class SettingsService extends BaseService {
             'licenseInfo'         => $license_info,
             'timezoneOptions'     => $this->get_timezone_options(),
             'wpTimezone'          => $this->get_current_wp_timezone(),
+            'dismissedTips'       => $this->get_dismissed_tips(),
         ];
 
         $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
@@ -95,6 +107,17 @@ class SettingsService extends BaseService {
         }
 
         return $this->manager_data;
+    }
+
+    /**
+     * Feature tip screens the current user dismissed. Stored in WordPress core's
+     * `dismissed_wp_pointers` user meta (written by the `dismiss-wp-pointer` ajax action).
+     *
+     * @return string[]
+     */
+    private function get_dismissed_tips(): array {
+        $dismissed = explode( ',', (string) get_user_meta( get_current_user_id(), 'dismissed_wp_pointers', true ) );
+        return array_values( array_filter( $dismissed, static fn( $pointer ) => 0 === strpos( $pointer, 'bookster_tips_' ) ) );
     }
 
     /** Use filter, allow multiple addons to enable/customize core features */
@@ -121,8 +144,35 @@ class SettingsService extends BaseService {
         return apply_filters( 'bookster_core_features', $features );
     }
 
+    /**
+     * Booking fields agents may edit from the appointment drawer. The agent app picks the same list.
+     *
+     * @return string[]
+     */
+    /**
+     * @return string Status of a new booking that sends none: the site default, pending when unset.
+     */
+    public function get_default_book_status(): string {
+        $status = $this->get_public_data()['generalSettings']['default_appointment_status'] ?? BookStatusEnum::PENDING;
+        return in_array( $status, [ BookStatusEnum::PENDING, BookStatusEnum::APPROVED ], true ) ? $status : BookStatusEnum::PENDING;
+    }
+
+    public function get_agent_booking_editable_fields(): array {
+        /**
+         * @param string[] $fields
+         */
+        $fields = (array) apply_filters( 'bookster_agent_booking_editable_fields', AgentPermissions::BOOKING_EDITABLE_FIELDS );
+        return array_values( array_unique( array_merge( AgentPermissions::BOOKING_IDENTIFIERS, $fields ) ) );
+    }
+
+    /**
+     * Keys the caller leaves out keep their saved value: the setup wizard and the General tab each send only the
+     * keys they edit.
+     *
+     * @param array $settings
+     */
     public function update_general_settings( $settings ) {
-        update_option( self::CORE_SETTINGS_GENERAL_OPTION, $settings );
+        update_option( self::CORE_SETTINGS_GENERAL_OPTION, array_merge( (array) get_option( self::CORE_SETTINGS_GENERAL_OPTION, [] ), $settings ) );
     }
 
     public function update_schedule_settings( $settings ) {
@@ -131,6 +181,9 @@ class SettingsService extends BaseService {
 
     public function update_permissions_settings( $settings ) {
         update_option( self::CORE_SETTINGS_PERMISSIONS_OPTION, $settings );
+        // Role caps derive from these settings; drop the cached copy so they read the saved values.
+        $this->public_data  = null;
+        $this->manager_data = null;
         AuthFns::update_role_caps( Roles::AGENT_ROLE, Caps::get_agent_caps() );
     }
 
@@ -241,6 +294,31 @@ class SettingsService extends BaseService {
         return $groups;
     }
 
+    /**
+     * Writes the WordPress site timezone from an IANA name or a numeric UTC offset ("5.5").
+     *
+     * @param string $timezone
+     * @return bool false when the value is neither.
+     */
+    public function update_site_timezone( $timezone ) {
+        $timezone = (string) $timezone;
+        if ( is_numeric( $timezone ) ) {
+            $offset = (float) $timezone;
+            if ( $offset < -12 || $offset > 14 ) {
+                return false;
+            }
+            update_option( 'timezone_string', '' );
+            update_option( 'gmt_offset', $offset );
+            return true;
+        }
+        if ( ! in_array( $timezone, timezone_identifiers_list( \DateTimeZone::ALL_WITH_BC ), true ) ) {
+            return false;
+        }
+        update_option( 'timezone_string', $timezone );
+        update_option( 'gmt_offset', '' );
+        return true;
+    }
+
     private function get_current_wp_timezone() {
         $current = get_option( 'timezone_string' );
 
@@ -270,9 +348,12 @@ class SettingsService extends BaseService {
     }
 
     public function get_permissions_settings() {
-        return array_replace_recursive(
-            SettingsData::DEFAULT_PERMISSION_SETTINGS,
-            get_option( self::CORE_SETTINGS_PERMISSIONS_OPTION, [] )
+        $stored = get_option( self::CORE_SETTINGS_PERMISSIONS_OPTION, [] );
+        $stored = is_array( $stored ) ? $stored : [];
+
+        return AgentPermissions::resolve_settings(
+            array_replace_recursive( SettingsData::DEFAULT_PERMISSION_SETTINGS, $stored ),
+            $stored
         );
     }
 

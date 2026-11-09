@@ -16,19 +16,9 @@ class CustomerDashboardBlock {
     protected function __construct() {
         $this->enqueue_logic = EnqueueLogic::get_instance();
 
-        add_action( 'init', [ $this, 'register_custom_button_block' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_customer_dashboard_scripts' ] );
 
         add_shortcode( 'bookster_customer_dashboard', [ $this, 'render_customer_dashboard_shortcode' ] );
-    }
-
-    public function register_custom_button_block() {
-        register_block_type(
-            BOOKSTER_PLUGIN_PATH . 'assets/dist/blocks/customer-dashboard/block.json',
-            [
-                'render_callback' => [ $this, 'render_customer_dashboard_block' ],
-            ]
-        );
     }
 
     public function render_customer_dashboard_block( $attributes, $content, $block ) {

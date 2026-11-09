@@ -12,6 +12,9 @@ use Bookster\Models\BookingMetaModel;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
 use Bookster\Models\TransactionModel;
+use Bookster\Features\License\ProFeatures;
+use Bookster\Features\Slot\ServiceLength;
+use Bookster\Features\Slot\ServiceRows;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Errors\NotFoundException;
 use Bookster\Models\Database\QueryBuilder;
@@ -47,7 +50,7 @@ class ServicesService extends BaseService {
         $services = $builder->get();
         $this->validate_wpdb_query();
 
-        return array_map( [ ServiceModel::class, 'init_from_data' ], $services );
+        return array_map( [ ServiceModel::class, 'init_from_data' ], $this->attach_relations( $services ) );
     }
 
     public function count_where( array $args ): int {
@@ -73,13 +76,15 @@ class ServicesService extends BaseService {
         if ( ! $attributes ) {
             throw new NotFoundException( 'Service Not Found', ObjectTypeEnum::SERVICE, $service_id );
         }
-        return ServiceModel::init_from_data( $attributes );
+        return ServiceModel::init_from_data( $this->attach_relations( [ $attributes ] )[0] );
     }
 
     public function insert( array $attributes ): ServiceModel {
         global $wpdb;
-        $tablename  = ServiceModel::get_tablename();
-        $attributes = ServiceModel::prepare_saved_data( $attributes );
+        ProFeatures::require_for_service_save( $attributes, null );
+        $tablename                  = ServiceModel::get_tablename();
+        $attributes                 = ServiceModel::prepare_saved_data( self::empty_compare_at_to_null( ServiceRows::for_save( $attributes, null, ProFeatures::on() ) ) );
+        $attributes['booking_unit'] = $attributes['booking_unit'] ?? ServiceLength::UNIT_SLOT;
 
         $this->exec_wpdb_query(
             $wpdb->prepare(
@@ -91,54 +96,20 @@ class ServicesService extends BaseService {
             )
         );
 
-        $query = $wpdb->prepare(
-            "INSERT INTO $tablename (
-                name,
-                description,
-                service_category_id,
-                price,
-                duration, 
-                buffer_before,
-                buffer_after,
-                cover_id,
-                gallery_ids,
-                activated,
-                visibility,
-                weekly_schedule_enabled,
-                weekly_schedule,
-                advanced_duration,
-                position
-                ) VALUES (
-                    %s,%s,%d,%f,%d,%d,%d,%d,%s,%d,%s,%d,%s,%s,1
-                )",
-            $attributes['name'],
-            $attributes['description'],
-            $attributes['service_category_id'],
-            $attributes['price'],
-            $attributes['duration'],
-            $attributes['buffer_before'],
-            $attributes['buffer_after'],
-            $attributes['cover_id'],
-            $attributes['gallery_ids'],
-            $attributes['activated'],
-            $attributes['visibility'],
-            $attributes['weekly_schedule_enabled'],
-            $attributes['weekly_schedule'],
-            $attributes['advanced_duration'] ?? null,
-        );
-
-        $this->exec_wpdb_query(
-            $query,
-            'Saving Service'
-        );
-
-        $service_id = $wpdb->insert_id;
+        $service = ServiceModel::insert( ServiceModel::pick_properties( array_merge( $attributes, [ 'position' => 1 ] ) ) );
+        if ( is_null( $service ) ) {
+            throw new \Exception( esc_html( 'Error Saving Service: ' . $wpdb->last_error ) );
+        }
+        $service_id = $service->service_id;
 
         if ( ! empty( $attributes['available_agent_services'] ) ) {
             $this->available_agent_service_service->update_by_service( $service_id, $attributes['available_agent_services'] );
         }
 
-        return $this->find_by_id_with_info( $service_id );
+        $this->invalidate_records_cache();
+        $service = $this->find_by_id_with_info( $service_id );
+        do_action( 'bookster_after_insert_service', $service );
+        return $service;
     }
 
     public function find_and_update_position( int $service_id, int $service_category_id, int $position ) {
@@ -245,10 +216,23 @@ class ServicesService extends BaseService {
                 $old_position
             )
         );
+
+        $this->invalidate_records_cache();
     }
 
     public function update( int $service_id, array $data ): ServiceModel {
         $service = $this->find_by_id( $service_id );
+        ProFeatures::require_for_service_save( $data, $service );
+        $data = ServiceRows::for_save(
+            $data,
+            [
+                'price'             => $service->price,
+                'duration'          => $service->duration,
+                'booking_unit'      => $service->booking_unit,
+                'advanced_duration' => $service->advanced_duration,
+            ],
+            ProFeatures::on()
+        );
 
         if ( isset( $data['service_category_id'] ) && $service->service_category_id !== $data['service_category_id'] ) {
             $this->update_position(
@@ -262,7 +246,7 @@ class ServicesService extends BaseService {
         unset( $data['service_category_id'] );
         unset( $data['position'] );
 
-        $success = $service->update( ServiceModel::prepare_saved_data( $data ) );
+        $success = $service->update( ServiceModel::prepare_saved_data( self::empty_compare_at_to_null( $data ) ) );
         if ( false === $success ) {
             global $wpdb;
             throw new \Exception( esc_html( 'Error Saving Service: ' . $wpdb->last_error ) );
@@ -272,7 +256,9 @@ class ServicesService extends BaseService {
             $this->available_agent_service_service->update_by_service( $service_id, $data['available_agent_services'] );
         }
 
-        return $this->find_by_id_with_info( $service->service_id );
+        $service = $this->find_by_id_with_info( $service->service_id );
+        do_action( 'bookster_after_update_service', $service );
+        return $service;
     }
 
     public function delete( int $service_id ): bool {
@@ -306,12 +292,13 @@ class ServicesService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE service.service_id=%d",
             $service_id
         );
         $result = $this->exec_wpdb_query( $query, 'Deleting Service' );
+        OrdersService::get_instance()->delete_empty_orders();
 
         // Close the gap
         $this->exec_wpdb_query(
@@ -325,28 +312,25 @@ class ServicesService extends BaseService {
             )
         );
 
+        $this->invalidate_records_cache();
+        do_action( 'bookster_after_delete_service', $service_id );
         return $result;
     }
 
-    private function create_builder_find_where_with_info( array $args ): QueryBuilder {
+    /**
+     * Availability links for service rows from `create_builder_find_where_with_info()`.
+     *
+     * @param array[] $rows
+     * @return array[]
+     */
+    public function attach_relations( array $rows ): array {
+        return AvailableAgentServiceService::get_instance()->attach_to_rows( $rows, 'service_id' );
+    }
+
+    public function create_builder_find_where_with_info( array $args ): QueryBuilder {
         $builder = ServiceModel::create_where_builder( $this->prepare_where_args( $args ), 'service' );
 
         $builder->select( 'service.*' )
-            ->select(
-                "JSON_ARRAYAGG(
-                    JSON_OBJECT(
-                        'available_agent_service_id', available.`available_agent_service_id`,
-                        'agent_id', available.`agent_id`,
-                        'service_id', available.`service_id`,
-                        'available', available.`available`
-                    )
-                ) AS '_available_agent_services'"
-            )
-            ->join(
-                AvailableAgentServiceModel::TABLE . ' as `available`',
-                [ [ 'raw' => 'service.service_id = available.service_id' ] ],
-                'LEFT'
-            )
             ->group_by( 'service.service_id' );
 
         if ( ! isset( $args['order_by'] ) ) {
@@ -356,5 +340,18 @@ class ServicesService extends BaseService {
 
         $builder = apply_filters( 'bookster_service_info_query_builder', $builder );
         return $builder;
+    }
+
+    /**
+     * The form sends '' for a cleared compare-at price, which MySQL rejects for a decimal column.
+     *
+     * @param  array $data
+     * @return array
+     */
+    private static function empty_compare_at_to_null( array $data ): array {
+        if ( array_key_exists( 'compare_at_price', $data ) && '' === $data['compare_at_price'] ) {
+            $data['compare_at_price'] = null;
+        }
+        return $data;
     }
 }

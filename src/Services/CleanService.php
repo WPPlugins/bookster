@@ -3,20 +3,20 @@ namespace Bookster\Services;
 
 use Bookster\Features\Logger;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Models\AppointmentModel;
+use Bookster\Models\AssignmentModel;
 
 /**
- * Clean Service
- * Handles cleanup and tracking of imported setup wizard data
+ * Clean-up Service
  *
  * @method static CleanService get_instance()
  */
 class CleanService extends BaseService {
     use SingletonTrait;
 
-    // Import tracking constant
+    /** Prefix of the per-type options; also the single option older versions recorded every type in. */
     public const IMPORTED_DATA_OPTION = 'bookster_setup_wizard_imported_data';
 
-    // Addon option keys
     public const EXTRAS_OPTION        = 'bookster_extra_service_extras';
     public const CUSTOM_FIELDS_OPTION = 'bookster_settings_custom_fields';
     public const COUPONS_OPTION       = 'bookster_discounts_fees_settings_v2_1';
@@ -35,55 +35,27 @@ class CleanService extends BaseService {
     }
 
     /**
-     * Get default empty imported data structure
+     * One option per type, so the background image upload, which records attachments while later wizard steps are
+     * still running, can never write back a stale copy of the other types.
      *
-     * @return array
+     * @param string $type Type: agents, services, categories, etc.
      */
-    private function get_default_imported_data() {
-        return [
-            'agents'        => [],
-            'services'      => [],
-            'categories'    => [],
-            'attachments'   => [],
-            'extras'        => [],
-            'locations'     => [],
-            'custom_fields' => null,
-            'coupons'       => [],
-        ];
+    private function type_option( string $type ): string {
+        return self::IMPORTED_DATA_OPTION . '_' . $type;
     }
 
     /**
-     * Get all imported data
-     *
-     * @return array
-     */
-    private function get_imported_data() {
-        $data = get_option( self::IMPORTED_DATA_OPTION, null );
-        if ( null === $data ) {
-            return $this->get_default_imported_data();
-        }
-        // Ensure all keys exist
-        return array_merge( $this->get_default_imported_data(), $data );
-    }
-
-    /**
-     * Update imported data
-     *
-     * @param array $data
-     */
-    private function update_imported_data( $data ) {
-        update_option( self::IMPORTED_DATA_OPTION, $data );
-    }
-
-    /**
-     * Get imported data for a specific type
-     *
      * @param string $type Type: agents, services, categories, etc.
      * @return array|null
      */
     private function get_imported_type( $type ) {
-        $data = $this->get_imported_data();
-        return $data[ $type ] ?? ( 'custom_fields' === $type ? null : [] );
+        $value = get_option( $this->type_option( $type ), null );
+        if ( null === $value ) {
+            // Recorded before the per-type options, in the single option.
+            $legacy = get_option( self::IMPORTED_DATA_OPTION, [] );
+            $value  = is_array( $legacy ) ? ( $legacy[ $type ] ?? null ) : null;
+        }
+        return $value ?? ( 'custom_fields' === $type ? null : [] );
     }
 
     /**
@@ -93,9 +65,7 @@ class CleanService extends BaseService {
      * @param mixed  $new_data Data to mark as imported.
      */
     private function mark_imported( $type, $new_data ) {
-        $data          = $this->get_imported_data();
-        $data[ $type ] = $new_data;
-        $this->update_imported_data( $data );
+        update_option( $this->type_option( $type ), $new_data, false );
     }
 
     /**
@@ -104,14 +74,19 @@ class CleanService extends BaseService {
      * @param string $type Type: agents, services, categories, etc.
      */
     private function clear_imported_type( $type ) {
-        $data          = $this->get_imported_data();
-        $data[ $type ] = 'custom_fields' === $type ? null : [];
-        $this->update_imported_data( $data );
+        delete_option( $this->type_option( $type ) );
+
+        $legacy = get_option( self::IMPORTED_DATA_OPTION, null );
+        if ( is_array( $legacy ) && array_key_exists( $type, $legacy ) ) {
+            unset( $legacy[ $type ] );
+            if ( empty( $legacy ) ) {
+                delete_option( self::IMPORTED_DATA_OPTION );
+            } else {
+                update_option( self::IMPORTED_DATA_OPTION, $legacy );
+            }
+        }
     }
 
-    /**
-     * Clean all previously imported data
-     */
     public function clean_all_imported_data() {
         $this->clean_imported_agents();
         $this->clean_imported_services();
@@ -120,39 +95,52 @@ class CleanService extends BaseService {
         $this->clean_imported_custom_fields();
         $this->clean_imported_coupons();
         $this->clean_imported_attachments();
+        // Types that had nothing to clean return early, so drop the single option older versions used here.
+        delete_option( self::IMPORTED_DATA_OPTION );
     }
 
-    /**
-     * Clean imported agents
-     */
     public function clean_imported_agents() {
-        $imported_agents = $this->get_imported_type( 'agents' );
-        foreach ( $imported_agents as $agent_id ) {
+        $kept = [];
+        foreach ( $this->with_kept( 'agents' ) as $agent_id ) {
             try {
+                // Deleting cascades to the agent's appointments, which may be real bookings by now.
+                if ( $this->has_rows( AssignmentModel::get_tablename(), 'agent_id', $agent_id ) ) {
+                    $this->agents_service->update( $agent_id, [ 'activated' => false ] );
+                    $kept[] = $agent_id;
+                    continue;
+                }
                 $this->agents_service->delete( $agent_id );
             } catch ( \Exception $ex ) {
                 Logger::log_throwable( $ex );
             }
         }
         $this->clear_imported_type( 'agents' );
+        $this->mark_imported( 'kept_agents', $kept );
     }
 
-    /**
-     * Clean imported services and categories
-     */
     public function clean_imported_services() {
-        $imported_services   = $this->get_imported_type( 'services' );
-        $imported_categories = $this->get_imported_type( 'categories' );
-
-        foreach ( $imported_services as $service_id ) {
+        $kept_services = [];
+        foreach ( $this->with_kept( 'services' ) as $service_id ) {
             try {
+                // As for agents: a service with appointments is turned off, not deleted.
+                if ( $this->has_rows( AppointmentModel::get_tablename(), 'service_id', $service_id ) ) {
+                    $this->services_service->update( $service_id, [ 'activated' => false ] );
+                    $kept_services[] = $service_id;
+                    continue;
+                }
                 $this->services_service->delete( $service_id );
             } catch ( \Exception $ex ) {
                 Logger::log_throwable( $ex );
             }
         }
-        foreach ( $imported_categories as $category_id ) {
+        $kept_categories = [];
+        foreach ( $this->with_kept( 'categories' ) as $category_id ) {
             try {
+                // Deleting a category deletes its services: the ones kept above, and any the user added to it.
+                if ( $this->services_service->find_where( [ 'service_category_id' => $category_id ] ) ) {
+                    $kept_categories[] = $category_id;
+                    continue;
+                }
                 $this->services_categories_service->delete( $category_id );
             } catch ( \Exception $ex ) {
                 Logger::log_throwable( $ex );
@@ -160,11 +148,39 @@ class CleanService extends BaseService {
         }
         $this->clear_imported_type( 'services' );
         $this->clear_imported_type( 'categories' );
+        $this->mark_imported( 'kept_services', $kept_services );
+        $this->mark_imported( 'kept_categories', $kept_categories );
     }
 
     /**
-     * Clean imported extras
+     * Demo records a clean kept, because they have appointments. The next demo import takes them over
+     * instead of creating a second record with the same email or name.
+     *
+     * @param string $type agents, services, categories or locations.
+     * @return int[]
      */
+    public function kept_ids( string $type ): array {
+        return array_values( $this->get_imported_type( 'kept_' . $type ) );
+    }
+
+    /**
+     * A demo import took the record over: from here on it is tracked as imported again.
+     *
+     * @param string $type agents, services, categories or locations.
+     * @param int    $id
+     */
+    public function release_kept( string $type, int $id ) {
+        $this->mark_imported( 'kept_' . $type, array_values( array_diff( $this->kept_ids( $type ), [ $id ] ) ) );
+    }
+
+    /**
+     * @param string $type agents, services, categories or locations.
+     * @return int[]
+     */
+    private function with_kept( string $type ): array {
+        return array_unique( array_merge( $this->get_imported_type( $type ), $this->kept_ids( $type ) ) );
+    }
+
     public function clean_imported_extras() {
         $imported_extra_ids = $this->get_imported_type( 'extras' );
         if ( empty( $imported_extra_ids ) ) {
@@ -187,12 +203,9 @@ class CleanService extends BaseService {
         $this->clear_imported_type( 'extras' );
     }
 
-    /**
-     * Clean imported locations
-     */
     public function clean_imported_locations() {
-        $imported_location_ids = $this->get_imported_type( 'locations' );
-        if ( empty( $imported_location_ids ) ) {
+        $location_ids = $this->with_kept( 'locations' );
+        if ( empty( $location_ids ) ) {
             return;
         }
 
@@ -205,28 +218,43 @@ class CleanService extends BaseService {
 
         $locations_service = \Bookster_Location\Services\LocationsService::get_instance();
 
-        // Delete imported locations
-        foreach ( $imported_location_ids as $location_id ) {
+        // delete() refuses a location with appointments, which would stay on with its demo cover deleted.
+        $with_appointments = array_values(
+            array_filter(
+                $location_ids,
+                fn( $location_id ) => $this->has_rows( AppointmentModel::get_tablename(), 'location_id', $location_id )
+            )
+        );
+
+        // Deletes go first: turning a location off first can leave a deletable one as the last active,
+        // which delete() refuses. A location that stays for any reason is kept for the next import.
+        $kept = $with_appointments;
+        foreach ( array_diff( $location_ids, $with_appointments ) as $location_id ) {
             try {
                 $locations_service->delete( $location_id );
+            } catch ( \Exception $ex ) {
+                Logger::log_throwable( $ex );
+                $kept[] = $location_id;
+            }
+        }
+        foreach ( $with_appointments as $location_id ) {
+            try {
+                $locations_service->update( $location_id, [ 'activated' => false ] );
             } catch ( \Exception $ex ) {
                 Logger::log_throwable( $ex );
             }
         }
 
         $this->clear_imported_type( 'locations' );
+        $this->mark_imported( 'kept_locations', $kept );
     }
 
-    /**
-     * Clean imported custom fields
-     */
     public function clean_imported_custom_fields() {
         $imported_custom_fields_data = $this->get_imported_type( 'custom_fields' );
         if ( null === $imported_custom_fields_data ) {
             return;
         }
 
-        // Check if CustomFieldsService class exists (from bookster-custom-fields addon)
         if ( ! class_exists( 'Bookster_Custom_Fields\Services\CustomFieldsService' ) ) {
             // Addon not installed, just clean the tracking option
             $this->clear_imported_type( 'custom_fields' );
@@ -235,7 +263,6 @@ class CleanService extends BaseService {
 
         $custom_fields_service = \Bookster_Custom_Fields\Services\CustomFieldsService::get_instance();
 
-        // Get current settings
         $current_settings = $custom_fields_service->get_settings();
 
         // Extract field IDs from imported data
@@ -272,21 +299,16 @@ class CleanService extends BaseService {
             $current_settings['appointment'] = array_values( $current_settings['appointment'] );
         }
 
-        // Update settings
         $custom_fields_service->patch_settings( $current_settings );
         $this->clear_imported_type( 'custom_fields' );
     }
 
-    /**
-     * Clean imported coupons
-     */
     public function clean_imported_coupons() {
         $imported_coupon_ids = $this->get_imported_type( 'coupons' );
         if ( empty( $imported_coupon_ids ) ) {
             return;
         }
 
-        // Check if DiscountsFeesService class exists (from bookster-discounts-fees addon)
         if ( ! class_exists( 'Bookster_Discounts_Fees\Services\DiscountsFeesService' ) ) {
             // Addon not installed, just clean the tracking option
             $this->clear_imported_type( 'coupons' );
@@ -295,7 +317,6 @@ class CleanService extends BaseService {
 
         $discounts_fees_service = \Bookster_Discounts_Fees\Services\DiscountsFeesService::get_instance();
 
-        // Get current settings
         $current_settings = $discounts_fees_service->get_settings();
 
         // Remove imported coupons from pricing list
@@ -309,14 +330,10 @@ class CleanService extends BaseService {
             $current_settings['pricing'] = array_values( $current_settings['pricing'] );
         }
 
-        // Update settings
         $discounts_fees_service->patch_settings( $current_settings );
         $this->clear_imported_type( 'coupons' );
     }
 
-    /**
-     * Clean imported attachments
-     */
     public function clean_imported_attachments() {
         $imported_attachments = $this->get_imported_type( 'attachments' );
         foreach ( $imported_attachments as $attachment_id ) {
@@ -328,12 +345,12 @@ class CleanService extends BaseService {
                     continue;
                 }
 
-                // Clean up the origin URL meta used for caching (from ImageService)
+                // Clean up the origin URL meta used for caching
                 delete_post_meta( $attachment_id, ImageService::ORIGIN_URL );
 
-                // Force delete attachment (bypass trash)
                 $result = wp_delete_attachment( $attachment_id, true );
-                if ( false === $result || null === $result ) {
+
+                if ( ! $result ) {
                     Logger::log_error( "Failed to delete attachment: {$attachment_id}" );
                 }
             } catch ( \Exception $ex ) {
@@ -429,6 +446,12 @@ class CleanService extends BaseService {
         $imported_coupons = array_merge( $imported_coupons, $coupon_ids );
         $imported_coupons = array_unique( $imported_coupons );
         $this->mark_imported( 'coupons', $imported_coupons );
+    }
+
+    private function has_rows( string $table, string $column, int $id ): bool {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT EXISTS( SELECT 1 FROM `$table` WHERE `$column` = %d )", $id ) );
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Engine\Tasks;
 
+use Bookster\Features\Checkout\SessionThrottle;
 use Bookster\Features\Tasks\BaseTask;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\TransactionModel;
@@ -24,7 +25,8 @@ class CleanTransactionTask extends BaseTask {
     public function task_callback( $args ) {
         global $wpdb;
         $table = $wpdb->prefix . TransactionModel::TABLE;
-        $wpdb->query( "DELETE FROM {$table} WHERE appointment_id IS NULL and transaction_status = 'created' AND created_at < DATE_SUB( NOW(), INTERVAL 1 MONTH )" ); // phpcs:ignore
+        $wpdb->query( "DELETE FROM {$table} WHERE appointment_id IS NULL AND order_id IS NULL AND transaction_status = 'created' AND created_at < DATE_SUB( NOW(), INTERVAL 1 MONTH )" ); // phpcs:ignore
+        SessionThrottle::delete_counts();
     }
 
     protected function create_dispatcher() {

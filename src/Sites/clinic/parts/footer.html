@@ -1,0 +1,163 @@
+<?php
+/**
+ * SmileClinic (Bookster Clinic V2) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Footer Builder JSON in sample-data/sample-footer.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file.
+ *
+ * A full-bleed 1920x425 SOLID #FFFFFF band on the 1440 column (120:12291,
+ * padding 0/240, itemSpacing 100), two stacked regions:
+ *   1. four hand-placed columns of 338 / 215 / 213 / 338 on a uniform 112px
+ *      gutter — NOT an even grid: the dark lockup over a 20/30 blurb and four
+ *      44x44 social discs (ground #151619 at 6%, glyphs #495C70); then Quick
+ *      Links, Support and the Office block, each a 20/500 heading 32px above a
+ *      stack on a 15px gap.
+ *   2. a bottom bar under a 1px #ECF0FF top rule, padding 40/40: copyright left
+ *      and "Privacy Policy // Terms of Use // Cookies" right, both #495C70.
+ *
+ * The footer lockup is the SAME dark mark as the header's over a smaller
+ * wordmark; this design draws no white/knockout variant because the ground is
+ * white. Delivered trimmed to ink, 165x37.
+ *
+ * PADDING-TOP OWNS THE 120px GAP above the footer. The drawn gap is the hashtag
+ * strip's own paddingBottom 60 plus the shared wrapper's itemSpacing 60, and the
+ * strip's manifest entry declares BOTTOM 0 — so neither neighbour claimed it.
+ * If the hashtag-strip pattern ships a bottom padding of its own, subtract it here.
+ *
+ * Copy per the run's copyDecisions: the drawn footer is unedited GYM library
+ * copy (LoFit, a fitness-centre address, "Programs" over Classes & Schedule /
+ * Transformation Gallery / Online Programs, contact@yourstudio.com). Every one of
+ * those is replaced. The drawn address also carried a U+2028 LINE SEPARATOR,
+ * which does not break in HTML; it is a real line break here. The year is
+ * emitted, never hard-coded.
+ *
+ * @package Bookster
+ */
+
+$brandy_clinic_v2_ink   = 'var(--wp--preset--color--brandy-foreground)';
+$brandy_clinic_v2_muted = '#495C70';
+$brandy_clinic_v2_link  = 'font-size:16px;font-weight:400;line-height:26px;color:' . $brandy_clinic_v2_ink . ';text-decoration:none';
+$brandy_clinic_v2_head  = 'margin:0 0 32px;font-size:20px;font-weight:500;line-height:24.2px;color:' . $brandy_clinic_v2_ink;
+$brandy_clinic_v2_disc  = 'display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#1516190F;color:' . $brandy_clinic_v2_muted;
+$brandy_clinic_v2_legal = 'font-size:16px;font-weight:400;line-height:19.36px;color:' . $brandy_clinic_v2_muted;
+
+$brandy_clinic_v2_socials = array(
+	array( 'Facebook', 'https://www.facebook.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.28-.13-2.42-.13-2.4 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.75v8h3.25Z"/></svg>' ),
+	array( 'Instagram', 'https://www.instagram.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>' ),
+	array( 'TikTok', 'https://www.tiktok.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.2 3h-2.7v12.1a2.4 2.4 0 1 1-2-2.37V10a5.1 5.1 0 1 0 4.7 5.08V8.9a6.2 6.2 0 0 0 3.6 1.15V7.3a3.6 3.6 0 0 1-3.6-3.6V3Z"/></svg>' ),
+	array( 'YouTube', 'https://www.youtube.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>' ),
+);
+
+$brandy_clinic_v2_quick_links = array(
+	array( __( 'About Us', 'bookster' ), '#about-us' ),
+	array( __( 'Schedule a Consultation', 'bookster' ), '#booking-form' ),
+	array( __( 'Treatments', 'bookster' ), '#services' ),
+	array( __( 'Blog', 'bookster' ), \brandy_get_blog_page_url() ),
+	array( __( 'Contact', 'bookster' ), \brandy_get_contact_us_page_url() ),
+);
+
+$brandy_clinic_v2_support_links = array(
+	array( __( 'Terms & Conditions', 'bookster' ), \brandy_get_terms_and_conditions_page_url() ),
+	array( __( 'Dental Care', 'bookster' ), '#about-us' ),
+	array( __( 'Patient Results', 'bookster' ), '#testimonials' ),
+	array( __( 'Insurance & Payment', 'bookster' ), \brandy_get_contact_us_page_url() ),
+	array( __( 'Help & FAQs', 'bookster' ), \brandy_get_contact_us_page_url() ),
+);
+?>
+<!-- wp:group {"align":"full","backgroundColor":"white","style":{"spacing":{"padding":{"top":"120px","bottom":"0px"},"blockGap":"0px"},"margin":{"top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-white-background-color has-background" style="margin-top:0px;padding-top:120px;padding-bottom:0px">
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"112px","padding":{"top":"0px","bottom":"0px"}},"layout":{"type":"grid","columnCount":null,"minimumColumnWidth":null}},"layout":{"type":"grid","gridTemplateColumns":"minmax(0,338fr) minmax(0,215fr) minmax(0,213fr) minmax(0,338fr)"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:0px;padding-bottom:0px">
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:image {"width":"165px","sizeSlug":"full","linkDestination":"custom"} -->
+			<figure class="wp-block-image size-full is-resized" style="margin:0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/footer-logo.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:165px"/></a></figure>
+			<!-- /wp:image -->
+
+			<!-- wp:html -->
+			<p style="margin:22px 0 0;font-size:20px;font-weight:400;line-height:30px;color:<?php echo esc_attr( $brandy_clinic_v2_ink ); ?>"><?php esc_html_e( 'Start your path to better health with trusted care, modern treatments, and support made for you.', 'bookster' ); ?></p>
+			<!-- /wp:html -->
+
+			<!-- wp:html -->
+			<div style="display:flex;align-items:center;gap:20px;margin-top:42px">
+				<?php foreach ( $brandy_clinic_v2_socials as $brandy_clinic_v2_social_item ) : ?>
+					<a href="<?php echo esc_url( $brandy_clinic_v2_social_item[1] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $brandy_clinic_v2_social_item[0] ); ?>" style="<?php echo esc_attr( $brandy_clinic_v2_disc ); ?>"><?php echo $brandy_clinic_v2_social_item[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_clinic_v2_head ); ?>"><?php esc_html_e( 'Quick Links', 'bookster' ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:15px">
+				<?php foreach ( $brandy_clinic_v2_quick_links as $brandy_clinic_v2_quick_link ) : ?>
+					<a href="<?php echo esc_url( $brandy_clinic_v2_quick_link[1] ); ?>" style="<?php echo esc_attr( $brandy_clinic_v2_link ); ?>"><?php echo esc_html( $brandy_clinic_v2_quick_link[0] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_clinic_v2_head ); ?>"><?php esc_html_e( 'Support', 'bookster' ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:15px">
+				<?php foreach ( $brandy_clinic_v2_support_links as $brandy_clinic_v2_support_link ) : ?>
+					<a href="<?php echo esc_url( $brandy_clinic_v2_support_link[1] ); ?>" style="<?php echo esc_attr( $brandy_clinic_v2_link ); ?>"><?php echo esc_html( $brandy_clinic_v2_support_link[0] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_clinic_v2_head ); ?>"><?php esc_html_e( 'Office', 'bookster' ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:30px">
+				<span style="<?php echo esc_attr( $brandy_clinic_v2_link ); ?>"><?php
+					echo esc_html__( 'A: SmileClinic Dental Care', 'bookster' ) . '<br>';
+					echo esc_html__( '1420 Marina Boulevard, Suite 300', 'bookster' ) . '<br>';
+					echo esc_html__( 'San Francisco, CA 94123', 'bookster' );
+				?></span>
+				<a href="mailto:contact@smileclinic.com" style="<?php echo esc_attr( $brandy_clinic_v2_link ); ?>">E: contact@smileclinic.com</a>
+				<a href="tel:+11234567890" style="<?php echo esc_attr( $brandy_clinic_v2_link ); ?>">P: (123) 456-7890</a>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"20px","margin":{"top":"100px"},"padding":{"top":"40px","bottom":"40px"}},"border":{"top":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="border-top-color:var(--wp--preset--color--brandy-border);border-top-width:1px;margin-top:100px;padding-top:40px;padding-bottom:40px">
+		<!-- wp:html -->
+		<span style="<?php echo esc_attr( $brandy_clinic_v2_legal ); ?>"><?php
+			/* translators: %s: current year. */
+			printf( esc_html__( '© %s SmileClinic. All rights reserved.', 'bookster' ), esc_html( wp_date( 'Y' ) ) );
+		?></span>
+		<!-- /wp:html -->
+
+		<!-- wp:html -->
+		<span style="display:inline-flex;align-items:center;gap:17px;white-space:nowrap;<?php echo esc_attr( $brandy_clinic_v2_legal ); ?>">
+			<a href="<?php echo esc_url( \brandy_get_privacy_policy_page_url() ); ?>" style="color:inherit;line-height:19.36px;text-decoration:none"><?php esc_html_e( 'Privacy Policy', 'bookster' ); ?></a>
+			<span aria-hidden="true">//</span>
+			<a href="<?php echo esc_url( \brandy_get_terms_and_conditions_page_url() ); ?>" style="color:inherit;line-height:19.36px;text-decoration:none"><?php esc_html_e( 'Terms of Use', 'bookster' ); ?></a>
+			<span aria-hidden="true">//</span>
+			<a href="<?php echo esc_url( \brandy_get_privacy_policy_page_url() ); ?>" style="color:inherit;line-height:19.36px;text-decoration:none"><?php esc_html_e( 'Cookies', 'bookster' ); ?></a>
+		</span>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

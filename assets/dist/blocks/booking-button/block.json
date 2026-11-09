@@ -16,7 +16,8 @@
   "usesContext": [
     "bookster/serviceId",
     "bookster/agentId",
-    "bookster/locationId"
+    "bookster/locationId",
+    "bookster/queryId"
   ],
   "attributes": {
     "tagName": {
@@ -44,6 +45,10 @@
     },
     "textColor": {
       "type": "string"
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 0
     }
   },
   "supports": {
@@ -118,12 +123,17 @@
     {
       "name": "outline",
       "label": "Outline"
+    },
+    {
+      "name": "text",
+      "label": "Text"
     }
   ],
   "editorScript": "file:./index.js",
   "viewScriptModule": "@bookster/block-booking-button",
   "style": [
     "wp-block-button",
-    "wp-block-buttons"
+    "wp-block-buttons",
+    "file:./style-index.css"
   ]
 }

@@ -21,16 +21,44 @@ class Logger {
 
     public static function needs_to_log( string $log_level ): bool {
         $log_level_option = get_option( self::LOG_LEVEL_OPTION, LogLevelEnum::NONE );
-        return self::LOG_LEVELS[ $log_level ] <= self::LOG_LEVELS[ $log_level_option ];
+        $rank             = self::LOG_LEVELS[ $log_level ] ?? 0;
+        return $rank > 0 && $rank <= ( self::LOG_LEVELS[ $log_level_option ] ?? 0 );
     }
 
     public static function log( LogModel $log, bool $force = false ) {
+        // Add-ons ship apart from core and may still build a LogModel without a level.
+        if ( ! isset( self::LOG_LEVELS[ (string) $log->log_level ] ) ) {
+            $log->log_level = LogLevelEnum::ERROR;
+        }
         if ( false === $force && ! self::needs_to_log( $log->log_level ) ) {
             return;
         }
 
-        $log->log_detail = wp_json_encode( $log->log_detail );
+        $log->log_detail = wp_json_encode( self::without_trace_args( $log->log_detail ) );
         $log->save();
+    }
+
+    /**
+     * Trace frames keep each call's arguments, which can hold secrets (an API key passed to a
+     * payment client). File, line and function are enough to debug.
+     *
+     * @param mixed $detail
+     * @return mixed
+     */
+    private static function without_trace_args( $detail ) {
+        if ( ! is_array( $detail ) || ! isset( $detail['trace'] ) || ! is_array( $detail['trace'] ) ) {
+            return $detail;
+        }
+        $detail['trace'] = array_map(
+            static function ( $frame ) {
+                if ( is_array( $frame ) ) {
+                    unset( $frame['args'] );
+                }
+                return $frame;
+            },
+            $detail['trace']
+        );
+        return $detail;
     }
 
     public static function log_throwable( \Throwable $ex, bool $force = false ) {

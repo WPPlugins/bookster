@@ -59,16 +59,16 @@ class EmailSettingsService extends BaseService {
             'notifications'   => [
                 'new_booking_manager'          => [
                     'enabled' => true,
-                    'subject' => __( '[{site_title}]: New booking #{appt_number}', 'bookster' ),
-                    'heading' => __( 'New Booking: #{appt_number}', 'bookster' ),
-                    'message' => __( "Hi <strong>Manager</strong>,\nYou have received the following booking from {customer_name}.", 'bookster' ),
+                    'subject' => __( '[{site_title}]: New appointment #{appt_number}', 'bookster' ),
+                    'heading' => __( 'New appointment: #{appt_number}', 'bookster' ),
+                    'message' => __( "Hi <strong>Manager</strong>,\nYou have received a new appointment from {customer_name}.", 'bookster' ),
                 ],
 
                 'new_pending_booking_customer' => [
                     'enabled' => true,
-                    'subject' => __( 'Your {site_title} booking has been received!', 'bookster' ),
-                    'heading' => __( 'Booking received #{appt_number}', 'bookster' ),
-                    'message' => __( "Hi <strong>{customer_name}</strong>,\nThank you for your booking. We are working on your schedule.", 'bookster' ),
+                    'subject' => __( 'Your {site_title} appointment request has been received!', 'bookster' ),
+                    'heading' => __( 'Appointment received #{appt_number}', 'bookster' ),
+                    'message' => __( "Hi <strong>{customer_name}</strong>,\nThank you for booking with us. We are working on your schedule.", 'bookster' ),
                 ],
                 'approved_appt_customer'       => [
                     'enabled' => true,

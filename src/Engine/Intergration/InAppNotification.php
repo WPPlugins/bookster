@@ -4,6 +4,10 @@ namespace Bookster\Engine\Intergration;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\InAppNotificationService;
 use Bookster\Services\BookingEventService;
+use Bookster\Services\NoticeService;
+use Bookster\Services\TriggerService;
+use Bookster\Features\Notice\TriggerCatalog;
+use Bookster\Features\Notice\SystemNotices;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\BookingModel;
 use Bookster\Features\Auth\Roles;
@@ -30,6 +34,7 @@ class InAppNotification {
         add_action( 'bookster_booking_created', [ $this, 'notify_booking_created' ], 10, 3 );
         add_action( 'bookster_appointment_updated', [ $this, 'notify_appointment_updated' ], 10, 3 );
         add_action( 'bookster_appointment_deleted', [ $this, 'notify_appointment_deleted' ], 10, 2 );
+        add_action( 'bookster_trigger', [ $this, 'notify_order_trigger' ] );
 
         // Hook into license expiration events
         add_action( 'bookster_license_expiring_soon', [ $this, 'send_license_expiring_soon_notification' ], 10, 2 );
@@ -42,6 +47,10 @@ class InAppNotification {
      * @param array            $context     Event context.
      */
     public function notify_booking_created( $booking, $appointment, $context ) {
+        // A new order notifies once, from its trigger.
+        if ( TriggerService::get_instance()->in_order_action( null === $booking->order_id ? null : (int) $booking->order_id ) ) {
+            return;
+        }
         $trigger_by = $context['trigger_by'];
         if ( ! $this->booking_event_service->is_trigger_by_bookster_user( $trigger_by ) ) {
             return;
@@ -52,7 +61,7 @@ class InAppNotification {
         $is_trigger_by_customer = $this->booking_event_service->is_trigger_by_customer( $trigger_by );
         $is_trigger_by_manager  = $this->booking_event_service->is_trigger_by_manager( $trigger_by );
 
-        $title = __( 'New Booking', 'bookster' );
+        $title = __( 'New Appointment', 'bookster' );
         $data  = $this->build_notification_data( $appointment, $booking );
 
         if ( $is_trigger_by_customer ) {
@@ -66,7 +75,7 @@ class InAppNotification {
         }
 
         if ( $is_trigger_by_manager && $book_status === BookStatusEnum::APPROVED ) {
-            $message = __( 'A new booking is added to your schedule.', 'bookster' );
+            $message = __( 'A new appointment is on your schedule.', 'bookster' );
             $this->notify_agents( $appointment, 'book_created', $title, $message, $data );
         }
     }
@@ -105,8 +114,8 @@ class InAppNotification {
             $message = __( 'Your appointment is approved.', 'bookster' );
             $this->notify_agents( $appointment, 'book_approved', $title, $message, $data );
         } elseif ( $has_more_canceled_booking ) {
-            $title   = __( 'Appointment Cancelled', 'bookster' );
-            $message = __( 'Your appointment is cancelled.', 'bookster' );
+            $title   = __( 'Appointment Canceled', 'bookster' );
+            $message = __( 'Your appointment is canceled.', 'bookster' );
             $this->notify_agents( $appointment, 'book_cancelled', $title, $message, $data );
         }
     }
@@ -132,6 +141,89 @@ class InAppNotification {
     }
 
 
+
+    /**
+     * A new order notifies once: managers once, each group of agents once for its own bookings.
+     *
+     * @param array $trigger See TriggerService::emit().
+     */
+    public function notify_order_trigger( array $trigger ) {
+        $trigger_by = $trigger['trigger_by'];
+        if ( TriggerCatalog::ORDER_CREATED !== $trigger['trigger'] || ! $this->booking_event_service->is_trigger_by_bookster_user( $trigger_by ) ) {
+            return;
+        }
+        $by_customer = $this->booking_event_service->is_trigger_by_customer( $trigger_by );
+        $by_manager  = $this->booking_event_service->is_trigger_by_manager( $trigger_by );
+        if ( ! $by_customer && ! $by_manager ) {
+            return;
+        }
+
+        [ $bookings, $appointments ] = NoticeService::get_instance()->bookings_of( $trigger['booking_ids'] );
+        if ( ! $by_customer ) {
+            // Staff-created bookings notify agents only once approved, as a single booking does.
+            $bookings = array_values(
+                array_filter(
+                    $bookings,
+                    function ( $booking ) {
+                        return BookStatusEnum::APPROVED === $booking->book_status;
+                    }
+                )
+            );
+        }
+        if ( empty( $bookings ) ) {
+            return;
+        }
+        $title = __( 'New Appointment', 'bookster' );
+        $first = $appointments[ (int) $bookings[0]->appointment_id ];
+
+        if ( $by_customer ) {
+            $message = sprintf(
+                /* translators: %s: Customer name and email */
+                __( '%s has booked a service.', 'bookster' ),
+                $this->get_customer_display( $bookings[0] )
+            );
+            $this->notify_managers( $first, 'book_created', $title, $message . $this->count_suffix( count( $bookings ) ), $this->build_notification_data( $first, $bookings[0] ) );
+        } else {
+            $message = __( 'A new appointment is on your schedule.', 'bookster' );
+        }
+
+        $by_id = [];
+        foreach ( $bookings as $booking ) {
+            $by_id[ (int) $booking->booking_id ] = $booking;
+        }
+        $items = array_map(
+            function ( $booking ) use ( $appointments ) {
+                return [
+                    'booking_id' => (int) $booking->booking_id,
+                    'agent_ids'  => $appointments[ (int) $booking->appointment_id ]->agent_ids,
+                ];
+            },
+            $bookings
+        );
+        foreach ( SystemNotices::agent_groups_of( $items ) as $group ) {
+            $booking     = $by_id[ $group['booking_ids'][0] ];
+            $appointment = $appointments[ (int) $booking->appointment_id ];
+            foreach ( $group['recipient_ids'] as $agent_id ) {
+                $this->notification_service->create_agent_notification(
+                    $agent_id,
+                    [
+                        'type'    => 'book_created',
+                        'title'   => $title,
+                        'message' => $message . $this->count_suffix( count( $group['booking_ids'] ) ),
+                        'data'    => $this->build_notification_data( $appointment, $booking ),
+                    ]
+                );
+            }
+        }
+    }
+
+    /**
+     * @param int $count
+     */
+    private function count_suffix( int $count ): string {
+        /* translators: %d: number of appointments */
+        return 1 === $count ? '' : ' ' . sprintf( __( '(%d appointments)', 'bookster' ), $count );
+    }
 
     /**
      * Send notification when a license is expiring soon.
@@ -277,6 +369,9 @@ class InAppNotification {
     private function build_notification_data( $appt, $booking ) {
         $data = [
             'appointment_id' => $appt->appointment_id,
+            'service_id'     => $appt->service_id,
+            'location_id'    => $appt->location_id,
+            'agent_ids'      => $this->get_agent_ids( $appt ),
             'service_name'   => $appt->service->name ?? '',
             'datetime_start' => $appt->datetime_start,
             'datetime_end'   => $appt->datetime_end,
@@ -312,14 +407,7 @@ class InAppNotification {
             $full_name = trim( $booking->customer->first_name . ' ' . $booking->customer->last_name );
             $email     = $booking->customer->email;
 
-            return sprintf( '%s (%s)', $full_name, $email );
-        }
-
-        if ( ! empty( $booking->guest_info ) ) {
-            $full_name = trim( $booking->guest_info['first_name'] . ' ' . $booking->guest_info['last_name'] );
-            $email     = $booking->guest_info['email'];
-
-            return sprintf( '%s (%s)', $full_name, $email );
+            return empty( $email ) ? $full_name : sprintf( '%s (%s)', $full_name, $email );
         }
 
         return __( 'A customer', 'bookster' );

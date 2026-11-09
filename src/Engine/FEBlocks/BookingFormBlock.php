@@ -3,6 +3,8 @@ namespace Bookster\Engine\FEBlocks;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Scripts\EnqueueLogic;
+use Bookster\Features\RecordPages\RecordPage;
+use Bookster\Engine\Blocks\RecordContext;
 
 /**
  * Booking Form Gutenberg Block
@@ -18,24 +20,31 @@ class BookingFormBlock {
     protected function __construct() {
         $this->enqueue_logic = EnqueueLogic::get_instance();
 
-        add_action( 'init', [ $this, 'register_custom_booking_form_block' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_booking_form_scripts' ] );
+        add_filter( 'render_block_bookster/booking-form', [ $this, 'render_booking_form_block' ], 10, 3 );
 
         add_shortcode( 'bookster_booking_form', [ $this, 'render_booking_form_shortcode' ] );
     }
 
-    public function register_custom_booking_form_block() {
-        register_block_type(
-            BOOKSTER_PLUGIN_PATH . 'assets/dist/blocks/booking-form/block.json',
-            [
-                'render_callback' => [ $this, 'render_booking_form_block' ],
-            ]
-        );
-    }
+    /**
+     * The block's markup is static, so the records from context are passed to JS as data attributes.
+     *
+     * @param string    $content
+     * @param array     $parsed_block
+     * @param \WP_Block $block
+     */
+    public function render_booking_form_block( $content, $parsed_block, $block ) {
+        $content  = RecordContext::write_ids( $content, $block, 'wp-block-bookster-booking-form' );
+        $agent_id = (int) ( $block->context['bookster/agentId'] ?? 0 );
+        if ( ! $agent_id ) {
+            return $content;
+        }
 
-    public function render_booking_form_block( $attributes, $content, $block ) {
-        // Enqueue styles and localized data
-        return $content;
+        $tag_processor = new \WP_HTML_Tag_Processor( $content );
+        if ( $tag_processor->next_tag( [ 'class_name' => 'wp-block-bookster-booking-form' ] ) ) {
+            $tag_processor->set_attribute( 'data-attributes', wp_json_encode( [ 'include_agent_ids' => [ $agent_id ] ] ) );
+        }
+        return $tag_processor->get_updated_html();
     }
 
     /**
@@ -64,7 +73,10 @@ class BookingFormBlock {
 
         $form_detected = false;
         // Shortcode detected in header — enqueue full module early
-        if ( is_a( $post, 'WP_Post' ) ) {
+        // Record page templates hold the form, not post_content.
+        if ( RecordPage::is_record_page() ) {
+            $form_detected = true;
+        } elseif ( is_a( $post, 'WP_Post' ) ) {
             if ( has_shortcode( $post->post_content, 'bookster_booking_form' ) ) {
                 $form_detected = true;
             } elseif ( has_block( 'bookster/booking-form' ) ) {

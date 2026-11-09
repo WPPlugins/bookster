@@ -105,7 +105,6 @@ class EnqueueLogic {
     }
 
     public function enqueue_bookster_style() {
-        wp_enqueue_style( ScriptName::STYLE_BOOKSTER_FONT );
         wp_enqueue_style( ScriptName::STYLE_INCLUDE );
         if ( ! is_admin() ) {
             wp_enqueue_style( ScriptName::STYLE_RESET_THEME );
@@ -118,6 +117,12 @@ class EnqueueLogic {
     }
 
     public function enqueue_classic_scripts_and_localize_meta() {
+        // Not the default 'enqueued' check: that also counts a queued add-on script listing this handle
+        // as a dependency, so an add-on hooked first would skip the registration and localization here.
+        if ( wp_script_is( ScriptName::CLASSIC_SCRIPT_LIBS, 'registered' ) ) {
+            return;
+        }
+
         $script_deps = [ 'react', 'react-dom', 'wp-hooks', 'wp-i18n', 'wp-date' ];
         $script_deps = apply_filters( 'bookster_scripts_dependencies', $script_deps );
         wp_register_script( ScriptName::CLASSIC_SCRIPT_LIBS, '', $script_deps, BOOKSTER_VERSION, true );
@@ -126,8 +131,60 @@ class EnqueueLogic {
         $this->localize_service->localize_public_data();
         $this->localize_service->localize_meta();
         $this->localize_service->localize_addons();
+        $this->localize_service->localize_services();
+        $this->localize_service->localize_agents();
+
+        $this->add_inline_script_translations( 'bookster' );
 
         do_action( 'bookster_after_localize_meta', $this->is_prod );
+    }
+
+    /**
+     * Attach the domain locale data to the classic libs script; wp.i18n shares it with every script.
+     * Before WP 7 this is how all Bookster scripts get translations. WP 7 translates the entry modules,
+     * but the block editor loads none: its block, bindings and add-on editor scripts are classic scripts,
+     * whose JSON files Bookster doesn't ship, and add-ons bundle shared editor code that uses the
+     * `bookster` domain. So on WP 7 only the editor gets the inline data.
+     * Must be called after enqueue_classic_scripts_and_localize_meta().
+     *
+     * @param string $domain
+     */
+    public function add_inline_script_translations( string $domain ) {
+        if ( 'en_US' === determine_locale() ) {
+            return;
+        }
+        if ( function_exists( 'wp_set_script_module_translations' ) && ! self::is_block_editor() ) {
+            return;
+        }
+
+        $translations = ScriptLocaleData::for_domain( $domain );
+        if ( empty( $translations ) ) {
+            return;
+        }
+
+        $locale_data = array_merge(
+            [
+                '' => [
+                    'domain' => $domain,
+                ],
+            ],
+            $translations
+        );
+
+        wp_add_inline_script(
+            ScriptName::CLASSIC_SCRIPT_LIBS,
+            sprintf( 'wp.i18n.setLocaleData( %s, %s );', wp_json_encode( $locale_data ), wp_json_encode( $domain ) ),
+            'before'
+        );
+    }
+
+    /** The hook covers the Customizer's widgets editor too, whose screen isn't a block editor. */
+    private static function is_block_editor(): bool {
+        if ( doing_action( 'enqueue_block_editor_assets' ) ) {
+            return true;
+        }
+        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+        return null !== $screen && $screen->is_block_editor();
     }
 
     private function check_customer_dashboard_preview_appt() {

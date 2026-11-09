@@ -1,0 +1,83 @@
+<?php
+/**
+ * Serenité Spa (Bookster Spa) niche header for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `header` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder JSON in sample-data/sample-header.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file. This part
+ * exists so the same design survives on a child theme that has no builder.
+ *
+ * One 1920x96 bar on the 1440 column (85:9096, padding 25/240, SPACE_BETWEEN).
+ * The bar paints NO ground of its own — its white fill is `visible:false`, so
+ * the page's #EAE5E0 shows through, and here that is stated as an explicit
+ * brandy-gray-1 background so the bar stays opaque once it sticks. It closes on
+ * a 1px #D9D3CC hairline across the FULL width, bottom edge only.
+ *
+ * Left: the lockup at x=240 (253x37 frame, 255x42 including the descenders the
+ * export keeps). Right: six nav items on a 30px gap (Figma has five on 40px; six on
+ * 40px wrap the button at 1280px), then a 46x46 r12 account chip on white-at-35%,
+ * ending flush on 1680.
+ *
+ * The lockup ships as ONE image: the eight-petal mark is #903C03 and the
+ * wordmark is Unna 40/400 #322018, and no site-title block can express two
+ * faces in two colours, so node 85:9097 was exported with
+ * `svg_outline_text=true` and rasterised.
+ *
+ * "Download Bookster" links to wpbookster.com in a new tab, as the spa Figma
+ * header draws it.
+ *
+ * Nav labels and anchors follow `copyDecisions.header.nav`: "Special Offers"
+ * and "Blog & Event" name nothing on this page and become "Our Therapists" and
+ * "Journal". The list lives in SpaNicheSetup::nav_items(), shared with the
+ * Header Builder's Primary menu (NicheNav).
+ *
+ * The row carries core position support so it pins on scroll, matching the
+ * builder template's `sticky_on: "middle"`. The header STACKS above the hero —
+ * an opaque 96px band that occupies its own height, not an overlay — which is
+ * why the builder template's `transparent.enabled` is false.
+ *
+ * There is no WooCommerce on this target: no cart, no mini-cart, no customer
+ * account. `ignoredHookedBlocks` keeps core/navigation from growing one if the
+ * plugin is ever installed alongside.
+ *
+ * @package Bookster
+ */
+
+$brandy_spa_icon_chip = 'display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#ffffff59;color:var(--wp--preset--color--brandy-foreground)';
+
+$brandy_spa_nav = \Bookster\Sites\SpaNicheSetup::nav_links();
+?>
+<!-- wp:group {"align":"full","backgroundColor":"brandy-gray-1","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px"},"dimensions":{"minHeight":"96px"},"position":{"type":"sticky","top":"0px"},"border":{"bottom":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-brandy-gray-1-background-color has-background" style="border-bottom-color:var(--wp--preset--color--brandy-border);border-bottom-width:1px;min-height:96px;padding-top:0px;padding-bottom:0px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"40px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"95px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="min-height:95px;padding-top:0px;padding-bottom:0px">
+		<!-- wp:image {"width":"255px","sizeSlug":"full","linkDestination":"custom","className":"brandy-spa-logo"} -->
+		<figure class="wp-block-image size-full is-resized brandy-spa-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/spa/header-logo-lockup.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:255px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+		<div class="wp-block-group">
+			<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"brandy-gray-1","overlayTextColor":"brandy-foreground","metadata":{"ignoredHookedBlocks":["woocommerce/mini-cart","woocommerce/customer-account"]},"layout":{"type":"flex","justifyContent":"right"},"style":{"spacing":{"blockGap":"30px"},"typography":{"fontSize":"16px","fontWeight":"400","lineHeight":"1.21","textTransform":"none"},"color":{"text":"var:preset|color|brandy-foreground"}}} -->
+			<?php foreach ( $brandy_spa_nav as $brandy_spa_nav_item ) : ?>
+			<!-- wp:navigation-link {"label":<?php echo wp_json_encode( $brandy_spa_nav_item[0] ); ?>,"url":"<?php echo esc_attr( $brandy_spa_nav_item[1] ); ?>"} /-->
+			<?php endforeach; ?>
+			<!-- /wp:navigation -->
+
+			<!-- wp:buttons {"style":{"spacing":{"blockGap":"0px"}}} -->
+			<div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"brandy-foreground","textColor":"white","style":{"border":{"radius":"12px"},"spacing":{"padding":{"top":"13px","bottom":"13px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px","fontWeight":"500"}},"url":"https://wpbookster.com","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+			<div class="wp-block-button"><a class="wp-block-button__link has-white-color has-brandy-foreground-background-color has-text-color has-background has-custom-font-size wp-element-button" href="https://wpbookster.com" style="border-radius:12px;padding-top:13px;padding-right:20px;padding-bottom:13px;padding-left:20px;font-size:16px;font-weight:500" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Download Bookster', 'bookster' ); ?></a></div>
+			<!-- /wp:button --></div>
+			<!-- /wp:buttons -->
+
+			<!-- wp:html -->
+			<a href="<?php echo esc_url( \brandy_get_login_url() ); ?>" aria-label="<?php echo esc_attr__( 'Log in', 'bookster' ); ?>" style="<?php echo esc_attr( $brandy_spa_icon_chip ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M17 8C17 10.7614 14.7614 13 12 13C9.23858 13 7 10.7614 7 8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8Z" stroke="currentColor" stroke-width="2"/><path d="M3 21C3.95728 17.9237 6.41998 17 12 17C17.58 17 20.0427 17.9237 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

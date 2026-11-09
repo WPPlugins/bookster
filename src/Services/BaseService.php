@@ -43,6 +43,15 @@ abstract class BaseService {
         return $result;
     }
 
+    /**
+     * Signal that a records table (service / category / agent / location) changed
+     * through a raw wpdb write that bypasses DataModel actions, so the Records
+     * transient caches must be invalidated. See Bookster\Engine\Booking\RecordLogic.
+     */
+    protected function invalidate_records_cache() {
+        do_action( 'bookster_records_changed' );
+    }
+
     public function validate_wpdb_query( string $action = 'Loading Data' ) {
         global $wpdb;
         if ( $wpdb->last_error ) {

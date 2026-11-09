@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Models\Database\WhereArgs;
 use Bookster\Features\Auth\Caps;
 use Bookster\Services\CustomersService;
 use Bookster\Features\Auth\RestAuth;
@@ -123,14 +124,14 @@ class CustomersController extends BaseRestController {
                 [
                     'methods'             => 'POST',
                     'callback'            => [ $this, 'exec_import_customers_from_csv' ],
-                    'permission_callback' => [ $this, 'require_any_records_caps' ],
+                    'permission_callback' => [ $this, 'require_import_caps' ],
                 ],
             ]
         );
     }
 
     public function query_customers( \WP_REST_Request $request ) {
-        $args      = $request->get_json_params();
+        $args      = WhereArgs::from_request( (array) $request->get_json_params() );
         $customers = $this->customers_service->find_where_with_info( $args );
         $total     = $this->customers_service->count_where( $args );
 
@@ -147,7 +148,7 @@ class CustomersController extends BaseRestController {
     }
 
     public function count_customers( \WP_REST_Request $request ) {
-        $args = $request->get_json_params();
+        $args = WhereArgs::from_request( (array) $request->get_json_params() );
         return $this->customers_service->count_where( $args );
     }
 
@@ -210,39 +211,24 @@ class CustomersController extends BaseRestController {
 
     public function import_customers_from_csv( \WP_REST_Request $request ) {
         $files = $request->get_file_params();
-        if ( empty( $files['file'] ) ) {
-            return [
-                'success' => false,
-                'error'   => 'No file uploaded.',
-            ];
+        if ( empty( $files['file'] ) || UPLOAD_ERR_OK !== $files['file']['error'] ) {
+            return new \WP_Error( 'bookster_import_no_file', __( 'The file could not be uploaded.', 'bookster' ), [ 'status' => 400 ] );
         }
 
-        $file = $files['file'];
-        if ( UPLOAD_ERR_OK !== $file['error'] ) {
-            return [
-                'success' => false,
-                'error'   => 'File upload failed.',
-            ];
-        }
-
-        $file_type = wp_check_filetype( $file['name'] );
+        $file      = $files['file'];
+        $file_type = wp_check_filetype( $file['name'], [ 'csv' => 'text/csv' ] );
         if ( 'csv' !== $file_type['ext'] ) {
-            return [
-                'success' => false,
-                'error'   => 'Invalid file type. Only CSV files are allowed.',
-            ];
+            return new \WP_Error( 'bookster_import_not_csv', __( 'Choose a .csv file.', 'bookster' ), [ 'status' => 400 ] );
         }
 
-        $mapping = json_decode( $request->get_param( 'mapping' ), true );
-        if ( ! $mapping ) {
-            return [
-                'success' => false,
-                'error'   => 'Invalid mapping data.',
-            ];
+        $mapping = json_decode( (string) $request->get_param( 'mapping' ), true );
+        if ( ! is_array( $mapping ) || empty( $mapping['emailColumn'] ) ) {
+            return new \WP_Error( 'bookster_import_mapping', __( 'Choose the column that holds the email.', 'bookster' ), [ 'status' => 400 ] );
         }
 
-        $position   = (int) $request->get_param( 'position' );
-        $batch_size = max( (int) $request->get_param( 'batch_size' ), 100 );
+        $position = max( (int) $request->get_param( 'position' ), 0 );
+        // Each batch runs in one request and one transaction; the cap keeps both short.
+        $batch_size = min( max( (int) ( $request->get_param( 'batch_size' ) ?? 100 ), 1 ), 100 );
 
         return $this->customers_service->import_from_csv( $file['tmp_name'], $mapping, $position, $batch_size );
     }
@@ -297,5 +283,13 @@ class CustomersController extends BaseRestController {
 
     public function require_any_records_caps() {
         return RestAuth::require_any_caps( [ Caps::MANAGE_SHOP_RECORDS_CAP, Caps::MANAGE_AGENT_RECORDS_CAP ] );
+    }
+
+    /** Import reads an uploaded file, so it also needs `upload_files`. */
+    public function require_import_caps() {
+        if ( ! current_user_can( 'upload_files' ) ) {
+            return RestAuth::get_default_error();
+        }
+        return $this->require_any_records_caps();
     }
 }

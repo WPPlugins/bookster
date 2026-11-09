@@ -2,6 +2,8 @@
 namespace Bookster\Services;
 
 use Bookster\Models\AvailableAgentServiceModel;
+use Bookster\Models\Database\ChildRows;
+use Bookster\Models\Database\QueryBuilder;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
@@ -11,6 +13,37 @@ use Bookster\Features\Utils\SingletonTrait;
  */
 class AvailableAgentServiceService extends BaseService {
     use SingletonTrait;
+
+    /**
+     * Availability links for agent or service rows, set as `_available_agent_services`.
+     *
+     * @param array[] $rows
+     * @param string  $column 'agent_id' or 'service_id'.
+     * @return array[]
+     */
+    public function attach_to_rows( array $rows, string $column ): array {
+        $in = ChildRows::in( array_column( $rows, $column ), $column );
+        if ( null === $in ) {
+            return $rows;
+        }
+
+        $builder = new QueryBuilder( AvailableAgentServiceModel::TABLE . '_children' );
+        $builder->from( AvailableAgentServiceModel::TABLE )
+            ->select( 'available_agent_service_id' )
+            ->select( 'agent_id' )
+            ->select( 'service_id' )
+            ->select( 'available' )
+            ->where( [ 'raw' => $in ] )
+            ->order_by( 'available_agent_service_id' );
+        $links = ChildRows::group( $builder->get(), $column );
+        $this->validate_wpdb_query();
+
+        foreach ( $rows as &$row ) {
+            $row['_available_agent_services'] = $links[ (int) $row[ $column ] ] ?? [];
+        }
+        unset( $row );
+        return $rows;
+    }
 
     /**
      * Update/Insert avalability of multiple services and only one agent
@@ -50,6 +83,7 @@ class AvailableAgentServiceService extends BaseService {
             )
         );
         $this->exec_wpdb_query( $query );
+        $this->invalidate_records_cache();
     }
 
     /**
@@ -90,5 +124,6 @@ class AvailableAgentServiceService extends BaseService {
             )
         );
         $this->exec_wpdb_query( $query );
+        $this->invalidate_records_cache();
     }
 }

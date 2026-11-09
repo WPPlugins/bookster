@@ -11,8 +11,8 @@
  * Plugin Name:       Bookster
  * Plugin URI:        https://wpbookster.com/
  * Description:       An awesome Booking system for WordPress.
- * Version:           3.3.0
- * Requires at least: 6.2
+ * Version:           3.4.0
+ * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            WPBookster
  * Author URI:        https://wpbookster.com/about
@@ -46,12 +46,20 @@ if ( defined( 'BOOKSTER_VERSION' ) ) {
     return;
 }//end if
 
-define( 'BOOKSTER_VERSION', '3.3.0' );
+define( 'BOOKSTER_VERSION', '3.4.0' );
 
 define( 'BOOKSTER_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_PLUGIN_PATH', plugin_dir_path( BOOKSTER_PLUGIN_FILE ) );
 define( 'BOOKSTER_PLUGIN_URL', plugin_dir_url( BOOKSTER_PLUGIN_FILE ) );
 define( 'BOOKSTER_PLUGIN_BASENAME', plugin_basename( BOOKSTER_PLUGIN_FILE ) );
+
+
+if ( ! defined( 'BOOKSTER_RELAY_SERVER_URL' ) ) {
+    define(
+        'BOOKSTER_RELAY_SERVER_URL',
+        preg_match( '/dev|rc/i', BOOKSTER_VERSION ) ? 'https://relay-staging.wpbookster.com/api/v1' : 'https://relay.wpbookster.com/api/v1'
+    );
+}
 
 add_action(
     'init',
@@ -82,7 +90,7 @@ register_uninstall_hook( BOOKSTER_PLUGIN_FILE, 'bookster_uninstall' );
 /** Require Dependencies */
 $bookster_has_required_deps = true;
 define( 'BOOKSTER_MIN_PHP_VERSION', '7.4' );
-define( 'BOOKSTER_MIN_WP_VERSION', '6.2' );
+define( 'BOOKSTER_MIN_WP_VERSION', '6.7' );
 if ( version_compare( PHP_VERSION, BOOKSTER_MIN_PHP_VERSION, '<' ) ) {
     $bookster_has_required_deps = false;
 

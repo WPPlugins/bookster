@@ -1,0 +1,161 @@
+<?php
+/**
+ * Remit (Bookster Pet Care V2) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Footer Builder JSON in sample-data/sample-footer.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file.
+ *
+ * Frame 73:3554 is 1920x687 on the page ground (#ECE8DF, brandy-gray-3 — the
+ * frame itself carries no fill), four stacked bands on the 1440 column:
+ *   1. five #F4F0E5 hashtag pills, 34 tall, r14, 16px apart, centred;
+ *   2. a 1440x185 r22 #F4F0E5 card with a concentric-arc decoration bleeding
+ *      out of its left half, a two-line 46/56 headline inset 50 from the left,
+ *      and a 532x54 r24 field inset 50 from the right holding a 104x42
+ *      Subscribe inset 6px, with the note under it;
+ *   3. a centred stack — lockup, uppercase nav on 0.64px tracking, the hotline
+ *      line with the number underlined, four 38px social discs on a 53px pitch;
+ *   4. a full-bleed 1920x60 bar, #41362C at 5% over the page cream.
+ *
+ * The footer carries the section spacing above it, the same clamp each section opens with, so every
+ * page gets it and the CTA banner on the front page ends with no bottom padding.
+ *
+ * The footer lockup is the SAME dark two-tone artwork as the header's, not a
+ * white variant: 73:3585 and 73:2444 are one image, 1px apart in width.
+ *
+ * Copy per `copyDecisions`: `#Accsessories` -> `#Accessories`, the plural
+ * attributives `#Dogs Food` / `#Cats Food` -> `#Dog Food` / `#Cat Food` (kept
+ * consistent with the shop cards), `we not spam!` -> `we don't spam!`,
+ * `Make with` -> `Made with`, and the hard-coded 2026 becomes the current year.
+ *
+ * The four social discs each carry their own brand colour, one of them a
+ * two-layer radial gradient, so they are painted here rather than taken from
+ * the theme's monochrome social set.
+ *
+ * @package Bookster
+ */
+
+$brandy_remit_shop = home_url( '/#shop' );
+
+$brandy_remit_tags = array( '#Booking', '#Dog Food', '#Cat Food', '#Toys', '#Accessories' );
+
+$brandy_remit_nav = array(
+	array( __( 'Services', 'bookster' ), \brandy_get_about_us_page_url() ),
+	array( __( 'Shop', 'bookster' ), $brandy_remit_shop ),
+	array( __( 'Blogs', 'bookster' ), \brandy_get_blog_page_url() ),
+	array( __( 'About', 'bookster' ), \brandy_get_about_us_page_url() ),
+	array( __( 'Contact', 'bookster' ), \brandy_get_contact_us_page_url() ),
+);
+
+$brandy_remit_socials = array(
+	array( 'Facebook', 'https://www.facebook.com/', 'facebook', '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.28-.13-2.42-.13-2.4 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.75v8h3.25Z"/></svg>' ),
+	array( 'Instagram', 'https://www.instagram.com/', 'instagram', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>' ),
+	array( 'TikTok', 'https://www.tiktok.com/', 'tiktok', '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.2 3h-2.7v12.1a2.4 2.4 0 1 1-2-2.37V10a5.1 5.1 0 1 0 4.7 5.08V8.9a6.2 6.2 0 0 0 3.6 1.15V7.3a3.6 3.6 0 0 1-3.6-3.6V3Z"/></svg>' ),
+	array( 'YouTube', 'https://www.youtube.com/', 'youtube', '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>' ),
+);
+?>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"clamp(60px,6.25vw,120px)","bottom":"0px"},"blockGap":"0px"},"margin":{"top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0px;padding-top:clamp(60px,6.25vw,120px);padding-bottom:0px">
+
+	<!-- wp:html -->
+	<style>
+		.brandy-remit-footer__tag{display:inline-flex;align-items:center;padding:8.18px 16px;border-radius:14px;background:var(--wp--preset--color--brandy-gray-1);box-shadow:0 1px 3px rgba(0,0,0,.05);font-family:"Outfit",sans-serif;font-size:14px;line-height:17.64px;color:var(--wp--preset--color--brandy-foreground);text-decoration:none}
+		.brandy-remit-footer__tag:hover{background:var(--wp--preset--color--brandy-gray-2)}
+		.brandy-remit-footer__card{display:grid;grid-template-columns:minmax(0,1fr) 532px;align-items:start;min-height:185px;padding:38.5px 50px 0;border-radius:22px;background-color:var(--wp--preset--color--brandy-gray-1);background-image:url(https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/footer-newsletter-arc-decoration.webp);background-repeat:no-repeat;background-position:left center;background-size:756px 185px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+		.brandy-remit-footer__card h2{grid-column:1;grid-row:1/3;margin:0;max-width:560px;font-size:46px;font-weight:700;line-height:56px;color:var(--wp--preset--color--brandy-foreground)}
+		.brandy-remit-footer__field{grid-column:2;grid-row:1;position:relative;display:flex;align-items:center;height:54px;margin-top:11.5px;padding-left:45px;border-radius:24px;background:var(--wp--preset--color--brandy-gray-3)}
+		.brandy-remit-footer__field svg{position:absolute;left:16px;color:var(--wp--preset--color--brandy-muted-foreground)}
+		.brandy-remit-footer__field input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font-size:16px;line-height:26px;color:var(--wp--preset--color--brandy-muted-foreground)}
+		.brandy-remit-footer__field input::placeholder{opacity:.5;color:currentColor}
+		.brandy-remit-footer__field button{width:104px;height:42px;margin-right:6px;border:0;border-radius:18px;background:var(--wp--preset--color--brandy-primary);color:#fff;font-size:14px;font-weight:700;line-height:28px;cursor:pointer}
+		.brandy-remit-footer__field button:hover{background:#714c32}
+		.brandy-remit-footer__note{grid-column:2;grid-row:2;margin:8px 0 0;font-size:14px;line-height:26px;color:#7D7369}
+		.brandy-remit-footer__social{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:#fff}
+		.brandy-remit-footer__social[data-icon="facebook"]{background:#1877F2}
+		.brandy-remit-footer__social[data-icon="instagram"]{background:radial-gradient(circle at -17% 7%,#3771C8 0%,#3771C8 12.8%,rgba(55,113,200,0) 100%),radial-gradient(circle at 27% 108%,#FFDD55 0%,#FFDD55 10%,#FF543E 50%,#C837AB 100%)}
+		.brandy-remit-footer__social[data-icon="tiktok"]{background:var(--wp--preset--color--brandy-foreground)}
+		.brandy-remit-footer__social[data-icon="youtube"]{background:#E40C19}
+		@media (max-width:1279px){
+			.brandy-remit-footer__card{grid-template-columns:minmax(0,1fr);padding:40px;background-image:none;min-height:0}
+			.brandy-remit-footer__card h2{grid-column:1;grid-row:auto;max-width:none;margin-bottom:24px;font-size:34px;line-height:44px}
+			.brandy-remit-footer__field,.brandy-remit-footer__note{grid-column:1;grid-row:auto}
+			.brandy-remit-footer__field{margin-top:0}
+		}
+		@media (max-width:600px){
+			.brandy-remit-footer__card{padding:24px}
+			.brandy-remit-footer__card h2{font-size:26px;line-height:34px}
+			.brandy-remit-footer__field{padding-left:38px}
+			.brandy-remit-footer__field svg{left:12px}
+		}
+	</style>
+	<!-- /wp:html -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"50px","padding":{"top":"0px","bottom":"0px"}}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:0px;padding-bottom:0px">
+
+		<!-- wp:html -->
+		<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
+			<?php foreach ( $brandy_remit_tags as $brandy_remit_tag ) : ?>
+				<a class="brandy-remit-footer__tag" href="<?php echo esc_url( $brandy_remit_shop ); ?>"><?php echo esc_html( $brandy_remit_tag ); ?></a>
+			<?php endforeach; ?>
+		</div>
+		<!-- /wp:html -->
+
+		<!-- wp:html -->
+		<div class="brandy-remit-footer__card" style="margin-top:50px">
+			<h2><?php esc_html_e( 'Let’s join our Newsletter and Get 20% Off', 'bookster' ); ?></h2>
+			<form class="brandy-remit-footer__field" method="post" action="#">
+				<label class="screen-reader-text" for="brandy-remit-newsletter-email"><?php echo esc_attr__( 'Your email', 'bookster' ); ?></label>
+				<svg width="19" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true" focusable="false"><rect x="1" y="1" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M2.6 3.6l6.2 5a1.9 1.9 0 0 0 2.4 0l6.2-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+				<input id="brandy-remit-newsletter-email" type="email" name="email" autocomplete="off" placeholder="<?php echo esc_attr__( 'Enter your email...', 'bookster' ); ?>"/>
+				<button type="submit"><?php esc_html_e( 'Subscribe', 'bookster' ); ?></button>
+			</form>
+			<p class="brandy-remit-footer__note"><?php esc_html_e( 'Don’t worry, we don’t spam!', 'bookster' ); ?></p>
+		</div>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"35px","padding":{"top":"50px","bottom":"38px"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:50px;padding-bottom:38px">
+		<!-- wp:image {"width":"102px","sizeSlug":"full","linkDestination":"custom"} -->
+		<figure class="wp-block-image size-full is-resized"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/footer-logo-lockup.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:102px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:html -->
+		<nav aria-label="<?php echo esc_attr__( 'Footer', 'bookster' ); ?>" style="display:flex;flex-wrap:wrap;justify-content:center;gap:35px">
+			<?php foreach ( $brandy_remit_nav as $brandy_remit_item ) : ?>
+				<a href="<?php echo esc_url( $brandy_remit_item[1] ); ?>" style="font-size:16px;font-weight:500;line-height:21.824px;letter-spacing:0.64px;text-transform:uppercase;text-decoration:none;color:var(--wp--preset--color--brandy-foreground)"><?php echo esc_html( $brandy_remit_item[0] ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<!-- /wp:html -->
+
+		<!-- wp:html -->
+		<p style="margin:4px 0 0;font-size:16px;font-weight:400;line-height:21.824px;text-align:center;color:var(--wp--preset--color--brandy-muted-foreground)"><?php esc_html_e( 'Need help? Call us anytime at', 'bookster' ); ?> <a href="tel:+13210567654" style="color:inherit;text-decoration:underline">+1 321-056-7654.</a></p>
+		<!-- /wp:html -->
+
+		<!-- wp:html -->
+		<div style="display:flex;align-items:center;justify-content:center;gap:15px">
+			<?php foreach ( $brandy_remit_socials as $brandy_remit_social ) : ?>
+				<a class="brandy-remit-footer__social" data-icon="<?php echo esc_attr( $brandy_remit_social[2] ); ?>" href="<?php echo esc_url( $brandy_remit_social[1] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $brandy_remit_social[0] ); ?>"><?php echo $brandy_remit_social[3]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+			<?php endforeach; ?>
+		</div>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"19px","bottom":"19px"},"blockGap":"0px"},"color":{"background":"#41362c0d"}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull has-background" style="background-color:#41362c0d;padding-top:19px;padding-bottom:19px">
+		<!-- wp:html -->
+		<p style="margin:0;font-size:16px;font-weight:400;line-height:21.824px;text-align:center;color:#726155"><?php
+			/* translators: %s: current year. */
+			printf( esc_html__( 'Copyright © %s Made with ❤️ by Remit. All Rights Reserved.', 'bookster' ), esc_html( wp_date( 'Y' ) ) );
+		?></p>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

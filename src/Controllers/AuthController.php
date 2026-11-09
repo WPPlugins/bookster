@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Services\CustomersService;
 use Bookster\Services\AuthService;
 use Bookster\Services\SettingsService;
@@ -151,7 +152,10 @@ class AuthController extends BaseRestController {
     }
 
     public function check_wp_user_email_exists( \WP_REST_Request $request ) {
-        $args         = $request->get_json_params();
+        $args = (array) $request->get_json_params();
+        if ( ! isset( $args['email'] ) || ! is_string( $args['email'] ) ) {
+            throw new InvalidArgumentException( 'email must be a string.' );
+        }
         $email_exists = email_exists( $args['email'] );
         $result       = [
             'emailExists' => false !== $email_exists && 0 !== $email_exists,
@@ -199,6 +203,10 @@ class AuthController extends BaseRestController {
 
         $customer = false;
         foreach ( $appointment->bookings as $appt_booking ) {
+            // Guest bookings have no customer record to attach an account to.
+            if ( empty( $appt_booking->customer_id ) ) {
+                continue;
+            }
             if ( $appt_booking->customer->email === $email ) {
                 $customer = $this->customers_service->find_by_id_with_info( $appt_booking->customer->customer_id );
                 break;

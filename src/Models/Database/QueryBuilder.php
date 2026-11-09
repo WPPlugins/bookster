@@ -12,6 +12,19 @@ use Exception;
  */
 class QueryBuilder {
 
+    /** Sanitizers a where arg may name; anything else would let the caller run any function. */
+    const SANITIZE_CALLBACKS = [
+        'intval',
+        'floatval',
+        'absint',
+        'sanitize_text_field',
+        'sanitize_email',
+        'bookster_builder_esc_like',
+        'bookster_builder_esc_like_wild_value',
+        'bookster_builder_esc_like_value_wild',
+        'bookster_builder_esc_like_wild_wild',
+    ];
+
     /** @var string Builder ID for hook references. */
     protected $id;
     /** @var array Builder statements. */
@@ -130,6 +143,9 @@ class QueryBuilder {
             ) {
                 $arg_value = $this->sanitize_value( $sanitize_callback, $arg_value );
             }
+            if ( 'raw' !== $key ) {
+                self::assert_where_option( $key, $value );
+            }
             $statement = 'raw' === $key
                 ? [ $arg_value ]
                 : [
@@ -138,7 +154,7 @@ class QueryBuilder {
                     is_array( $value ) && array_key_exists( 'key', $value )
                         ? $value['key']
                         : ( is_array( $arg_value )
-                            ? ( '(\'' . implode( '\',\'', $arg_value ) . '\')' )
+                            ? self::prepare_list( $arg_value )
                             : ( null === $arg_value
                                 ? 'null'
                                 : $wpdb->prepare( ( ! is_array( $value ) || ! array_key_exists( 'force_string', $value ) || ! $value['force_string'] ) && is_numeric( $arg_value ) ? '%d' : '%s', $arg_value ) // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
@@ -163,7 +179,7 @@ class QueryBuilder {
                         $statement[] = array_key_exists( 'key_b', $value )
                             ? $value['key_b']
                             : ( is_array( $arg_value )
-                                ? ( '(\'' . implode( '\',\'', $arg_value ) . '\')' )
+                                ? self::prepare_list( $arg_value )
                                 : $wpdb->prepare( ( ! array_key_exists( 'force_string', $value ) || ! $value['force_string'] ) && is_numeric( $arg_value ) ? '%d' : '%s', $arg_value ) // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
                             );
                     } else {
@@ -228,7 +244,7 @@ class QueryBuilder {
                     array_key_exists( 'key_b', $argument )
                         ? $argument['key_b']
                         : ( is_array( $arg_value )
-                            ? ( '(\'' . implode( '\',\'', $arg_value ) . '\')' )
+                            ? self::prepare_list( $arg_value )
                             : ( null === $arg_value
                                 ? 'null'
                                 : $wpdb->prepare( ( ! array_key_exists( 'force_string', $argument ) || ! $argument['force_string'] ) && is_numeric( $arg_value ) ? '%d' : '%s', $arg_value ) // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
@@ -253,7 +269,7 @@ class QueryBuilder {
                         $statement[] = array_key_exists( 'key_c', $argument )
                             ? $argument['key_c']
                             : ( is_array( $arg_value )
-                                ? ( '(\'' . implode( '\',\'', $arg_value ) . '\')' )
+                                ? self::prepare_list( $arg_value )
                                 : $wpdb->prepare( ( ! array_key_exists( 'force_string', $argument ) || ! $argument['force_string'] ) && is_numeric( $arg_value ) ? '%d' : '%s', $arg_value ) // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
                             );
                     } else {
@@ -306,6 +322,9 @@ class QueryBuilder {
             throw new Exception( 'Invalid direction value.', 10200 );
         }
         if ( ! empty( $key ) ) {
+            if ( ! WhereArgs::is_identifier( $key, true ) ) {
+                throw new Exception( 'Invalid order by column.', 10200 );
+            }
             $this->builder['order'][] = $key . ' ' . $direction;
         }
         return $this;
@@ -756,6 +775,9 @@ class QueryBuilder {
                     )
                 );
         }
+        if ( true !== $callback && null !== $callback && ! in_array( $callback, self::SANITIZE_CALLBACKS, true ) ) {
+            throw new Exception( 'Invalid sanitize callback.', 10203 );
+        }
         if ( null !== $callback && strpos( $callback, 'bookster_builder_esc' ) !== false ) {
             // private methods
             $callback = [ &$this, $callback ];
@@ -767,6 +789,48 @@ class QueryBuilder {
         }
         return $callback && is_callable( $callback ) ? call_user_func_array( $callback, [ $value ] ) : $value;
     }
+    /**
+     * @param mixed $key
+     * @param mixed $value Where arg value.
+     * @throws Exception On a column, operator, joint or key that is not a plain SQL token.
+     */
+    private static function assert_where_option( $key, $value ) {
+        if ( ! WhereArgs::is_identifier( $key, true ) ) {
+            throw new Exception( 'Invalid where column.', 10204 );
+        }
+        if ( ! is_array( $value ) ) {
+            return;
+        }
+        if ( isset( $value['operator'] ) && ! in_array( strtoupper( (string) $value['operator'] ), WhereArgs::OPERATORS, true ) ) {
+            throw new Exception( 'Invalid where operator.', 10204 );
+        }
+        if ( isset( $value['joint'] ) && ! in_array( strtoupper( (string) $value['joint'] ), [ 'AND', 'OR' ], true ) ) {
+            throw new Exception( 'Invalid where joint.', 10204 );
+        }
+        foreach ( [ 'key', 'key_b' ] as $column ) {
+            if ( array_key_exists( $column, $value ) && ! WhereArgs::is_identifier( $value[ $column ], true ) ) {
+                throw new Exception( 'Invalid where key.', 10204 );
+            }
+        }
+    }
+
+    /**
+     * @param array $values
+     * @return string `('a','b')` with each item escaped.
+     */
+    private static function prepare_list( array $values ): string {
+        global $wpdb;
+        return '(' . implode(
+            ',',
+            array_map(
+                function ( $item ) use ( $wpdb ) {
+                    return $wpdb->prepare( '%s', $item );
+                },
+                $values
+            )
+        ) . ')';
+    }
+
     /**
      * Returns value escaped with WPDB `esc_like`,
      *

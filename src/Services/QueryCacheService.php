@@ -1,144 +1,221 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Engine\Blocks\CollectionTemplate;
 use Bookster\Models\AgentModel;
 use Bookster\Models\ServiceModel;
+use Bookster\Models\ServiceCategoryModel;
+use Bookster\Services\Records\AgentRecordsService;
+use Bookster\Services\Records\ServiceRecordsService;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
- * Request-scoped in-memory cache for repeated service queries
+ * Block-render entry point for service / agent lookups.
+ * Use cached records from AgentRecordsService, ServiceRecordsService. Then apply query logic to mimic SQL query.
  *
  * @method static QueryCacheService get_instance()
  */
 class QueryCacheService extends BaseService {
     use SingletonTrait;
 
-    /** @var AgentsService */
-    private $agents_service;
-    /** @var ServicesService */
-    private $services_service;
+    /** @var AgentRecordsService */
+    private $agent_records_service;
+    /** @var ServiceRecordsService */
+    private $service_records_service;
 
-    /** @var array<int, AgentModel[]> */
+    /** @var array<string, AgentModel[]> */
     private $cached_agents = [];
-    /** @var array<int, ServiceModel[]> */
+    /** @var array<string, ServiceModel[]> */
     private $cached_services = [];
 
+    /** @var array<int, ServiceCategoryModel|null> */
+    private $cached_service_categories = [];
+
+    /** @var ServiceCategoryModel[]|null */
+    private $cached_all_service_categories = null;
+
     protected function __construct() {
-        $this->agents_service   = AgentsService::get_instance();
-        $this->services_service = ServicesService::get_instance();
+        $this->agent_records_service   = AgentRecordsService::get_instance();
+        $this->service_records_service = ServiceRecordsService::get_instance();
     }
 
     /**
-     * Get agent (by db query or cache) and cache them by query id.
-     *
      * @param int         $agent_id
      * @param string|null $query_id
-     * @return AgentModel
+     * @return AgentModel|null
      */
-    public function get_agent( int $agent_id, $query_id ): AgentModel {
-        if ( $query_id && isset( $this->cached_agents[ $query_id ][ $agent_id ] ) ) {
-            return $this->cached_agents[ $query_id ][ $agent_id ];
-        }
-
-        return $this->agents_service->find_by_id_with_info( $agent_id );
-    }
-
-    /**
-     * Get agents and cache them by query id.
-     *
-     * @param string $query_id
-     * @param int    $per_page    0 = no limit.
-     * @param int[]  $agent_ids empty = no filter; hand-picked IDs in display.
-
-     * @return AgentModel[]
-     */
-    public function get_agents( string $query_id = 'agents-0', int $per_page = 0, array $agent_ids = [] ): array {
-
-        if ( isset( $this->cached_agents[ $query_id ] ) ) {
-            return array_values( $this->cached_agents[ $query_id ] );
-        }//end if
-
-        if ( ! empty( $agent_ids ) ) {
-            $args = [
-                'in_args' => [
-                    'agent_id' => [
-                        'values'      => $agent_ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
-            ];
-        } else {
-            $args = [];
-            if ( $per_page > 0 ) {
-                $args['limit'] = $per_page;
+    public function get_agent( int $agent_id, $query_id ) {
+        if ( $query_id && isset( $this->cached_agents[ $query_id ] ) ) {
+            foreach ( $this->cached_agents[ $query_id ] as $agent ) {
+                if ( $agent->agent_id === $agent_id ) {
+                    return $agent;
+                }
             }
         }
 
-        $fetched = $this->agents_service->find_where_with_info( $args );
-        $keyed   = [];
-        foreach ( $fetched as $agent ) {
-            $keyed[ $agent->agent_id ] = $agent;
-        }
-        $this->cached_agents[ $query_id ] = $keyed;
-        return array_values( $this->cached_agents[ $query_id ] );
+        $agent = $this->agent_records_service->get_agent( $agent_id );
+        return $agent && $agent->activated ? $agent : null;
     }
 
     /**
-     * Get service (by db query or cache) and cache them by query id.
-     *
+     * @param string $query_id
+     * @param int    $per_page  0 = no limit.
+     * @param int[]  $agent_ids  empty = no filter; hand-picked IDs in display order.
+     * @param int    $service_id 0 = no filter; otherwise only the agents who offer this service.
+     * @return AgentModel[]
+     */
+    public function get_agents( string $query_id = 'agents-0', int $per_page = 0, array $agent_ids = [], int $service_id = 0 ): array {
+        // One service-filtered collection can render for several services on a page.
+        $cache_key = $service_id ? "$query_id|service-$service_id" : $query_id;
+        if ( isset( $this->cached_agents[ $cache_key ] ) ) {
+            return $this->cached_agents[ $cache_key ];
+        }
+
+        $agents = $this->agent_records_service->get_active_agents();
+        // Hand-picked agents show even when private; automatic lists show public ones only.
+        if ( empty( $agent_ids ) ) {
+            $agents = array_values( array_filter( $agents, [ self::class, 'is_public' ] ) );
+        }
+        if ( empty( $agent_ids ) && $service_id > 0 ) {
+            $service = $this->get_service( $service_id, null );
+            $agents  = array_values(
+                array_filter(
+                    $agents,
+                    function( $agent ) use ( $service ) {
+                        return $service && self::offered_by( $service, (int) $agent->agent_id );
+                    }
+                )
+            );
+        }
+        $agents = CollectionTemplate::pick( $agents, 'agent_id', $per_page, $agent_ids );
+
+        $this->cached_agents[ $cache_key ] = $agents;
+        return $agents;
+    }
+
+    /**
      * @param int         $service_id
      * @param string|null $query_id
-     * @return ServiceModel
+     * @return ServiceModel|null
      */
-    public function get_service( int $service_id, $query_id ): ServiceModel {
-
-        if ( $query_id && isset( $this->cached_services[ $query_id ][ $service_id ] ) ) {
-            return $this->cached_services[ $query_id ][ $service_id ];
+    public function get_service( int $service_id, $query_id ) {
+        if ( $query_id ) {
+            // Agent-filtered lists are cached as "$query_id|agent-N" (see get_services()).
+            foreach ( $this->cached_services as $key => $services ) {
+                if ( $key !== $query_id && 0 !== strpos( (string) $key, $query_id . '|' ) ) {
+                    continue;
+                }
+                foreach ( $services as $service ) {
+                    if ( $service->service_id === $service_id ) {
+                        return $service;
+                    }
+                }
+            }
         }
 
-        return $this->services_service->find_by_id_with_info( $service_id );
+        $service = $this->service_records_service->get_service( $service_id );
+        return $service && $service->activated ? $service : null;
     }
 
     /**
-     * Get services and cache them by query id.
-     *
      * @param string $query_id
      * @param int    $per_page    0 = no limit.
      * @param int    $category_id 0 = no filter.
      * @param int[]  $service_ids empty = no filter; hand-picked IDs in display order.
+     * @param int    $agent_id    0 = no filter; otherwise only the services this agent offers.
      * @return ServiceModel[]
      */
-    public function get_services( string $query_id = 'services-0', int $per_page = 0, int $category_id = 0, array $service_ids = [] ) {
-
-        if ( isset( $this->cached_services[ $query_id ] ) ) {
-            return array_values( $this->cached_services[ $query_id ] );
-        }//end if
-
-        if ( ! empty( $service_ids ) ) {
-            $args = [
-                'in_args' => [
-                    'service_id' => [
-                        'values'      => $service_ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
-            ];
-        } else {
-            $args = [];
-            if ( $per_page > 0 ) {
-                $args['limit'] = $per_page;
-            }
-            if ( $category_id > 0 ) {
-                $args['service_category_id'] = $category_id;
-            }
+    public function get_services( string $query_id = 'services-0', int $per_page = 0, int $category_id = 0, array $service_ids = [], int $agent_id = 0 ) {
+        // One agent-filtered collection can render for several agents on a page (a pattern placed twice).
+        $cache_key = $agent_id ? "$query_id|agent-$agent_id" : $query_id;
+        if ( isset( $this->cached_services[ $cache_key ] ) ) {
+            return $this->cached_services[ $cache_key ];
         }
 
-        $fetched = $this->services_service->find_where_with_info( $args );
-        $keyed   = [];
-        foreach ( $fetched as $service ) {
-            $keyed[ $service->service_id ] = $service;
+        $services = $this->service_records_service->get_active_services();
+        // Hand-picked services show even when private; automatic lists show public ones only.
+        if ( empty( $service_ids ) ) {
+            $services = array_values( array_filter( $services, [ self::class, 'is_public' ] ) );
         }
-        $this->cached_services[ $query_id ] = $keyed;
-        return array_values( $this->cached_services[ $query_id ] );
+        if ( empty( $service_ids ) && $category_id > 0 ) {
+            $services = array_values(
+                array_filter(
+                    $services,
+                    function( $service ) use ( $category_id ) {
+                        return $service->service_category_id === $category_id;
+                    }
+                )
+            );
+        }
+        if ( empty( $service_ids ) && $agent_id > 0 ) {
+            $services = array_values(
+                array_filter(
+                    $services,
+                    function( $service ) use ( $agent_id ) {
+                        return self::offered_by( $service, $agent_id );
+                    }
+                )
+            );
+        }
+        $services = CollectionTemplate::pick( $services, 'service_id', $per_page, $service_ids );
+
+        $this->cached_services[ $cache_key ] = $services;
+        return $services;
+    }
+
+    /**
+     * Same rule as `offeredBy()` in `apps/blocks/src/common/collection/offeredBy.ts`.
+     *
+     * @param ServiceModel $service
+     * @param int          $agent_id
+     */
+    public static function offered_by( $service, int $agent_id ): bool {
+        foreach ( (array) $service->available_agent_services as $link ) {
+            $link = (array) $link;
+            if ( (int) ( $link['agent_id'] ?? 0 ) === $agent_id && ! empty( $link['available'] ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return ServiceCategoryModel[] Ordered by position.
+     */
+    public function get_service_categories() {
+        if ( null === $this->cached_all_service_categories ) {
+            $categories = ServiceCategoryModel::all();
+            usort(
+                $categories,
+                function( $a, $b ) {
+                    return $a->position <=> $b->position;
+                }
+            );
+            $this->cached_all_service_categories = $categories;
+        }
+
+        return $this->cached_all_service_categories;
+    }
+
+    /**
+     * @param int $service_category_id
+     * @return ServiceCategoryModel|null
+     */
+    public function get_service_category( int $service_category_id ) {
+        if ( array_key_exists( $service_category_id, $this->cached_service_categories ) ) {
+            return $this->cached_service_categories[ $service_category_id ];
+        }
+
+        $category = ServiceCategoryModel::find( $service_category_id );
+        $this->cached_service_categories[ $service_category_id ] = $category;
+        return $category;
+    }
+
+    /**
+     * @param object $record Service or agent model.
+     * @return bool
+     */
+    private static function is_public( $record ): bool {
+        return 'public' === $record->visibility;
     }
 }

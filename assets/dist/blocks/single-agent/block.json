@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/single-agent",
+  "version": "0.1.0",
+  "title": "Bookster Single Agent",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "agent"
+  ],
+  "icon": "admin-users",
+  "description": "Container block for a single agent's booking page. Provides agent context to all inner blocks.",
+  "attributes": {
+    "agentId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    }
+  },
+  "providesContext": {
+    "bookster/agentId": "agentId"
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "__experimentalDefaultControls": {
+        "padding": false
+      }
+    }
+  },
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

@@ -6,14 +6,33 @@ use Bookster\Models\Database\DataModel;
 /**
  * Agent Model
  *
- * @property int $agent_id
- * @property int $wp_user_id
- * @property string $first_name
- * @property string $last_name
- * @property string $email
- * @property string $phone
- * @property bool $weekly_schedule_enabled
- * @property array $weekly_schedule
+ * @property int                          $agent_id
+ * @property ?int                         $wp_user_id
+ * @property string                       $first_name
+ * @property string                       $last_name
+ * @property string                       $email
+ * @property ?string                      $phone
+ * @property bool                         $activated
+ * @property string                       $visibility
+ * @property int                          $priority
+ * @property bool                         $weekly_schedule_enabled
+ * @property array                        $weekly_schedule
+ * @property bool                         $dayoff_schedule_enabled
+ * @property array                        $dayoff_schedule
+ * @property ?int                         $avatar_id
+ * @property string                       $job_title
+ * @property ?string                      $bio
+ * @property array                        $tags
+ * @property string[]                     $badges
+ * @property string[]                     $highlights
+ * @property int[]                        $gallery_ids
+ * @property array                        $social_links
+ * @property string                       $transient_avatar_url
+ * @property string[]                     $transient_gallery_urls
+ * @property string                       $wp_user_display_name
+ * @property AvailableAgentServiceModel[] $available_agent_services
+ * @property string                       $created_at
+ * @property string                       $updated_at
  */
 class AgentModel extends DataModel {
 
@@ -37,9 +56,11 @@ class AgentModel extends DataModel {
         'dayoff_schedule',
 
         'avatar_id',
-        'tagline',
+        'job_title',
         'bio',
         'tags',
+        'badges',
+        'highlights',
         'social_links',
         'gallery_ids',
 
@@ -87,7 +108,9 @@ class AgentModel extends DataModel {
             tags text,
             bio text,
             priority smallint(6) NOT NULL default 10,
-            tagline varchar(255) default '',
+            job_title varchar(255) default '',
+            badges text,
+            highlights text,
             gallery_ids text,
             social_links text,
             created_at timestamp NOT NULL default CURRENT_TIMESTAMP,
@@ -116,9 +139,10 @@ class AgentModel extends DataModel {
         'weekly_schedule',
         'dayoff_schedule',
         'tags',
+        'badges',
+        'highlights',
         'gallery_ids',
         'social_links',
-        '_available_agent_services',
     ];
 
     protected function getTransient_avatar_urlAlias() {
@@ -142,7 +166,8 @@ class AgentModel extends DataModel {
 
         $transient_gallery_urls = [];
         foreach ( $this->gallery_ids as $gallery_id ) {
-            $transient_gallery_urls[] = wp_get_attachment_image_url( $gallery_id, 'medium_large' );
+            // '' for a deleted attachment keeps the URLs aligned with `gallery_ids`.
+            $transient_gallery_urls[] = (string) wp_get_attachment_image_url( $gallery_id, 'medium_large' );
         }
 
         $this->attributes['transient_gallery_urls'] = $transient_gallery_urls;
@@ -158,13 +183,6 @@ class AgentModel extends DataModel {
         }
 
         $available_agent_service_infos = $this->attributes['_available_agent_services'];
-        $available_agent_service_infos = array_filter(
-            $available_agent_service_infos,
-            function( $available_agent_service_info ) {
-                return null !== $available_agent_service_info['available_agent_service_id'];
-            }
-        );
-
         $available_agent_service_infos = array_map(
             function( $available_agent_service_info ) {
                 return AvailableAgentServiceModel::init_from_data( $available_agent_service_info );

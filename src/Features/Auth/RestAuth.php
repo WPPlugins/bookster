@@ -25,7 +25,7 @@ class RestAuth {
 
         return new \WP_Error(
             'bookster_forbidden',
-            __( 'Sorry, you need to be Manager to do this!!!.', 'bookster' ),
+            __( 'Sorry, you need to be a manager to do this.', 'bookster' ),
             [ 'status' => rest_authorization_required_code() ]
         );
     }
@@ -37,7 +37,7 @@ class RestAuth {
 
         return new \WP_Error(
             'bookster_forbidden',
-            __( 'Sorry, you need to be Manager to do this!!!.', 'bookster' ),
+            __( 'Sorry, you need to be a manager to do this.', 'bookster' ),
             [ 'status' => rest_authorization_required_code() ]
         );
     }
@@ -49,7 +49,7 @@ class RestAuth {
 
         return new \WP_Error(
             'bookster_forbidden',
-            __( 'Sorry, you need to be Agent to do this!!!.', 'bookster' ),
+            __( 'Sorry, you need to be an agent to do this.', 'bookster' ),
             [ 'status' => rest_authorization_required_code() ]
         );
     }
@@ -61,7 +61,7 @@ class RestAuth {
 
         return new \WP_Error(
             'bookster_forbidden',
-            __( 'Sorry, you need to be Agent to do this!!!.', 'bookster' ),
+            __( 'Sorry, you need to be an agent to do this.', 'bookster' ),
             [ 'status' => rest_authorization_required_code() ]
         );
     }
@@ -73,7 +73,7 @@ class RestAuth {
 
         return new \WP_Error(
             'bookster_forbidden',
-            __( 'Sorry, you need to be Agent to do this!!!.', 'bookster' ),
+            __( 'Sorry, you need to be an agent to do this.', 'bookster' ),
             [ 'status' => rest_authorization_required_code() ]
         );
     }
@@ -96,6 +96,22 @@ class RestAuth {
         }
 
         return true;
+    }
+
+    public static function require_staff() {
+        return self::require_any_caps( Caps::STAFF_CAPS );
+    }
+
+    /**
+     * @param  \WP_REST_Request $request
+     * @return string|null
+     */
+    public static function extract_bearer_token( \WP_REST_Request $request ) {
+        $header = $request->get_header( 'authorization' );
+        if ( empty( $header ) || 0 !== stripos( $header, 'Bearer ' ) ) {
+            return null;
+        }
+        return trim( substr( $header, 7 ) );
     }
 
     public static function get_default_error() {

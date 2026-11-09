@@ -16,11 +16,23 @@ use Bookster\Features\Email\DTOs\GeneralOptions;
 use Bookster\Features\Email\DTOs\TemplateOptions;
 use Bookster\Engine\BEPages\ManagerPage;
 use Bookster\Engine\BEPages\AgentPage;
+use Bookster\Features\Notice\NoticeScope;
+use Bookster\Features\Notice\NoticeText;
 
 /**
  * Send Appointment Details Email
  */
 class ApptNoticeEmailLoader implements EmailLoader {
+
+    private const TYPED_TEXT_PLACEHOLDERS = [
+        '{customer_name}',
+        '{customer_email}',
+        '{customer_phone}',
+        '{customer_note}',
+        '{agent_name}',
+        '{agent_email}',
+        '{agent_phone}',
+    ];
 
     /** @var array */
     public $placeholders;
@@ -33,8 +45,14 @@ class ApptNoticeEmailLoader implements EmailLoader {
     protected $details;
     /** @var AgentModel */
     protected $agent;
-    /** @var CustomerModel */
+    /** @var CustomerModel|null A booking may have neither a customer nor guest info. */
     protected $customer;
+
+    /** @var NoticeScope|null Several bookings, earliest first; null for one. */
+    protected $scope;
+
+    /** @var bool */
+    protected $message_has_booking_list = false;
 
     /** @var GeneralOptions */
     public $general_options;
@@ -65,8 +83,9 @@ class ApptNoticeEmailLoader implements EmailLoader {
      * @param string[]         $recipients
      * @param array            $copy_recipients
      * @param array            $headers
+     * @param NoticeScope|null $scope
      */
-    public function __construct( $appointment, $booking, $general_options, $template_options, $recipients, $copy_recipients = [], $headers = [] ) {
+    public function __construct( $appointment, $booking, $general_options, $template_options, $recipients, $copy_recipients = [], $headers = [], $scope = null ) {
         $this->bookings_service            = BookingsService::get_instance();
         $this->payment_service             = PaymentService::get_instance();
         $this->settings_service            = SettingsService::get_instance();
@@ -75,7 +94,8 @@ class ApptNoticeEmailLoader implements EmailLoader {
 
         $this->appointment = $appointment;
         $this->booking     = $booking;
-        $this->details     = Details::from_json( $booking->booking_details );
+        $this->scope       = $scope;
+        $this->details     = Details::from_booking_details( $booking->booking_details, $booking->total_amount );
         $this->agent       = $this->appointment->agents[0];
         $this->customer    = $this->booking->customer;
 
@@ -95,18 +115,54 @@ class ApptNoticeEmailLoader implements EmailLoader {
         do_action( 'bookster_appt_notice_email_loader', $this );
     }
 
-    protected function load_placeholders() {
-        $placeholders       = array_merge( $this->get_site_placeholders(), $this->get_appointment_placeholders() );
-        $this->placeholders = apply_filters( 'bookster_appt_notice_email_loader_placeholders', $placeholders, $this );
+    /** The message places {booking_list} itself, so the list is not printed under the date as well. */
+    public function message_has_booking_list(): bool {
+        return $this->message_has_booking_list;
+    }
 
-        $text_placeholders                = $this->placeholders;
-        $text_placeholders['{site_link}'] = $this->placeholders['{site_title}'];
-        $text_placeholders['{Bookster}']  = 'Bookster';
+    protected function load_placeholders() {
+        $this->message_has_booking_list = false !== strpos( (string) $this->template_options->message, '{booking_list}' );
+        $placeholders                   = array_merge( $this->get_site_placeholders(), $this->get_appointment_placeholders() );
+        $this->placeholders             = apply_filters( 'bookster_appt_notice_email_loader_placeholders', $placeholders, $this );
+        $short_list                     = (string) ( $this->placeholders['{appt_datetime}'] ?? '' );
+        if ( null !== $this->scope && null !== $this->scope->visit ) {
+            $short_list                            = $this->format_service->format_appt_datetime( $this->scope->visit );
+            $this->placeholders['{appt_datetime}'] = $short_list;
+        } elseif ( null !== $this->scope ) {
+            $first_text                            = $short_list;
+            $this->placeholders['{appt_datetime}'] = NoticeText::appt_datetime( $this->scope->dates, $first_text, [ $this, 'format_date' ] );
+            $short_list                            = NoticeText::short_list( $this->scope->dates, $first_text, [ $this, 'format_date' ] );
+        }
+        if ( ! isset( $this->placeholders['{booking_list}'] ) ) {
+            $this->placeholders['{booking_list}'] = null === $this->scope ? $short_list : $this->get_booking_list_html();
+        }
+
+        $text_placeholders                   = $this->placeholders;
+        $text_placeholders['{booking_list}'] = $short_list;
+        $text_placeholders['{site_link}']    = $this->placeholders['{site_title}'];
+        $text_placeholders['{Bookster}']     = 'Bookster';
 
         $this->template_options->subject    = strtr( $this->template_options->subject, $text_placeholders );
-        $this->template_options->heading    = strtr( $this->template_options->heading, $text_placeholders );
-        $this->template_options->message    = strtr( $this->template_options->message, $this->placeholders );
-        $this->general_options->mail_footer = strtr( $this->general_options->mail_footer, $this->placeholders );
+        $this->template_options->heading    = strtr( $this->template_options->heading, self::html_placeholders( $text_placeholders ) );
+        $html_placeholders                  = self::html_placeholders( $this->placeholders );
+        $this->template_options->message    = strtr( $this->template_options->message, $html_placeholders );
+        $this->general_options->mail_footer = strtr( $this->general_options->mail_footer, $html_placeholders );
+    }
+
+    /**
+     * The message is HTML, and `wp_kses_post` keeps links and images: text people type into a
+     * booking (names, contact, note) is escaped so it can't add them to a staff email.
+     *
+     * @param array<string, mixed> $placeholders
+     * @return array<string, mixed>
+     */
+    public static function html_placeholders( array $placeholders ): array {
+        foreach ( self::TYPED_TEXT_PLACEHOLDERS as $key ) {
+            if ( isset( $placeholders[ $key ] ) ) {
+                $placeholders[ $key ] = esc_html( (string) $placeholders[ $key ] );
+            }
+        }
+        return $placeholders;
     }
 
     protected function get_site_placeholders() {
@@ -120,10 +176,9 @@ class ApptNoticeEmailLoader implements EmailLoader {
     }
 
     protected function get_appointment_placeholders() {
-        $date_format     = $this->format_service->get_date_format();
-        $time_format     = $this->format_service->get_time_format();
-        $datetime_format = $date_format . ' ' . $time_format;
-        $appt_datetime   = gmdate( $datetime_format, strtotime( $this->appointment->datetime_start ) ) . ' - ' . gmdate( $time_format, strtotime( $this->appointment->datetime_end ) );
+        $appt_datetime = $this->format_service->format_appt_datetime( $this->appointment );
+
+        $customer = $this->customer;
 
         return [
             '{appt_number}'    => $this->appointment->appointment_id,
@@ -132,18 +187,92 @@ class ApptNoticeEmailLoader implements EmailLoader {
             '{appt_datetime}'  => $appt_datetime,
             '{service_name}'   => $this->appointment->service->name,
 
-            '{customer_name}'  => trim( $this->customer->first_name . ' ' . $this->customer->last_name ),
-            '{customer_email}' => $this->customer->email,
-            '{customer_phone}' => $this->customer->phone,
+            '{customer_name}'  => $customer ? trim( $customer->first_name . ' ' . $customer->last_name ) : '',
+            '{customer_email}' => $customer ? $customer->email : '',
+            '{customer_phone}' => $customer ? $customer->phone : '',
 
-            '{agent_name}'     => $this->agent->first_name . ' ' . $this->agent->last_name,
+            '{agent_name}'     => $this->agent_names(),
             '{agent_email}'    => $this->agent->email,
             '{agent_phone}'    => $this->agent->phone,
 
             '{book_status}'    => $this->booking->book_status,
             '{payment_status}' => $this->booking->payment_status,
             '{customer_note}'  => $this->booking->customer_note,
+
+            '{booking_count}'  => (string) ( null === $this->scope ? 1 : $this->scope->count() ),
+            '{order_number}'   => (string) ( $this->booking->order_id ?? '' ),
+            '{order_total}'    => null === $this->scope || null === $this->scope->order ? '' : $this->payment_service->format_price( $this->scope->order['total_amount'] ),
         ];
+    }
+
+    /**
+     * A site-time date in the site date format.
+     *
+     * @param string $site_time
+     */
+    public function format_date( string $site_time ): string {
+        return gmdate( $this->format_service->get_date_format(), strtotime( $site_time ) );
+    }
+
+    public function get_scope(): ?NoticeScope {
+        return $this->scope;
+    }
+
+    /** Customers read what they bought ("Your stay"); staff read the order number. */
+    public function get_scope_heading(): string {
+        $is_staff = 'new_booking_manager' === $this->template_options->notice_event || false !== strpos( $this->template_options->notice_event, '_agent' );
+        if ( $is_staff && null !== $this->scope->order_id ) {
+            /* translators: %d: order number */
+            return sprintf( __( 'Order #%d', 'bookster' ), $this->scope->order_id );
+        }
+        return $this->scope->label;
+    }
+
+    /**
+     * The agent, or for an order of several parts done by different agents, each of them once
+     * ("Alison James, Dennis Castro").
+     */
+    protected function agent_names(): string {
+        $agents = [ $this->agent ];
+        if ( null !== $this->scope && $this->scope->count() > 1 ) {
+            foreach ( $this->scope->bookings as $booking ) {
+                $agent = $this->scope->appointment_of( $booking )->agents[0] ?? null;
+                if ( $agent ) {
+                    $agents[] = $agent;
+                }
+            }
+        }
+        return self::names_of( $agents );
+    }
+
+    /**
+     * @param object[] $agents Agents with `agent_id`, `first_name`, `last_name`.
+     * @return string Each agent once, in the order given: "Alison James, Dennis Castro".
+     */
+    public static function names_of( array $agents ): string {
+        $names = [];
+        foreach ( $agents as $agent ) {
+            $names[ (int) $agent->agent_id ] = trim( $agent->first_name . ' ' . $agent->last_name );
+        }
+        return implode( ', ', $names );
+    }
+
+    /** One line per booking: date and time · service · agent. */
+    public function get_booking_list_html(): string {
+        $rows = '';
+        foreach ( $this->scope->bookings as $booking ) {
+            $appointment = $this->scope->appointment_of( $booking );
+            $agent       = $appointment->agents[0] ?? null;
+            $parts       = array_filter(
+                [
+                    $this->format_service->format_appt_datetime( $appointment ),
+                    $appointment->service->name,
+                    $agent ? trim( $agent->first_name . ' ' . $agent->last_name ) : '',
+                ]
+            );
+            $rows       .= '<li style="margin: 0 0 4px;">' . esc_html( implode( ' · ', $parts ) ) . '</li>';
+        }
+        return '<ul style="margin: 0; padding: 0 0 0 20px;">' . $rows . '</ul>';
     }
 
     /**
@@ -246,9 +375,9 @@ class ApptNoticeEmailLoader implements EmailLoader {
     /**
      * Get the customer model
      *
-     * @return CustomerModel
+     * @return CustomerModel|null
      */
-    public function get_customer(): CustomerModel {
+    public function get_customer(): ?CustomerModel {
         return $this->customer;
     }
 

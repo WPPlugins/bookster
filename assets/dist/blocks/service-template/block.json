@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/service-template",
+  "version": "0.1.0",
+  "title": "Bookster Service Template",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service"
+  ],
+  "icon": "button",
+  "description": "Bookster service template.",
+  "ancestor": [
+    "bookster/service-collection"
+  ],
+  "attributes": {},
+  "usesContext": [
+    "bookster/displayLayout",
+    "bookster/collectionStyle",
+    "bookster/queryId",
+    "bookster/perPage",
+    "bookster/filterType",
+    "bookster/serviceIds",
+    "bookster/categoryId",
+    "bookster/agentId"
+  ],
+  "supports": {},
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": [
+    "file:./editor.js"
+  ],
+  "style": "file:./style-editor.css",
+  "render": "file:./render.php"
+}

@@ -29,6 +29,43 @@ class Details {
         return new Details( $booking, $adjustment, $tax );
     }
 
+    /**
+     * Details as stored on a booking row. Imports, the API and older versions may store partial
+     * details: missing parts read as empty, a missing amount as the booking total.
+     *
+     * @param mixed            $details_json
+     * @param int|float|string $total_amount Booking `total_amount`.
+     */
+    public static function from_booking_details( $details_json, $total_amount = 0 ): Details {
+        return self::from_json( self::normalize_json( $details_json, $total_amount ) );
+    }
+
+    /**
+     * @param mixed            $details_json
+     * @param int|float|string $total_amount
+     */
+    public static function normalize_json( $details_json, $total_amount = 0 ): array {
+        $details_json = is_array( $details_json ) ? $details_json : [];
+        $total        = is_numeric( $total_amount ) ? (float) $total_amount : 0;
+        $amount_keys  = [
+            'booking'    => 'subtotal',
+            'adjustment' => 'subtotal',
+            'tax'        => 'total',
+        ];
+
+        foreach ( $amount_keys as $key => $amount_key ) {
+            $section = isset( $details_json[ $key ] ) && is_array( $details_json[ $key ] ) ? $details_json[ $key ] : [];
+            $items   = isset( $section['items'] ) && is_array( $section['items'] ) ? $section['items'] : [];
+
+            $section['items']       = array_values( array_filter( $items, 'is_array' ) );
+            $section[ $amount_key ] = isset( $section[ $amount_key ] ) && is_numeric( $section[ $amount_key ] )
+                ? $section[ $amount_key ]
+                : $total;
+            $details_json[ $key ]   = $section;
+        }
+        return $details_json;
+    }
+
     public function to_json(): array {
         return [
             'booking'    => $this->booking->to_json(),

@@ -184,7 +184,7 @@ class ManagerPage {
         add_submenu_page(
             self::MENU_SLUG,
             __( 'Bookster', 'bookster' ),
-            __( 'Add-ons', 'bookster' ),
+            __( 'Addons', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
             self::MENU_SLUG . '#/addons',
             [ $this, 'render_manager_page' ],

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/service-title",
+  "version": "0.1.0",
+  "title": "Bookster Service Title",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service"
+  ],
+  "icon": "button",
+  "description": "Display service title.",
+  "ancestor": [
+    "bookster/service-template",
+    "bookster/single-service"
+  ],
+  "attributes": {
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "className": false,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true,
+      "gradients": true,
+      "__experimentalSkipSerialization": false,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "margin": false,
+        "padding": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "textColumns": true,
+      "textIndent": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "fitText": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "inserter": false
+  },
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/service",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

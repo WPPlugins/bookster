@@ -33,7 +33,13 @@ class AdjustmentItem {
     }
 
     public static function from_json( array $item_json ): AdjustmentItem {
-        return new AdjustmentItem( $item_json['id'], $item_json['title'], Formula::from_json( $item_json['formula'] ), Decimal::from_number( $item_json['amount'] ) );
+        return new AdjustmentItem(
+            $item_json['id'],
+            $item_json['title'],
+            Formula::from_json( $item_json['formula'] ),
+            Decimal::from_number( $item_json['amount'] ),
+            isset( $item_json['meta'] ) ? $item_json['meta'] : null
+        );
     }
 
     public function to_json(): array {

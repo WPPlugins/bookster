@@ -1,0 +1,20 @@
+<?php
+/**
+ * SmileClinic (Bookster Clinic V2) niche pre-footer for native-FSE child themes
+ * (Brandy Pure).
+ *
+ * The theme's default `pre-footer` part renders the `brandy/site-services`
+ * pattern under a spacing-60 top margin. This design has no services strip
+ * between the last band and the footer: the band immediately above the footer is
+ * the hashtag strip 120:12282 ("Book the Right Care for Your Health" over five
+ * chips), which is a FRONT-PAGE section, and the footer frame follows it inside
+ * the same wrapper. Shipping an empty part here is what suppresses the theme
+ * default — without it the assembled page grows a services row and a gap that
+ * belongs to no section.
+ *
+ * @package Bookster
+ */
+?>
+<!-- wp:spacer {"height":"0px","style":{"layout":{"selfStretch":"fit","flexSize":null}}} -->
+<div style="height:0px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->

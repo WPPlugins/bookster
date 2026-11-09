@@ -265,6 +265,32 @@ class LicenseHelper {
     }
 
     /**
+     * An add-on's own key while the store last called it valid (or never said otherwise); null makes
+     * installs and updates fall back to the All Access key.
+     *
+     * @param int $edd_item_id
+     * @return string|null
+     */
+    public static function get_usable_addon_license_key( $edd_item_id ): ?string {
+        $entry = self::get_addon_licenses()[ $edd_item_id ] ?? null;
+        if ( ! is_array( $entry ) || 'valid' !== ( $entry['status'] ?? 'valid' ) ) {
+            return null;
+        }
+        return $entry['license_key'] ?? null;
+    }
+
+    /**
+     * Drops add-on entries the store doesn't call valid: an active All Access key covers every add-on.
+     */
+    public static function remove_unusable_addon_licenses(): void {
+        $addon_licenses = self::get_addon_licenses();
+        $usable         = array_filter( $addon_licenses, fn( $entry ) => 'valid' === ( $entry['status'] ?? 'valid' ) );
+        if ( count( $usable ) !== count( $addon_licenses ) ) {
+            update_option( self::ADDON_LICENSES_OPTION_NAME, $usable );
+        }
+    }
+
+    /**
      * Get the license info (both all-access and per-addon).
      *
      * @return array

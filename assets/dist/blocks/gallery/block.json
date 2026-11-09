@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/gallery",
+  "version": "0.1.0",
+  "title": "Gallery",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "gallery",
+    "photos"
+  ],
+  "icon": "format-gallery",
+  "description": "Shows the gallery of the service, agent or location around it.",
+  "ancestor": [
+    "bookster/service-template",
+    "bookster/single-service",
+    "bookster/agent-template",
+    "bookster/single-agent",
+    "bookster/location-template",
+    "bookster/single-location"
+  ],
+  "attributes": {
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "maxItems": {
+      "type": "number",
+      "default": 0
+    },
+    "lightbox": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/service",
+    "bookster/agentId",
+    "bookster/agent",
+    "bookster/locationId",
+    "bookster/location",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

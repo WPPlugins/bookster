@@ -1,0 +1,744 @@
+{
+  "format": "bookster-site",
+  "version": 1,
+  "pluginVersion": "3.4.0",
+  "sourceUrl": "https://demo.wpbookster.com/clinic/",
+  "sections": {
+    "services": [
+      {
+        "ref": "cat-popular-treatments",
+        "name": "Popular Treatments",
+        "description": "Our most-booked visits, from routine checkups to implants and whitening.",
+        "services": [
+          {
+            "ref": "svc-dental-checkup",
+            "name": "Teeth Checkup",
+            "description": "Personalized exams, cleanings, and guidance to protect and maintain healthy teeth.",
+            "tagline": "Your routine twice-yearly visit",
+            "price": "95.00",
+            "duration": 45,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Checkup",
+              "Exam"
+            ],
+            "highlights": [
+              "Full tooth and gum examination",
+              "Oral cancer screening",
+              "Personal treatment plan"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-teeth-checkup-cover.webp"
+          },
+          {
+            "ref": "svc-teeth-implants",
+            "name": "Teeth Implants",
+            "description": "Precision placement and expert care to restore your smile's function and beauty.",
+            "tagline": "A permanent, natural-looking tooth replacement",
+            "price": "1950.00",
+            "duration": 90,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Implants",
+              "Consultation"
+            ],
+            "highlights": [
+              "3D cone beam scan and planning",
+              "Titanium implant placement",
+              "Follow-up and healing checks"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-teeth-implants-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/about-clinic-surgery-room-wide.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/about-us-photo-treatment-room.webp"
+            ]
+          },
+          {
+            "ref": "svc-teeth-whitening",
+            "name": "Teeth Whitening",
+            "description": "Safe, advanced whitening treatments to gently brighten your smile and reveal lasting radiance.",
+            "tagline": "A brighter smile in one appointment",
+            "price": "399.00",
+            "duration": 90,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Whitening",
+              "Cosmetic"
+            ],
+            "badges": [
+              "Popular"
+            ],
+            "highlights": [
+              "Gum protection before treatment",
+              "Before and after shade check",
+              "Take-home touch-up kit"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-teeth-whitening-cover.webp"
+          },
+          {
+            "ref": "svc-dental-filling",
+            "name": "Dental Filling",
+            "description": "Durable, precise fillings that restore your tooth's strength and protect against further decay.",
+            "tagline": "Repair a cavity in one visit",
+            "price": "180.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Fillings",
+              "Cavities"
+            ],
+            "highlights": [
+              "Local anesthetic for comfort",
+              "Composite resin matched to your shade",
+              "Bite check and polish"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-dental-filling-cover.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-preventive-care",
+        "name": "Preventive Care",
+        "description": "Routine exams, cleanings and X-rays that catch problems early and keep your teeth and gums healthy.",
+        "services": [
+          {
+            "ref": "svc-teeth-cleaning",
+            "name": "Professional Teeth Cleaning",
+            "description": "A hygienist removes plaque and tartar above and below the gumline, then polishes your teeth and checks your gum health.",
+            "tagline": "Fresher breath and a smoother smile",
+            "price": "120.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Cleaning",
+              "Hygiene"
+            ],
+            "badges": [
+              "Popular"
+            ],
+            "highlights": [
+              "Scaling and tartar removal",
+              "Polish and fluoride treatment",
+              "Gum health check",
+              "At-home care tips"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-professional-teeth-cleaning-cover.webp"
+          },
+          {
+            "ref": "svc-new-patient-exam",
+            "name": "New Patient Exam & X-Rays",
+            "description": "Your first visit with us: a complete exam, digital X-rays and time to talk through your dental history and goals.",
+            "tagline": "Start here if you are new to SmileClinic",
+            "price": "150.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "New Patient",
+              "X-Rays",
+              "Exam"
+            ],
+            "badges": [
+              "New"
+            ],
+            "highlights": [
+              "Comprehensive dental exam",
+              "Full set of digital X-rays",
+              "Consultation with your dentist"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-new-patient-exam-cover.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-restorative-care",
+        "name": "Restorative & Cosmetic",
+        "description": "Root canals, crowns, emergency care and smile consultations that repair, protect and refresh your teeth.",
+        "services": [
+          {
+            "ref": "svc-root-canal",
+            "name": "Root Canal Treatment",
+            "description": "Infected or inflamed pulp is removed, and the canal is cleaned, shaped and sealed to save the natural tooth.",
+            "tagline": "Relieve tooth pain and save the tooth",
+            "price": "950.00",
+            "duration": 90,
+            "buffer_before": 5,
+            "buffer_after": 15,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Root Canal",
+              "Tooth Pain"
+            ],
+            "highlights": [
+              "Digital X-ray before and after",
+              "Local anesthetic throughout",
+              "Temporary filling and follow-up plan"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-root-canal-cover.webp"
+          },
+          {
+            "ref": "svc-crown-bridge",
+            "name": "Crowns & Bridges",
+            "description": "A porcelain crown caps a weakened tooth, or a bridge replaces a missing one, fitted after a precise digital impression.",
+            "tagline": "Strong, natural-looking restorations",
+            "price": "1200.00",
+            "duration": 90,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Crowns",
+              "Bridges"
+            ],
+            "highlights": [
+              "Digital impressions, no messy molds",
+              "Temporary crown the same day",
+              "Final fit and bite adjustment"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-crowns-bridges-cover.webp"
+          },
+          {
+            "ref": "svc-emergency-visit",
+            "name": "Emergency Dental Visit",
+            "description": "Same-day care for toothaches, broken teeth, lost fillings and swelling, with pain relief and a plan for follow-up treatment.",
+            "tagline": "Same-day help when it hurts",
+            "price": "150.00",
+            "duration": 45,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Emergency",
+              "Tooth Pain",
+              "Same Day"
+            ],
+            "badges": [
+              "Featured"
+            ],
+            "highlights": [
+              "Same-day appointments",
+              "Focused exam and X-ray",
+              "Pain relief before you leave"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-emergency-visit-cover.webp"
+          },
+          {
+            "ref": "svc-braces-consultation",
+            "name": "Braces & Clear Aligner Consultation",
+            "description": "An exam with digital scans to see how your teeth can move, and a side-by-side look at braces and clear aligner options.",
+            "tagline": "Find the right way to straighten",
+            "price": "95.00",
+            "duration": 45,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Braces",
+              "Aligners",
+              "Consultation"
+            ],
+            "highlights": [
+              "Digital 3D smile scan",
+              "Braces vs. aligners comparison",
+              "Monthly payment options"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-braces-aligners-cover.webp"
+          },
+          {
+            "ref": "svc-smile-makeover-consultation",
+            "name": "Smile Makeover Consultation",
+            "description": "Talk through what you would like to change about your smile and get a staged plan covering whitening, bonding, veneers or aligners.",
+            "tagline": "Design the smile you want",
+            "price": "75.00",
+            "duration": 45,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "activated": true,
+            "visibility": "public",
+            "booking_unit": "slot",
+            "tags": [
+              "Cosmetic",
+              "Veneers",
+              "Consultation"
+            ],
+            "highlights": [
+              "Photo-based smile analysis",
+              "Staged treatment plan",
+              "Clear cost breakdown"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/svc-smile-makeover-cover.webp"
+          }
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "ref": "agent-richard-hale",
+        "first_name": "Richard",
+        "last_name": "Hale",
+        "email": "richard.hale@example.com",
+        "phone": "+15550142201",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Lead Dentist, DDS",
+        "bio": "Dr. Hale founded SmileClinic and has practiced general and restorative dentistry for over 25 years. He is known for calm, unhurried visits and clear explanations.",
+        "tags": [
+          "General Dentistry",
+          "Implants",
+          "Root Canals"
+        ],
+        "highlights": [
+          "DDS, UCSF School of Dentistry",
+          "25+ years in practice",
+          "Member, American Dental Association"
+        ],
+        "social_links": [
+          {
+            "service": "linkedin",
+            "url": "https://linkedin.com/in/richardhaledds"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/agent-richard-hale-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-dental-checkup",
+            "available": true
+          },
+          {
+            "service": "svc-new-patient-exam",
+            "available": true
+          },
+          {
+            "service": "svc-dental-filling",
+            "available": true
+          },
+          {
+            "service": "svc-root-canal",
+            "available": true
+          },
+          {
+            "service": "svc-crown-bridge",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-implants",
+            "available": true
+          },
+          {
+            "service": "svc-emergency-visit",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-whitening",
+            "available": true
+          },
+          {
+            "service": "svc-braces-consultation",
+            "available": true
+          },
+          {
+            "service": "svc-smile-makeover-consultation",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-cleaning",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-megan-brooks",
+        "first_name": "Megan",
+        "last_name": "Brooks",
+        "email": "megan.brooks@example.com",
+        "phone": "+15550142202",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Lead Dental Hygienist, RDH",
+        "bio": "Megan leads our hygiene team and specializes in gentle deep cleanings for patients with sensitive teeth or dental anxiety.",
+        "tags": [
+          "Cleanings",
+          "Gum Health",
+          "Sensitive Teeth"
+        ],
+        "highlights": [
+          "Registered Dental Hygienist (RDH)",
+          "12 years of clinical experience",
+          "Certified in local anesthesia"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/megan.brooks.rdh"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/agent-megan-brooks-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-teeth-cleaning",
+            "available": true
+          },
+          {
+            "service": "svc-dental-checkup",
+            "available": true
+          },
+          {
+            "service": "svc-new-patient-exam",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-whitening",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-implants",
+            "available": false
+          },
+          {
+            "service": "svc-dental-filling",
+            "available": false
+          },
+          {
+            "service": "svc-root-canal",
+            "available": false
+          },
+          {
+            "service": "svc-crown-bridge",
+            "available": false
+          },
+          {
+            "service": "svc-emergency-visit",
+            "available": false
+          },
+          {
+            "service": "svc-braces-consultation",
+            "available": false
+          },
+          {
+            "service": "svc-smile-makeover-consultation",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-claire-donovan",
+        "first_name": "Claire",
+        "last_name": "Donovan",
+        "email": "claire.donovan@example.com",
+        "phone": "+15550142203",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Dental Hygienist, RDH",
+        "bio": "Claire handles routine cleanings and in-office whitening, and enjoys helping first-time patients feel at ease in the chair.",
+        "tags": [
+          "Cleanings",
+          "Whitening",
+          "First Visits"
+        ],
+        "highlights": [
+          "Registered Dental Hygienist (RDH)",
+          "Certified in professional whitening",
+          "Fluent in English and Spanish"
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/agent-claire-donovan-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-teeth-cleaning",
+            "available": true
+          },
+          {
+            "service": "svc-dental-checkup",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-whitening",
+            "available": true
+          },
+          {
+            "service": "svc-teeth-implants",
+            "available": false
+          },
+          {
+            "service": "svc-dental-filling",
+            "available": false
+          },
+          {
+            "service": "svc-new-patient-exam",
+            "available": false
+          },
+          {
+            "service": "svc-root-canal",
+            "available": false
+          },
+          {
+            "service": "svc-crown-bridge",
+            "available": false
+          },
+          {
+            "service": "svc-emergency-visit",
+            "available": false
+          },
+          {
+            "service": "svc-braces-consultation",
+            "available": false
+          },
+          {
+            "service": "svc-smile-makeover-consultation",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-natalie-reyes",
+        "first_name": "Natalie",
+        "last_name": "Reyes",
+        "email": "natalie.reyes@example.com",
+        "phone": "+15550142204",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Treatment Coordinator",
+        "bio": "Natalie walks patients through cosmetic and orthodontic options, insurance coverage and payment plans before treatment begins.",
+        "tags": [
+          "Consultations",
+          "Insurance",
+          "Payment Plans"
+        ],
+        "highlights": [
+          "8 years in dental patient care",
+          "Certified treatment coordinator",
+          "Clear aligner program specialist"
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/agent-natalie-reyes-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-braces-consultation",
+            "available": true
+          },
+          {
+            "service": "svc-smile-makeover-consultation",
+            "available": true
+          },
+          {
+            "service": "svc-dental-checkup",
+            "available": false
+          },
+          {
+            "service": "svc-teeth-implants",
+            "available": false
+          },
+          {
+            "service": "svc-teeth-whitening",
+            "available": false
+          },
+          {
+            "service": "svc-dental-filling",
+            "available": false
+          },
+          {
+            "service": "svc-teeth-cleaning",
+            "available": false
+          },
+          {
+            "service": "svc-new-patient-exam",
+            "available": false
+          },
+          {
+            "service": "svc-root-canal",
+            "available": false
+          },
+          {
+            "service": "svc-crown-bridge",
+            "available": false
+          },
+          {
+            "service": "svc-emergency-visit",
+            "available": false
+          }
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "ref": "loc-marina-boulevard",
+        "name": "SmileClinic Dental Care",
+        "address": "1420 Marina Boulevard, Suite 300, San Francisco, CA 94123",
+        "description": "Our Marina District practice with modern treatment rooms, digital X-ray and 3D imaging on site.",
+        "phone": "+11234567890",
+        "map_link": "https://www.google.com/maps/search/?api=1&query=1420+Marina+Boulevard+Suite+300+San+Francisco+CA+94123",
+        "activated": true,
+        "highlights": [
+          "Wheelchair accessible",
+          "Validated parking in the building",
+          "Digital X-ray and 3D imaging",
+          "Same-day emergency appointments"
+        ],
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/clinic/loc-smileclinic-cover.webp"
+      }
+    ],
+    "settings": {
+      "bookster_template_settings": {
+        "templates": {
+          "container": {
+            "width": "fullWidth",
+            "breaks": "gap",
+            "surface": "all"
+          },
+          "themeSlug": "fitnessGymYoga",
+          "containerSlug": "breaks"
+        },
+        "settingsColor": {
+          "presetName": "blue",
+          "bindingPalette": {
+            "primary": [
+              "preset"
+            ],
+            "primary2": [
+              "preset"
+            ],
+            "foreground": [
+              "preset"
+            ],
+            "foreground2": [
+              "preset"
+            ],
+            "foreground3": [
+              "preset"
+            ],
+            "foreground4": [
+              "preset"
+            ],
+            "background4": [
+              "preset"
+            ],
+            "background3": [
+              "preset"
+            ],
+            "background2": [
+              "preset"
+            ],
+            "background": [
+              "preset"
+            ]
+          },
+          "templateColors": {
+            "primary": [
+              "binding",
+              "primary"
+            ],
+            "primaryHover": [
+              "binding",
+              "primary2"
+            ],
+            "primaryActive": [
+              "binding",
+              "primary2"
+            ],
+            "surfaceHeading": [
+              "binding",
+              "foreground"
+            ],
+            "surfaceBody": [
+              "binding",
+              "foreground2"
+            ],
+            "surfaceBackground": [
+              "binding",
+              "background"
+            ],
+            "surfaceBackgroundHover": [
+              "binding",
+              "background"
+            ],
+            "surfaceBorder": [
+              "binding",
+              "background2"
+            ],
+            "surfaceBorderHover": [
+              "binding",
+              "primary2"
+            ],
+            "dropHeading": [
+              "binding",
+              "foreground3"
+            ],
+            "dropBody": [
+              "binding",
+              "foreground4"
+            ],
+            "dropBackground": [
+              "binding",
+              "background3"
+            ],
+            "dropBorder": [
+              "binding",
+              "background4"
+            ]
+          }
+        },
+        "settingsStyler": {
+          "borderRadius": "default",
+          "fontSize": "default",
+          "shadow": "default",
+          "stepper": "thumbnail",
+          "oneTapSelect": true
+        },
+        "byStep": {
+          "step": {
+            "location": {
+              "layout": "listWithImage"
+            },
+            "service": {
+              "layout": "listWithImage"
+            },
+            "agent": {
+              "layout": "listWithImage"
+            },
+            "datetime": {
+              "layout": "monthWithSquareCell"
+            },
+            "contact": {},
+            "checkout": {},
+            "confirmation": {}
+          }
+        },
+        "advanced": {
+          "customCss": ""
+        }
+      }
+    }
+  }
+}

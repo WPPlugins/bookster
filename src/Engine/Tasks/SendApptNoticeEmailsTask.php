@@ -7,6 +7,8 @@ use Bookster\Features\Tasks\Dispatcher\AsyncDispatcher;
 use Bookster\Services\EmailService;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\BookingsService;
+use Bookster\Services\NoticeService;
+use Bookster\Features\Notice\SystemNotices;
 use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
@@ -47,21 +49,22 @@ class SendApptNoticeEmailsTask extends BaseTask {
 
         $appt    = $this->appointments_service->find_by_id_with_info( $appt_id );
         $booking = $this->bookings_service->get_booking( $booking_id );
+        $scope   = NoticeService::get_instance()->scope_of_args( $args, SystemNotices::RECIPIENT_AGENT !== ( SystemNotices::NOTICES[ $notice_event ]['to'] ?? null ) );
 
         switch ( $notice_event ) {
             case 'new_booking_manager':
-                return $this->email_service->send_appt_notice_manager( $appt, $booking, $notice_event );
+                return $this->email_service->send_appt_notice_manager( $appt, $booking, $notice_event, $scope );
 
             case 'new_pending_booking_customer':
             case 'approved_appt_customer':
             case 'canceled_appt_customer':
             case 'manual_resend_appt_customer':
-                return $this->email_service->send_appt_notice_customer( $appt, $booking, $notice_event );
+                return $this->email_service->send_appt_notice_customer( $appt, $booking, $notice_event, $scope );
 
             case 'approved_appt_agent':
             case 'canceled_appt_agent':
             case 'manual_resend_appt_agent':
-                return $this->email_service->send_appt_notice_agent( $appt, $booking, $notice_event );
+                return $this->email_service->send_appt_notice_agent( $appt, $booking, $notice_event, $scope, $args['recipient_ids'] ?? null );
 
             default:
                 return null;
@@ -83,6 +86,15 @@ class SendApptNoticeEmailsTask extends BaseTask {
         ];
 
         $this->dispatch( $args );
+    }
+
+    /**
+     * One notice delivery from NoticeService.
+     *
+     * @param array $delivery
+     */
+    public function dispatch_notice( array $delivery ) {
+        $this->dispatch( NoticeService::task_args( $delivery ) );
     }
 
     protected function create_dispatcher() {

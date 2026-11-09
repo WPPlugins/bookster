@@ -13,6 +13,11 @@
   "icon": "dashboard",
   "description": "Bookster Booking Form.",
   "example": {},
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/agentId",
+    "bookster/locationId"
+  ],
   "attributes": {
     "height": {
       "type": "number",

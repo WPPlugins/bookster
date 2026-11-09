@@ -53,6 +53,7 @@ class ServicesCategoriesService extends BaseService {
         );
 
         $cate_id = $wpdb->insert_id;
+        $this->invalidate_records_cache();
         return $this->find_by_id( $cate_id );
     }
 
@@ -135,6 +136,8 @@ class ServicesCategoriesService extends BaseService {
                 $old_position
             )
         );
+
+        $this->invalidate_records_cache();
     }
 
     public function update( int $service_category_id, array $data ): ServiceCategoryModel {
@@ -177,6 +180,7 @@ class ServicesCategoriesService extends BaseService {
             )
         );
 
+        $this->invalidate_records_cache();
         return $success;
     }
 }

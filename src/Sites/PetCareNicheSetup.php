@@ -3,7 +3,6 @@
 namespace Bookster\Sites;
 
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Services\SettingsService;
 
 /**
  * Brandy Sites - Pet Care Niche Setup
@@ -11,6 +10,8 @@ use Bookster\Services\SettingsService;
 class PetCareNicheSetup extends \Brandy\Abstracts\AbstractNicheSetup {
 
     use SingletonTrait;
+    use NicheNav;
+    use BundledFontsTrait;
 
     // phpcs:ignore Generic.CodeAnalysis.UselessOverridingMethod.Found
     protected function __construct() {
@@ -25,7 +26,7 @@ class PetCareNicheSetup extends \Brandy\Abstracts\AbstractNicheSetup {
     protected const JSON_FILE = self::ROOT_PATH . '/assets/style.json';
 
     protected const NICHE_NAME      = 'Bookster Pet Care';
-    protected const NICHE_THUMBNAIL = 'https://demo.wpbookster.com/wp-content/uploads/2026/03/petcare.png';
+    protected const NICHE_THUMBNAIL = 'https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/thumbnail.webp';
     protected const NICHE_DEMO_URL  = 'https://demo.wpbookster.com/pet-care';
 
     protected const HEADERS = [
@@ -40,43 +41,18 @@ class PetCareNicheSetup extends \Brandy\Abstracts\AbstractNicheSetup {
 
     protected const NICHE_TAGS = [ 'bookster' ];
 
-    public static function get_primary_menu() {
-        $menu_items   = [];
-        $menu_items[] = [
-            'title'       => __( 'Home', 'bookster' ),
-            'status'      => 'publish',
-            'object_id'   => brandy_get_home_page_id(),
-            'item_object' => 'page',
-            'item_type'   => 'post_type',
+    protected static function nav_items(): array {
+        return [
+            [ __( 'Home', 'bookster' ), '#hero' ],
+            [ __( 'Services', 'bookster' ), '#services' ],
+            [ __( 'Reviews', 'bookster' ), '#testimonials' ],
+            [ __( 'How it Works', 'bookster' ), '#how-it-works' ],
+            [ __( 'Shop', 'bookster' ), '#shop' ],
         ];
+    }
 
-        $settings_service           = SettingsService::get_instance();
-        $customer_dashboard_page_id = $settings_service->get_permissions_settings()['customer_dashboard_page_id'];
-        if ( null !== $customer_dashboard_page_id ) {
-            $menu_items[] = [
-                'title'       => __( 'Customer Dashboard', 'bookster' ),
-                'status'      => 'publish',
-                'object_id'   => $customer_dashboard_page_id,
-                'item_object' => 'page',
-                'item_type'   => 'post_type',
-            ];
-        } else {
-            $menu_items[] = [
-                'title'       => __( 'About', 'bookster' ),
-                'status'      => 'publish',
-                'object_id'   => brandy_get_about_us_page_id(),
-                'item_object' => 'page',
-                'item_type'   => 'post_type',
-            ];
-        }
-
-        $menu = [
-            'name'      => __( 'Primary menu', 'bookster' ),
-            'locations' => [ 'primary-menu', 'header-menu-1' ],
-            'items'     => $menu_items,
-        ];
-
-        return $menu;
+    protected static function nav_has_bookings_link(): bool {
+        return true;
     }
 
     /**

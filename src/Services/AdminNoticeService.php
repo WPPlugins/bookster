@@ -76,7 +76,7 @@ class AdminNoticeService extends BaseService {
                         $license['expiry_date']
                     ),
                     'link'       => $manage_link,
-                    'updated_at' => $license['updated_at'],
+                    'updated_at' => $license['updated_at'] ?? null,
                 ];
                 return $issues;
             }
@@ -97,7 +97,7 @@ class AdminNoticeService extends BaseService {
                     'type'       => 'license_deactivated',
                     'message'    => __( 'Your Bookster All Access license is deactivated on this site.', 'bookster' ),
                     'link'       => $manage_link,
-                    'updated_at' => $license['updated_at'],
+                    'updated_at' => $license['updated_at'] ?? null,
                 ];
                 break;
 
@@ -190,7 +190,7 @@ class AdminNoticeService extends BaseService {
                             $addon_title
                         ),
                         'link'       => $manage_link,
-                        'updated_at' => $addon_license['updated_at'],
+                        'updated_at' => $addon_license['updated_at'] ?? null,
                     ];
                     break;
 
@@ -204,7 +204,7 @@ class AdminNoticeService extends BaseService {
                             $addon_title
                         ),
                         'link'       => $manage_link,
-                        'updated_at' => $addon_license['updated_at'],
+                        'updated_at' => $addon_license['updated_at'] ?? null,
                     ];
                     break;
             }//end switch

@@ -1,0 +1,69 @@
+<?php
+/**
+ * LoFit (Bookster Fitness) niche header for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `header` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder JSON in sample-data/sample-header.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file. This part
+ * exists so the same design survives on a child theme that has no builder.
+ *
+ * One full-bleed 1920x106 bar on the page ground #EEF2EE, contained to the 1440
+ * column (x=240..1680 at 1920): the lockup at 240, four nav items starting at
+ * 781 on a 30px gap, then a 134x46 dark CTA and a 46x46 light chip holding an
+ * 18px person glyph, ending flush on 1680. The nav frame's own bottom stroke is
+ * `visible:false` in the design, so there is deliberately no hairline here.
+ *
+ * The lockup ships as ONE image: the mark is #FF6B00 and the wordmark #0D0D0D,
+ * and no site-title block can express two colours, so node 67:6393 was exported
+ * with `svg_outline_text=true` and rasterised.
+ *
+ * "Download Bookster" links to wpbookster.com in a new tab.
+ *
+ * The row carries core position support so it pins on scroll, matching the
+ * builder template's `sticky_on: "middle"`.
+ *
+ * There is no WooCommerce on this target: no cart, no mini-cart, no customer
+ * account. `ignoredHookedBlocks` keeps core/navigation from growing one if the
+ * plugin is ever installed alongside.
+ *
+ * @package Bookster
+ */
+
+$brandy_lofit_icon_chip = 'display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--wp--preset--color--brandy-gray-3);color:#0D0E19';
+?>
+<!-- wp:group {"align":"full","backgroundColor":"brandy-gray-2","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px"},"dimensions":{"minHeight":"106px"},"position":{"type":"sticky","top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-brandy-gray-2-background-color has-background" style="min-height:106px;padding-top:0px;padding-bottom:0px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"30px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"106px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="min-height:106px;padding-top:0px;padding-bottom:0px">
+		<!-- wp:image {"width":"149px","sizeSlug":"full","linkDestination":"custom","className":"brandy-lofit-logo"} -->
+		<figure class="wp-block-image size-full is-resized brandy-lofit-logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/header-logo-lockup.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:149px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"brandy-gray-2","overlayTextColor":"brandy-foreground","metadata":{"ignoredHookedBlocks":["woocommerce/mini-cart","woocommerce/customer-account"]},"layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"30px"},"typography":{"fontSize":"16px","fontWeight":"700","textTransform":"none"},"color":{"text":"var:preset|color|brandy-foreground"}}} -->
+	<?php foreach ( \Bookster\Sites\FitnessGymYogaNicheSetup::nav_links() as $bookster_nav_link ) : ?>
+	<!-- wp:navigation-link {"label":<?php echo wp_json_encode( $bookster_nav_link[0] ); ?>,"url":"<?php echo esc_url( $bookster_nav_link[1] ); ?>"} /-->
+	<?php endforeach; ?>
+		<!-- /wp:navigation -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+		<div class="wp-block-group">
+			<!-- wp:buttons {"style":{"spacing":{"blockGap":"0px"}}} -->
+			<div class="wp-block-buttons">
+				<!-- wp:button {"backgroundColor":"brandy-secondary","textColor":"white","style":{"border":{"radius":"12px"},"spacing":{"padding":{"top":"12.8px","bottom":"12.8px","left":"28px","right":"28px"}},"typography":{"fontSize":"16px","fontWeight":"700","lineHeight":"1.276"},"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"url":"https://wpbookster.com","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+				<div class="wp-block-button"><a class="wp-block-button__link has-white-color has-brandy-secondary-background-color has-text-color has-background has-link-color has-custom-font-size wp-element-button" href="https://wpbookster.com" style="border-radius:12px;padding-top:12.8px;padding-right:28px;padding-bottom:12.8px;padding-left:28px;font-size:16px;font-weight:700;line-height:1.276" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Download Bookster', 'bookster' ); ?></a></div>
+				<!-- /wp:button -->
+			</div>
+			<!-- /wp:buttons -->
+
+			<!-- wp:html -->
+			<a href="<?php echo esc_url( \brandy_get_login_url() ); ?>" aria-label="<?php echo esc_attr__( 'Log in', 'bookster' ); ?>" style="<?php echo esc_attr( $brandy_lofit_icon_chip ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M17 8C17 10.7614 14.7614 13 12 13C9.23858 13 7 10.7614 7 8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8Z" stroke="currentColor" stroke-width="2"/><path d="M3 21C3.95728 17.9237 6.41998 17 12 17C17.58 17 20.0427 17.9237 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

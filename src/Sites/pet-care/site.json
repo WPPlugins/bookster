@@ -1,0 +1,1014 @@
+{
+  "format": "bookster-site",
+  "version": 1,
+  "pluginVersion": "3.4.0",
+  "sourceUrl": "https://demo.wpbookster.com/pet-care/",
+  "sections": {
+    "services": [
+      {
+        "ref": "cat-1",
+        "name": "Grooming 🐶",
+        "description": "Baths, trims and treatments that keep your dog clean, comfortable and healthy.",
+        "services": [
+          {
+            "ref": "svc-dog-grooming-bath-blow-dry",
+            "name": "Dog Grooming - Bath & Blow Dry",
+            "activated": true,
+            "visibility": "public",
+            "price": "80.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A full bath with a gentle shampoo, blow dry and brush-out, leaving your dog clean, fluffy and fresh.",
+            "tagline": "Our full spa bath for a clean, fluffy coat.",
+            "highlights": [
+              "Shampoo and conditioner matched to coat type",
+              "Low-noise blow dry and full brush-out",
+              "Ear cleaning and nail trim included",
+              "Light cologne finish"
+            ],
+            "tags": [
+              "Grooming",
+              "Spa"
+            ],
+            "badges": [
+              "Popular"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-dog-grooming-bath-blow-dry-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/services-card-2-spa-grooming-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/hero-pet-portrait-6-plain.webp"
+            ],
+            "addonGroup": {
+              "groupBookingEnabled": false,
+              "bookingMinPeople": 3,
+              "bookingMaxPeople": 10,
+              "multipleCustomersEnabled": false,
+              "totalPeopleCapacity": 30,
+              "serviceAmountFormula": [
+                "multiply"
+              ],
+              "extraServiceAmountFormula": [
+                "multiply"
+              ]
+            }
+          },
+          {
+            "ref": "svc-dog-teeth-cleaning",
+            "name": "Dog Teeth Cleaning",
+            "activated": true,
+            "visibility": "public",
+            "price": "70.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "Professional teeth cleaning to freshen breath and reduce plaque buildup, keeping your dog's smile healthy between vet checkups.",
+            "tagline": "Fresher breath and less plaque, no anesthesia needed.",
+            "highlights": [
+              "Hand scaling of visible tartar",
+              "Tooth brushing with enzymatic toothpaste",
+              "Gum check with a short report"
+            ],
+            "tags": [
+              "Dental",
+              "Health"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-dog-teeth-cleaning-cover.webp"
+          },
+          {
+            "ref": "svc-dog-flea-tick-treatment",
+            "name": "Dog Flea & Tick Treatment",
+            "activated": true,
+            "visibility": "public",
+            "price": "40.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A thorough flea and tick treatment paired with a soothing bath to keep your dog itch-free and protected between visits.",
+            "tagline": "Itch relief and protection in one visit.",
+            "highlights": [
+              "Medicated flea and tick bath",
+              "Comb-through to remove pests and eggs",
+              "Coat and skin check with notes for you"
+            ],
+            "tags": [
+              "Grooming",
+              "Health"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-dog-flea-tick-treatment-cover.webp"
+          },
+          {
+            "ref": "svc-puppy-first-groom",
+            "name": "Puppy First Groom",
+            "activated": true,
+            "visibility": "public",
+            "price": "30.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A gentle introduction to grooming for young pups, with a soft bath, brush-out, and nail trim to build confidence for future visits.",
+            "tagline": "A calm, positive first visit for puppies under six months.",
+            "highlights": [
+              "Gentle bath with tearless puppy shampoo",
+              "Brush-out and nail trim",
+              "Extra time to get used to the table and dryer"
+            ],
+            "tags": [
+              "Puppy",
+              "Grooming"
+            ],
+            "badges": [
+              "New"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-puppy-first-groom-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/hero-pet-portrait-3-plain.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/services-card-2-spa-grooming-plain.webp"
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "cat-2",
+        "name": "Dog Boarding",
+        "description": "Safe, supervised care while you are at work or away.",
+        "services": [
+          {
+            "ref": "svc-overnight-boarding",
+            "name": "Overnight boarding",
+            "activated": true,
+            "visibility": "public",
+            "price": "90.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "weekly_schedule_enabled": true,
+            "weekly_schedule": [
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              },
+              {
+                "working": true,
+                "periods": [
+                  {
+                    "start": {
+                      "hour": 16,
+                      "minute": 0,
+                      "absMinute": 960
+                    },
+                    "end": {
+                      "hour": 20,
+                      "minute": 0,
+                      "absMinute": 1200
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "A comfortable overnight stay with dinner, an evening walk and cozy bedding. Book your evening drop-off; pick-up is the next morning by 10:00.",
+            "tagline": "A safe, cozy night away from home.",
+            "highlights": [
+              "Private sleeping space with bedding",
+              "Dinner, breakfast and evening walk",
+              "Staff on site overnight",
+              "Pick-up by 10:00 the next morning"
+            ],
+            "tags": [
+              "Boarding",
+              "Overnight"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-overnight-boarding-cover.webp"
+          },
+          {
+            "ref": "svc-daycare-half-day",
+            "name": "Daycare (half day)",
+            "activated": true,
+            "visibility": "public",
+            "price": "35.00",
+            "duration": 240,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "Four hours of supervised play and rest, perfect for a busy morning or afternoon.",
+            "tagline": "Four hours of supervised play for busy mornings or afternoons.",
+            "highlights": [
+              "Supervised group play",
+              "Rest break with fresh water",
+              "Drop-off or pick-up at midday"
+            ],
+            "tags": [
+              "Daycare",
+              "Socialization"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-daycare-half-day-cover.webp"
+          },
+          {
+            "ref": "svc-daycare-full-day",
+            "name": "Daycare (full day)",
+            "activated": true,
+            "visibility": "public",
+            "price": "60.00",
+            "duration": 480,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A supervised day of play, rest and socialization in a safe indoor-outdoor space.",
+            "tagline": "Play, rest and company from morning drop-off to evening pick-up.",
+            "highlights": [
+              "Supervised group play by size and energy",
+              "Midday rest in a quiet nap area",
+              "Fresh water and lunch on request",
+              "Photo update during the day"
+            ],
+            "tags": [
+              "Daycare",
+              "Socialization"
+            ],
+            "badges": [
+              "Sale"
+            ],
+            "compare_at_price": "75.00",
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-daycare-half-day-cover.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-3",
+        "name": "Dog Walking",
+        "description": "Regular exercise with an experienced handler.",
+        "services": [
+          {
+            "ref": "svc-one-time-walk",
+            "name": "One-time walk",
+            "activated": true,
+            "visibility": "public",
+            "price": "20.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A single walk scheduled whenever you need it, perfect for busy days or trying our walking service before committing.",
+            "tagline": "One-to-one walk, booked when you need it.",
+            "highlights": [
+              "Solo walk at your dog's pace",
+              "Home pickup and drop-off",
+              "Short note on how the walk went"
+            ],
+            "tags": [
+              "Walking",
+              "Exercise"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-one-time-walk-cover.webp"
+          },
+          {
+            "ref": "svc-group-walk",
+            "name": "Group walk",
+            "activated": true,
+            "visibility": "public",
+            "price": "10.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 0,
+            "description": "A fun, social walk with other dogs in the neighborhood, led by an experienced handler to burn energy and build good manners.",
+            "tagline": "A social hour out with a small pack of friendly dogs.",
+            "highlights": [
+              "Groups of up to six dogs",
+              "Matched by size and pace",
+              "Leash manners reinforced on every walk"
+            ],
+            "tags": [
+              "Walking",
+              "Exercise",
+              "Socialization"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-group-walk-cover.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/svc-one-time-walk-cover.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/services-card-4-training-plain.webp"
+            ]
+          }
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "ref": "agent-tommy-jeff",
+        "first_name": "Tommy",
+        "last_name": "Jeff",
+        "email": "tommy.jeff@example.com",
+        "phone": "+14543235654",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Senior Groomer",
+        "bio": "Tommy has groomed dogs of every size for nine years, from first-time puppies to double-coated breeds. Known for a patient, calm approach with nervous dogs.",
+        "tags": [
+          "Grooming",
+          "Dental care",
+          "Nervous dogs"
+        ],
+        "highlights": [
+          "9 years of professional grooming",
+          "Certified Master Groomer",
+          "Pet first aid and CPR certified"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/tommygrooms"
+          }
+        ],
+        "available_services": [
+          {
+            "service": "svc-puppy-first-groom",
+            "available": true
+          },
+          {
+            "service": "svc-dog-flea-tick-treatment",
+            "available": true
+          },
+          {
+            "service": "svc-dog-teeth-cleaning",
+            "available": true
+          },
+          {
+            "service": "svc-dog-grooming-bath-blow-dry",
+            "available": true
+          },
+          {
+            "service": "svc-overnight-boarding",
+            "available": false
+          },
+          {
+            "service": "svc-daycare-half-day",
+            "available": false
+          },
+          {
+            "service": "svc-daycare-full-day",
+            "available": false
+          },
+          {
+            "service": "svc-one-time-walk",
+            "available": false
+          },
+          {
+            "service": "svc-group-walk",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/agent-tommy-jeff-avatar.webp"
+      },
+      {
+        "ref": "agent-dennis-castro",
+        "first_name": "Dennis",
+        "last_name": "Castro",
+        "email": "dennis.castro@example.com",
+        "phone": "+12445633544",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Dog Walker & Trainer",
+        "bio": "Dennis leads our walking team and works on leash manners on every outing. Great with high-energy and young dogs.",
+        "tags": [
+          "Walking",
+          "Leash training",
+          "High-energy dogs"
+        ],
+        "highlights": [
+          "6 years walking and training dogs",
+          "Certified in positive-reinforcement training",
+          "Pet first aid certified"
+        ],
+        "available_services": [
+          {
+            "service": "svc-group-walk",
+            "available": true
+          },
+          {
+            "service": "svc-one-time-walk",
+            "available": true
+          },
+          {
+            "service": "svc-daycare-half-day",
+            "available": true
+          },
+          {
+            "service": "svc-dog-grooming-bath-blow-dry",
+            "available": false
+          },
+          {
+            "service": "svc-dog-teeth-cleaning",
+            "available": false
+          },
+          {
+            "service": "svc-dog-flea-tick-treatment",
+            "available": false
+          },
+          {
+            "service": "svc-puppy-first-groom",
+            "available": false
+          },
+          {
+            "service": "svc-overnight-boarding",
+            "available": false
+          },
+          {
+            "service": "svc-daycare-full-day",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/agent-dennis-castro-avatar.webp"
+      },
+      {
+        "ref": "agent-jeffrey-john",
+        "first_name": "Jeffrey",
+        "last_name": "John",
+        "email": "jeffrey.john@example.com",
+        "phone": "+12322322123",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Boarding & Daycare Lead",
+        "bio": "Jeffrey runs daycare and overnight boarding, from feeding plans to bedtime walks. Keeps every guest on their home routine as closely as possible.",
+        "tags": [
+          "Boarding",
+          "Daycare",
+          "Special diets"
+        ],
+        "highlights": [
+          "8 years in pet boarding care",
+          "Trained in canine body language",
+          "Experienced with medication schedules"
+        ],
+        "available_services": [
+          {
+            "service": "svc-daycare-full-day",
+            "available": true
+          },
+          {
+            "service": "svc-daycare-half-day",
+            "available": true
+          },
+          {
+            "service": "svc-overnight-boarding",
+            "available": true
+          },
+          {
+            "service": "svc-dog-grooming-bath-blow-dry",
+            "available": false
+          },
+          {
+            "service": "svc-dog-teeth-cleaning",
+            "available": false
+          },
+          {
+            "service": "svc-dog-flea-tick-treatment",
+            "available": false
+          },
+          {
+            "service": "svc-puppy-first-groom",
+            "available": false
+          },
+          {
+            "service": "svc-one-time-walk",
+            "available": false
+          },
+          {
+            "service": "svc-group-walk",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/agent-jeffrey-john-avatar.webp"
+      },
+      {
+        "ref": "agent-vicky-andersh",
+        "first_name": "Vicky",
+        "last_name": "Andersh",
+        "email": "vicky.andersh@example.com",
+        "phone": "+17149281030",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Daycare & Walking Specialist",
+        "bio": "Vicky splits the day between the daycare floor and neighborhood walks. Matches dogs into play groups so everyone has a good time.",
+        "tags": [
+          "Daycare",
+          "Walking",
+          "Socialization"
+        ],
+        "highlights": [
+          "5 years in daycare and walking",
+          "Pet first aid and CPR certified",
+          "Group play supervision training"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/vickyandthepack"
+          }
+        ],
+        "available_services": [
+          {
+            "service": "svc-daycare-full-day",
+            "available": true
+          },
+          {
+            "service": "svc-daycare-half-day",
+            "available": true
+          },
+          {
+            "service": "svc-overnight-boarding",
+            "available": true
+          },
+          {
+            "service": "svc-group-walk",
+            "available": true
+          },
+          {
+            "service": "svc-one-time-walk",
+            "available": true
+          },
+          {
+            "service": "svc-dog-grooming-bath-blow-dry",
+            "available": false
+          },
+          {
+            "service": "svc-dog-teeth-cleaning",
+            "available": false
+          },
+          {
+            "service": "svc-dog-flea-tick-treatment",
+            "available": false
+          },
+          {
+            "service": "svc-puppy-first-groom",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/agent-vicky-andersh-avatar.webp"
+      },
+      {
+        "ref": "agent-alison-james",
+        "first_name": "Alison",
+        "last_name": "James",
+        "email": "alison.james@example.com",
+        "phone": "+12134543224",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Groomer & Pet Spa Specialist",
+        "bio": "Alison handles our spa baths, skin treatments and puppy introductions. Takes extra care with sensitive skin and allergy-prone coats.",
+        "tags": [
+          "Grooming",
+          "Skin care",
+          "Puppies"
+        ],
+        "highlights": [
+          "4 years of professional grooming",
+          "Certified in pet skin and coat care",
+          "Pet first aid certified"
+        ],
+        "available_services": [
+          {
+            "service": "svc-puppy-first-groom",
+            "available": true
+          },
+          {
+            "service": "svc-dog-flea-tick-treatment",
+            "available": true
+          },
+          {
+            "service": "svc-dog-teeth-cleaning",
+            "available": true
+          },
+          {
+            "service": "svc-dog-grooming-bath-blow-dry",
+            "available": true
+          },
+          {
+            "service": "svc-overnight-boarding",
+            "available": false
+          },
+          {
+            "service": "svc-daycare-half-day",
+            "available": false
+          },
+          {
+            "service": "svc-daycare-full-day",
+            "available": false
+          },
+          {
+            "service": "svc-one-time-walk",
+            "available": false
+          },
+          {
+            "service": "svc-group-walk",
+            "available": false
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/agent-alison-james-avatar.webp"
+      }
+    ],
+    "locations": [
+      {
+        "ref": "loc-nha-trang",
+        "name": "Nha Trang",
+        "address": "VCN To Huu, Nha Trang",
+        "description": "Our beachside center near To Huu, with grooming suites and a shaded outdoor play yard.",
+        "highlights": [
+          "Two grooming suites",
+          "Shaded outdoor play yard",
+          "Free parking"
+        ],
+        "phone": "+13232134332",
+        "map_link": "https://www.google.com/maps/search/?api=1&query=VCN+To+Huu+Nha+Trang",
+        "activated": true,
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/loc-nha-trang-cover.webp"
+      },
+      {
+        "ref": "loc-saigon",
+        "name": "Saigon",
+        "address": "Le Duan, Saigon",
+        "description": "Our largest location on Le Duan, offering every service, including overnight boarding.",
+        "highlights": [
+          "Indoor play area with climate control",
+          "Private overnight rooms",
+          "Staff on site 24/7",
+          "Pet supplies corner"
+        ],
+        "phone": "+12132321137",
+        "map_link": "https://www.google.com/maps/search/?api=1&query=Le+Duan+Saigon",
+        "activated": true,
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/loc-saigon-cover.webp"
+      },
+      {
+        "ref": "loc-da-nang",
+        "name": "Da Nang",
+        "address": "Phan Boi Chau, Da Nang",
+        "description": "A friendly neighborhood center on Phan Boi Chau, steps from the riverside walking routes.",
+        "highlights": [
+          "Close to riverside walking routes",
+          "Grooming and bathing stations",
+          "Quiet waiting lounge"
+        ],
+        "phone": "+12213756438",
+        "map_link": "https://www.google.com/maps/search/?api=1&query=Phan+Boi+Chau+Da+Nang",
+        "activated": true,
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/loc-da-nang-cover.webp"
+      }
+    ],
+    "extras": [
+      {
+        "ref": "extra-special-feeding",
+        "name": "Special feeding",
+        "description": "Personalized meals and feeding times for dogs with dietary needs, allergies or medication.",
+        "activated": true,
+        "type": "yes_no",
+        "price": 10,
+        "duration": 0,
+        "quantity": {
+          "max": 1
+        },
+        "unit_label": "",
+        "fee": null,
+        "choices": [],
+        "unavailable_services": [
+          "svc-puppy-first-groom",
+          "svc-dog-flea-tick-treatment",
+          "svc-dog-teeth-cleaning",
+          "svc-dog-grooming-bath-blow-dry",
+          "svc-group-walk",
+          "svc-one-time-walk"
+        ],
+        "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/pet-care/extra-special-feeding-cover.webp"
+      }
+    ],
+    "customFields": {
+      "customer": [
+        {
+          "id": "bcf_petsize",
+          "label": "Pet size",
+          "inputType": "select",
+          "enabled": true,
+          "columnWidth": "100%",
+          "options": [
+            {
+              "value": "small___10_kg_",
+              "label": "Small (≤10 kg)"
+            },
+            {
+              "value": "medium__10_25_kg_",
+              "label": "Medium (10–25 kg)"
+            },
+            {
+              "value": "large__25__kg_",
+              "label": "Large (25+ kg)"
+            }
+          ],
+          "required": false
+        },
+        {
+          "id": "bcf_allergiesormedicalnotes",
+          "label": "Allergies or Medical Notes",
+          "inputType": "text",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [],
+          "required": false
+        },
+        {
+          "id": "bcf_pettemperament",
+          "label": "Pet Temperament",
+          "inputType": "select",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [
+            {
+              "value": "calm",
+              "label": "Calm"
+            },
+            {
+              "value": "energetic",
+              "label": "Energetic"
+            },
+            {
+              "value": "reactive",
+              "label": "Reactive"
+            }
+          ],
+          "required": false
+        },
+        {
+          "id": "bcf_vaccinationsuptodate",
+          "label": "Vaccinations Up to Date?",
+          "inputType": "radio",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "required": false
+        },
+        {
+          "id": "bcf_knownissues",
+          "label": "Known Issues",
+          "inputType": "checkbox",
+          "enabled": true,
+          "columnWidth": "50%",
+          "options": [
+            {
+              "value": "barking",
+              "label": "Barking"
+            },
+            {
+              "value": "aggression",
+              "label": "Aggression"
+            },
+            {
+              "value": "anxiety",
+              "label": "Anxiety"
+            }
+          ],
+          "required": false
+        }
+      ],
+      "appointment": []
+    },
+    "settings": {
+      "bookster_template_settings": {
+        "templates": {
+          "container": {
+            "width": "fullWidth",
+            "breaks": "none",
+            "surface": "all"
+          },
+          "themeSlug": "petCare",
+          "containerSlug": "fullWidth"
+        },
+        "settingsColor": {
+          "presetName": "brown",
+          "bindingPalette": {
+            "primary": [
+              "value",
+              "#805639"
+            ],
+            "primary2": [
+              "value",
+              "#704B32"
+            ],
+            "foreground": [
+              "preset"
+            ],
+            "foreground2": [
+              "preset"
+            ],
+            "foreground3": [
+              "preset"
+            ],
+            "foreground4": [
+              "preset"
+            ],
+            "background4": [
+              "preset"
+            ],
+            "background3": [
+              "preset"
+            ],
+            "background2": [
+              "preset"
+            ],
+            "background": [
+              "preset"
+            ]
+          },
+          "templateColors": {
+            "primary": [
+              "binding",
+              "primary"
+            ],
+            "primaryHover": [
+              "binding",
+              "primary2"
+            ],
+            "primaryActive": [
+              "binding",
+              "primary2"
+            ],
+            "surfaceHeading": [
+              "binding",
+              "foreground"
+            ],
+            "surfaceBody": [
+              "binding",
+              "foreground2"
+            ],
+            "surfaceBackground": [
+              "binding",
+              "background"
+            ],
+            "surfaceBackgroundHover": [
+              "binding",
+              "background"
+            ],
+            "surfaceBorder": [
+              "binding",
+              "background2"
+            ],
+            "surfaceBorderHover": [
+              "binding",
+              "primary2"
+            ],
+            "dropHeading": [
+              "binding",
+              "foreground3"
+            ],
+            "dropBody": [
+              "binding",
+              "foreground4"
+            ],
+            "dropBackground": [
+              "binding",
+              "background3"
+            ],
+            "dropBorder": [
+              "binding",
+              "background4"
+            ]
+          }
+        },
+        "settingsStyler": {
+          "borderRadius": "default",
+          "fontSize": "default",
+          "shadow": "default",
+          "stepper": "timeline",
+          "oneTapSelect": false
+        },
+        "byStep": {
+          "step": {
+            "location": {
+              "layout": "listWithImage"
+            },
+            "service": {
+              "layout": "gridWithImage"
+            },
+            "agent": {
+              "layout": "gridWithImage"
+            },
+            "datetime": {
+              "layout": "monthWithSquareCell"
+            },
+            "contact": {},
+            "checkout": {},
+            "confirmation": {}
+          }
+        },
+        "advanced": {
+          "customCss": "/* Avalailable time slot color */\ndiv.bookster-template {\n  --btr-template-available-timeslot: salmon;\n}"
+        }
+      }
+    }
+  }
+}

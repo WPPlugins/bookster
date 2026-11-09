@@ -1,10 +1,14 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Models\Database\WhereArgs;
 use Bookster\Services\AgentsService;
+use Bookster\Features\Auth\PublicScope;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Models\AgentModel;
+use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Enums\ObjectTypeEnum;
 
 /**
  * API Controller for Agent Models
@@ -137,11 +141,13 @@ class AgentsController extends BaseRestController {
         $agents = $this->agents_service->find_where_with_info( [] );
 
         $this->agents_service->preload_transient_attachment_posts( $agents );
-        $data = array_map(
-            function( $agent ) {
-                return $agent->to_array();
-            },
-            $agents
+        $data = PublicScope::agents(
+            array_map(
+                function( $agent ) {
+                    return $agent->to_array();
+                },
+                $agents
+            )
         );
         return [
             'data'  => $data,
@@ -150,7 +156,7 @@ class AgentsController extends BaseRestController {
     }
 
     public function query_agents( \WP_REST_Request $request ) {
-        $args   = $request->get_json_params();
+        $args   = WhereArgs::from_request( (array) $request->get_json_params() );
         $agents = $this->agents_service->find_where_with_info( $args );
         $total  = $this->agents_service->count_where( $args );
 
@@ -168,13 +174,17 @@ class AgentsController extends BaseRestController {
     }
 
     public function count_agents( \WP_REST_Request $request ) {
-        $args = $request->get_json_params();
+        $args = WhereArgs::from_request( (array) $request->get_json_params() );
         return $this->agents_service->count_where( $args );
     }
 
     public function get_agent( \WP_REST_Request $request ) {
-        $agent = $this->agents_service->find_by_id_with_info( $request->get_param( 'agent_id' ) );
-        return $agent->to_array();
+        $agent_id = (int) $request->get_param( 'agent_id' );
+        $agent    = PublicScope::agents( [ $this->agents_service->find_by_id_with_info( $agent_id )->to_array() ] );
+        if ( empty( $agent ) ) {
+            throw new NotFoundException( 'Agent Not Found', ObjectTypeEnum::AGENT, $agent_id );
+        }
+        return $agent[0];
     }
 
     public function post_agent( \WP_REST_Request $request ) {

@@ -1,0 +1,17 @@
+/* "Text link" core button style. The front end swaps the theme's button classes for `.bookster-link`
+   (RecordPatterns::text_link_markup()), so theme button rules, `!important` ones included, never reach it; the editor
+   keeps the theme's classes, hence the second selector. */
+.bookster-link,
+.wp-block-button.is-style-bookster-link > .wp-block-button__link {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}

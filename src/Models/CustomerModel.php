@@ -6,12 +6,18 @@ use Bookster\Models\Database\DataModel;
 /**
  * Customer Model
  *
- * @property int $customer_id
- * @property int $wp_user_id
- * @property string $first_name
- * @property string $last_name
- * @property string $email
- * @property string $phone
+ * @property int     $customer_id
+ * @property ?int    $wp_user_id
+ * @property string  $first_name
+ * @property string  $last_name
+ * @property string  $email
+ * @property ?string $phone
+ * @property ?int    $avatar_id
+ * @property ?string $admin_note
+ * @property string  $transient_avatar_url
+ * @property string  $wp_user_display_name
+ * @property string  $created_at
+ * @property string  $updated_at
  */
 class CustomerModel extends DataModel {
 

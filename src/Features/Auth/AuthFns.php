@@ -22,6 +22,10 @@ class AuthFns {
 
     public static function update_role_caps( string $role, array $caps ) {
         $wp_role = get_role( $role );
+        // Role editors can delete Bookster roles.
+        if ( ! $wp_role ) {
+            return;
+        }
 
         foreach ( $caps as $key => $value ) {
             if ( $wp_role->has_cap( $key ) && false === $value ) {
@@ -34,6 +38,9 @@ class AuthFns {
 
     public static function remove_caps() {
         $wp_role = get_role( 'administrator' );
+        if ( ! $wp_role ) {
+            return;
+        }
 
         foreach ( Caps::get_manager_additional_caps() as $key => $value ) {
             if ( $wp_role->has_cap( $key ) ) {

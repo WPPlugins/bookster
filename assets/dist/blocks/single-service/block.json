@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/single-service",
+  "version": "0.1.0",
+  "title": "Bookster Single Service",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service"
+  ],
+  "icon": "dashicons-align-pull-left",
+  "description": "Display a bookster single service.",
+  "attributes": {
+    "serviceId": {
+      "type": "number",
+      "role": "content"
+    }
+  },
+  "providesContext": {
+    "bookster/serviceId": "serviceId"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/service-description",
+  "version": "0.1.0",
+  "title": "Bookster Service Description",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service",
+    "description"
+  ],
+  "icon": "term-description",
+  "description": "Display service description.",
+  "ancestor": [
+    "bookster/service-template",
+    "bookster/single-service"
+  ],
+  "attributes": {
+    "numberOfLines": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "className": false,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "filter": {
+      "duotone": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "width": true
+      }
+    },
+    "shadow": {
+      "__experimentalSkipSerialization": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "margin": false,
+        "padding": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "textColumns": true,
+      "textIndent": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "fitText": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "inserter": false
+  },
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/service",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

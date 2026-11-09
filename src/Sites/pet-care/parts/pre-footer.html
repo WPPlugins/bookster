@@ -1,0 +1,17 @@
+<?php
+/**
+ * Remit (Bookster Pet Care V2) niche pre-footer for native-FSE child themes (Brandy Pure).
+ *
+ * The theme's default `pre-footer` part renders the `brandy/site-services`
+ * pattern under a spacing-60 top margin. This design has no services strip
+ * between the CTA banner and the footer.
+ * Shipping an empty part here is what suppresses the theme default — without
+ * it the assembled page grows a services row and a gap that belongs to no
+ * section.
+ *
+ * @package Bookster
+ */
+?>
+<!-- wp:spacer {"height":"0px","style":{"layout":{"selfStretch":"fit","flexSize":null}}} -->
+<div style="height:0px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->

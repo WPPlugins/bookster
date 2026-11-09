@@ -24,6 +24,8 @@ class RegisterTasks {
         SendApptNoticeEmailsTask::get_instance();
         CheckLicenseStatusTask::get_instance();
         UpdateLatestAddonsTask::get_instance();
+        ImageUploadTask::get_instance();
+        SendPushTask::get_instance();
     }
 
     public function dispatch_async_tasks() {

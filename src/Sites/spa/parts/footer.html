@@ -1,0 +1,178 @@
+<?php
+/**
+ * Serenité Spa (Bookster Spa) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Footer Builder JSON in sample-data/sample-footer.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file.
+ *
+ * 85:9290 is a THREE-BLOCK RULED GRID, not four columns, and it paints no
+ * ground: the page's #EAE5E0 runs straight through. Every rule is 1px #D9D3CC.
+ *
+ *   band 1 (85:9291, 437 tall, padding 50/30 per block)
+ *     x240 |395: logo over the four-line strapline|
+ *     x635 |650: MENU and EXPERIENCE, two 270 columns 50 apart|
+ *     x1285|395: CONTACT|
+ *   band 2 (85:9326, 89 tall, padding 30) repeats the same tiling with the
+ *     copyright, the two social words and the star strip.
+ *
+ * The two bands are laid out with a -1px itemSpacing so their shared hairline
+ * renders once; here the second band simply carries the rule on its own top
+ * edge. The three horizontal rules are FULL-BLEED (measured 0..1919 in the
+ * reference render) and so ride on the alignfull wrappers; the two vertical
+ * rules at x=635 and x=1284 are the middle block's own left and right edges and
+ * so ride on the inner columns, which take their 50px/30px padding themselves
+ * rather than from the row — that is what makes the rules span the band's whole
+ * height instead of stopping at the padding.
+ *
+ * Copy per `copyDecisions`: the drawn care@lunaraspa.com is a brand mismatch and
+ * becomes care@serenitespa.com; the copyright drops its hard-coded 2025 (and its
+ * trailing space) for the emitted year.
+ *
+ * The lockup here is the SAME dark variant as the header's at ~51% — there is no
+ * white variant in this design, because the footer paints no ground.
+ *
+ * @package Bookster
+ */
+
+$brandy_spa_ink   = 'var(--wp--preset--color--brandy-foreground)';
+$brandy_spa_muted = 'var(--wp--preset--color--brandy-muted-foreground)';
+$brandy_spa_head  = 'margin:0 0 39px;font-size:14px;font-weight:500;line-height:16.94px;letter-spacing:0;color:var(--wp--preset--color--brandy-primary)';
+$brandy_spa_link  = 'font-size:16px;font-weight:400;line-height:19.36px;color:' . $brandy_spa_ink . ';text-decoration:none';
+$brandy_spa_more  = 'font-size:14px;font-weight:400;line-height:20px;color:var(--wp--preset--color--brandy-primary);text-decoration:none';
+$brandy_spa_body  = 'margin:0;font-size:16px;font-weight:400;line-height:26px;color:' . $brandy_spa_ink;
+$brandy_spa_bar   = 'font-size:16px;font-weight:400;line-height:26px;color:' . $brandy_spa_muted . ';text-decoration:none';
+
+$brandy_spa_menu_links = array(
+	array( __( 'Treatments', 'bookster' ), '#services-list' ),
+	array( __( 'Rituals', 'bookster' ), '#services-list' ),
+	array( __( 'Wellness', 'bookster' ), '#why-us' ),
+	array( __( 'Retreats', 'bookster' ), '#services-list' ),
+);
+
+$brandy_spa_experience_links = array(
+	array( __( 'Private Suites', 'bookster' ), '#why-us' ),
+	array( __( 'Herbal Baths', 'bookster' ), '#services-list' ),
+	array( __( 'Tea Lounge', 'bookster' ), '#why-us' ),
+	array( __( 'Mindful Moments', 'bookster' ), '#journal' ),
+);
+?>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px","margin":{"top":"150px"}},"border":{"top":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="border-top-color:var(--wp--preset--color--brandy-border);border-top-width:1px;margin-top:150px;padding-top:0px;padding-bottom:0px">
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"0px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"436px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"stretch"}} -->
+	<div class="wp-block-group alignwide" style="min-height:436px;padding-top:0px;padding-bottom:0px">
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"50px","bottom":"50px","left":"30px","right":"0px"}},"layout":{"selfStretch":"fixed","flexSize":"395px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="padding-top:50px;padding-right:0px;padding-bottom:50px;padding-left:30px">
+			<!-- wp:image {"width":"130px","sizeSlug":"full","linkDestination":"custom"} -->
+			<figure class="wp-block-image size-full is-resized" style="margin:0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/spa/footer-logo-lockup.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:130px"/></a></figure>
+			<!-- /wp:image -->
+
+			<!-- wp:html -->
+			<p style="margin:50px 0 0;font-family:var(--wp--preset--font-family--unna);font-size:44px;font-weight:400;line-height:54px;color:<?php echo esc_attr( $brandy_spa_ink ); ?>"><?php
+				echo esc_html__( 'Breathe.', 'bookster' ) . '<br>';
+				echo esc_html__( 'Unwind.', 'bookster' ) . '<br>';
+				echo esc_html__( 'Restore.', 'bookster' ) . '<br>';
+				echo esc_html__( 'Glow.', 'bookster' );
+			?></p>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"50px","bottom":"50px","left":"30px","right":"0px"}},"border":{"left":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}},"layout":{"selfStretch":"fixed","flexSize":"320px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="border-left-color:var(--wp--preset--color--brandy-border);border-left-width:1px;padding-top:50px;padding-right:0px;padding-bottom:50px;padding-left:30px">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_spa_head ); ?>"><?php esc_html_e( 'MENU', 'bookster' ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:19.6px">
+				<?php foreach ( $brandy_spa_menu_links as $brandy_spa_menu_link ) : ?>
+					<a href="<?php echo esc_attr( $brandy_spa_menu_link[1] ); ?>" style="<?php echo esc_attr( $brandy_spa_link ); ?>"><?php echo esc_html( $brandy_spa_menu_link[0] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<a href="#services-list" style="display:inline-block;margin-top:50px;<?php echo esc_attr( $brandy_spa_more ); ?>"><?php esc_html_e( 'Show more', 'bookster' ); ?></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"50px","bottom":"50px","left":"30px","right":"0px"}},"layout":{"selfStretch":"fixed","flexSize":"330px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="padding-top:50px;padding-right:0px;padding-bottom:50px;padding-left:30px">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_spa_head ); ?>"><?php esc_html_e( 'EXPERIENCE', 'bookster' ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:19.6px">
+				<?php foreach ( $brandy_spa_experience_links as $brandy_spa_experience_link ) : ?>
+					<a href="<?php echo esc_attr( $brandy_spa_experience_link[1] ); ?>" style="<?php echo esc_attr( $brandy_spa_link ); ?>"><?php echo esc_html( $brandy_spa_experience_link[0] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<a href="#why-us" style="display:inline-block;margin-top:50px;<?php echo esc_attr( $brandy_spa_more ); ?>"><?php esc_html_e( 'Show more', 'bookster' ); ?></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"50px","bottom":"50px","left":"30px","right":"0px"}},"border":{"left":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}},"layout":{"selfStretch":"fixed","flexSize":"395px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="border-left-color:var(--wp--preset--color--brandy-border);border-left-width:1px;padding-top:50px;padding-right:0px;padding-bottom:50px;padding-left:30px">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_spa_head ); ?>"><?php esc_html_e( 'CONTACT', 'bookster' ); ?></p>
+			<p style="margin:0 0 35px;font-size:16px;font-weight:400;line-height:26px;color:<?php echo esc_attr( $brandy_spa_ink ); ?>"><?php
+				echo esc_html__( 'Serenité Spa', 'bookster' ) . '<br>';
+				echo esc_html__( '412 Serenity Ridge Lane,', 'bookster' ) . '<br>';
+				echo esc_html__( 'Napa Valley, California, 94558, USA', 'bookster' );
+			?></p>
+			<p style="<?php echo esc_attr( $brandy_spa_body ); ?>">
+				T: <a href="tel:+17075550134" style="color:inherit;text-decoration:none">+1 (707) 555-0134</a><br>
+				E: <a href="mailto:care@serenitespa.com" style="color:inherit;text-decoration:none">care@serenitespa.com</a><br>
+				<?php esc_html_e( 'Reception: WhatsApp', 'bookster' ); ?>
+			</p>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"0px","bottom":"0px"},"blockGap":"0px"},"border":{"top":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"},"bottom":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="border-top-color:var(--wp--preset--color--brandy-border);border-top-width:1px;border-bottom-color:var(--wp--preset--color--brandy-border);border-bottom-width:1px;padding-top:0px;padding-bottom:0px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"0px","padding":{"top":"0px","bottom":"0px"}},"dimensions":{"minHeight":"87px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"stretch"}} -->
+	<div class="wp-block-group alignwide" style="min-height:87px;padding-top:0px;padding-bottom:0px">
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"30px","bottom":"30px","left":"30px","right":"0px"}},"layout":{"selfStretch":"fixed","flexSize":"395px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="padding-top:30px;padding-right:0px;padding-bottom:30px;padding-left:30px">
+			<!-- wp:html -->
+			<span style="display:block;<?php echo esc_attr( $brandy_spa_bar ); ?>"><?php
+				/* translators: %s: current year. */
+				printf( esc_html__( '© %s Serenité Spa', 'bookster' ), esc_html( wp_date( 'Y' ) ) );
+			?></span>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"30px","bottom":"30px","left":"30px","right":"0px"}},"border":{"left":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}},"layout":{"selfStretch":"fixed","flexSize":"320px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="border-left-color:var(--wp--preset--color--brandy-border);border-left-width:1px;padding-top:30px;padding-right:0px;padding-bottom:30px;padding-left:30px">
+			<!-- wp:html -->
+			<a href="https://www.instagram.com/" target="_blank" rel="noopener" style="<?php echo esc_attr( $brandy_spa_bar ); ?>"><?php esc_html_e( 'Instagram', 'bookster' ); ?></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"30px","bottom":"30px","left":"30px","right":"0px"}},"layout":{"selfStretch":"fixed","flexSize":"330px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="padding-top:30px;padding-right:0px;padding-bottom:30px;padding-left:30px">
+			<!-- wp:html -->
+			<a href="https://www.tripadvisor.com/" target="_blank" rel="noopener" style="<?php echo esc_attr( $brandy_spa_bar ); ?>"><?php esc_html_e( 'Tripadvisor', 'bookster' ); ?></a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px","padding":{"top":"30px","bottom":"30px","left":"30px","right":"0px"}},"border":{"left":{"color":"var(--wp--preset--color--brandy-border)","width":"1px"}},"layout":{"selfStretch":"fixed","flexSize":"395px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group" style="border-left-color:var(--wp--preset--color--brandy-border);border-left-width:1px;padding-top:30px;padding-right:0px;padding-bottom:30px;padding-left:30px">
+			<!-- wp:html -->
+			<span style="display:inline-flex;align-items:center;gap:20px;<?php echo esc_attr( $brandy_spa_bar ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/spa/footer-rating-stars.webp" width="113" height="17" alt="<?php echo esc_attr__( 'Rated 5 out of 5', 'bookster' ); ?>" style="display:block;width:113px;height:17px" loading="lazy" decoding="async"><?php esc_html_e( '5.0 / 1,283 reviews', 'bookster' ); ?></span>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

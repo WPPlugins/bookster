@@ -12,8 +12,12 @@ use Bookster\Features\Utils\Decimal;
 use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Enums\VisibilityEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
+use Bookster\Features\Errors\WpErrorException;
 use Bookster\Models\CustomerModel;
-
+use Bookster\Models\ServiceModel;
+use Bookster\Features\License\ProFeatures;
+use Bookster\Features\Slot\ServiceLength;
+use Bookster\Features\Order\OrderKinds;
 /**
  * Logic for Booking Request from Customer
  *
@@ -56,80 +60,40 @@ class BookingRequestService extends BaseService {
 
         // Validate service and agent
         if ( false === $service->activated || VisibilityEnum::PUBLIC !== $service->visibility ) {
-            throw new \InvalidArgumentException( __( 'Sorry. The Service is not available for Booking!', 'bookster' ) );
+            throw new \InvalidArgumentException( __( 'Sorry. This service is not available right now.', 'bookster' ) );
         }
         if ( false === $agent->activated || VisibilityEnum::PUBLIC !== $agent->visibility ) {
-            throw new \InvalidArgumentException( __( 'Sorry. The Agent is not available for Booking!', 'bookster' ) );
+            throw new \InvalidArgumentException( __( 'Sorry. This agent is not available right now.', 'bookster' ) );
         }
+
+        ProFeatures::require_for_new_booking( $service );
+        $this->require_known_row( $service, $appt_input['advanced_duration_id'] ?? null );
 
         // Set DB Model once
         $appt_input['service'] = $service;
         $appt_input['agents']  = [ $agent ];
 
         // Prepare transient datetime fields
-        $booking_duration            = [
-            'duration'      => $service->duration,
-            'buffer_before' => $service->buffer_before,
-            'buffer_after'  => $service->buffer_after,
-        ];
-        $booking_duration            = apply_filters( 'bookster_booking_duration', $booking_duration, $booking_request_input, $service );
-        $appt_input['buffer_before'] = $booking_duration['buffer_before'];
-        $appt_input['buffer_after']  = $booking_duration['buffer_after'];
+        $booking_duration                   = $this->booking_duration( $service, $appt_input['advanced_duration_id'] ?? null, $booking_request_input );
+        $appt_input['advanced_duration_id'] = $booking_duration['advanced_duration_id'];
+        $appt_input['buffer_before']        = $booking_duration['buffer_before'];
+        $appt_input['buffer_after']         = $booking_duration['buffer_after'];
 
-        $datetime_start     = $appt_input['datetime_start'];
-        $php_datetime_start = \DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $datetime_start, wp_timezone() );
-
-        if ( false === $php_datetime_start ) {
-            throw new \InvalidArgumentException( __( 'Sorry. Invalid datetime format!', 'bookster' ) );
-        }
-
-        $php_datetime_end        = $php_datetime_start->add( new \DateInterval( 'PT' . $booking_duration['duration'] . 'M' ) );
-        $php_busy_datetime_start = $php_datetime_start->sub( new \DateInterval( 'PT' . $booking_duration['buffer_before'] . 'M' ) );
-        $php_busy_datetime_end   = $php_datetime_end->add( new \DateInterval( 'PT' . $booking_duration['buffer_after'] . 'M' ) );
-
-        if ( $php_busy_datetime_start->format( 'd' ) !== $php_datetime_start->format( 'd' ) ) {
-            $php_busy_datetime_start = $php_datetime_start->setTime( 0, 0 );
-        }
-        if ( $php_busy_datetime_end->format( 'd' ) !== $php_datetime_end->format( 'd' ) ) {
-            $php_busy_datetime_end = $php_datetime_end->setTime( 23, 59 );
-        }
-
-        $appt_input['datetime_end']        = $php_datetime_end->format( 'Y-m-d H:i:s' );
-        $appt_input['busy_datetime_start'] = $php_busy_datetime_start->format( 'Y-m-d H:i:s' );
-        $appt_input['busy_datetime_end']   = $php_busy_datetime_end->format( 'Y-m-d H:i:s' );
-
-        $hour                        = $php_datetime_start->format( 'H' );
-        $min                         = $php_datetime_start->format( 'i' );
-        $abs_min_start               = (int) $hour * 60 + (int) $min;
-        $appt_input['abs_min_start'] = $abs_min_start;
-
-        $hour                      = $php_datetime_end->format( 'H' );
-        $min                       = $php_datetime_end->format( 'i' );
-        $abs_min_end               = (int) $hour * 60 + (int) $min;
-        $appt_input['abs_min_end'] = $abs_min_end;
-
-        $hour                             = $php_busy_datetime_start->format( 'H' );
-        $min                              = $php_busy_datetime_start->format( 'i' );
-        $busy_abs_min_start               = (int) $hour * 60 + (int) $min;
-        $appt_input['busy_abs_min_start'] = $busy_abs_min_start;
-
-        $hour                           = $php_busy_datetime_end->format( 'H' );
-        $min                            = $php_busy_datetime_end->format( 'i' );
-        $busy_abs_min_end               = (int) $hour * 60 + (int) $min;
-        $appt_input['busy_abs_min_end'] = $busy_abs_min_end;
-
-        $utc_datetime_start               = $php_datetime_start->setTimezone( new \DateTimeZone( 'UTC' ) );
-        $appt_input['utc_datetime_start'] = $utc_datetime_start->format( 'Y-m-d H:i:s' );
-
-        // Validate datetime restrictions and customer booked appointments
-        $this->validate_book_restrictions( $php_datetime_start );
+        $appt_input = array_merge(
+            $appt_input,
+            PlacementService::get_instance()->time_fields(
+                (string) $appt_input['datetime_start'],
+                (int) $booking_duration['duration'],
+                (int) $booking_duration['buffer_before'],
+                (int) $booking_duration['buffer_after']
+            )
+        );
 
         $booking_input                = [];
-        $book_status                  = $this->settings_service->get_public_data()['generalSettings']['default_appointment_status'];
-        $booking_input['book_status'] = $book_status;
+        $booking_input['book_status'] = $this->settings_service->get_default_book_status();
 
         // Prepare details, amount
-        $blueprint_details = $this->make_blueprint_details( $service );
+        $blueprint_details = $this->make_blueprint_details( $service, $appt_input['advanced_duration_id'] );
         $details           = $this->extend_booking_details( $blueprint_details, $booking_request_input );
 
         $booking_input['booking_details'] = $details->to_json();
@@ -143,6 +107,87 @@ class BookingRequestService extends BaseService {
         $booking_request_input['apptInput']    = $appt_input;
         $booking_request_input['bookingInput'] = $booking_input;
         return $booking_request_input;
+    }
+
+    /**
+     * A form still showing a row the service no longer has, e.g. deleted while the customer was booking.
+     * Falling back to the default row would book another length at another price without saying so.
+     *
+     * @param ServiceModel $service
+     * @param mixed        $advanced_duration_id
+     * @throws WpErrorException 409 `duration_unavailable`.
+     */
+    private function require_known_row( $service, $advanced_duration_id ): void {
+        if ( ! ProFeatures::on() || ! is_string( $advanced_duration_id ) || '' === $advanced_duration_id ) {
+            return;
+        }
+        $length = ServiceLength::for_service( $service, $advanced_duration_id, true )['length'];
+        if ( ServiceLength::UNIT_SLOT === $length['unit'] && null === $length['advanced_duration_id'] ) {
+            throw new WpErrorException(
+                new \WP_Error( 'duration_unavailable', __( 'This duration is no longer available. Please go back and choose another.', 'bookster' ), [ 'status' => 409 ] )
+            );
+        }
+    }
+
+    /**
+     * The length one booking request books: the service's own, then `bookster_booking_duration`.
+     * A day holds the whole date; extra minutes (e.g. service extras) only lengthen slots.
+     *
+     * @param ServiceModel $service
+     * @param mixed        $advanced_duration_id
+     * @param array        $booking_request_input
+     * @return array{advanced_duration_id: mixed, unit: string, duration: int, buffer_before: int, buffer_after: int}
+     */
+    public function booking_duration( $service, $advanced_duration_id, array $booking_request_input ): array {
+        $length   = ServiceLength::for_service( $service, $advanced_duration_id, ProFeatures::on() )['length'];
+        $duration = [
+            'duration'      => $length['duration'],
+            'buffer_before' => $length['buffer_before'],
+            'buffer_after'  => $length['buffer_after'],
+        ];
+        if ( ServiceLength::UNIT_SLOT === $length['unit'] ) {
+            $duration = apply_filters( 'bookster_booking_duration', $duration, $booking_request_input, $service );
+        }
+        return array_merge(
+            $duration,
+            [
+                'advanced_duration_id' => $length['advanced_duration_id'],
+                'unit'                 => $length['unit'],
+            ]
+        );
+    }
+
+    /**
+     * The kind of the order a request with `bookings[]` will make, read before the items are
+     * prepared, so each item can be priced by its place in that order. The kind filters see each
+     * item's times at its service's own length: add-on minutes (extras) never change a kind.
+     *
+     * @param array[] $inputs BookingRequestItems::inputs(), not prepared.
+     * @return string Empty when no add-on names it, or when an item can't be read; preparing it then throws.
+     */
+    public function order_kind_before_prepare( array $inputs ): string {
+        $appt_inputs = [];
+        $services    = [];
+        foreach ( $inputs as $input ) {
+            $appt_input = $input['apptInput'] ?? null;
+            if ( ! is_array( $appt_input ) || ! is_numeric( $appt_input['service_id'] ?? null ) || ! is_string( $appt_input['datetime_start'] ?? null ) ) {
+                return '';
+            }
+            $service_id              = (int) $appt_input['service_id'];
+            $service                 = $services[ $service_id ] ?? $this->services_service->find_by_id_with_info( $service_id );
+            $services[ $service_id ] = $service;
+            $length                  = ServiceLength::for_service( $service, $appt_input['advanced_duration_id'] ?? null, ProFeatures::on() )['length'];
+            $appt_inputs[]           = array_merge(
+                $appt_input,
+                PlacementService::get_instance()->time_fields(
+                    $appt_input['datetime_start'],
+                    (int) $length['duration'],
+                    (int) $length['buffer_before'],
+                    (int) $length['buffer_after']
+                )
+            );
+        }
+        return OrderKinds::kind_of( $appt_inputs, $inputs );
     }
 
     /**
@@ -171,18 +216,23 @@ class BookingRequestService extends BaseService {
         $service_id = $appt_input['service_id'];
         $service    = $this->services_service->find_by_id( $service_id );
 
-        $blueprint_details = $this->make_blueprint_details( $service );
+        $blueprint_details = $this->make_blueprint_details( $service, $appt_input['advanced_duration_id'] ?? null );
         $details           = $this->extend_booking_details( $blueprint_details, $booking_request_input );
 
         return $details;
     }
 
-    private function make_blueprint_details( $service ): Details {
+    /**
+     * @param ServiceModel $service
+     * @param mixed        $advanced_duration_id
+     */
+    private function make_blueprint_details( $service, $advanced_duration_id ): Details {
+        $row          = ServiceLength::for_service( $service, $advanced_duration_id, ProFeatures::on() )['row'];
         $service_item = new BookingItem(
             RandomUtils::gen_unique_id(),
             $service->name,
             1,
-            Decimal::from_string( $service->price ),
+            Decimal::from_string( null === $row ? $service->price : (string) $row['price'] ),
             Decimal::zero(),
             [
                 'code' => 'service',
@@ -222,102 +272,14 @@ class BookingRequestService extends BaseService {
             $total_amount = $details->tax->total;
         }
 
+        // An advanced row's deposit replaces the full amount; an empty deposit means full payment.
+        $appt_input = $booking_request_input['apptInput'];
+        $service    = $appt_input['service'] ?? $this->services_service->find_by_id( $appt_input['service_id'] );
+        $deposit    = ServiceLength::for_service( $service, $appt_input['advanced_duration_id'] ?? null, ProFeatures::on() )['deposit'];
+        if ( null !== $deposit ) {
+            $total_amount = Decimal::from_string( $deposit );
+        }
+
         return apply_filters( 'bookster_calculate_deposit_amount', $total_amount, $booking_request_input );
-    }
-
-    /**
-     * Validate datetime_start is between booking restrictions
-     *
-     * @param \DateTimeImmutable $datetime_start
-     */
-    private function validate_book_restrictions( $datetime_start ) {
-        $book_restriction_earliest = $this->settings_service->get_public_data()['generalSettings']['book_restriction_earliest'];
-        $book_restriction_latest   = $this->settings_service->get_public_data()['generalSettings']['book_restriction_latest'];
-
-        $now = new \DateTimeImmutable( 'now', wp_timezone() );
-
-        $restriction_unit_earliest = $book_restriction_earliest[0];
-        $number_of_earliest        = $book_restriction_earliest[1] ?? null;
-
-        if ( 'no_restriction' !== $restriction_unit_earliest && null !== $number_of_earliest ) {
-            $datetime_earliest = $this->get_datetime_earliest( $now, $restriction_unit_earliest, (int) $number_of_earliest );
-
-            if ( $datetime_start < $datetime_earliest ) {
-                throw new \InvalidArgumentException( __( 'Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!', 'bookster' ) );
-            }
-        }
-
-        $restriction_unit_latest = $book_restriction_latest[0];
-        $number_of_latest        = $book_restriction_latest[1] ?? null;
-
-        if ( 'no_restriction' !== $restriction_unit_latest && null !== $number_of_latest ) {
-            $datetime_latest = $this->get_datetime_latest( $now, $restriction_unit_latest, (int) $number_of_latest );
-
-            if ( $datetime_start > $datetime_latest ) {
-                throw new \InvalidArgumentException( __( 'Sorry. Your Booking Time is no longer Valid. Please select another Appointment Time!', 'bookster' ) );
-            }
-        }
-    }
-
-    private function get_duration_str( string $restriction_unit, int $number_of ): string {
-        switch ( $restriction_unit ) {
-            case 'minutes':
-                return 'PT' . $number_of . 'M';
-            case 'hours':
-                return 'PT' . $number_of . 'H';
-            case 'days':
-                return 'P' . $number_of . 'D';
-            case 'months':
-                return 'P' . $number_of . 'M';
-            case 'years':
-                return 'P' . $number_of . 'Y';
-            default:
-                return 'T0M';
-        }
-    }
-
-    /**
-     * Calulate the earliest datetime based on the restriction unit and number of
-     *
-     * @param \DateTimeImmutable $now
-     * @param string             $restriction_unit
-     * @param int                $number_of
-     *
-     * @return \DateTimeImmutable
-     */
-    private function get_datetime_earliest( $now, $restriction_unit, $number_of ) {
-        $duration_str      = $this->get_duration_str( $restriction_unit, $number_of );
-        $datetime_earliest = $now->sub( new \DateInterval( $duration_str ) );
-
-        if ( 'minutes' === $restriction_unit || 'hours' === $restriction_unit ) {
-            // Allow 5 minutes room for customer to fill in the form
-            $datetime_earliest = $datetime_earliest->sub( new \DateInterval( 'PT5M' ) );
-        } elseif ( 'days' === $restriction_unit || 'months' === $restriction_unit || 'years' === $restriction_unit ) {
-            // Allow from the start of the day
-            $datetime_earliest = $datetime_earliest->setTime( 0, 0 );
-        }
-
-        return $datetime_earliest;
-    }
-
-    /**
-     * Calulate the latest datetime based on the restriction unit and number of
-     *
-     * @param \DateTimeImmutable $now
-     * @param string             $restriction_unit
-     * @param int                $number_of
-     *
-     * @return \DateTimeImmutable
-     */
-    private function get_datetime_latest( $now, $restriction_unit, $number_of ) {
-        $duration_str    = $this->get_duration_str( $restriction_unit, $number_of );
-        $datetime_latest = $now->add( new \DateInterval( $duration_str ) );
-
-        if ( 'days' === $restriction_unit || 'months' === $restriction_unit || 'years' === $restriction_unit ) {
-            // Allow until the end of the day
-            $datetime_latest = $datetime_latest->setTime( 23, 59 );
-        }
-
-        return $datetime_latest;
     }
 }

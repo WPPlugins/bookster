@@ -3,6 +3,7 @@ namespace Bookster\Services;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Auth\Roles;
+use Bookster\Features\Logger;
 
 /**
  * In-App Notification Service
@@ -198,6 +199,13 @@ class InAppNotificationService extends BaseService {
 
         update_user_meta( $user_id, self::USER_META_KEY, $noti_data );
 
+        // Pushes are optional: a failure is logged and never stops the in-app notification.
+        try {
+            PushService::get_instance()->queue_manager_push( (int) $user_id, $notification );
+        } catch ( \Throwable $e ) {
+            Logger::log_throwable( $e );
+        }
+
         return $notification;
     }
 
@@ -258,6 +266,12 @@ class InAppNotificationService extends BaseService {
         }
 
         $this->agent_metas_service->upsert( $agent_id, self::AGENT_META_KEY, $notifications );
+
+        try {
+            PushService::get_instance()->queue_agent_push( (int) $agent_id, $notification );
+        } catch ( \Throwable $e ) {
+            Logger::log_throwable( $e );
+        }
 
         return $notification;
     }

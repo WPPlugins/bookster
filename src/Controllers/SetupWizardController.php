@@ -2,6 +2,8 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Errors\InvalidArgumentException;
+use Bookster\Features\Logger;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SetupWizardService;
 use Bookster\Services\SettingsService;
@@ -14,6 +16,10 @@ use Bookster\Services\InAppNotificationService;
  * @method static SetupWizardController get_instance()
  */
 class SetupWizardController extends BaseRestController {
+    private const INSTALL_PLUGINS_CAPS = [ 'install_plugins', 'activate_plugins' ];
+    private const INSTALL_THEMES_CAPS  = [ 'install_themes', 'switch_themes' ];
+    private const SITE_OPTIONS_CAPS    = [ 'manage_options', 'edit_theme_options' ];
+
     use SingletonTrait;
 
     /** @var SetupWizardService */
@@ -65,7 +71,7 @@ class SetupWizardController extends BaseRestController {
                 [
                     'methods'             => 'POST',
                     'callback'            => [ $this, 'exec_install_addons' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                    'permission_callback' => [ $this, 'require_install_addons_cap' ],
                 ],
             ]
         );
@@ -77,7 +83,7 @@ class SetupWizardController extends BaseRestController {
                 [
                     'methods'             => 'POST',
                     'callback'            => [ $this, 'exec_setup_plugin' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                    'permission_callback' => [ $this, 'require_install_plugins_cap' ],
                 ],
             ]
         );
@@ -89,7 +95,7 @@ class SetupWizardController extends BaseRestController {
                 [
                     'methods'             => 'POST',
                     'callback'            => [ $this, 'exec_setup_theme' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                    'permission_callback' => [ $this, 'require_install_themes_cap' ],
                 ],
             ]
         );
@@ -173,7 +179,7 @@ class SetupWizardController extends BaseRestController {
                 [
                     'methods'             => 'POST',
                     'callback'            => [ $this, 'exec_setup_landing_page' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                    'permission_callback' => [ $this, 'require_site_options_cap' ],
                 ],
             ]
         );
@@ -211,10 +217,7 @@ class SetupWizardController extends BaseRestController {
     public function clean_data( \WP_REST_Request $request ) {
         $this->clean_service->clean_all_imported_data();
 
-        return [
-            'success' => true,
-            'result'  => true,
-        ];
+        return SetupWizardService::step( 'done' );
     }
 
     /**
@@ -226,25 +229,9 @@ class SetupWizardController extends BaseRestController {
         // Extend PHP timeout for addon installation (2 minutes)
         set_time_limit( 120 );
 
-        $args            = $request->get_json_params();
-        $selected_addons = $args['selectedAddons'] ?? [];
+        $args = $request->get_json_params();
 
-        if ( empty( $selected_addons ) ) {
-            return [
-                'success' => true,
-                'result'  => [
-                    'installed' => [],
-                    'failed'    => [],
-                ],
-            ];
-        }
-
-        $result = $this->setup_wizard_service->install_and_activate_addons( $selected_addons );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->install_addons_step( (array) ( $args['selectedAddons'] ?? [] ) );
     }
 
     /**
@@ -259,18 +246,10 @@ class SetupWizardController extends BaseRestController {
         $slug = $args['themeSlug'] ?? '';
 
         if ( empty( $slug ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Theme slug is required',
-            ];
+            return $this->missing_param_error( 'themeSlug' );
         }
 
-        $result = $this->setup_wizard_service->install_theme( $slug );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->install_theme( $slug );
     }
 
     /**
@@ -283,18 +262,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_services( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_services( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -307,18 +278,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_agents( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_agents( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -331,18 +294,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_extras( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_extras( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -355,18 +310,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_locations( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_locations( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -379,18 +326,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_custom_fields( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_custom_fields( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -403,18 +342,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_coupons( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_coupons( $template_id, $this->run_id( $args ) );
     }
 
     /**
@@ -429,18 +360,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->install_landing_page( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->install_landing_page( $template_id );
     }
 
     /**
@@ -453,18 +376,10 @@ class SetupWizardController extends BaseRestController {
         $template_id = $args['templateId'] ?? '';
 
         if ( empty( $template_id ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Template ID is required',
-            ];
+            return $this->missing_param_error( 'templateId' );
         }
 
-        $result = $this->setup_wizard_service->import_options( $template_id );
-
-        return [
-            'success' => true,
-            'result'  => $result,
-        ];
+        return $this->setup_wizard_service->import_options( $template_id );
     }
 
     /**
@@ -476,6 +391,14 @@ class SetupWizardController extends BaseRestController {
         $args    = $request->get_json_params();
         $skipped = isset( $args['skipped'] ) && true === $args['skipped'];
 
+        // A failed placeholder must not keep the wizard from being marked done.
+        $placeholders = 0;
+        try {
+            $placeholders = $this->setup_wizard_service->ensure_minimum_records();
+        } catch ( \Throwable $e ) {
+            Logger::log_throwable( $e );
+        }
+
         if ( $skipped ) {
             $this->settings_service->skip_setup_wizard();
         } else {
@@ -483,10 +406,7 @@ class SetupWizardController extends BaseRestController {
         }
         $this->notification_service->mark_as_read_or_unread( get_current_user_id(), -1, false );
 
-        return [
-            'success' => true,
-            'result'  => true,
-        ];
+        return SetupWizardService::step( 'done', '', $placeholders );
     }
 
     /**
@@ -507,15 +427,9 @@ class SetupWizardController extends BaseRestController {
             $this->settings_service->update_payment_settings( $json_params['payment'] );
         }
 
-        $timezone = $json_params['timezone'] ?? '';
-        if ( is_numeric( $timezone ) ) {
-            // Numeric UTC offset (e.g. "0", "5.5", "-5")
-            update_option( 'timezone_string', '' );
-            update_option( 'gmt_offset', (float) $timezone );
-        } else {
-            // IANA timezone string (e.g. "America/New_York", "UTC")
-            update_option( 'timezone_string', $timezone );
-            update_option( 'gmt_offset', '' );
+        // The site timezone is a WordPress setting: Bookster managers may lack `manage_options`.
+        if ( current_user_can( 'manage_options' ) ) {
+            $this->settings_service->update_site_timezone( $json_params['timezone'] ?? '' );
         }
 
         return [ 'success' => true ];
@@ -533,20 +447,90 @@ class SetupWizardController extends BaseRestController {
         $slug = $args['pluginSlug'] ?? '';
 
         if ( empty( $slug ) ) {
-            return [
-                'success' => false,
-                'error'   => 'Plugin slug is required',
-            ];
+            return $this->missing_param_error( 'pluginSlug' );
         }
 
-        $result = $this->setup_wizard_service->install_and_activate_addons( [ $slug ] );
+        return $this->setup_wizard_service->install_addons_step( [ $slug ] );
+    }
 
+    private function missing_param_error( string $param ): \WP_Error {
+        /* translators: %s: request parameter name */
+        return ( new InvalidArgumentException( sprintf( __( 'Missing %s.', 'bookster' ), $param ) ) )->get_response_error();
+    }
+
+    /**
+     * The wizard installs and activates code, which a Bookster manager role alone must not do.
+     *
+     * @return true|\WP_Error
+     */
+    public function require_install_plugins_cap() {
+        return self::require_wp_caps( self::INSTALL_PLUGINS_CAPS );
+    }
+
+    /**
+     * Add-ons that are already active only count as done, so they need no install caps.
+     *
+     * @param \WP_REST_Request $request
+     * @return true|\WP_Error
+     */
+    public function require_install_addons_cap( $request ) {
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        $slugs    = (array) ( ( (array) $request->get_json_params() )['selectedAddons'] ?? [] );
+        $inactive = array_filter(
+            $slugs,
+            static fn( $slug ) => ! is_string( $slug ) || ! is_plugin_active( $slug . '/' . $slug . '.php' )
+        );
+        return $inactive ? $this->require_install_plugins_cap() : RestAuth::require_manage_shop_settings_cap();
+    }
+
+    /** @return true|\WP_Error */
+    public function require_install_themes_cap() {
+        return self::require_wp_caps( self::INSTALL_THEMES_CAPS );
+    }
+
+    /**
+     * The landing page import sets the front page and resets the site's global styles.
+     *
+     * @return true|\WP_Error
+     */
+    public function require_site_options_cap() {
+        return self::require_wp_caps( self::SITE_OPTIONS_CAPS );
+    }
+
+    /**
+     * Which wizard steps the current user may run, so the wizard offers only those.
+     * The landing page also installs the Brandy theme and the Brandy Blocks plugin.
+     *
+     * @return array{installAddons: bool, landingPage: bool}
+     */
+    public static function wizard_caps(): array {
         return [
-            'success' => true,
-            'result'  => [
-                'activated' => empty( $result['failed'] ),
-            ],
+            'installAddons' => true === self::require_wp_caps( self::INSTALL_PLUGINS_CAPS ),
+            'landingPage'   => true === self::require_wp_caps( array_merge( self::INSTALL_PLUGINS_CAPS, self::INSTALL_THEMES_CAPS, self::SITE_OPTIONS_CAPS ) ),
         ];
+    }
+
+    /**
+     * @param string[] $caps WordPress caps needed on top of the manager cap.
+     * @return true|\WP_Error
+     */
+    private static function require_wp_caps( array $caps ) {
+        $manager = RestAuth::require_manage_shop_settings_cap();
+        if ( true !== $manager ) {
+            return $manager;
+        }
+        foreach ( $caps as $cap ) {
+            if ( ! current_user_can( $cap ) ) {
+                return new \WP_Error(
+                    'bookster_forbidden',
+                    __( 'Sorry, only a site administrator can do this.', 'bookster' ),
+                    [ 'status' => rest_authorization_required_code() ]
+                );
+            }
+        }
+        return true;
     }
 
     public function exec_setup_plugin( $request ) {
@@ -603,5 +587,15 @@ class SetupWizardController extends BaseRestController {
 
     public function exec_setup_theme( $request ) {
         return $this->exec_write( [ $this, 'setup_theme' ], $request );
+    }
+
+    /**
+     * The id the wizard sends with every step of one import, so the steps share their IdMap.
+     *
+     * @param array $args Request JSON.
+     */
+    private function run_id( $args ): string {
+        $run_id = $args['runId'] ?? '';
+        return is_string( $run_id ) ? sanitize_key( $run_id ) : '';
     }
 }

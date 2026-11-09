@@ -1,0 +1,823 @@
+{
+  "format": "bookster-site",
+  "version": 1,
+  "pluginVersion": "3.4.0",
+  "sourceUrl": "https://demo.wpbookster.com/sport/",
+  "sections": {
+    "services": [
+      {
+        "ref": "cat-team-sports",
+        "name": "Team Sports",
+        "description": "Pitches, courts and fields for full-squad games, training and league fixtures.",
+        "services": [
+          {
+            "ref": "svc-greenfield-stadium",
+            "name": "GreenField Stadium",
+            "activated": true,
+            "visibility": "public",
+            "price": "350.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "IronPeak Turf Arena, Westbrook City",
+            "tagline": "Full-size 11-a-side pitch on premium artificial turf.",
+            "tags": [
+              "Football"
+            ],
+            "highlights": [
+              "Full-size FIFA-quality turf pitch",
+              "Two changing rooms with showers",
+              "Match balls, bibs and corner flags"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-1-football-crop.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-1-football-crop.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-team-football-stadium.webp"
+            ]
+          },
+          {
+            "ref": "svc-sunrise-indoor-volleyball-court",
+            "name": "Sunrise Indoor Volleyball Court",
+            "activated": true,
+            "visibility": "public",
+            "price": "120.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "booking_unit": "slot",
+            "description": "Northshore Active Park",
+            "tagline": "Sprung-floor indoor court with regulation net height.",
+            "tags": [
+              "Volleyball"
+            ],
+            "highlights": [
+              "Regulation 18 x 9 m sprung court",
+              "Adjustable net for men's, women's and youth play",
+              "Six match volleyballs included"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-2-volleyball-crop.webp"
+          },
+          {
+            "ref": "svc-grand-slam-baseball-field",
+            "name": "Grand Slam Baseball Field",
+            "activated": true,
+            "visibility": "public",
+            "price": "420.00",
+            "duration": 120,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Falcon Ridge Sports Complex, Westbrook City",
+            "tagline": "Groomed diamond with dugouts, bullpen and scoreboard.",
+            "tags": [
+              "Baseball"
+            ],
+            "highlights": [
+              "Freshly groomed infield and chalked lines",
+              "Two dugouts and a warm-up bullpen",
+              "Electronic scoreboard"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-3-baseball-crop.webp"
+          },
+          {
+            "ref": "svc-elite-turf-hockey-field",
+            "name": "Elite Turf Hockey Field",
+            "activated": true,
+            "visibility": "public",
+            "price": "260.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Falcon Ridge Athletic Park",
+            "tagline": "Water-based turf field built for fast field hockey.",
+            "tags": [
+              "Hockey"
+            ],
+            "highlights": [
+              "Water-based synthetic turf",
+              "Goals, cones and practice balls",
+              "Floodlights for evening sessions"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-4-hockey-crop.webp"
+          },
+          {
+            "ref": "svc-northgate-floodlit-stadium",
+            "name": "Northgate Floodlit Stadium",
+            "activated": true,
+            "visibility": "public",
+            "price": "380.00",
+            "duration": 120,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Harbourview Athletic Park, Westbrook City",
+            "tagline": "Floodlit stadium pitch with 500-seat spectator stand.",
+            "tags": [
+              "Football"
+            ],
+            "highlights": [
+              "LED floodlights for night matches",
+              "500-seat covered spectator stand",
+              "Referee room and team changing rooms"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-team-football-stadium.webp"
+          },
+          {
+            "ref": "svc-skyline-indoor-basketball-arena",
+            "name": "Skyline Indoor Basketball Arena",
+            "activated": true,
+            "visibility": "public",
+            "price": "290.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "booking_unit": "slot",
+            "description": "Eastgate Sports Centre, Westbrook City",
+            "tagline": "Full hardwood court with glass backboards and shot clocks.",
+            "tags": [
+              "Basketball"
+            ],
+            "highlights": [
+              "Full-length maple hardwood court",
+              "Glass backboards and shot clocks",
+              "Courtside bench seating for both teams"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-6-basketball-crop.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-racket-sports",
+        "name": "Racket Sports",
+        "description": "Singles and doubles courts for tennis, padel and badminton.",
+        "services": [
+          {
+            "ref": "svc-grand-ace-tennis-court",
+            "name": "Grand Ace Tennis Court",
+            "activated": true,
+            "visibility": "public",
+            "price": "120.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "booking_unit": "slot",
+            "description": "Riverside Tennis Club",
+            "tagline": "Outdoor hard court resurfaced every season.",
+            "tags": [
+              "Tennis"
+            ],
+            "highlights": [
+              "Acrylic hard court with fresh line markings",
+              "Ball machine available on request",
+              "Shaded courtside seating"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-5-tennis-crop.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/hero-photo-1-tennis-crop.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-5-tennis-crop.webp"
+            ]
+          },
+          {
+            "ref": "svc-glasshouse-padel-courts",
+            "name": "Glasshouse Padel Courts",
+            "activated": true,
+            "visibility": "public",
+            "price": "140.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "booking_unit": "slot",
+            "description": "Harbourview Athletic Park, Westbrook City",
+            "tagline": "Panoramic glass-walled doubles court, indoors year-round.",
+            "tags": [
+              "Padel"
+            ],
+            "highlights": [
+              "Panoramic glass-walled court",
+              "Four rental rackets and a can of balls",
+              "Climate-controlled hall"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-racket-padel.webp"
+          },
+          {
+            "ref": "svc-shuttle-point-badminton-hall",
+            "name": "Shuttle Point Badminton Hall",
+            "activated": true,
+            "visibility": "public",
+            "price": "90.00",
+            "duration": 60,
+            "buffer_before": 0,
+            "buffer_after": 10,
+            "booking_unit": "slot",
+            "description": "Northshore Active Park",
+            "tagline": "Draft-free hall with cushioned courts for singles or doubles.",
+            "tags": [
+              "Badminton"
+            ],
+            "highlights": [
+              "Cushioned synthetic court surface",
+              "Glare-free lighting and no drafts",
+              "Rackets and feather shuttlecocks for hire"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-racket-badminton.webp"
+          }
+        ]
+      },
+      {
+        "ref": "cat-outdoor-adventure",
+        "name": "Outdoor Adventure",
+        "description": "Guided trail, desert and water sessions led by certified instructors.",
+        "services": [
+          {
+            "ref": "svc-ridgeline-guided-hike",
+            "name": "Ridgeline Guided Hike",
+            "activated": true,
+            "visibility": "public",
+            "price": "75.00",
+            "duration": 120,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Falcon Ridge Trailhead, Westbrook City",
+            "tagline": "A guided 4-mile loop with views over the valley.",
+            "tags": [
+              "Hiking"
+            ],
+            "highlights": [
+              "Certified trail guide for the whole loop",
+              "Trekking poles and a water bottle",
+              "Small groups of up to 10 hikers"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-outdoor-adventure-hiking-crop.webp"
+          },
+          {
+            "ref": "svc-dunefield-quad-bike-trail",
+            "name": "Dunefield Quad Bike Trail",
+            "activated": true,
+            "visibility": "public",
+            "price": "210.00",
+            "duration": 120,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Redstone Desert Park",
+            "tagline": "Guided ATV ride across open dunes and desert tracks.",
+            "tags": [
+              "Quad Biking"
+            ],
+            "highlights": [
+              "Safety briefing and practice lap",
+              "Helmet, goggles and gloves provided",
+              "Lead guide rides with every group"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-motorsports-atv.webp",
+            "transient_gallery_urls": [
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/hero-photo-2-atv-crop.webp",
+              "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-motorsports-atv.webp"
+            ]
+          },
+          {
+            "ref": "svc-lakeview-paddleboard-centre",
+            "name": "Lakeview Paddleboard Centre",
+            "activated": true,
+            "visibility": "public",
+            "price": "95.00",
+            "duration": 120,
+            "buffer_before": 0,
+            "buffer_after": 15,
+            "booking_unit": "slot",
+            "description": "Northshore Lake Reserve",
+            "tagline": "Calm-water stand-up paddleboarding with a lake instructor.",
+            "tags": [
+              "Paddleboarding"
+            ],
+            "highlights": [
+              "Board, paddle and life vest included",
+              "Short land lesson before launch",
+              "Calm, sheltered bay for beginners"
+            ],
+            "transient_cover_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/activity-card-water-sports-paddleboard-crop.webp"
+          }
+        ]
+      }
+    ],
+    "agents": [
+      {
+        "ref": "agent-ryan-mitchell",
+        "first_name": "Ryan",
+        "last_name": "Mitchell",
+        "email": "ryan.mitchell@example.com",
+        "phone": "+15550142201",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Head Coach, Field Sports",
+        "bio": "Ryan coached high school football and baseball for 12 years before joining the club. He runs team practices, scrimmages and pre-season conditioning.",
+        "tags": [
+          "Football",
+          "Baseball"
+        ],
+        "highlights": [
+          "USSF D License",
+          "12 years coaching high school teams",
+          "CPR and First Aid certified"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/coachryanmitchell"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-ryan-mitchell-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-greenfield-stadium",
+            "available": true
+          },
+          {
+            "service": "svc-northgate-floodlit-stadium",
+            "available": true
+          },
+          {
+            "service": "svc-grand-slam-baseball-field",
+            "available": true
+          },
+          {
+            "service": "svc-sunrise-indoor-volleyball-court",
+            "available": false
+          },
+          {
+            "service": "svc-elite-turf-hockey-field",
+            "available": false
+          },
+          {
+            "service": "svc-skyline-indoor-basketball-arena",
+            "available": false
+          },
+          {
+            "service": "svc-grand-ace-tennis-court",
+            "available": false
+          },
+          {
+            "service": "svc-glasshouse-padel-courts",
+            "available": false
+          },
+          {
+            "service": "svc-shuttle-point-badminton-hall",
+            "available": false
+          },
+          {
+            "service": "svc-ridgeline-guided-hike",
+            "available": false
+          },
+          {
+            "service": "svc-dunefield-quad-bike-trail",
+            "available": false
+          },
+          {
+            "service": "svc-lakeview-paddleboard-centre",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-daniel-park",
+        "first_name": "Daniel",
+        "last_name": "Park",
+        "email": "daniel.park@example.com",
+        "phone": "+15550142202",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Basketball & Volleyball Coach",
+        "bio": "Daniel played college basketball and now leads indoor court sessions for youth and adult teams, with a focus on footwork and team play.",
+        "tags": [
+          "Basketball",
+          "Volleyball"
+        ],
+        "highlights": [
+          "Former NCAA Division II guard",
+          "USA Volleyball Level 1 coach"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/danielpark.hoops"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-daniel-park-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-skyline-indoor-basketball-arena",
+            "available": true
+          },
+          {
+            "service": "svc-sunrise-indoor-volleyball-court",
+            "available": true
+          },
+          {
+            "service": "svc-greenfield-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-grand-slam-baseball-field",
+            "available": false
+          },
+          {
+            "service": "svc-elite-turf-hockey-field",
+            "available": false
+          },
+          {
+            "service": "svc-northgate-floodlit-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-grand-ace-tennis-court",
+            "available": false
+          },
+          {
+            "service": "svc-glasshouse-padel-courts",
+            "available": false
+          },
+          {
+            "service": "svc-shuttle-point-badminton-hall",
+            "available": false
+          },
+          {
+            "service": "svc-ridgeline-guided-hike",
+            "available": false
+          },
+          {
+            "service": "svc-dunefield-quad-bike-trail",
+            "available": false
+          },
+          {
+            "service": "svc-lakeview-paddleboard-centre",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-sofia-alvarez",
+        "first_name": "Sofia",
+        "last_name": "Alvarez",
+        "email": "sofia.alvarez@example.com",
+        "phone": "+15550142203",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Field Hockey & Football Coach",
+        "bio": "Sofia is a former regional field hockey captain who coaches skills clinics and small-sided games for players of all levels.",
+        "tags": [
+          "Hockey",
+          "Football"
+        ],
+        "highlights": [
+          "USA Field Hockey Level 2 coach",
+          "Former regional team captain"
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-sofia-alvarez-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-elite-turf-hockey-field",
+            "available": true
+          },
+          {
+            "service": "svc-greenfield-stadium",
+            "available": true
+          },
+          {
+            "service": "svc-sunrise-indoor-volleyball-court",
+            "available": false
+          },
+          {
+            "service": "svc-grand-slam-baseball-field",
+            "available": false
+          },
+          {
+            "service": "svc-northgate-floodlit-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-skyline-indoor-basketball-arena",
+            "available": false
+          },
+          {
+            "service": "svc-grand-ace-tennis-court",
+            "available": false
+          },
+          {
+            "service": "svc-glasshouse-padel-courts",
+            "available": false
+          },
+          {
+            "service": "svc-shuttle-point-badminton-hall",
+            "available": false
+          },
+          {
+            "service": "svc-ridgeline-guided-hike",
+            "available": false
+          },
+          {
+            "service": "svc-dunefield-quad-bike-trail",
+            "available": false
+          },
+          {
+            "service": "svc-lakeview-paddleboard-centre",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-emma-collins",
+        "first_name": "Emma",
+        "last_name": "Collins",
+        "email": "emma.collins@example.com",
+        "phone": "+15550142204",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Racket Sports Coach",
+        "bio": "Emma coaches tennis, padel and badminton, from first lessons to competitive doubles strategy.",
+        "tags": [
+          "Tennis",
+          "Padel",
+          "Badminton"
+        ],
+        "highlights": [
+          "PTR certified tennis professional",
+          "8 years teaching racket sports"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/emmacollins.tennis"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-emma-collins-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-grand-ace-tennis-court",
+            "available": true
+          },
+          {
+            "service": "svc-glasshouse-padel-courts",
+            "available": true
+          },
+          {
+            "service": "svc-shuttle-point-badminton-hall",
+            "available": true
+          },
+          {
+            "service": "svc-greenfield-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-sunrise-indoor-volleyball-court",
+            "available": false
+          },
+          {
+            "service": "svc-grand-slam-baseball-field",
+            "available": false
+          },
+          {
+            "service": "svc-elite-turf-hockey-field",
+            "available": false
+          },
+          {
+            "service": "svc-northgate-floodlit-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-skyline-indoor-basketball-arena",
+            "available": false
+          },
+          {
+            "service": "svc-ridgeline-guided-hike",
+            "available": false
+          },
+          {
+            "service": "svc-dunefield-quad-bike-trail",
+            "available": false
+          },
+          {
+            "service": "svc-lakeview-paddleboard-centre",
+            "available": false
+          }
+        ]
+      },
+      {
+        "ref": "agent-marcus-reed",
+        "first_name": "Marcus",
+        "last_name": "Reed",
+        "email": "marcus.reed@example.com",
+        "phone": "+15550142205",
+        "activated": true,
+        "visibility": "public",
+        "priority": 10,
+        "job_title": "Outdoor Adventure Guide",
+        "bio": "Marcus leads every hike, quad bike and paddleboard trip, briefing each group on safety before heading out.",
+        "tags": [
+          "Hiking",
+          "Quad Biking",
+          "Paddleboarding"
+        ],
+        "highlights": [
+          "Wilderness First Responder",
+          "ACA certified paddleboard instructor",
+          "ATV Safety Institute instructor"
+        ],
+        "social_links": [
+          {
+            "service": "instagram",
+            "url": "https://instagram.com/marcusreed.outdoors"
+          }
+        ],
+        "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-marcus-reed-avatar.webp",
+        "available_services": [
+          {
+            "service": "svc-ridgeline-guided-hike",
+            "available": true
+          },
+          {
+            "service": "svc-dunefield-quad-bike-trail",
+            "available": true
+          },
+          {
+            "service": "svc-lakeview-paddleboard-centre",
+            "available": true
+          },
+          {
+            "service": "svc-greenfield-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-sunrise-indoor-volleyball-court",
+            "available": false
+          },
+          {
+            "service": "svc-grand-slam-baseball-field",
+            "available": false
+          },
+          {
+            "service": "svc-elite-turf-hockey-field",
+            "available": false
+          },
+          {
+            "service": "svc-northgate-floodlit-stadium",
+            "available": false
+          },
+          {
+            "service": "svc-skyline-indoor-basketball-arena",
+            "available": false
+          },
+          {
+            "service": "svc-grand-ace-tennis-court",
+            "available": false
+          },
+          {
+            "service": "svc-glasshouse-padel-courts",
+            "available": false
+          },
+          {
+            "service": "svc-shuttle-point-badminton-hall",
+            "available": false
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "bookster_template_settings": {
+        "templates": {
+          "container": {
+            "width": "fullWidth",
+            "breaks": "none",
+            "surface": "all"
+          },
+          "themeSlug": "petCare",
+          "containerSlug": "fullWidth"
+        },
+        "settingsColor": {
+          "presetName": "lime",
+          "bindingPalette": {
+            "primary": [
+              "preset"
+            ],
+            "primary2": [
+              "preset"
+            ],
+            "foreground": [
+              "preset"
+            ],
+            "foreground2": [
+              "preset"
+            ],
+            "foreground3": [
+              "preset"
+            ],
+            "foreground4": [
+              "preset"
+            ],
+            "background4": [
+              "preset"
+            ],
+            "background3": [
+              "preset"
+            ],
+            "background2": [
+              "preset"
+            ],
+            "background": [
+              "preset"
+            ]
+          },
+          "templateColors": {
+            "primary": [
+              "binding",
+              "primary"
+            ],
+            "primaryHover": [
+              "binding",
+              "primary2"
+            ],
+            "primaryActive": [
+              "binding",
+              "primary2"
+            ],
+            "surfaceHeading": [
+              "binding",
+              "foreground"
+            ],
+            "surfaceBody": [
+              "binding",
+              "foreground2"
+            ],
+            "surfaceBackground": [
+              "binding",
+              "background"
+            ],
+            "surfaceBackgroundHover": [
+              "binding",
+              "background"
+            ],
+            "surfaceBorder": [
+              "binding",
+              "background2"
+            ],
+            "surfaceBorderHover": [
+              "binding",
+              "primary2"
+            ],
+            "dropHeading": [
+              "binding",
+              "foreground3"
+            ],
+            "dropBody": [
+              "binding",
+              "foreground4"
+            ],
+            "dropBackground": [
+              "binding",
+              "background3"
+            ],
+            "dropBorder": [
+              "binding",
+              "background4"
+            ]
+          }
+        },
+        "settingsStyler": {
+          "borderRadius": "default",
+          "fontSize": "default",
+          "shadow": "default",
+          "stepper": "thumbnail",
+          "oneTapSelect": true
+        },
+        "byStep": {
+          "step": {
+            "location": {
+              "layout": "gridWithImage"
+            },
+            "service": {
+              "layout": "gridWithImage"
+            },
+            "agent": {
+              "layout": "gridWithImage"
+            },
+            "datetime": {
+              "layout": "monthWithSquareCell"
+            },
+            "contact": {},
+            "checkout": {},
+            "confirmation": {}
+          }
+        },
+        "advanced": {
+          "customCss": "[data-selected=true] { outline-color: #CCFB55 !important; }"
+        }
+      }
+    }
+  }
+}

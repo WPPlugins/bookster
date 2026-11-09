@@ -210,8 +210,7 @@ class AuthService extends BaseService {
             return $this->agent_record_of_current_user;
         }
 
-        $current_user                       = wp_get_current_user();
-        $this->agent_record_of_current_user = $this->agents_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
+        $this->agent_record_of_current_user = $this->agents_service->find_one_with_info( [ 'wp_user_id' => get_current_user_id() ] );
         return $this->agent_record_of_current_user;
     }
 

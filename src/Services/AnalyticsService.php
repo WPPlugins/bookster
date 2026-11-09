@@ -46,7 +46,7 @@ class AnalyticsService extends BaseService {
                 WHERE created_at BETWEEN %s AND %s
             ) AS 'newCustomerCount'
         FROM (
-            SELECT appt.appointment_id, appt.service_id, appt.book_status, appt.datetime_start,
+            SELECT appt.appointment_id, appt.service_id, booking.book_status, appt.datetime_start,
                 booking.booking_id, booking.customer_id, booking.total_amount,
                 (
                 SELECT assignment.agent_id
@@ -57,7 +57,7 @@ class AnalyticsService extends BaseService {
             FROM $appt_tablename AS `appt`
             INNER JOIN $booking_tablename AS `booking`
                 ON appt.appointment_id = booking.appointment_id
-            WHERE appt.book_status IN ('pending', 'approved')
+            WHERE booking.book_status IN ('pending', 'approved')
             AND appt.datetime_start BETWEEN %s AND %s
         ) AS filtered";
         $args  = [ $from_datetime, $to_datetime, $from_datetime, $to_datetime ];
@@ -91,7 +91,8 @@ class AnalyticsService extends BaseService {
             COUNT(DISTINCT filtered.customer_id) AS 'subtotalCustomerCount',
             COALESCE(SUM(filtered.total_amount),0) AS 'subtotalRevenue'
         FROM (
-            SELECT appt.appointment_id, appt.service_id, appt.book_status, appt.datetime_start,
+            SELECT appt.appointment_id, appt.service_id, booking.book_status, appt.datetime_start,
+                appt.abs_min_start, appt.abs_min_end,
                 booking.booking_id, booking.customer_id, booking.total_amount,
                 (
                 SELECT assignment.agent_id
@@ -102,14 +103,22 @@ class AnalyticsService extends BaseService {
             FROM $appt_tablename AS `appt`
             INNER JOIN $booking_tablename AS `booking`
                 ON appt.appointment_id = booking.appointment_id
-            WHERE appt.book_status IN ('pending', 'approved')
+            WHERE booking.book_status IN ('pending', 'approved')
             AND appt.datetime_start BETWEEN %s AND %s
         ) AS filtered";
         $args  = [ $from_datetime, $to_datetime ];
 
+        $where = [];
         if ( null !== $agent_id ) {
-            $query .= ' WHERE filtered.agent_id = %d';
-            $args[] = $agent_id;
+            $where[] = 'filtered.agent_id = %d';
+            $args[]  = $agent_id;
+        }
+        // An all-day appointment has no hour; it counts in day intervals only.
+        if ( 'hour' === $interval_step ) {
+            $where[] = 'NOT ' . AppointmentModel::sql_is_all_day( 'filtered' );
+        }
+        if ( ! empty( $where ) ) {
+            $query .= ' WHERE ' . implode( ' AND ', $where );
         }
 
         if ( 'hour' === $interval_step ) {
@@ -158,7 +167,7 @@ class AnalyticsService extends BaseService {
             ) AS 'previous'
 
         FROM (
-            SELECT appt.appointment_id, appt.service_id, appt.book_status, appt.datetime_start,
+            SELECT appt.appointment_id, appt.service_id, booking.book_status, appt.datetime_start,
                 booking.booking_id, booking.customer_id, booking.total_amount,
                 (
                 SELECT assignment.agent_id

@@ -3,7 +3,9 @@ namespace Bookster\Controllers;
 
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\RecordPages\RecordPageSettings;
 use Bookster\Services\SettingsService;
+use Bookster\Services\AddonsService;
 use Bookster\Services\EmailSettingsService;
 use Bookster\Services\EmailService;
 
@@ -30,6 +32,18 @@ class SettingsController extends BaseRestController {
     }
 
     protected function init_hooks() {
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/mobile/calendar-settings',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_mobile_calendar_settings' ],
+                    'permission_callback' => [ RestAuth::class, 'require_staff' ],
+                ],
+            ]
+        );
+
         register_rest_route(
             self::REST_NAMESPACE,
             '/settings/general',
@@ -150,7 +164,10 @@ class SettingsController extends BaseRestController {
 
     public function patch_general_settings( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
-        $general     = $json_params['general'];
+        $general     = RecordPageSettings::sanitize_slugs( $json_params['general'] ?? null );
+        if ( is_wp_error( $general ) ) {
+            return $general;
+        }
 
         // Sync to WP options (source of truth for date/time display)
         if ( isset( $json_params['wp_date_format'] ) && 'custom' !== $json_params['wp_date_format'] ) {
@@ -220,6 +237,45 @@ class SettingsController extends BaseRestController {
         $json_params     = $request->get_json_params();
         $general_options = isset( $json_params['general_options'] ) ? $json_params['general_options'] : null;
         return $this->email_service->send_preview_email( $json_params['recipient'], $json_params['template_options'], $general_options );
+    }
+
+    /**
+     * What the mobile calendar needs to lay out its grid. The admin reads the same
+     * values from localized script data, which the mobile app has no access to.
+     */
+    public function get_mobile_calendar_settings() {
+        $public_data = $this->settings_service->get_public_data();
+
+        return [
+            'weeklySchedule'             => $public_data['scheduleSettings']['weekly'],
+            'timeSlotStep'               => (int) $public_data['generalSettings']['time_slot_step'],
+            'startOfWeek'                => (int) get_option( 'start_of_week', 0 ),
+            'timeFormat'                 => (string) get_option( 'time_format', 'g:i a' ),
+            'timezone'                   => wp_timezone_string(),
+            'gmtOffset'                  => (float) get_option( 'gmt_offset', 0 ),
+            'isPro'                      => \Bookster\Initialize::get_instance()->is_pro_activated,
+            'activeAddons'               => AddonsService::get_instance()->get_active_addon_slugs(),
+            'customFields'               => array_values(
+                array_filter(
+                    $public_data['customFieldsSettings']['appointment'] ?? [],
+                    static fn( $field ) => ! empty( $field['enabled'] )
+                )
+            ),
+            'agentBookingEditableFields' => $this->settings_service->get_agent_booking_editable_fields(),
+            'defaultBookStatus'          => (string) $public_data['generalSettings']['default_appointment_status'],
+            'taxesSettings'              => $public_data['taxesSettings'] ?? null,
+            'currency'                   => [
+                'symbol'            => (string) $public_data['paymentSettings']['currency_symbol'],
+                'position'          => (string) $public_data['paymentSettings']['currency_position'],
+                'thousandSeparator' => (string) $public_data['paymentSettings']['thousand_separator'],
+                'decimalSeparator'  => (string) $public_data['paymentSettings']['decimal_separator'],
+                'decimals'          => (int) $public_data['paymentSettings']['number_of_decimals'],
+            ],
+        ];
+    }
+
+    public function exec_get_mobile_calendar_settings( $request ) {
+        return $this->exec_read( [ $this, 'get_mobile_calendar_settings' ], $request );
     }
 
     public function exec_patch_general_settings( $request ) {

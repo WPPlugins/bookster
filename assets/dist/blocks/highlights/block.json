@@ -1,0 +1,115 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/highlights",
+  "version": "0.1.0",
+  "title": "Highlights",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "highlights"
+  ],
+  "icon": "yes-alt",
+  "description": "Shows the highlights of the service, agent or location around it: what's included, qualifications or amenities.",
+  "ancestor": [
+    "bookster/service-template",
+    "bookster/single-service",
+    "bookster/agent-template",
+    "bookster/single-agent",
+    "bookster/location-template",
+    "bookster/single-location"
+  ],
+  "attributes": {
+    "maxItems": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "style": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "width": true,
+        "style": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "margin": false,
+        "padding": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "textColumns": true,
+      "textIndent": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "fitText": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    }
+  },
+  "styles": [
+    {
+      "name": "list",
+      "label": "List",
+      "isDefault": true
+    },
+    {
+      "name": "chip",
+      "label": "Chip"
+    }
+  ],
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/service",
+    "bookster/agentId",
+    "bookster/agent",
+    "bookster/locationId",
+    "bookster/location",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "style": [
+    "file:./style-editor.css"
+  ],
+  "render": "file:./render.php"
+}

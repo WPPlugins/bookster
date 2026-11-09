@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/service-image",
+  "version": "0.1.0",
+  "title": "Bookster Service Image",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service"
+  ],
+  "icon": "image",
+  "description": "Display service image.",
+  "attributes": {
+    "align": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "height": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "string",
+      "default": "cover"
+    }
+  },
+  "ancestor": [
+    "bookster/service-template",
+    "bookster/single-service"
+  ],
+  "supports": {
+    "inserter": false,
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": false,
+      "background": false
+    },
+    "filter": {
+      "duotone": true
+    },
+    "spacing": {
+      "margin": true
+    },
+    "dimensions": {
+      "aspectRatio": true,
+      "__experimentalSkipSerialization": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "width": true
+      }
+    },
+    "shadow": {
+      "__experimentalSkipSerialization": true
+    }
+  },
+  "selectors": {
+    "border": ".wp-block-bookster-service-image img",
+    "shadow": ".wp-block-bookster-service-image img",
+    "filter": {
+      "duotone": ".wp-block-bookster-service-image img"
+    }
+  },
+  "usesContext": [
+    "bookster/serviceId",
+    "bookster/service",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "file:./style-index.css"
+  ],
+  "render": "file:./render.php"
+}

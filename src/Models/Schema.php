@@ -26,6 +26,9 @@ class Schema {
         $sql .= BookingMetaModel::get_schema();
         $sql .= TransactionModel::get_schema();
 
+        $sql .= OrderModel::get_schema();
+        $sql .= OrderMetaModel::get_schema();
+
         $sql .= AssignmentModel::get_schema();
         $sql .= AssignmentMetaModel::get_schema();
 
@@ -56,6 +59,9 @@ class Schema {
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . BookingModel::get_tablename() . ';' ) );
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . BookingMetaModel::get_tablename() . ';' ) );
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . TransactionModel::get_tablename() . ';' ) );
+
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . OrderModel::get_tablename() . ';' ) );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . OrderMetaModel::get_tablename() . ';' ) );
 
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AssignmentModel::get_tablename() . ';' ) );
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS ' . AssignmentMetaModel::get_tablename() . ';' ) );

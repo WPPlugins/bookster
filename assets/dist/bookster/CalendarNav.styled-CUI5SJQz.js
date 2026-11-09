@@ -1,0 +1,1 @@
+import{Button as e,styled as t}from"@bookster/components";function n({...t}){return React.createElement(e,{variant:"outline",size:"icon",...t})}function o({...t}){return React.createElement(e,{variant:"outline",...t})}const a=t.span("bw:text-sm bw:font-normal bw:flex bw:items-center bw:grow bw:whitespace-nowrap");export{o as N,n as a,a as b};

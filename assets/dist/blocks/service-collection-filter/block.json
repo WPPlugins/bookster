@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/service-collection-filter",
+  "version": "0.1.0",
+  "title": "Bookster Service Collection Filter",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "service",
+    "category",
+    "filter"
+  ],
+  "icon": "filter",
+  "description": "Display the list of service categories as filter pills.",
+  "attributes": {
+    "queryId": {
+      "type": "string",
+      "default": "services-0"
+    }
+  },
+  "supports": {
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    }
+  },
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./editor.css",
+  "style": [
+    "file:./style-editor.css"
+  ],
+  "render": "file:./render.php",
+  "viewScriptModule": "file:./store.js"
+}

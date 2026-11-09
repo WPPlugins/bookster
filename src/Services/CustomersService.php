@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Auth\CustomerOwnership;
 use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Models\CustomerModel;
 use Bookster\Models\AssignmentModel;
@@ -50,7 +51,7 @@ class CustomersService extends BaseService {
         $customers = $builder->get();
         $this->validate_wpdb_query();
 
-        return array_map( [ CustomerModel::class, 'init_from_data' ], $customers );
+        return array_map( [ CustomerModel::class, 'init_from_data' ], $this->hydrate_rows( $customers ) );
     }
 
     /**
@@ -62,7 +63,7 @@ class CustomersService extends BaseService {
         $attributes = $builder->first();
         $this->validate_wpdb_query();
 
-        return ! empty( $attributes ) ? CustomerModel::init_from_data( $attributes ) : null;
+        return ! empty( $attributes ) ? CustomerModel::init_from_data( $this->hydrate_rows( [ $attributes ] )[0] ) : null;
     }
 
     /**
@@ -80,7 +81,7 @@ class CustomersService extends BaseService {
             throw new NotFoundException( 'Customer Not Found', ObjectTypeEnum::CUSTOMER, $customer_id );
         }
 
-        return CustomerModel::init_from_data( $attributes );
+        return CustomerModel::init_from_data( $this->hydrate_rows( [ $attributes ] )[0] );
     }
 
     /**
@@ -155,7 +156,7 @@ class CustomersService extends BaseService {
         $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
-        $query = $wpdb->prepare(
+        $query  = $wpdb->prepare(
             "DELETE customer, customer_meta, booking,
                 appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
             FROM $customer_table as customer
@@ -170,12 +171,14 @@ class CustomersService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE customer.customer_id=%d",
             $customer_id
         );
-        return $this->exec_wpdb_query( $query, 'Deleting Customer' );
+        $result = $this->exec_wpdb_query( $query, 'Deleting Customer' );
+        OrdersService::get_instance()->delete_empty_orders();
+        return $result;
     }
 
     public function is_auto_link_wp_users(): bool {
@@ -189,21 +192,29 @@ class CustomersService extends BaseService {
         }
 
         $customer = $this->find_by_id_with_info( $customer_id );
-
-        $wp_user = wp_get_current_user();
-        if ( isset( $customer->wp_user_id ) && $wp_user->ID !== $customer->wp_user_id ) {
+        if ( null === $customer ) {
             throw new ForbiddenException( "You don't have Permisson to do this !!" );
+        }
 
-        } elseif ( ! isset( $customer->wp_user_id ) ) {
-            if ( $wp_user->user_email !== $customer->email ) {
-                throw new ForbiddenException( "You don't have Permisson to do this !!" );
-            } else {
-                // Link registered customer with the same email
-                $customer->update( [ 'wp_user_id' => $wp_user->ID ] );
-            }
+        $wp_user  = wp_get_current_user();
+        $decision = $this->ownership_of( $customer, $wp_user );
+        if ( CustomerOwnership::DENY === $decision ) {
+            throw new ForbiddenException( "You don't have Permisson to do this !!" );
+        }
+        if ( CustomerOwnership::LINK === $decision ) {
+            $customer->update( [ 'wp_user_id' => $wp_user->ID ] );
         }
 
         return $customer;
+    }
+
+    /**
+     * @param CustomerModel $customer
+     * @param \WP_User      $wp_user
+     * @return string A `CustomerOwnership` constant.
+     */
+    public function ownership_of( CustomerModel $customer, \WP_User $wp_user ): string {
+        return CustomerOwnership::of_record( $customer->wp_user_id, (string) $customer->email, $wp_user );
     }
 
     public function get_customer_meta( int $customer_id, string $meta_key ) {
@@ -291,151 +302,162 @@ class CustomersService extends BaseService {
         $this->exec_wpdb_query( $query );
     }
 
+    /**
+     * Import one batch of customers from a CSV file.
+     *
+     * Every data row lands in one bucket: imported, existing (same email, counted only),
+     * errors (not imported) or warnings (imported with changes). Notes name the spreadsheet
+     * row, with the header as row 1.
+     *
+     * @param string $file       Path to the CSV file.
+     * @param array  $mapping    Column names keyed by emailColumn, firstNameColumn, lastNameColumn, phoneColumn.
+     * @param int    $position   Records after the header read by earlier batches (the previous response's `position`).
+     * @param int    $batch_size Data rows to process in this batch.
+     */
     public function import_from_csv( $file, $mapping, $position = 0, $batch_size = 100 ) {
-        if ( ! file_exists( $file ) ) {
-            throw new \Exception( 'CSV file not found or not readable.' );
+        if ( ! is_readable( $file ) ) {
+            throw new \Exception( esc_html__( 'The file could not be read.', 'bookster' ) );
         }
 
-        try {
-            $csv = new \SplFileObject( $file, 'r' );
-            // Configure CSV file handling flags:
-            // READ_CSV: Parse lines as CSV records, handling quotes and field separation
-            // SKIP_EMPTY: Ignore empty lines in the file
-            // DROP_NEW_LINE: Remove line endings (\n, \r, \r\n) from the end of each line
-            $csv->setFlags( \SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE );
-        } catch ( \Exception $e ) {
-            throw new \Exception( 'Failed to open CSV file: ' . $e->getMessage() );
+        $csv = new \SplFileObject( $file, 'r' );
+        // Spreadsheet apps write a UTF-8 BOM first. Skip it before parsing: with the BOM in front,
+        // a quoted first header keeps its quotes.
+        if ( "\xEF\xBB\xBF" !== $csv->fread( 3 ) ) {
+            $csv->rewind();
+        }
+        // No escape character, so `\` is plain text as in spreadsheets. Blank lines are read as
+        // records so row numbers match a spreadsheet; the loops below skip them.
+        $read_record = function () use ( $csv ) {
+            return $csv->fgetcsv( ',', '"', '' );
+        };
+
+        // Records read from the top of the file, header and blank lines included.
+        $records = 0;
+        $header  = null;
+        while ( null === $header && ! $csv->eof() ) {
+            $row = $read_record();
+            ++$records;
+            if ( ! $this->is_blank_record( $row ) ) {
+                $header = $row;
+            }
+        }
+        if ( null === $header ) {
+            throw new \Exception( esc_html__( 'This file has no column names in the first row.', 'bookster' ) );
         }
 
-        // Read and validate header
-        $csv->rewind();
-        $header = $csv->current();
-        if ( empty( $header ) || ! is_array( $header ) ) {
-            throw new \Exception( 'CSV header is missing or invalid.' );
+        $column_map = array_map( 'trim', array_map( 'strval', $header ) );
+
+        $imported = 0;
+        $existing = 0;
+        $errors   = [];
+        $warnings = [];
+
+        // Resume after the header by reading record by record; `seek()` is not used because on
+        // PHP < 8.0.1 it counts lines, not CSV records, and quoted cells may span lines.
+        $header_records = $records;
+        while ( $records - $header_records < $position && ! $csv->eof() ) {
+            $read_record();
+            ++$records;
         }
 
-        $column_map = array_map( 'trim', $header );
-        $imported   = 0;
-        $skipped    = 0;
-        $errors     = [];
-        $current    = $position;
-
-        // Skip to the correct position (add 1 to skip header)
-        if ( $position > 0 ) {
-            $csv->seek( $current + 1 );
-        } else {
-            $csv->next();
-            // Skip header
-        }
-
-        // Process batch
         $batch_count = 0;
         while ( $batch_count < $batch_size && ! $csv->eof() ) {
-            $row = $csv->current();
-            ++$current;
+            $row = $read_record();
+            ++$records;
+            $row_number = $records;
+
+            // Rows with every cell empty are not data, and the client does not count them either.
+            if ( $this->is_blank_record( $row ) ) {
+                continue;
+            }
+
             ++$batch_count;
 
-            if ( empty( $row ) || count( $row ) !== count( $column_map ) ) {
-                $csv->next();
+            if ( count( $row ) !== count( $column_map ) ) {
+                $errors[] = $this->import_note( $row_number, '', __( 'Wrong number of columns.', 'bookster' ) );
                 continue;
             }
 
-            $row_data = array_combine( $column_map, $row );
+            // The first column with a given name wins, as in the dialog's preview.
+            $row_data = [];
+            foreach ( $column_map as $index => $column ) {
+                if ( ! array_key_exists( $column, $row_data ) ) {
+                    $row_data[ $column ] = trim( (string) $row[ $index ] );
+                }
+            }
+            $email = $this->import_cell( $row_data, $mapping, 'emailColumn' );
 
-            // Map the data using the provided mapping
-            $email = $row_data[ $mapping['emailColumn'] ] ?? '';
-            if ( empty( $email ) ) {
-                ++$skipped;
-                $csv->next();
+            if ( '' === $email ) {
+                $errors[] = $this->import_note( $row_number, '', __( 'Email is missing.', 'bookster' ) );
                 continue;
             }
 
-            if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-                $errors[] = [
-                    'email'   => $email,
-                    'message' => 'Invalid email format',
-                ];
-                ++$skipped;
-                $csv->next();
+            if ( ! is_email( $email ) ) {
+                $errors[] = $this->import_note( $row_number, $email, __( 'Email is not valid.', 'bookster' ) );
                 continue;
             }
 
-            // Skip if customer already exists
-            $existing = CustomerModel::find_where( [ 'email' => $email ] );
-            if ( $existing ) {
-                ++$skipped;
-                $csv->next();
+            if ( CustomerModel::find_where( [ 'email' => $email ] ) ) {
+                ++$existing;
                 continue;
+            }
+
+            $phone         = $this->import_cell( $row_data, $mapping, 'phoneColumn' );
+            $phone_dropped = false;
+            if ( '' !== $phone ) {
+                $phone = preg_replace( '/[\s\-\.\(\)]/', '', $phone );
+                if ( ! preg_match( '/^\+?[0-9]{8,}$/', $phone ) ) {
+                    $phone         = '';
+                    $phone_dropped = true;
+                }
             }
 
             try {
                 $customer             = new CustomerModel();
-                $customer->first_name = $row_data[ $mapping['firstNameColumn'] ] ?? '';
-                $customer->last_name  = $row_data[ $mapping['lastNameColumn'] ] ?? '';
+                $customer->first_name = $this->import_cell( $row_data, $mapping, 'firstNameColumn' );
+                $customer->last_name  = $this->import_cell( $row_data, $mapping, 'lastNameColumn' );
                 $customer->email      = $email;
-
-                // Validate phone number
-                $phone = $row_data[ $mapping['phoneColumn'] ] ?? '';
-                if ( ! empty( $phone ) ) {
-                    // Remove spaces, hyphens, dots, and parentheses
-                    $phone = preg_replace( '/[\s\-\.\(\)]/', '', $phone );
-                    // Must have at least 8 digits, + is optional
-                    if ( ! preg_match( '/^\+?[0-9]{8,}$/', $phone ) ) {
-                        $phone = '';
-                        // Invalid phone number, set to empty
-                    }
-                }
                 $customer->phone      = $phone;
                 $customer->wp_user_id = null;
 
                 $customer = apply_filters( 'bookster_customer_import_before_save', $customer, $row_data );
                 $customer->save();
                 ++$imported;
+                if ( $phone_dropped ) {
+                    $warnings[] = $this->import_note( $row_number, $email, __( 'Phone is not valid; left blank.', 'bookster' ) );
+                }
             } catch ( \Exception $e ) {
-                $errors[] = [
-                    'email'   => $email,
-                    'message' => $e->getMessage(),
-                ];
-            }//end try
-
-            $csv->next();
+                /* translators: %s: error message */
+                $errors[] = $this->import_note( $row_number, $email, sprintf( __( 'Could not save: %s', 'bookster' ), $e->getMessage() ) );
+            }
         }//end while
 
-        $has_more = ! $csv->eof();
-
-        // Get total rows for progress tracking. Only run on first batch.
-        $total_rows = 0 === $position ? $this->count_csv_rows( $file ) : -1;
-
         return [
-            'success'    => true,
-            'total_rows' => $total_rows,
-            'imported'   => $imported,
-            'skipped'    => $skipped,
-            'errors'     => $errors,
-            'position'   => $current,
-            'has_more'   => $has_more,
-            'batch_size' => $batch_size,
+            'imported' => $imported,
+            'existing' => $existing,
+            'errors'   => $errors,
+            'warnings' => $warnings,
+            'position' => $records - $header_records,
+            'has_more' => ! $csv->eof(),
         ];
     }
 
-    /**
-     * Count total rows in a CSV file efficiently using SplFileObject.
-     *
-     * @param string $file Path to the CSV file.
-     * @return int Number of rows (excluding header).
-     */
-    private function count_csv_rows( $file ) {
-        $csv = new \SplFileObject( $file, 'r' );
-        $csv->setFlags( \SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE );
+    private function is_blank_record( $row ): bool {
+        return ! is_array( $row ) || '' === trim( implode( '', array_map( 'strval', $row ) ) );
+    }
 
-        // Go to the end of file
-        $csv->seek( PHP_INT_MAX );
+    private function import_cell( array $row_data, array $mapping, string $key ): string {
+        $column = $mapping[ $key ] ?? '';
+        return '' === $column ? '' : (string) ( $row_data[ $column ] ?? '' );
+    }
 
-        // Get last line number
-        $count = $csv->key();
-
-        // Subtract 1 for header row
-        return max( 0, $count - 1 );
+    private function import_note( int $row_number, string $email, string $message ): array {
+        /* translators: %d: row number in the CSV file */
+        $item = sprintf( __( 'Row %d', 'bookster' ), $row_number );
+        return [
+            'item'    => '' === $email ? $item : $item . ' · ' . $email,
+            'message' => $message,
+        ];
     }
 
     private function create_builder_find_where_with_info( array $args ): QueryBuilder {
@@ -453,5 +475,15 @@ class CustomersService extends BaseService {
 
         $builder = apply_filters( 'bookster_customer_info_query_builder', $builder, $args );
         return $builder;
+    }
+
+    /**
+     * Add-ons attach their per-customer data to a page of raw rows before the models are built.
+     *
+     * @param array[] $rows
+     * @return array[]
+     */
+    private function hydrate_rows( array $rows ): array {
+        return apply_filters( 'bookster_data_model_' . CustomerModel::TABLE . '_rows', $rows );
     }
 }

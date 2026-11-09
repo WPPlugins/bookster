@@ -14,6 +14,12 @@ class Caps {
     public const MANAGE_AGENT_RECORDS_CAP  = 'bookster_manage_agent_records';
     public const MANAGE_AGENT_PROFILE_CAP  = 'bookster_manage_agent_profile';
 
+    public const STAFF_CAPS = [ self::MANAGE_SHOP_RECORDS_CAP, self::MANAGE_AGENT_RECORDS_CAP ];
+
+    public const AGENT_EDIT_APPOINTMENT_CAP     = 'bookster_agent_edit_appointment';
+    public const AGENT_MOVE_APPOINTMENT_CAP     = 'bookster_agent_move_appointment';
+    public const AGENT_REASSIGN_APPOINTMENT_CAP = 'bookster_agent_reassign_appointment';
+
     public static function get_agent_caps() {
         $caps = [
             self::MANAGE_AGENT_RECORDS_CAP => true,
@@ -23,8 +29,22 @@ class Caps {
 
         $settings                                = SettingsService::get_instance()->get_manager_data()['permissionsSettings'];
         $caps[ self::MANAGE_AGENT_SETTINGS_CAP ] = true === $settings['agents_allow_edit_settings'] ? true : false;
+        $caps                                    = array_merge( $caps, AgentPermissions::caps_from_settings( $settings ) );
 
         return apply_filters( 'bookster_agent_capabilities', $caps );
+    }
+
+    /**
+     * Agent appointment caps the current user holds. Managers hold all of them.
+     *
+     * @return string[]
+     */
+    public static function current_agent_appointment_caps(): array {
+        $caps = [ self::AGENT_EDIT_APPOINTMENT_CAP, self::AGENT_MOVE_APPOINTMENT_CAP, self::AGENT_REASSIGN_APPOINTMENT_CAP ];
+        if ( current_user_can( self::MANAGE_SHOP_RECORDS_CAP ) ) {
+            return $caps;
+        }
+        return array_values( array_filter( $caps, 'current_user_can' ) );
     }
 
     public static function get_manager_additional_caps() {
@@ -35,8 +55,9 @@ class Caps {
     }
 
     public static function get_manager_caps() {
-        $caps = array_merge(
-            get_role( 'editor' )->capabilities,
+        $editor = get_role( 'editor' );
+        $caps   = array_merge(
+            $editor ? $editor->capabilities : [],
             [
                 'manage_categories'  => true,
                 'manage_links'       => true,

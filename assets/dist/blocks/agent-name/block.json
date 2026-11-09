@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/agent-name",
+  "version": "0.1.0",
+  "title": "Bookster Agent Name",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "agent",
+    "name"
+  ],
+  "icon": "button",
+  "description": "Display agent name.",
+  "ancestor": [
+    "bookster/agent-template",
+    "bookster/single-agent"
+  ],
+  "attributes": {
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    }
+  },
+  "supports": {
+    "color": {
+      "text": true,
+      "background": true,
+      "link": false,
+      "gradients": true,
+      "__experimentalSkipSerialization": false
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "__experimentalFontWeight": true,
+      "__experimentalTextTransform": true,
+      "__experimentalFontFamily": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "inserter": false
+  },
+  "usesContext": [
+    "bookster/agentId",
+    "bookster/agent",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

@@ -50,6 +50,18 @@ class Decimal {
         return self::from_number( floatval( $value ), $number_of_decimals );
     }
 
+    /**
+     * @param int $minor_units Amount in the currency's smallest unit (e.g. cents).
+     */
+    public static function from_minor_units( int $minor_units ) {
+        return new Decimal( $minor_units, self::get_currency_number_of_decimals() );
+    }
+
+    /** @return int Amount in the currency's smallest unit (e.g. cents). */
+    public function to_minor_units() {
+        return $this->int_value;
+    }
+
     public function clone() {
         return new Decimal( $this->int_value, $this->number_of_decimals );
     }

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bookster/agent-avatar",
+  "version": "0.1.0",
+  "title": "Bookster Agent Avatar",
+  "category": "widgets",
+  "keywords": [
+    "bookster",
+    "booking",
+    "agent",
+    "avatar"
+  ],
+  "icon": "image",
+  "description": "Display agent avatar.",
+  "ancestor": [
+    "bookster/agent-template",
+    "bookster/single-agent"
+  ],
+  "attributes": {
+    "align": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "height": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "string",
+      "default": "cover"
+    }
+  },
+  "supports": {
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": false,
+      "background": false
+    },
+    "filter": {
+      "duotone": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "width": true
+      }
+    },
+    "shadow": {
+      "__experimentalSkipSerialization": true
+    },
+    "selectors": {
+      "border": ".wp-block-bookster-agent-avatar img",
+      "shadow": ".wp-block-bookster-agent-avatar img",
+      "filter": {
+        "duotone": ".wp-block-bookster-agent-avatar img"
+      }
+    },
+    "inserter": false
+  },
+  "usesContext": [
+    "bookster/agentId",
+    "bookster/agent",
+    "bookster/queryId"
+  ],
+  "example": {},
+  "textdomain": "bookster",
+  "editorScript": "file:./editor.js",
+  "editorStyle": "file:./index.css",
+  "style": [
+    "file:./style-index.css"
+  ],
+  "render": "file:./render.php"
+}

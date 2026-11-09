@@ -23,7 +23,8 @@ class Initialize {
         \Bookster\Engine\Admin::get_instance();
         \Bookster\Engine\AdminNotice::get_instance();
 
-        \Bookster\Engine\Booking\BookingLogic::get_instance();
+        \Bookster\Engine\Booking\CheckoutLogic::get_instance();
+        \Bookster\Engine\Booking\RecordLogic::get_instance();
         \Bookster\Engine\Tasks\RegisterTasks::get_instance();
         \Bookster\Engine\Register\RegisterFacade::get_instance();
 
@@ -32,13 +33,23 @@ class Initialize {
         \Bookster\Engine\BEPages\SetupWizardPage::get_instance();
         \Bookster\Engine\BEPages\LogsPage::get_instance();
 
+        \Bookster\Engine\RegisterBlocks::get_instance();
+        \Bookster\Engine\Blocks\Bindings\RecordBindings::get_instance();
+        \Bookster\Engine\Blocks\RecordPatterns::get_instance();
         \Bookster\Engine\FEBlocks\BookingButtonBlock::get_instance();
         \Bookster\Engine\FEBlocks\CustomerDashboardBlock::get_instance();
         \Bookster\Engine\FEBlocks\BookingFormBlock::get_instance();
 
+        \Bookster\Services\TriggerService::get_instance();
+        \Bookster\Services\NoticeService::get_instance();
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
         \Bookster\Engine\Intergration\InAppNotification::get_instance();
         \Bookster\Engine\Intergration\BrandyStarterTemplates::get_instance();
+
+        \Bookster\Features\AgentBookingPage::get_instance();
+        \Bookster\Features\AgentPageSync::get_instance();
+        \Bookster\Features\RecordPages\ServicePage::get_instance();
+        \Bookster\Features\RecordPages\ServicePageSync::get_instance();
 
         $this->load_pro_engine();
     }
@@ -50,7 +61,7 @@ class Initialize {
      */
     private function load_pro_engine() {
         $is_pro_activated = class_exists( 'Bookster\Pro\InitializePro' );
-        if ( defined( 'BOOKSTER_FREE_MODE' ) && BOOKSTER_FREE_MODE === true ) {
+        if ( \Bookster\Features\License\ProFeatures::free_mode() ) {
             $is_pro_activated = false;
         }
 

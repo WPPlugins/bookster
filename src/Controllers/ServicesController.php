@@ -1,8 +1,10 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Models\Database\WhereArgs;
 use Bookster\Services\ServicesCategoriesService;
 use Bookster\Services\ServicesService;
+use Bookster\Features\Auth\PublicScope;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 
@@ -168,12 +170,12 @@ class ServicesController extends BaseRestController {
         );
 
         return [
-            'data' => $categories,
+            'data' => PublicScope::services_by_category( $categories ),
         ];
     }
 
     public function query_services( \WP_REST_Request $request ) {
-        $args     = $request->get_json_params();
+        $args     = WhereArgs::from_request( (array) $request->get_json_params() );
         $services = $this->services_service->find_where_with_info( $args );
         $total    = $this->services_service->count_where( $args );
 
@@ -190,7 +192,7 @@ class ServicesController extends BaseRestController {
     }
 
     public function count_services( \WP_REST_Request $request ) {
-        $args = $request->get_json_params();
+        $args = WhereArgs::from_request( (array) $request->get_json_params() );
         return $this->services_service->count_where( $args );
     }
 

@@ -1,763 +1,912 @@
 {
-  "_AgentNewAppointmentDrawer-CUOpbTbj.js": {
-    "file": "AgentNewAppointmentDrawer-CUOpbTbj.js",
+  "_AgentNewAppointmentDrawer-BHqE0OUd.js": {
+    "file": "AgentNewAppointmentDrawer-BHqE0OUd.js",
     "name": "AgentNewAppointmentDrawer",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
       "page-agent.tsx",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_useCacheCustomers-C5UwJoRo.js",
-      "_BEConfigProvider-DjyoxWeE.js"
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_BEConfigProvider-BTzy60wi.js"
     ]
   },
-  "_ApptsFilterAgent-Drxe2bBs.js": {
-    "file": "ApptsFilterAgent-Drxe2bBs.js",
+  "_ApptsFilterAgent-RbWpvIlJ.js": {
+    "file": "ApptsFilterAgent-RbWpvIlJ.js",
     "name": "ApptsFilterAgent",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_AvailableSection-DHIgDgSW.js": {
-    "file": "AvailableSection-DHIgDgSW.js",
-    "name": "AvailableSection"
-  },
-  "_BEConfigProvider-DjyoxWeE.js": {
-    "file": "BEConfigProvider-DjyoxWeE.js",
+  "_BEConfigProvider-BTzy60wi.js": {
+    "file": "BEConfigProvider-BTzy60wi.js",
     "name": "BEConfigProvider"
   },
-  "_BackendRouteErrorElement-BVC2KfXo.js": {
-    "file": "BackendRouteErrorElement-BVC2KfXo.js",
+  "_BackendRouteErrorElement-DrQp0Jvt.js": {
+    "file": "BackendRouteErrorElement-DrQp0Jvt.js",
     "name": "BackendRouteErrorElement",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_BookingButtonBlock-C5kJ_VpP.js": {
-    "file": "BookingButtonBlock-C5kJ_VpP.js",
+  "_BookingButtonBlock-Gwtu-onm.js": {
+    "file": "BookingButtonBlock-Gwtu-onm.js",
     "name": "BookingButtonBlock",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
   "_BookingFormBlock-DxyhO24i.js": {
     "file": "BookingFormBlock-DxyhO24i.js",
     "name": "BookingFormBlock"
   },
-  "_CalendarContent-BLENflGR.js": {
-    "file": "CalendarContent-BLENflGR.js",
-    "name": "CalendarContent",
+  "_Calendar-DMNkKXQy.js": {
+    "file": "Calendar-DMNkKXQy.js",
+    "name": "Calendar",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
       "_react-dom-CxxeZqyt.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_booking.helper-CMDUtsyE.js"
+      "_calendar.helper-D29jnN_N.js",
+      "_booking.helper-B86wFXCj.js"
     ]
   },
-  "_CalendarNav.styled-DTYPcEJj.js": {
-    "file": "CalendarNav.styled-DTYPcEJj.js",
+  "_CalendarNav.styled-CUI5SJQz.js": {
+    "file": "CalendarNav.styled-CUI5SJQz.js",
     "name": "CalendarNav.styled"
   },
-  "_CurrencyFormatPopover-Bv_tQ6jG.js": {
-    "file": "CurrencyFormatPopover-Bv_tQ6jG.js",
+  "_CurrencyFormatPopover-CCKWXRQq.js": {
+    "file": "CurrencyFormatPopover-CCKWXRQq.js",
     "name": "CurrencyFormatPopover",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_EditAppointmentDrawer-BDwMjxtA.js": {
-    "file": "EditAppointmentDrawer-BDwMjxtA.js",
+  "_EditAppointmentDrawer-CJxiyArK.js": {
+    "file": "EditAppointmentDrawer-CJxiyArK.js",
     "name": "EditAppointmentDrawer",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "page-manager.tsx",
-      "_useCacheCustomers-C5UwJoRo.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "page-manager.tsx"
     ]
   },
-  "_EmptyRow-CCAP68Cj.js": {
-    "file": "EmptyRow-CCAP68Cj.js",
+  "_EmptyRow-DYK48JEG.js": {
+    "file": "EmptyRow-DYK48JEG.js",
     "name": "EmptyRow",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_FilterUI-BXuRVclo.js": {
-    "file": "FilterUI-BXuRVclo.js",
+  "_FilterUI-7X1uIXT6.js": {
+    "file": "FilterUI-7X1uIXT6.js",
     "name": "FilterUI",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_useApptFormSchema-tZWV7zni.js"
     ]
   },
-  "_Link-C5UrdN8k.js": {
-    "file": "Link-C5UrdN8k.js",
+  "_ImportNoteList-BXpRgBYb.js": {
+    "file": "ImportNoteList-BXpRgBYb.js",
+    "name": "ImportNoteList"
+  },
+  "_Link-yfSRav6f.js": {
+    "file": "Link-yfSRav6f.js",
     "name": "Link",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_PatternScheduleEditor-DtZAVTCT.js": {
-    "file": "PatternScheduleEditor-DtZAVTCT.js",
+  "_MoveSlotPicker-BAU45Pvj.js": {
+    "file": "MoveSlotPicker-BAU45Pvj.js",
+    "name": "MoveSlotPicker",
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_moveSlot.helper-D0sLHjQ7.js"
+    ]
+  },
+  "_PatternScheduleEditor-Ck2BN2RX.js": {
+    "file": "PatternScheduleEditor-Ck2BN2RX.js",
     "name": "PatternScheduleEditor",
     "imports": [
-      "_useSelectDateRange-DQ3O7ZMz.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_WeeklyScheduleDialogForm-C99qoZ13.js"
+      "_useSelectDateRange-DVIbRyF3.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_WeeklyScheduleDialogForm-BIk3AUkm.js"
     ]
   },
-  "_ReloadButton-CJCkU5y7.js": {
-    "file": "ReloadButton-CJCkU5y7.js",
+  "_ReloadButton-vXUPLZs0.js": {
+    "file": "ReloadButton-vXUPLZs0.js",
     "name": "ReloadButton",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_useCacheCustomers-C5UwJoRo.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_useCacheCustomers-B-aZIGhO.js"
     ]
   },
-  "_Result.styled-Dt_OLiJx.js": {
-    "file": "Result.styled-Dt_OLiJx.js",
-    "name": "Result.styled"
-  },
-  "_SavingIndicator-DCZgHC96.js": {
-    "file": "SavingIndicator-DCZgHC96.js",
+  "_SavingIndicator-CHvpngQc.js": {
+    "file": "SavingIndicator-CHvpngQc.js",
     "name": "SavingIndicator",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_ServicePriceDurationSection-DLAVSsQl.js": {
-    "file": "ServicePriceDurationSection-DLAVSsQl.js",
+  "_ServicePriceDurationSection-BWCgW6JG.js": {
+    "file": "ServicePriceDurationSection-BWCgW6JG.js",
     "name": "ServicePriceDurationSection",
     "imports": [
-      "_settingsQueries-CDIuDNyt.js",
-      "_prefetch.helper-B1BSJBT9.js"
+      "_addonFilter.helper-D2chjBif.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_settingsQueries-D5cHoBDR.js"
     ]
   },
-  "_Settings.styled-nI6fS2nw.js": {
-    "file": "Settings.styled-nI6fS2nw.js",
+  "_Settings.styled-CUcmyulh.js": {
+    "file": "Settings.styled-CUcmyulh.js",
     "name": "Settings.styled",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_SingleLicenseDialog-Bxf_efhw.js": {
-    "file": "SingleLicenseDialog-Bxf_efhw.js",
+  "_SingleLicenseDialog-CTl7mCdH.js": {
+    "file": "SingleLicenseDialog-CTl7mCdH.js",
     "name": "SingleLicenseDialog",
     "imports": [
-      "_settingsQueries-CDIuDNyt.js"
+      "_addonFilter.helper-D2chjBif.js"
     ]
   },
-  "_StatsRate-RxgPDC4M.js": {
-    "file": "StatsRate-RxgPDC4M.js",
+  "_StatsRate-CItAkZFv.js": {
+    "file": "StatsRate-CItAkZFv.js",
     "name": "StatsRate",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_get-CCMUlsql.js",
-      "_react-dom-CxxeZqyt.js"
+      "_prefetch.helper-3-_KohpK.js"
+    ]
+  },
+  "_TimezoneCombobox-CqdrrZs8.js": {
+    "file": "TimezoneCombobox-CqdrrZs8.js",
+    "name": "TimezoneCombobox",
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
   "_UIComponents-C_zEni6k.js": {
     "file": "UIComponents-C_zEni6k.js",
     "name": "UIComponents"
   },
-  "_UnsavedChangeDialog-Bx6w5m3y.js": {
-    "file": "UnsavedChangeDialog-Bx6w5m3y.js",
+  "_UnsavedChangeDialog-CyMf49db.js": {
+    "file": "UnsavedChangeDialog-CyMf49db.js",
     "name": "UnsavedChangeDialog",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_WeekdayScheduleEditor-CaqT9tER.js": {
-    "file": "WeekdayScheduleEditor-CaqT9tER.js",
+  "_WeekdayScheduleEditor-ASrXu9Fo.js": {
+    "file": "WeekdayScheduleEditor-ASrXu9Fo.js",
     "name": "WeekdayScheduleEditor",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_WeekdayScheduleToggle-C1hkI9FU.js": {
-    "file": "WeekdayScheduleToggle-C1hkI9FU.js",
+  "_WeekdayScheduleToggle-BB6UN4V7.js": {
+    "file": "WeekdayScheduleToggle-BB6UN4V7.js",
     "name": "WeekdayScheduleToggle",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js"
     ]
   },
-  "_WeeklyScheduleDialogForm-C99qoZ13.js": {
-    "file": "WeeklyScheduleDialogForm-C99qoZ13.js",
+  "_WeeklyScheduleDialogForm-BIk3AUkm.js": {
+    "file": "WeeklyScheduleDialogForm-BIk3AUkm.js",
     "name": "WeeklyScheduleDialogForm",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js"
     ]
   },
-  "_appointment.helper-tkX_Rnc3.js": {
-    "file": "appointment.helper-tkX_Rnc3.js",
-    "name": "appointment.helper",
+  "__commonjsHelpers-BrAm3pLp.js": {
+    "file": "_commonjsHelpers-BrAm3pLp.js",
+    "name": "_commonjsHelpers"
+  },
+  "_addonFilter.helper-D2chjBif.js": {
+    "file": "addonFilter.helper-D2chjBif.js",
+    "name": "addonFilter.helper",
     "imports": [
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_apptDataTable-DImPwaQi.js": {
-    "file": "apptDataTable-DImPwaQi.js",
+  "_appointmentQueries-ZlkAKJKQ.js": {
+    "file": "appointmentQueries-ZlkAKJKQ.js",
+    "name": "appointmentQueries",
+    "imports": [
+      "_deselectOnCancel-NHzBE9T_.js"
+    ]
+  },
+  "_appointmentQueries-xyNJs9_C.js": {
+    "file": "appointmentQueries-xyNJs9_C.js",
+    "name": "appointmentQueries",
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js",
+      "_deselectOnCancel-NHzBE9T_.js"
+    ]
+  },
+  "_apptDataTable-CznGB3zT.js": {
+    "file": "apptDataTable-CznGB3zT.js",
     "name": "apptDataTable",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_booking.helper-CMDUtsyE.js"
+      "_booking.helper-B86wFXCj.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_appointmentQueries-xyNJs9_C.js"
     ]
   },
-  "_booking.helper-CMDUtsyE.js": {
-    "file": "booking.helper-CMDUtsyE.js",
+  "_booking.helper-B86wFXCj.js": {
+    "file": "booking.helper-B86wFXCj.js",
     "name": "booking.helper"
   },
-  "_deselectOnCancel-DmcJNCW7.js": {
-    "file": "deselectOnCancel-DmcJNCW7.js",
+  "_calendar.helper-D29jnN_N.js": {
+    "file": "calendar.helper-D29jnN_N.js",
+    "name": "calendar.helper"
+  },
+  "_deselectOnCancel-NHzBE9T_.js": {
+    "file": "deselectOnCancel-NHzBE9T_.js",
     "name": "deselectOnCancel",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_get-CCMUlsql.js": {
-    "file": "get-CCMUlsql.js",
+  "_get-wCLPuzuK.js": {
+    "file": "get-wCLPuzuK.js",
     "name": "get"
   },
-  "_getBookingConfig-C_kQ9GZo.js": {
-    "file": "getBookingConfig-C_kQ9GZo.js",
-    "name": "getBookingConfig"
-  },
-  "_main-CApTGzwv.js": {
-    "file": "main-CApTGzwv.js",
+  "_main-CwjIhx_c.js": {
+    "file": "main-CwjIhx_c.js",
     "name": "main",
     "imports": [
-      "_CalendarContent-BLENflGR.js"
+      "_Calendar-DMNkKXQy.js"
     ]
   },
-  "_main-DfKpqDGD.js": {
-    "file": "main-DfKpqDGD.js",
-    "name": "main",
+  "_moveSlot.helper-D0sLHjQ7.js": {
+    "file": "moveSlot.helper-D0sLHjQ7.js",
+    "name": "moveSlot.helper",
     "imports": [
-      "_CalendarContent-BLENflGR.js"
+      "_appointmentQueries-xyNJs9_C.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
   "_myAgentQueries-Dgn8Q0iU.js": {
     "file": "myAgentQueries-Dgn8Q0iU.js",
     "name": "myAgentQueries"
   },
-  "_prefetch.helper-B1BSJBT9.js": {
-    "file": "prefetch.helper-B1BSJBT9.js",
+  "_prefetch.helper-3-_KohpK.js": {
+    "file": "prefetch.helper-3-_KohpK.js",
     "name": "prefetch.helper"
   },
   "_react-dom-CxxeZqyt.js": {
     "file": "react-dom-CxxeZqyt.js",
     "name": "react-dom"
   },
-  "_registerAdminLogic-DejLFhwR.js": {
-    "file": "registerAdminLogic-DejLFhwR.js",
+  "_registerAdminLogic-C76GU7Yj.js": {
+    "file": "registerAdminLogic-C76GU7Yj.js",
     "name": "registerAdminLogic",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js"
+    ],
+    "dynamicImports": [
+      "common/components/mobile-login/QrCode.tsx"
     ]
   },
-  "_registerFrontendLogic-DTF0gNMR.js": {
-    "file": "registerFrontendLogic-DTF0gNMR.js",
+  "_registerFrontendLogic-D7z0Ycng.js": {
+    "file": "registerFrontendLogic-D7z0Ycng.js",
     "name": "registerFrontendLogic",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_appointmentQueries-xyNJs9_C.js"
     ]
   },
-  "_settingsQueries-CDIuDNyt.js": {
-    "file": "settingsQueries-CDIuDNyt.js",
+  "_settingsQueries-D5cHoBDR.js": {
+    "file": "settingsQueries-D5cHoBDR.js",
     "name": "settingsQueries",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Link-C5UrdN8k.js",
-      "_BEConfigProvider-DjyoxWeE.js"
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
-  "_useAgentResources-BIl8YsRq.js": {
-    "file": "useAgentResources-BIl8YsRq.js",
+  "_tabWithError-hAukqyle.js": {
+    "file": "tabWithError-hAukqyle.js",
+    "name": "tabWithError",
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js"
+    ]
+  },
+  "_useAgentApptDrop-r4q1Md1I.js": {
+    "file": "useAgentApptDrop-r4q1Md1I.js",
+    "name": "useAgentApptDrop",
+    "imports": [
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_Calendar-DMNkKXQy.js",
+      "_BEConfigProvider-BTzy60wi.js"
+    ]
+  },
+  "_useAgentResources-BU0N57-w.js": {
+    "file": "useAgentResources-BU0N57-w.js",
     "name": "useAgentResources",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_registerAdminLogic-DejLFhwR.js"
+      "_appointmentQueries-xyNJs9_C.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_Calendar-DMNkKXQy.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_calendar.helper-D29jnN_N.js"
     ]
   },
-  "_useApptFormSchema-ldHV5XiI.js": {
-    "file": "useApptFormSchema-ldHV5XiI.js",
+  "_useAllDayRow-B7HHWnzu.js": {
+    "file": "useAllDayRow-B7HHWnzu.js",
+    "name": "useAllDayRow",
+    "imports": [
+      "_Calendar-DMNkKXQy.js",
+      "_prefetch.helper-3-_KohpK.js"
+    ]
+  },
+  "_useApptFormSchema-tZWV7zni.js": {
+    "file": "useApptFormSchema-tZWV7zni.js",
     "name": "useApptFormSchema",
     "imports": [
-      "_appointment.helper-tkX_Rnc3.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Link-C5UrdN8k.js"
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_Link-yfSRav6f.js",
+      "_appointmentQueries-xyNJs9_C.js"
     ]
   },
-  "_useCacheCustomers-C5UwJoRo.js": {
-    "file": "useCacheCustomers-C5UwJoRo.js",
+  "_useCacheCustomers-B-aZIGhO.js": {
+    "file": "useCacheCustomers-B-aZIGhO.js",
     "name": "useCacheCustomers",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_useApptFormSchema-tZWV7zni.js"
     ]
   },
-  "_useSelectDateRange-DQ3O7ZMz.js": {
-    "file": "useSelectDateRange-DQ3O7ZMz.js",
+  "_useSelectDateRange-DVIbRyF3.js": {
+    "file": "useSelectDateRange-DVIbRyF3.js",
     "name": "useSelectDateRange",
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_CalendarNav.styled-DTYPcEJj.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_CalendarNav.styled-CUI5SJQz.js"
     ]
   },
   "app-agent/modules/appointments/AgentAppointmentsPage.tsx": {
-    "file": "AgentAppointmentsPage-CDOoZxuc.js",
+    "file": "AgentAppointmentsPage-DEwHbsmd.js",
     "name": "AgentAppointmentsPage",
     "src": "app-agent/modules/appointments/AgentAppointmentsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_FilterUI-BXuRVclo.js",
-      "_ReloadButton-CJCkU5y7.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
+      "_FilterUI-7X1uIXT6.js",
+      "_ReloadButton-vXUPLZs0.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
       "page-agent.tsx",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_AgentNewAppointmentDrawer-CUOpbTbj.js",
-      "_Link-C5UrdN8k.js",
-      "_EmptyRow-CCAP68Cj.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_apptDataTable-DImPwaQi.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_useCacheCustomers-C5UwJoRo.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_appointment.helper-tkX_Rnc3.js"
+      "_useApptFormSchema-tZWV7zni.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_AgentNewAppointmentDrawer-BHqE0OUd.js",
+      "_Link-yfSRav6f.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_apptDataTable-CznGB3zT.js",
+      "_booking.helper-B86wFXCj.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js"
     ]
   },
   "app-agent/modules/calendar/AgentCalendarPage.tsx": {
-    "file": "AgentCalendarPage-BHz1LOHM.js",
+    "file": "AgentCalendarPage-ZLeI4t8U.js",
     "name": "AgentCalendarPage",
     "src": "app-agent/modules/calendar/AgentCalendarPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_CalendarContent-BLENflGR.js",
+      "_Calendar-DMNkKXQy.js",
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
       "page-agent.tsx",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_AgentNewAppointmentDrawer-CUOpbTbj.js",
-      "_main-CApTGzwv.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_SavingIndicator-DCZgHC96.js",
-      "_FilterUI-BXuRVclo.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_useCacheCustomers-C5UwJoRo.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_AgentNewAppointmentDrawer-BHqE0OUd.js",
+      "_useAllDayRow-B7HHWnzu.js",
+      "_useAgentApptDrop-r4q1Md1I.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_FilterUI-7X1uIXT6.js",
+      "_SavingIndicator-CHvpngQc.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
       "_react-dom-CxxeZqyt.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_Link-C5UrdN8k.js"
+      "_booking.helper-B86wFXCj.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_Link-yfSRav6f.js"
     ]
   },
   "app-agent/modules/dashboard/AgentDashboardPage.tsx": {
-    "file": "AgentDashboardPage-kvq86_BT.js",
+    "file": "AgentDashboardPage-Cw-1NoN3.js",
     "name": "AgentDashboardPage",
     "src": "app-agent/modules/dashboard/AgentDashboardPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
       "page-agent.tsx",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_AgentNewAppointmentDrawer-CUOpbTbj.js",
-      "_CalendarContent-BLENflGR.js",
-      "_main-DfKpqDGD.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_SavingIndicator-DCZgHC96.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_useCacheCustomers-C5UwJoRo.js",
-      "_StatsRate-RxgPDC4M.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_Link-C5UrdN8k.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_AgentNewAppointmentDrawer-BHqE0OUd.js",
+      "_Calendar-DMNkKXQy.js",
+      "_main-CwjIhx_c.js",
+      "_useAgentApptDrop-r4q1Md1I.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_SavingIndicator-CHvpngQc.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_StatsRate-CItAkZFv.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_Link-yfSRav6f.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
       "_react-dom-CxxeZqyt.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_get-CCMUlsql.js"
+      "_booking.helper-B86wFXCj.js"
+    ],
+    "dynamicImports": [
+      "app-manager/modules/dashboard/components/overview/chart/PerformanceChart.tsx"
     ]
   },
   "app-agent/modules/profile/AgentProfilePage.tsx": {
-    "file": "AgentProfilePage-B_M_hRvw.js",
+    "file": "AgentProfilePage-xV3zZkJW.js",
     "name": "AgentProfilePage",
     "src": "app-agent/modules/profile/AgentProfilePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Link-C5UrdN8k.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_Link-yfSRav6f.js",
       "page-agent.tsx",
-      "_Settings.styled-nI6fS2nw.js",
+      "_Settings.styled-CUcmyulh.js",
       "_myAgentQueries-Dgn8Q0iU.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_calendar.helper-D29jnN_N.js"
     ]
   },
   "app-agent/modules/settings/AgentSettingsPage.tsx": {
-    "file": "AgentSettingsPage-BAOebg7C.js",
+    "file": "AgentSettingsPage-B30QWcA0.js",
     "name": "AgentSettingsPage",
     "src": "app-agent/modules/settings/AgentSettingsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_BEConfigProvider-DjyoxWeE.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_BEConfigProvider-BTzy60wi.js",
       "page-agent.tsx",
       "_myAgentQueries-Dgn8Q0iU.js",
-      "_PatternScheduleEditor-DtZAVTCT.js",
-      "_useSelectDateRange-DQ3O7ZMz.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_WeekdayScheduleToggle-C1hkI9FU.js",
-      "_WeeklyScheduleDialogForm-C99qoZ13.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js"
+      "_PatternScheduleEditor-Ck2BN2RX.js",
+      "_useSelectDateRange-DVIbRyF3.js",
+      "_Settings.styled-CUcmyulh.js",
+      "_WeekdayScheduleToggle-BB6UN4V7.js",
+      "_WeeklyScheduleDialogForm-BIk3AUkm.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js"
     ]
   },
   "app-manager/modules/addons/AddonsPage.tsx": {
-    "file": "AddonsPage-BHlknl7M.js",
+    "file": "AddonsPage-euq8JKXl.js",
     "name": "AddonsPage",
     "src": "app-manager/modules/addons/AddonsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "page-manager.tsx",
+      "_prefetch.helper-3-_KohpK.js",
+      "_addonFilter.helper-D2chjBif.js",
       "_UIComponents-C_zEni6k.js",
-      "_SingleLicenseDialog-Bxf_efhw.js",
-      "_Link-C5UrdN8k.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_Settings.styled-nI6fS2nw.js"
+      "_SingleLicenseDialog-CTl7mCdH.js"
     ]
   },
   "app-manager/modules/agents/AgentsPage.tsx": {
-    "file": "AgentsPage-BzeyGu56.js",
+    "file": "AgentsPage-DWIJLoMw.js",
     "name": "AgentsPage",
     "src": "app-manager/modules/agents/AgentsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Link-C5UrdN8k.js",
-      "_AvailableSection-DHIgDgSW.js",
-      "_PatternScheduleEditor-DtZAVTCT.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js",
-      "_EmptyRow-CCAP68Cj.js",
-      "_apptDataTable-DImPwaQi.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_useSelectDateRange-DQ3O7ZMz.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_WeeklyScheduleDialogForm-C99qoZ13.js",
-      "_booking.helper-CMDUtsyE.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_Link-yfSRav6f.js",
+      "_tabWithError-hAukqyle.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_PatternScheduleEditor-Ck2BN2RX.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_apptDataTable-CznGB3zT.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_useSelectDateRange-DVIbRyF3.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_WeeklyScheduleDialogForm-BIk3AUkm.js",
+      "_booking.helper-B86wFXCj.js"
     ]
   },
   "app-manager/modules/appointments/AppointmentsPage.tsx": {
-    "file": "AppointmentsPage-DXZEtKQO.js",
+    "file": "AppointmentsPage-C8OgQV9e.js",
     "name": "AppointmentsPage",
     "src": "app-manager/modules/appointments/AppointmentsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_CalendarNav.styled-DTYPcEJj.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_useApptFormSchema-tZWV7zni.js",
       "page-manager.tsx",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_EditAppointmentDrawer-BDwMjxtA.js",
-      "_ApptsFilterAgent-Drxe2bBs.js",
-      "_FilterUI-BXuRVclo.js",
-      "_ReloadButton-CJCkU5y7.js",
-      "_Link-C5UrdN8k.js",
-      "_EmptyRow-CCAP68Cj.js",
-      "_apptDataTable-DImPwaQi.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_useCacheCustomers-C5UwJoRo.js"
+      "_appointmentQueries-xyNJs9_C.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_EditAppointmentDrawer-CJxiyArK.js",
+      "_ApptsFilterAgent-RbWpvIlJ.js",
+      "_FilterUI-7X1uIXT6.js",
+      "_ReloadButton-vXUPLZs0.js",
+      "_Link-yfSRav6f.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_apptDataTable-CznGB3zT.js",
+      "_booking.helper-B86wFXCj.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_Settings.styled-CUcmyulh.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_appointmentQueries-ZlkAKJKQ.js"
     ]
   },
   "app-manager/modules/calendar/CalendarPage.tsx": {
-    "file": "CalendarPage-CkhLmxI7.js",
+    "file": "CalendarPage-C0Y_Og29.js",
     "name": "CalendarPage",
     "src": "app-manager/modules/calendar/CalendarPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_CalendarContent-BLENflGR.js",
+      "_Calendar-DMNkKXQy.js",
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_useApptFormSchema-ldHV5XiI.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_useApptFormSchema-tZWV7zni.js",
       "page-manager.tsx",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_EditAppointmentDrawer-BDwMjxtA.js",
-      "_main-CApTGzwv.js",
-      "_main-DfKpqDGD.js",
-      "_useAgentResources-BIl8YsRq.js",
-      "_SavingIndicator-DCZgHC96.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_ApptsFilterAgent-Drxe2bBs.js",
-      "_FilterUI-BXuRVclo.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_useCacheCustomers-C5UwJoRo.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_EditAppointmentDrawer-CJxiyArK.js",
+      "_useAllDayRow-B7HHWnzu.js",
+      "_main-CwjIhx_c.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_useAgentResources-BU0N57-w.js",
+      "_ApptsFilterAgent-RbWpvIlJ.js",
+      "_FilterUI-7X1uIXT6.js",
+      "_SavingIndicator-CHvpngQc.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
       "_react-dom-CxxeZqyt.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_Link-C5UrdN8k.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_booking.helper-B86wFXCj.js",
+      "_Link-yfSRav6f.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_Settings.styled-CUcmyulh.js"
     ]
   },
   "app-manager/modules/customers/CustomersPage.tsx": {
-    "file": "CustomersPage-fSDrItkp.js",
+    "file": "CustomersPage-B_9u1EhV.js",
     "name": "CustomersPage",
     "src": "app-manager/modules/customers/CustomersPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_useApptFormSchema-ldHV5XiI.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_useApptFormSchema-tZWV7zni.js",
       "page-manager.tsx",
-      "_Link-C5UrdN8k.js",
-      "_EmptyRow-CCAP68Cj.js",
-      "_apptDataTable-DImPwaQi.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_booking.helper-CMDUtsyE.js"
+      "_appointmentQueries-xyNJs9_C.js",
+      "_Link-yfSRav6f.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_apptDataTable-CznGB3zT.js",
+      "_ImportNoteList-BXpRgBYb.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_Settings.styled-CUcmyulh.js",
+      "_booking.helper-B86wFXCj.js"
     ]
   },
   "app-manager/modules/customize/CustomizePage.tsx": {
-    "file": "CustomizePage-BCkYRzUa.js",
+    "file": "CustomizePage-aqRNUBtC.js",
     "name": "CustomizePage",
     "src": "app-manager/modules/customize/CustomizePage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_getBookingConfig-C_kQ9GZo.js",
-      "_settingsQueries-CDIuDNyt.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_settingsQueries-D5cHoBDR.js",
       "_react-dom-CxxeZqyt.js",
-      "_Link-C5UrdN8k.js",
-      "_BookingFormBlock-DxyhO24i.js",
-      "_BEConfigProvider-DjyoxWeE.js"
+      "_Link-yfSRav6f.js",
+      "_BookingFormBlock-DxyhO24i.js"
     ]
   },
   "app-manager/modules/dashboard/DashboardPage.tsx": {
-    "file": "DashboardPage-DlR7lNE3.js",
+    "file": "DashboardPage-C1SclXwX.js",
     "name": "DashboardPage",
     "src": "app-manager/modules/dashboard/DashboardPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_CalendarContent-BLENflGR.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_main-DfKpqDGD.js",
-      "_appointment.helper-tkX_Rnc3.js",
+      "_Calendar-DMNkKXQy.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_main-CwjIhx_c.js",
+      "_useAgentResources-BU0N57-w.js",
       "page-manager.tsx",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_useAgentResources-BIl8YsRq.js",
-      "_SavingIndicator-DCZgHC96.js",
-      "_CalendarNav.styled-DTYPcEJj.js",
-      "_useCacheCustomers-C5UwJoRo.js",
-      "_Link-C5UrdN8k.js",
-      "_EmptyRow-CCAP68Cj.js",
-      "_StatsRate-RxgPDC4M.js",
-      "_EditAppointmentDrawer-BDwMjxtA.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_SavingIndicator-CHvpngQc.js",
+      "_CalendarNav.styled-CUI5SJQz.js",
+      "_useCacheCustomers-B-aZIGhO.js",
+      "_Link-yfSRav6f.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_StatsRate-CItAkZFv.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_EditAppointmentDrawer-CJxiyArK.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
       "_react-dom-CxxeZqyt.js",
-      "_booking.helper-CMDUtsyE.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_get-CCMUlsql.js"
+      "_booking.helper-B86wFXCj.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_Settings.styled-CUcmyulh.js"
+    ],
+    "dynamicImports": [
+      "app-manager/modules/dashboard/components/overview/chart/PerformanceChart.tsx"
+    ]
+  },
+  "app-manager/modules/dashboard/components/overview/chart/PerformanceChart.tsx": {
+    "file": "PerformanceChart-CsBvQmga.js",
+    "name": "PerformanceChart",
+    "src": "app-manager/modules/dashboard/components/overview/chart/PerformanceChart.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js",
+      "_get-wCLPuzuK.js",
+      "__commonjsHelpers-BrAm3pLp.js",
+      "_react-dom-CxxeZqyt.js"
     ]
   },
   "app-manager/modules/integrations/IntegrationsPage.tsx": {
-    "file": "IntegrationsPage-CeOGcezu.js",
+    "file": "IntegrationsPage-BvIIOxsu.js",
     "name": "IntegrationsPage",
     "src": "app-manager/modules/integrations/IntegrationsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Link-C5UrdN8k.js",
-      "_UnsavedChangeDialog-Bx6w5m3y.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_registerAdminLogic-DejLFhwR.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_Link-yfSRav6f.js",
+      "_UnsavedChangeDialog-CyMf49db.js",
+      "_settingsQueries-D5cHoBDR.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_addonFilter.helper-D2chjBif.js",
       "page-manager.tsx",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_Settings.styled-nI6fS2nw.js"
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_Settings.styled-CUcmyulh.js"
     ]
   },
-  "app-manager/modules/playground/PlaygroundPage.tsx": {
-    "file": "PlaygroundPage-KyPW6KF5.js",
-    "name": "PlaygroundPage",
-    "src": "app-manager/modules/playground/PlaygroundPage.tsx",
+  "app-manager/modules/orders/OrdersPage.tsx": {
+    "file": "OrdersPage-B9ivr_Tz.js",
+    "name": "OrdersPage",
+    "src": "app-manager/modules/orders/OrdersPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_Link-yfSRav6f.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_apptDataTable-CznGB3zT.js",
+      "_EmptyRow-DYK48JEG.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_booking.helper-B86wFXCj.js"
     ]
   },
   "app-manager/modules/services/ServicesPage.tsx": {
-    "file": "ServicesPage-DxBdfSbS.js",
+    "file": "ServicesPage-Br4akALF.js",
     "name": "ServicesPage",
     "src": "app-manager/modules/services/ServicesPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
+      "_prefetch.helper-3-_KohpK.js",
       "_react-dom-CxxeZqyt.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_SavingIndicator-DCZgHC96.js",
-      "_ServicePriceDurationSection-DLAVSsQl.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_SavingIndicator-CHvpngQc.js",
+      "_ServicePriceDurationSection-BWCgW6JG.js",
       "page-manager.tsx",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_Link-C5UrdN8k.js",
-      "_AvailableSection-DHIgDgSW.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_Settings.styled-nI6fS2nw.js"
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_Link-yfSRav6f.js",
+      "_tabWithError-hAukqyle.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_settingsQueries-D5cHoBDR.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_Settings.styled-CUcmyulh.js"
     ]
   },
   "app-manager/modules/settings/SettingsPage.tsx": {
-    "file": "SettingsPage-CZ48fdsb.js",
+    "file": "SettingsPage-Dhheyq-Z.js",
     "name": "SettingsPage",
     "src": "app-manager/modules/settings/SettingsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_UIComponents-C_zEni6k.js",
-      "_prefetch.helper-B1BSJBT9.js",
-      "_Link-C5UrdN8k.js",
-      "_UnsavedChangeDialog-Bx6w5m3y.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_CurrencyFormatPopover-Bv_tQ6jG.js",
-      "_useSelectDateRange-DQ3O7ZMz.js",
-      "_SingleLicenseDialog-Bxf_efhw.js",
-      "_get-CCMUlsql.js",
-      "_WeekdayScheduleToggle-C1hkI9FU.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_CalendarNav.styled-DTYPcEJj.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_Link-yfSRav6f.js",
+      "_UnsavedChangeDialog-CyMf49db.js",
+      "_settingsQueries-D5cHoBDR.js",
+      "_Settings.styled-CUcmyulh.js",
+      "_CurrencyFormatPopover-CCKWXRQq.js",
+      "_useSelectDateRange-DVIbRyF3.js",
+      "_SingleLicenseDialog-CTl7mCdH.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_get-wCLPuzuK.js",
+      "_WeekdayScheduleToggle-BB6UN4V7.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js",
+      "_CalendarNav.styled-CUI5SJQz.js"
+    ]
+  },
+  "app-manager/modules/settings/components/settings-tabs/advanced-tab/AdvancedSettings.tsx": {
+    "file": "AdvancedSettings-CT-U_rq0.js",
+    "name": "AdvancedSettings",
+    "src": "app-manager/modules/settings/components/settings-tabs/advanced-tab/AdvancedSettings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_prefetch.helper-3-_KohpK.js",
+      "_Link-yfSRav6f.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_TimezoneCombobox-CqdrrZs8.js",
+      "_settingsQueries-D5cHoBDR.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_ImportNoteList-BXpRgBYb.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_calendar.helper-D29jnN_N.js"
     ]
   },
   "block-booking-button.tsx": {
-    "file": "block-booking-button-CcP9gFIy.js",
+    "file": "block-booking-button-VK9nYiu5.js",
     "name": "block-booking-button",
     "src": "block-booking-button.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_getBookingConfig-C_kQ9GZo.js",
-      "_BookingButtonBlock-C5kJ_VpP.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_registerFrontendLogic-DTF0gNMR.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_registerFrontendLogic-D7z0Ycng.js",
+      "_BookingButtonBlock-Gwtu-onm.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_appointmentQueries-xyNJs9_C.js"
     ]
   },
   "block-booking-form.tsx": {
-    "file": "block-booking-form-W3MlN8C7.js",
+    "file": "block-booking-form-DYVrAN0b.js",
     "name": "block-booking-form",
     "src": "block-booking-form.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_getBookingConfig-C_kQ9GZo.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_registerFrontendLogic-D7z0Ycng.js",
       "_BookingFormBlock-DxyhO24i.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_registerFrontendLogic-DTF0gNMR.js"
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_appointmentQueries-xyNJs9_C.js"
     ]
   },
   "block-customer-dashboard.tsx": {
-    "file": "block-customer-dashboard-CJ6dVzAI.js",
+    "file": "block-customer-dashboard-B1Aw2iQF.js",
     "name": "block-customer-dashboard",
     "src": "block-customer-dashboard.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_getBookingConfig-C_kQ9GZo.js",
-      "_BookingButtonBlock-C5kJ_VpP.js",
-      "_deselectOnCancel-DmcJNCW7.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_registerFrontendLogic-DTF0gNMR.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_MoveSlotPicker-BAU45Pvj.js",
+      "_registerFrontendLogic-D7z0Ycng.js",
+      "_BookingButtonBlock-Gwtu-onm.js",
+      "_deselectOnCancel-NHzBE9T_.js",
+      "_booking.helper-B86wFXCj.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_appointmentQueries-ZlkAKJKQ.js"
+    ]
+  },
+  "common/components/mobile-login/QrCode.tsx": {
+    "file": "QrCode-BS33RZdg.js",
+    "name": "QrCode",
+    "src": "common/components/mobile-login/QrCode.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers-BrAm3pLp.js",
+      "_prefetch.helper-3-_KohpK.js"
     ]
   },
   "page-agent.tsx": {
-    "file": "page-agent-BPKSVrMF.js",
+    "file": "page-agent-BJ-GsYBn.js",
     "name": "page-agent",
     "src": "page-agent.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_prefetch.helper-3-_KohpK.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_appointmentQueries-ZlkAKJKQ.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_deselectOnCancel-NHzBE9T_.js"
     ],
     "dynamicImports": [
       "app-agent/modules/dashboard/AgentDashboardPage.tsx",
@@ -768,23 +917,24 @@
     ]
   },
   "page-manager.tsx": {
-    "file": "page-manager-DaCL3Rd3.js",
+    "file": "page-manager-CSBuZkGi.js",
     "name": "page-manager",
     "src": "page-manager.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_registerAdminLogic-DejLFhwR.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_useApptFormSchema-ldHV5XiI.js",
-      "_Result.styled-Dt_OLiJx.js",
-      "_appointment.helper-tkX_Rnc3.js",
-      "_Link-C5UrdN8k.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_registerAdminLogic-C76GU7Yj.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
+      "_addonFilter.helper-D2chjBif.js",
+      "_appointmentQueries-xyNJs9_C.js",
+      "_useApptFormSchema-tZWV7zni.js",
+      "_moveSlot.helper-D0sLHjQ7.js",
+      "_calendar.helper-D29jnN_N.js",
+      "_Link-yfSRav6f.js",
       "_UIComponents-C_zEni6k.js",
-      "_Settings.styled-nI6fS2nw.js",
-      "_deselectOnCancel-DmcJNCW7.js"
+      "_Settings.styled-CUcmyulh.js",
+      "_deselectOnCancel-NHzBE9T_.js"
     ],
     "dynamicImports": [
       "app-manager/modules/dashboard/DashboardPage.tsx",
@@ -793,29 +943,33 @@
       "app-manager/modules/agents/AgentsPage.tsx",
       "app-manager/modules/services/ServicesPage.tsx",
       "app-manager/modules/customers/CustomersPage.tsx",
+      "app-manager/modules/orders/OrdersPage.tsx",
       "app-manager/modules/settings/SettingsPage.tsx",
       "app-manager/modules/customize/CustomizePage.tsx",
       "app-manager/modules/integrations/IntegrationsPage.tsx",
       "app-manager/modules/addons/AddonsPage.tsx",
-      "app-manager/modules/playground/PlaygroundPage.tsx"
+      "app-manager/modules/settings/components/settings-tabs/advanced-tab/AdvancedSettings.tsx"
     ]
   },
   "page-setup-wizard.tsx": {
-    "file": "page-setup-wizard-CPkR4kLs.js",
+    "file": "page-setup-wizard-DpdCkuoV.js",
     "name": "page-setup-wizard",
     "src": "page-setup-wizard.tsx",
     "isEntry": true,
     "imports": [
-      "_prefetch.helper-B1BSJBT9.js",
-      "_BackendRouteErrorElement-BVC2KfXo.js",
+      "_prefetch.helper-3-_KohpK.js",
+      "_BackendRouteErrorElement-DrQp0Jvt.js",
       "_react-dom-CxxeZqyt.js",
-      "_settingsQueries-CDIuDNyt.js",
-      "_ServicePriceDurationSection-DLAVSsQl.js",
-      "_CurrencyFormatPopover-Bv_tQ6jG.js",
-      "_WeeklyScheduleDialogForm-C99qoZ13.js",
-      "_BEConfigProvider-DjyoxWeE.js",
-      "_Link-C5UrdN8k.js",
-      "_WeekdayScheduleEditor-CaqT9tER.js"
+      "_addonFilter.helper-D2chjBif.js",
+      "_Link-yfSRav6f.js",
+      "_BEConfigProvider-BTzy60wi.js",
+      "_ServicePriceDurationSection-BWCgW6JG.js",
+      "_ImportNoteList-BXpRgBYb.js",
+      "_CurrencyFormatPopover-CCKWXRQq.js",
+      "_settingsQueries-D5cHoBDR.js",
+      "_WeeklyScheduleDialogForm-BIk3AUkm.js",
+      "_TimezoneCombobox-CqdrrZs8.js",
+      "_WeekdayScheduleEditor-ASrXu9Fo.js"
     ]
   },
   "style.css": {

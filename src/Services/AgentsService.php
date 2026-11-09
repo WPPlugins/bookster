@@ -1,6 +1,7 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Auth\AgentPermissions;
 use Bookster\Features\Auth\Roles;
 use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Models\AgentModel;
@@ -69,7 +70,7 @@ class AgentsService extends BaseService {
         $agents  = $builder->get();
         $this->validate_wpdb_query();
 
-        return array_map( [ AgentModel::class, 'init_from_data' ], $agents );
+        return array_map( [ AgentModel::class, 'init_from_data' ], $this->attach_relations( $agents ) );
     }
 
     /**
@@ -89,6 +90,14 @@ class AgentsService extends BaseService {
         return $agent;
     }
 
+    /**
+     * @param AgentModel $agent
+     * @param \WP_User   $wp_user
+     */
+    public function user_may_act_as( AgentModel $agent, \WP_User $wp_user ): bool {
+        return AgentPermissions::is_agents_user( $agent->wp_user_id, (int) $wp_user->ID );
+    }
+
     public function find_by_id_with_info( int $agent_id ): AgentModel {
         $builder    = $this->create_builder_find_where_with_info( [ 'agent.agent_id' => $agent_id ] );
         $attributes = $builder->first();
@@ -97,7 +106,7 @@ class AgentsService extends BaseService {
         if ( ! $attributes ) {
             throw new NotFoundException( 'Agent Not Found', ObjectTypeEnum::AGENT, $agent_id );
         }
-        return AgentModel::init_from_data( $attributes );
+        return AgentModel::init_from_data( $this->attach_relations( [ $attributes ] )[0] );
     }
 
     public function insert( array $attributes, bool $skip_wp_user_connection = false ): AgentModel {
@@ -119,7 +128,9 @@ class AgentsService extends BaseService {
             $this->available_agent_service_service->update_by_agent( $agent->agent_id, $attributes['available_agent_services'] );
         }
 
-        return $this->find_by_id_with_info( $agent->agent_id );
+        $agent = $this->find_by_id_with_info( $agent->agent_id );
+        do_action( 'bookster_after_insert_agent', $agent );
+        return $agent;
     }
 
     public function update( int $agent_id, array $data ): AgentModel {
@@ -138,7 +149,9 @@ class AgentsService extends BaseService {
             $this->available_agent_service_service->update_by_agent( $agent_id, $data['available_agent_services'] );
         }
 
-        return $this->find_by_id_with_info( $agent->agent_id );
+        $agent = $this->find_by_id_with_info( $agent->agent_id );
+        do_action( 'bookster_after_update_agent', $agent );
+        return $agent;
     }
 
     public function connect( string $email, string $first_name, string $last_name ): int {
@@ -169,7 +182,7 @@ class AgentsService extends BaseService {
         $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
-        $query = $wpdb->prepare(
+        $query  = $wpdb->prepare(
             "DELETE agent, agent_meta, available_agent_service, assignment,
                 appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
             FROM $agent_table as agent
@@ -185,24 +198,23 @@ class AgentsService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id
+            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE agent.agent_id=%d",
             $agent_id
         );
-        return $this->exec_wpdb_query( $query, 'Deleting Agent' );
+        $result = $this->exec_wpdb_query( $query, 'Deleting Agent' );
+        OrdersService::get_instance()->delete_empty_orders();
+        $this->invalidate_records_cache();
+        do_action( 'bookster_after_delete_agent', $agent_id );
+        return $result;
     }
 
     public function update_many( array $ids, array $data ) {
         $affected_rows = AgentModel::update_where(
             AgentModel::prepare_saved_data( $data ),
             [
-                'in_args' => [
-                    'agent_id' => [
-                        'values'      => $ids,
-                        'placeholder' => '%d',
-                    ],
-                ],
+                'raw' => AgentModel::build_in_query( $ids, '%d', 'agent_id' ),
             ]
         );
 
@@ -210,6 +222,9 @@ class AgentsService extends BaseService {
             global $wpdb;
             throw new \Exception( esc_html( 'Error Saving Agent: ' . $wpdb->last_error ) );
         }
+
+        $this->invalidate_records_cache();
+        do_action( 'bookster_after_update_agents_bulk', $ids, $data );
         return $affected_rows;
     }
 
@@ -218,27 +233,22 @@ class AgentsService extends BaseService {
         return 'auto' === $permissions_settings['agents_link_wp_users'];
     }
 
-    private function create_builder_find_where_with_info( array $args ): QueryBuilder {
+    /**
+     * Availability links for agent rows from `create_builder_find_where_with_info()`.
+     *
+     * @param array[] $rows
+     * @return array[]
+     */
+    public function attach_relations( array $rows ): array {
+        return AvailableAgentServiceService::get_instance()->attach_to_rows( $rows, 'agent_id' );
+    }
+
+    public function create_builder_find_where_with_info( array $args ): QueryBuilder {
         global $wpdb;
         $builder = AgentModel::create_where_builder( $this->prepare_where_args( $args ), 'agent' );
 
         $builder->select( 'agent.*' )
             ->select( "users.`display_name` as 'wp_user_display_name'" )
-            ->select(
-                "JSON_ARRAYAGG(
-                    JSON_OBJECT(
-                        'available_agent_service_id', available.`available_agent_service_id`,
-                        'agent_id', available.`agent_id`,
-                        'service_id', available.`service_id`,
-                        'available', available.`available`
-                    )
-                ) AS '_available_agent_services'"
-            )
-            ->join(
-                AvailableAgentServiceModel::TABLE . ' as `available`',
-                [ [ 'raw' => 'agent.agent_id = available.agent_id' ] ],
-                'LEFT'
-            )
             ->join(
                 "$wpdb->users as `users`",
                 [ [ 'raw' => 'agent.wp_user_id = users.ID' ] ],

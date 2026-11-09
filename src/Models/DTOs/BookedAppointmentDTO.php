@@ -15,6 +15,7 @@ class BookedAppointmentDTO extends AppointmentModel {
         'appointment_id',
         'service_id',
         'location_id',
+        'capacity',
 
         'datetime_start',
         'datetime_end',
@@ -45,5 +46,21 @@ class BookedAppointmentDTO extends AppointmentModel {
 
         $this->attributes['bookings'] = $booking_infos;
         return $this->attributes['bookings'];
+    }
+
+    /**
+     * Booking IDs extracted from the _bookings JSON.
+     * Not in $properties — for internal slot-check use only, not serialized to REST.
+     *
+     * @return int[]
+     */
+    protected function getBooking_idsAlias(): array {
+        if ( ! $this->_bookings ) {
+            return [];
+        }
+        return array_map(
+            static fn( $b ) => (int) ( is_array( $b ) ? ( $b['booking_id'] ?? 0 ) : ( $b->booking_id ?? 0 ) ),
+            $this->_bookings
+        );
     }
 }

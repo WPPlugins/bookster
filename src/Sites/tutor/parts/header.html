@@ -1,0 +1,60 @@
+<?php
+/**
+ * Tutor (LeaBloom) niche header for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `header` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Header Builder equivalent is sample-data/sample-header.json; this file is
+ * only reached when the active theme has no builder support.
+ *
+ * The drawn bar (Figma 120:9923) is 1920x80 on a 1440 content column, padding
+ * 18 top and bottom, side gutter 240. Its only fill is a #FFFFFF SOLID with
+ * `visible:false` and both of its drop shadows are `visible:false` too, so the
+ * bar paints nothing and draws no rule - and it does NOT overlay the hero: the
+ * header occupies y 0-80, the hero starts at y 80 and clips its own gradient
+ * (`clipsContent:true`), so what shows through here is the frame's own #FFFFFF.
+ * Nothing is painted for that reason.
+ *
+ * The logo is an exported lockup, not the site logo: the LeaBloom wordmark is
+ * two-tone AND two-typeface ("Lea" in Sora #DB6398, "Bloom" in Baloo 2
+ * #1F2937), which no styled text node can express, so it ships as artwork and
+ * this file names the file rather than relying on a custom_logo option the
+ * niche never sets.
+ *
+ * The design draws a 24px glyph beside every nav label. Neither core/navigation
+ * nor the Header Builder's menu element models a per-item icon, and the only
+ * route - HTML inside the menu item title - lands that markup in the item's
+ * aria-label and in the admin menu editor. The icons are deliberately not
+ * shipped; see the phase report.
+ *
+ * @package Bookster
+ */
+
+?>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"19px","bottom":"19px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:19px;padding-bottom:19px">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide">
+		<!-- wp:image {"width":"178px","href":"<?php echo esc_url( home_url( '/' ) ); ?>","linkDestination":"custom","sizeSlug":"full"} -->
+		<figure class="wp-block-image size-full is-resized"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/tutor/header-logo.webp" alt="<?php echo esc_attr__( 'LeaBloom', 'bookster' ); ?>" style="width:178px"/></a></figure>
+		<!-- /wp:image -->
+
+		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"white","overlayTextColor":"brandy-foreground","textColor":"brandy-foreground","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"blockGap":"35px"}},"fontFamily":"baloo-2"} -->
+		<?php foreach ( \Bookster\Sites\TutorNicheSetup::nav_links() as $bookster_nav_link ) : ?>
+		<!-- wp:navigation-link {"label":<?php echo wp_json_encode( $bookster_nav_link[0] ); ?>,"url":"<?php echo esc_url( $bookster_nav_link[1] ); ?>"} /-->
+		<?php endforeach; ?>
+		<!-- /wp:navigation -->
+
+		<!-- wp:buttons {"style":{"spacing":{"blockGap":"0px"}}} -->
+		<div class="wp-block-buttons">
+			<!-- wp:button {"backgroundColor":"brandy-foreground","textColor":"white","style":{"border":{"radius":"12px"},"spacing":{"padding":{"top":"8px","bottom":"8px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px","fontWeight":"500","lineHeight":"1.602"}},"fontFamily":"baloo-2","url":"https://wpbookster.com","linkTarget":"_blank","rel":"noreferrer noopener"} -->
+			<div class="wp-block-button"><a class="wp-block-button__link has-white-color has-brandy-foreground-background-color has-text-color has-background has-baloo-2-font-family has-custom-font-size wp-element-button" href="https://wpbookster.com" style="border-radius:12px;padding-top:8px;padding-right:20px;padding-bottom:8px;padding-left:20px;font-size:16px;font-weight:500;line-height:1.602" target="_blank" rel="noreferrer noopener"><?php esc_html_e( 'Download Bookster', 'bookster' ); ?></a></div>
+			<!-- /wp:button -->
+		</div>
+		<!-- /wp:buttons -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

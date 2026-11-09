@@ -34,6 +34,7 @@ class AddonsService extends BaseService {
         }
 
         $addon_infos   = AddonData::SUPPORTED_ADDONS;
+        $descriptions  = AddonData::descriptions();
         $update_cache  = get_site_transient( 'update_plugins' );
         $version_cache = get_site_transient( self::ADDON_VERSIONS_TRANSIENT );
         if ( ! is_array( $version_cache ) ) {
@@ -41,6 +42,7 @@ class AddonsService extends BaseService {
         }
 
         foreach ( $addon_infos as &$addon ) {
+            $addon['description'] = $descriptions[ $addon['slug'] ] ?? '';
             if ( AddonStatusEnum::COMING_SOON === $addon['releaseStatus'] ) {
                 continue;
             }
@@ -100,6 +102,35 @@ class AddonsService extends BaseService {
         $addon_infos       = apply_filters( 'bookster_addon_infos', $addon_infos );
         $this->addon_infos = $addon_infos;
         return $this->addon_infos;
+    }
+
+    /**
+     * Slugs of the loaded add-ons, as each add-on reports itself through `bookster_addon_infos`.
+     * Starts from the slugs alone, unlike get_addon_infos(), which looks up versions over HTTP.
+     *
+     * @return string[]
+     */
+    public function get_active_addon_slugs() {
+        $addon_infos = array_map(
+            static fn( $addon ) => [
+                'slug'          => $addon['slug'],
+                'installStatus' => AddonStatusEnum::NOT_INSTALLED,
+            ],
+            AddonData::SUPPORTED_ADDONS
+        );
+        $addon_infos = apply_filters( 'bookster_addon_infos', $addon_infos );
+
+        $active = array_filter( $addon_infos, static fn( $addon ) => AddonStatusEnum::ACTIVATED === ( $addon['installStatus'] ?? null ) && self::is_addon_licensed( $addon['slug'] ) );
+        return array_values( array_map( static fn( $addon ) => $addon['slug'], $active ) );
+    }
+
+    /**
+     * @param  string $slug
+     * @return bool
+     */
+    private static function is_addon_licensed( $slug ) {
+        $edd_item_id = LicenseHelper::get_edd_item_id_from_slug( $slug );
+        return null === $edd_item_id || LicenseHelper::is_license_valid( $edd_item_id );
     }
 
     public function get_bookster_pro_info() {
@@ -218,7 +249,9 @@ class AddonsService extends BaseService {
      * @return \WP_Error|string
      */
     public function activate_license( $license, $edd_item_id = null ) {
-        if ( empty( $license ) ) {
+        // A pasted key often carries a tab or space, which the store reads as another key.
+        $license = trim( (string) $license );
+        if ( '' === $license ) {
             return new \WP_Error( 'invalid_argument', __( 'Invalid arguments', 'bookster' ) );
         }
 
@@ -254,10 +287,19 @@ class AddonsService extends BaseService {
         } else {
 
             $license_data  = json_decode( wp_remote_retrieve_body( $response ) );
-            $is_all_access = (bool) $license_data->is_all_access;
+            $is_all_access = ! empty( $license_data->is_all_access );
+
+            if ( is_object( $license_data ) && false === $license_data->success && 'invalid_item_id' === ( $license_data->error ?? '' ) && LicenseHelper::PRO_CORE_ITEM_ID === (int) $item_id ) {
+                // An All Access key entered as a Pro key: the store answers for the item asked about only.
+                return $this->activate_license( $license );
+            }
 
             if ( false === $license_data->success ) {
                 switch ( $license_data->error ) {
+
+                    case 'invalid_item_id':
+                        $message = __( 'This license key is for a different product.', 'bookster' );
+                        break;
 
                     case 'expired':
                         $message = sprintf(
@@ -306,6 +348,7 @@ class AddonsService extends BaseService {
             if ( $is_all_access ) {
                 update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
                 update_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME, $status_data );
+                LicenseHelper::remove_unusable_addon_licenses();
             } elseif ( $edd_item_id ) {
                 LicenseHelper::store_addon_license(
                     $edd_item_id,
@@ -445,7 +488,7 @@ class AddonsService extends BaseService {
 
         $license_data = json_decode( wp_remote_retrieve_body( $response ) );
 
-        $is_all_access = (bool) $license_data->is_all_access;
+        $is_all_access = ! empty( $license_data->is_all_access );
 
         if ( $is_all_access || $item_id === LicenseHelper::ALL_ACCESS_ITEM_ID ) {
             // Update as all-access license
@@ -455,6 +498,9 @@ class AddonsService extends BaseService {
                     'expires' => $license_data->expires,
                 ]
             );
+        } elseif ( in_array( $license_data->license, [ 'invalid', 'key_mismatch' ], true ) ) {
+            // Not a key for this add-on (e.g. a stray paste): keeping it would only block installs and updates.
+            LicenseHelper::remove_addon_license( $item_id );
         } else {
             // Update addon-specific license
             LicenseHelper::store_addon_license(
@@ -465,19 +511,41 @@ class AddonsService extends BaseService {
                     'expires'     => $license_data->expires,
                 ]
             );
-        }
+        }//end if
         return $license_data->license;
     }
 
+    /**
+     * A build that already holds Pro's code (dev, or a staging build) must not fetch the released Pro:
+     * BOOKSTER_FREE_MODE only hides that code, and a second copy would load older classes and hooks.
+     *
+     * @param int|string $item_id EDD item id.
+     * @return \WP_Error|null
+     */
+    private function pro_bundled_error( $item_id ) {
+        if ( (int) $item_id !== (int) LicenseHelper::PRO_CORE_ITEM_ID || ! class_exists( 'Bookster\Pro\InitializePro' ) ) {
+            return null;
+        }
+        return new \WP_Error(
+            'pro_bundled',
+            __( 'This build already includes Pro. Turn off BOOKSTER_FREE_MODE to use it.', 'bookster' )
+        );
+    }
+
     public function process_edd_plugin_installer( $item_id, $license_key = null ) {
+        $bundled = $this->pro_bundled_error( $item_id );
+        if ( $bundled ) {
+            return $bundled;
+        }
+
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        // Try provided key, then addon-specific license (raw key, not masked)
+        // Try provided key, then the add-on's own key while it is valid (raw key, not masked)
         if ( empty( $license_key ) ) {
-            $license_key = LicenseHelper::get_raw_addon_license_key( $item_id );
+            $license_key = LicenseHelper::get_usable_addon_license_key( $item_id );
         }
 
         // Fall back to all-access license
@@ -544,14 +612,19 @@ class AddonsService extends BaseService {
 
 
     public function process_edd_plugin_updater( $slug, $item_id, $license_key = null ) {
+        $bundled = $this->pro_bundled_error( $item_id );
+        if ( $bundled ) {
+            return $bundled;
+        }
+
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
         require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
         require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
 
-        // Try provided key, then addon-specific license (raw key, not masked)
+        // Try provided key, then the add-on's own key while it is valid (raw key, not masked)
         if ( empty( $license_key ) ) {
-            $license_key = LicenseHelper::get_raw_addon_license_key( $item_id );
+            $license_key = LicenseHelper::get_usable_addon_license_key( $item_id );
         }
 
         // Fall back to all-access license

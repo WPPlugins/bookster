@@ -1,0 +1,152 @@
+<?php
+/**
+ * LoFit (Bookster Fitness) niche footer for native-FSE child themes (Brandy Pure).
+ *
+ * Swapped into the `footer` template part at runtime by
+ * AbstractNicheSetup::replace_template_parts() while this niche is active.
+ * User customizations saved in the Site Editor take precedence.
+ *
+ * The Footer Builder JSON in sample-data/sample-footer.json is the primary
+ * artifact — the parent `brandy` theme renders that, not this file.
+ *
+ * A full-bleed 1920x543 #0D0D0D band on the 1440 column, two stacked regions:
+ *   1. four columns at x=0/472/821/1168 of the column (338 / 215 / 213 / 272,
+ *      a uniform 134px gutter): the orange mark, a 20/30 blurb, four 44x44
+ *      social chips on white@8%; then two link columns, a 20/700 heading over
+ *      five 16/26 links on a 41px pitch; then the newsletter — same heading,
+ *      a 16/24 blurb, a 271x42 white field and a 271x42 orange Subscribe.
+ *   2. a bottom bar under a 1px rgba(153,153,153,.3) rule at y=452: copyright
+ *      left, "Privacy Policy // Terms of Use" right, both ending on 1680.
+ *
+ * The footer logo is the MARK ALONE (67:6704) — the design hides its wordmark
+ * sibling 67:6707 — and it is the SAME #FF6B00 as the header's, not a white
+ * variant. Do not substitute the header lockup here.
+ *
+ * The heading column reads "Explore", not the drawn "Programs": three of its
+ * five links are not programmes and renaming one word is the minimal honest
+ * fix. The links themselves ship exactly as drawn. Per `copyDecisions`.
+ *
+ * The copyright is emitted from the current year rather than the drawn 2025.
+ *
+ * Subscribe deviates from `styles.elements.button` on purpose: radius 7 and
+ * weight 500 against the site button's 12/700. The design sets it in Readex
+ * Pro; Space Grotesk 500 is the substitute (tokens.json, substitutions).
+ *
+ * @package Bookster
+ */
+
+$brandy_lofit_muted  = 'var(--wp--preset--color--brandy-muted-foreground)';
+$brandy_lofit_link   = 'font-size:16px;font-weight:400;line-height:26px;color:' . $brandy_lofit_muted . ';text-decoration:none';
+$brandy_lofit_social = 'display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.08);color:' . $brandy_lofit_muted;
+$brandy_lofit_head   = 'margin:0;font-size:20px;font-weight:700;line-height:25.52px;color:var(--wp--preset--color--brandy-light-foreground)';
+
+$brandy_lofit_columns = array(
+	array(
+		'title' => __( 'Quick Links', 'bookster' ),
+		'links' => array(
+			array( __( 'About Us', 'bookster' ), \brandy_get_about_us_page_url() ),
+			array( __( 'Class Schedule', 'bookster' ), \brandy_get_contact_us_page_url() ),
+			array( __( 'Pricing Plans', 'bookster' ), \brandy_get_contact_us_page_url() ),
+			array( __( 'Blog', 'bookster' ), \brandy_get_blog_page_url() ),
+			array( __( 'Contact', 'bookster' ), \brandy_get_contact_us_page_url() ),
+		),
+	),
+	array(
+		'title' => __( 'Explore', 'bookster' ),
+		'links' => array(
+			array( __( 'Terms & Conditions', 'bookster' ), \brandy_get_terms_and_conditions_page_url() ),
+			array( __( 'Classes & Schedule', 'bookster' ), \brandy_get_contact_us_page_url() ),
+			array( __( 'Transformation Gallery', 'bookster' ), \brandy_get_about_us_page_url() ),
+			array( __( 'Online Programs', 'bookster' ), \brandy_get_about_us_page_url() ),
+			array( __( 'Help & FAQs', 'bookster' ), \brandy_get_contact_us_page_url() ),
+		),
+	),
+);
+
+$brandy_lofit_socials = array(
+	array( 'Facebook', 'https://www.facebook.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.3-.04-1.28-.13-2.42-.13-2.4 0-4.03 1.46-4.03 4.14V9.9H7.5V13h2.75v8h3.25Z"/></svg>' ),
+	array( 'Instagram', 'https://www.instagram.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>' ),
+	array( 'TikTok', 'https://www.tiktok.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.2 3h-2.7v12.1a2.4 2.4 0 1 1-2-2.37V10a5.1 5.1 0 1 0 4.7 5.08V8.9a6.2 6.2 0 0 0 3.6 1.15V7.3a3.6 3.6 0 0 1-3.6-3.6V3Z"/></svg>' ),
+	array( 'YouTube', 'https://www.youtube.com/', '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>' ),
+);
+?>
+<!-- wp:group {"align":"full","backgroundColor":"brandy-foreground","style":{"spacing":{"padding":{"top":"120px","bottom":"0px"},"blockGap":"0px"},"margin":{"top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-brandy-foreground-background-color has-background" style="margin-top:0px;padding-top:120px;padding-bottom:0px">
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"134px","padding":{"top":"0px","bottom":"0px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:0px;padding-bottom:0px">
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"},"dimensions":{"minHeight":"0px"},"layout":{"selfStretch":"fixed","flexSize":"338px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:image {"width":"50px","sizeSlug":"full","linkDestination":"custom"} -->
+			<figure class="wp-block-image size-full is-resized" style="margin:0"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/fitness-gym-yoga/footer-logo-mark.webp" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" style="width:50px"/></a></figure>
+			<!-- /wp:image -->
+
+			<!-- wp:html -->
+			<p style="margin:22px 0 0;font-size:20px;font-weight:400;line-height:30px;color:<?php echo esc_attr( $brandy_lofit_muted ); ?>"><?php esc_html_e( 'Begin your journey at LoFit toward a healthier, stronger you—starting today.', 'bookster' ); ?></p>
+			<!-- /wp:html -->
+
+			<!-- wp:html -->
+			<div style="display:flex;align-items:center;gap:20px;margin-top:42px">
+				<?php foreach ( $brandy_lofit_socials as $brandy_lofit_social_item ) : ?>
+					<a href="<?php echo esc_url( $brandy_lofit_social_item[1] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $brandy_lofit_social_item[0] ); ?>" style="<?php echo esc_attr( $brandy_lofit_social ); ?>"><?php echo $brandy_lofit_social_item[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+		<?php foreach ( $brandy_lofit_columns as $brandy_lofit_index => $brandy_lofit_column ) : ?>
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"},"layout":{"selfStretch":"fixed","flexSize":"<?php echo 0 === $brandy_lofit_index ? '215px' : '213px'; ?>"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_lofit_head ); ?>"><?php echo esc_html( $brandy_lofit_column['title'] ); ?></p>
+			<div style="display:flex;flex-direction:column;gap:15px;margin-top:32px">
+				<?php foreach ( $brandy_lofit_column['links'] as $brandy_lofit_link_item ) : ?>
+					<a href="<?php echo esc_url( $brandy_lofit_link_item[1] ); ?>" style="<?php echo esc_attr( $brandy_lofit_link ); ?>"><?php echo esc_html( $brandy_lofit_link_item[0] ); ?></a>
+				<?php endforeach; ?>
+			</div>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+		<?php endforeach; ?>
+
+		<!-- wp:group {"style":{"spacing":{"blockGap":"0px"},"layout":{"selfStretch":"fixed","flexSize":"272px"}},"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:html -->
+			<p style="<?php echo esc_attr( $brandy_lofit_head ); ?>"><?php esc_html_e( 'Newsletter', 'bookster' ); ?></p>
+			<p style="margin:24px 0 0;font-size:16px;font-weight:400;line-height:24px;color:<?php echo esc_attr( $brandy_lofit_muted ); ?>"><?php esc_html_e( 'Enter your email below to be the first to know about programs and latest discount.', 'bookster' ); ?></p>
+			<form class="brandy-lofit-newsletter" method="post" action="#" style="margin-top:17px">
+				<label class="screen-reader-text" for="brandy-lofit-newsletter-email"><?php echo esc_attr__( 'Your email', 'bookster' ); ?></label>
+				<span style="position:relative;display:flex;align-items:center;height:42px;border-radius:7px;background:#ffffff;outline:1px solid var(--wp--preset--color--brandy-border);outline-offset:-1px">
+					<span aria-hidden="true" style="position:absolute;left:15px;display:flex;color:#122940"><svg width="18" height="15" viewBox="0 0 20 16" fill="none" focusable="false"><rect x="1" y="1" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 3.2l7.1 5.2a1.5 1.5 0 0 0 1.8 0L18 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+					<input id="brandy-lofit-newsletter-email" type="email" name="email" autocomplete="off" placeholder="<?php echo esc_attr__( 'Your email...', 'bookster' ); ?>" style="width:100%;height:100%;padding:0 15px 0 46px;border:0;outline:none;background:transparent;border-radius:7px;font-size:16px;line-height:26px;color:#122940"/>
+				</span>
+				<button type="submit" style="width:100%;height:42px;margin-top:14px;border:0;border-radius:7px;background:var(--wp--preset--color--brandy-primary);color:#ffffff;font-size:16px;font-weight:500;line-height:28px;cursor:pointer"><?php esc_html_e( 'Subscribe', 'bookster' ); ?></button>
+			</form>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"20px","margin":{"top":"90.5px"},"padding":{"top":"34.5px","bottom":"35px"}},"border":{"top":{"color":"rgba(153,153,153,0.3)","width":"1px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+	<div class="wp-block-group alignwide" style="border-top-color:rgba(153,153,153,0.3);border-top-width:1px;margin-top:90.5px;padding-top:34.5px;padding-bottom:35px">
+		<!-- wp:html -->
+		<span style="font-size:16px;font-weight:400;line-height:20.416px;color:<?php echo esc_attr( $brandy_lofit_muted ); ?>"><?php
+			/* translators: %s: current year. */
+			printf( esc_html__( 'Copyright © %s LoFit. All rights reserved.', 'bookster' ), esc_html( wp_date( 'Y' ) ) );
+		?></span>
+		<!-- /wp:html -->
+
+		<!-- wp:html -->
+		<span style="display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:400;line-height:20.416px;white-space:nowrap;color:<?php echo esc_attr( $brandy_lofit_muted ); ?>">
+			<a href="<?php echo esc_url( \brandy_get_terms_and_conditions_page_url() ); ?>" style="color:inherit;text-decoration:none;line-height:20.416px"><?php esc_html_e( 'Privacy Policy', 'bookster' ); ?></a>
+			<span aria-hidden="true" style="line-height:20.416px">//</span>
+			<a href="<?php echo esc_url( \brandy_get_terms_and_conditions_page_url() ); ?>" style="color:inherit;text-decoration:none;line-height:20.416px"><?php esc_html_e( 'Terms of Use', 'bookster' ); ?></a>
+		</span>
+		<!-- /wp:html -->
+	</div>
+	<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

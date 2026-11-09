@@ -1,0 +1,17 @@
+<?php
+/**
+ * LoFit (Bookster Fitness) niche pre-footer for native-FSE child themes (Brandy Pure).
+ *
+ * The theme's default `pre-footer` part renders the `brandy/site-services`
+ * pattern under a spacing-60 top margin. This design has no services strip: the
+ * blog band ends at y=7112 and the footer frame starts at 7122, and the whole
+ * join is owned by `parts/footer.html`'s own 120px of near-black. Shipping an
+ * empty part here is what suppresses the theme default — without it the
+ * assembled page grows a services row and a gap that belongs to no section.
+ *
+ * @package Bookster
+ */
+?>
+<!-- wp:spacer {"height":"0px","style":{"layout":{"selfStretch":"fit","flexSize":null}}} -->
+<div style="height:0px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->

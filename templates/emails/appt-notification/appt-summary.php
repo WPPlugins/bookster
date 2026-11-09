@@ -17,6 +17,7 @@ $appt_url      = $this->placeholders['{appt_url}'];
 $customer_name = $this->placeholders['{customer_name}'];
 $agent_name    = $this->placeholders['{agent_name}'];
 $appt_datetime = $this->placeholders['{appt_datetime}'];
+$service_name  = $this->placeholders['{service_name}'];
 ?>
 
 <p style="margin: 0 0 16px; font-size: 22px; font-weight: 600; text-align: center; color: <?php echo esc_attr( $primary_color ); ?>;">
@@ -26,7 +27,7 @@ $appt_datetime = $this->placeholders['{appt_datetime}'];
 </p>
     
 <p style="margin: 0; font-size: 18px; font-weight: 500; color: inherit">
-    <?php echo esc_html( $appt->service->name ); ?>
+    <?php echo esc_html( $service_name ); ?>
 </p>
 
 <?php do_action( 'bookster_appt_notice_email_after_service', $this ); ?>

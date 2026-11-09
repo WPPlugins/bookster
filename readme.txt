@@ -2,10 +2,10 @@
 Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, appointment calendar, contact form, appointments, appointment booking
-Requires at least: 6.2
+Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -52,7 +52,7 @@ You receive an **email notification** and can view all appointments in your cale
 * Set individual duration and pricing for each service
 * [Add taxes](https://wordpress.org/plugins/bookster-taxation/), [fees and discounts](https://wordpress.org/plugins/bookster-discounts-fees/) to bookings
 * No limits on number of appointments per month
-* Offer [service add-ons and upsell options](https://wordpress.org/plugins/bookster-extra-options/)
+* Offer [service addons and upsell options](https://wordpress.org/plugins/bookster-extra-options/)
 
 ### Smart Scheduling
 
@@ -441,6 +441,41 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Nov 9, 2026 - Version 3.4.0 =
+- New: Repeat booking — customers book a weekly series or a multi-night stay in one go (Recurring addon)
+- New: Bundles — sell several services as one item at one price (Bundles addon)
+- New: Orders page — every booking bought together, with its payments; complete payment, approve or cancel the whole order at once
+- New: Full-day services — book whole days instead of time slots (Pro)
+- New: Booking Calendar block — week, month and two-month views with live availability and click-to-book (Pro)
+- New: Customers can reschedule their own appointments from the customer dashboard
+- New: Move an appointment to another time from its details; conflicts are shown before you save
+- New: Agent pages — a public page for each agent with its own booking form
+- New: Service pages, and booking buttons that book the service or agent of the page they sit on
+- New: Display tab for services, agents and locations, and the Single Agent, Agent Bio, Service Category, Service Tags and Service Duration blocks
+- New: Four more starter sites in the setup wizard — Clinic, Spa, Sport and Tutor
+- New: Import and export your setup between sites (Settings › Advanced › Tools)
+- New: External API with API tokens, and webhooks (Pro)
+- New: Walk-in guests — save a booking in the admin without a name, email or phone
+- Improvement: One checkout for every payment method; the server checks the price before it charges
+- Improvement: One email per order instead of one per booking
+- Improvement: Customer emails and the confirmation show the time zone the customer booked in (Pro)
+- Improvement: The booking form uses your theme's fonts and no longer loads Google Fonts
+- Improvement: The booking form and the server use the same slot rules
+- Improvement: Custom fields — show a field only when a condition matches, default values, help text, HTML terms
+- Improvement: Search "#N" also finds Order #N
+- Improvement: The relay server URL can be set in wp-config.php with BOOKSTER_RELAY_SERVER_URL
+- Fix: Race condition when deleting a booking
+- Fix: Warnings from block templates and the wrong template author in the Site Editor
+- Fix: Search and list requests accept only plain filters
+- Fix: The service, agent and location data on public pages and routes shows visitors and customers only active records, without agent emails, phone numbers or WordPress accounts
+- Fix: The admin refuses an appointment that ends past midnight, and an appointment saved past midnight before 3.4 no longer leaves its time open to double booking
+- Fix: The agent area opens only for the agent's linked WordPress user, not for a matching email; if you link agents manually, link each agent to keep their access
+- Fix: Saving a service or other record with only addon settings changed no longer fails
+- Fix: Errors are always written to the logs with the right level
+- Fix: Custom field uploads use a one-time token for their booking, and the form says when files didn't arrive (Custom Fields addon)
+- Fix: With "multiply extras", a group pays an extra's one-time fee once, stored as its own line on the booking (Extra Options and Group addons)
+- Note: Recalculating an older group booking with a fee extra can lower its total and its paid amount; no refund is made
 
 = Sep 2, 2026 - Version 3.3.0 =
 - New: Logs tool page for tracking system activity
