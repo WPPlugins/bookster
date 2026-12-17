@@ -1,6 +1,8 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Notice\NoticeTextStore;
+use Bookster\Features\Notice\SystemNotices;
 use Bookster\Features\Utils\SingletonTrait;
 
 /**
@@ -21,31 +23,53 @@ class EmailSettingsService extends BaseService {
     }
 
     public function update_general_options( $options ) {
-        $email_settings                    = $this->get_email_settings();
-        $email_settings['general_options'] = $options;
-
-        update_option( self::CORE_SETTINGS_EMAIL_OPTION, $email_settings );
+        $saved                    = $this->saved();
+        $saved['general_options'] = $options;
+        $this->store( $saved );
     }
 
     public function update_notice_options( $notice_event, $notice_options, $manager_email = null ) {
-        $email_settings                                   = $this->get_email_settings();
-        $email_settings['notifications'][ $notice_event ] = $notice_options;
+        $saved                                   = $this->saved();
+        $saved['notifications'][ $notice_event ] = $notice_options;
         if ( $manager_email ) {
-            $email_settings['manager_email'] = $manager_email;
+            $saved['manager_email'] = $manager_email;
         }
-
-        update_option( self::CORE_SETTINGS_EMAIL_OPTION, $email_settings );
+        $this->store( $saved );
     }
 
     public function update_notice_enabled( $notice_event, $enabled ) {
-        $email_settings = $this->get_email_settings();
-        $email_settings['notifications'][ $notice_event ]['enabled'] = $enabled;
-
-        update_option( self::CORE_SETTINGS_EMAIL_OPTION, $email_settings );
+        $saved = $this->saved();
+        $saved['notifications'][ $notice_event ]['enabled'] = $enabled;
+        $this->store( $saved );
     }
 
-    private function get_default_email_settings() {
-        return [
+    /** Drops saved notice text equal to a default in a language it could have been saved in. */
+    public function drop_saved_defaults() {
+        $saved = $this->saved();
+        if ( empty( $saved['notifications'] ) || ! is_array( $saved['notifications'] ) ) {
+            return;
+        }
+        $saved['notifications'] = NoticeTextStore::edits_only(
+            $saved['notifications'],
+            NoticeTextStore::in_saved_languages( fn() => $this->get_default_email_settings()['notifications'] )
+        );
+        update_option( self::CORE_SETTINGS_EMAIL_OPTION, $saved );
+    }
+
+    private function saved(): array {
+        $saved = get_option( self::CORE_SETTINGS_EMAIL_OPTION, [] );
+        return is_array( $saved ) ? $saved : [];
+    }
+
+    private function store( array $saved ) {
+        if ( isset( $saved['notifications'] ) && is_array( $saved['notifications'] ) ) {
+            $saved['notifications'] = NoticeTextStore::edits_only( $saved['notifications'], [ $this->get_default_email_settings()['notifications'] ] );
+        }
+        update_option( self::CORE_SETTINGS_EMAIL_OPTION, $saved );
+    }
+
+    public function get_default_email_settings() {
+        $defaults = [
             'general_options' => [
                 'sender_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
                 'sender_email'    => get_bloginfo( 'admin_email' ),
@@ -59,51 +83,69 @@ class EmailSettingsService extends BaseService {
             'notifications'   => [
                 'new_booking_manager'          => [
                     'enabled' => true,
-                    'subject' => __( '[{site_title}]: New appointment #{appt_number}', 'bookster' ),
-                    'heading' => __( 'New appointment: #{appt_number}', 'bookster' ),
+                    'subject' => __( '[{site_title}]: New appointment {booking_ref}', 'bookster' ),
+                    'heading' => __( 'New appointment: {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>Manager</strong>,\nYou have received a new appointment from {customer_name}.", 'bookster' ),
                 ],
 
                 'new_pending_booking_customer' => [
                     'enabled' => true,
                     'subject' => __( 'Your {site_title} appointment request has been received!', 'bookster' ),
-                    'heading' => __( 'Appointment received #{appt_number}', 'bookster' ),
+                    'heading' => __( 'Appointment received {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{customer_name}</strong>,\nThank you for booking with us. We are working on your schedule.", 'bookster' ),
                 ],
                 'approved_appt_customer'       => [
                     'enabled' => true,
                     'subject' => __( 'Your {site_title} appointment has been confirmed!', 'bookster' ),
-                    'heading' => __( 'Appointment confirmed #{appt_number}', 'bookster' ),
+                    'heading' => __( 'Appointment confirmed {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{customer_name}</strong>,\nYour {service_name} appointment has been confirmed.", 'bookster' ),
                 ],
                 'canceled_appt_customer'       => [
                     'enabled' => false,
                     'subject' => __( 'Your {site_title} appointment has been canceled!', 'bookster' ),
-                    'heading' => __( 'Appointment canceled #{appt_number}', 'bookster' ),
+                    'heading' => __( 'Appointment canceled {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{customer_name}</strong>,\nYour {service_name} appointment has been canceled.", 'bookster' ),
                 ],
 
                 'approved_appt_agent'          => [
                     'enabled' => true,
-                    'subject' => __( '[{site_title}]: Approved appointment #{appt_number}', 'bookster' ),
-                    'heading' => __( 'Approved appointment: #{appt_number}', 'bookster' ),
+                    'subject' => __( '[{site_title}]: Approved appointment {booking_ref}', 'bookster' ),
+                    'heading' => __( 'Approved appointment: {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{agent_name}</strong>,\nCongratulation on the {service_name} appointment with {customer_name}!", 'bookster' ),
                 ],
                 'canceled_appt_agent'          => [
                     'enabled' => false,
-                    'subject' => __( '[{site_title}]: Canceled appointment #{appt_number}', 'bookster' ),
-                    'heading' => __( 'Canceled appointment: #{appt_number}', 'bookster' ),
+                    'subject' => __( '[{site_title}]: Canceled appointment {booking_ref}', 'bookster' ),
+                    'heading' => __( 'Canceled appointment: {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{agent_name}</strong>,\nYour {service_name} appointment with {customer_name} has been canceled.", 'bookster' ),
+                ],
+                'moved_appt_customer'          => [
+                    'enabled' => false,
+                    'subject' => __( 'Your {site_title} appointment has a new time', 'bookster' ),
+                    'heading' => __( 'Appointment moved {booking_ref}', 'bookster' ),
+                    'message' => __( "Hi <strong>{customer_name}</strong>,\nYour {service_name} appointment has moved to {appt_datetime}.", 'bookster' ),
+                ],
+                'moved_appt_agent'             => [
+                    'enabled' => false,
+                    'subject' => __( '[{site_title}]: Moved appointment {booking_ref}', 'bookster' ),
+                    'heading' => __( 'Moved appointment: {booking_ref}', 'bookster' ),
+                    'message' => __( "Hi <strong>{agent_name}</strong>,\nYour {service_name} appointment with {customer_name} has moved to {appt_datetime}.", 'bookster' ),
+                ],
+                'refund_issued_customer'       => [
+                    'enabled' => true,
+                    'subject' => __( 'Refund issued: {refund_amount}', 'bookster' ),
+                    'heading' => __( 'Your refund is on its way', 'bookster' ),
+                    'message' => __( 'Hi {customer_first_name}, we have refunded {refund_amount}. {refund_reason} {refund_how}', 'bookster' ),
                 ],
 
                 'manual_resend_appt_customer'  => [
-                    'subject' => __( 'Details for appointment #{appt_number} on {site_title}', 'bookster' ),
-                    'heading' => __( 'Details for appointment #{appt_number}', 'bookster' ),
+                    'subject' => __( 'Details for appointment {booking_ref} on {site_title}', 'bookster' ),
+                    'heading' => __( 'Details for appointment {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{customer_name}</strong>,\nYou have a {service_name} appointment with {agent_name}.", 'bookster' ),
                 ],
                 'manual_resend_appt_agent'     => [
-                    'subject' => __( '[{site_title}]: Details for appointment #{appt_number}', 'bookster' ),
-                    'heading' => __( 'Details for appointment #{appt_number}', 'bookster' ),
+                    'subject' => __( '[{site_title}]: Details for appointment {booking_ref}', 'bookster' ),
+                    'heading' => __( 'Details for appointment {booking_ref}', 'bookster' ),
                     'message' => __( "Hi <strong>{agent_name}</strong>,\nYou have a {service_name} appointment with {customer_name}.", 'bookster' ),
                 ],
             ],
@@ -112,5 +154,11 @@ class EmailSettingsService extends BaseService {
                 'cc_emails' => [],
             ],
         ];
+        foreach ( SystemNotices::notices() as $notice => $rule ) {
+            if ( ! isset( SystemNotices::NOTICES[ $notice ] ) && isset( $rule['email'] ) && is_array( $rule['email'] ) ) {
+                $defaults['notifications'][ $notice ] = $rule['email'] + [ 'enabled' => true ];
+            }
+        }
+        return $defaults;
     }
 }

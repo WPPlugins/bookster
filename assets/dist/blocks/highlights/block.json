@@ -103,7 +103,8 @@
     "bookster/agent",
     "bookster/locationId",
     "bookster/location",
-    "bookster/queryId"
+    "bookster/queryId",
+    "bookster/recordKey"
   ],
   "example": {},
   "textdomain": "bookster",

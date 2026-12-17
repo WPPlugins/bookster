@@ -30,6 +30,8 @@ abstract class DataModel {
     protected static $keywords = [];
     /** @var array string[] List of properties not saved to DB. */
     protected $protected_properties;
+    /** @var string[] Protected properties an update payload must not change on the model either. */
+    protected $read_only_properties = [];
 
     /** The Table Name with prefix. */
     public static function get_tablename() {
@@ -84,6 +86,15 @@ abstract class DataModel {
     }
 
     /**
+     * Whether this model's query selected a column, which reading a missing one can't tell.
+     *
+     * @param string $name
+     */
+    public function has_attribute( string $name ): bool {
+        return array_key_exists( $name, $this->attributes );
+    }
+
+    /**
      * Loads attributes from database.
      *
      * @return DataModel|null
@@ -125,40 +136,21 @@ abstract class DataModel {
      * Saves data attributes in database.
      *
      * @param bool $force_insert Flag that indicates if should insert regardless of ID.
-     * @return bool
+     * @return int|false Rows changed, or false on a database error.
      */
     public function save( $force_insert = false ) {
         global $wpdb;
-        $protected = $this->protected_properties;
         if ( ! $force_insert && $this->{$this->primary_key} ) {
             // Update
-            $success = $wpdb->update( // phpcs:ignore
-                $this->tablename,
-                array_filter(
-                    $this->attributes,
-                    function( $key ) use ( $protected ) {
-                        return ! in_array( $key, $protected, true );
-                    },
-                    ARRAY_FILTER_USE_KEY
-                ),
-                [ $this->primary_key => $this->attributes[ $this->primary_key ] ]
-            );
-            if ( $success ) {
+            $success = $this->update_columns( $this->save_columns( $this->attributes ) );
+            // 0 rows changed still fires `_updated`: add-on fields are saved by that hook.
+            if ( false !== $success ) {
                 $this->cast_attributes();
                 do_action( 'bookster_data_model_' . static::TABLE . '_updated', $this );
             }
         } else {
             // Insert
-            $success                    = $wpdb->insert( // phpcs:ignore
-                $this->tablename,
-                array_filter(
-                    $this->attributes,
-                    function( $key ) use ( $protected ) {
-                        return ! in_array( $key, $protected, true );
-                    },
-                    ARRAY_FILTER_USE_KEY
-                )
-            );
+            $success                    = $wpdb->insert( $this->tablename, $this->save_columns( $this->attributes ) ); // phpcs:ignore
             $this->{$this->primary_key} = $wpdb->insert_id;
             $date                       = wp_date( 'Y-m-d H:i:s' );
             $this->created_at           = $date;
@@ -182,26 +174,13 @@ abstract class DataModel {
         if ( empty( $data ) || ! is_array( $data ) ) {
             return $this->save();
         }
-        global $wpdb;
-        $success   = false;
-        $protected = $this->protected_properties;
+        $success = false;
         if ( $this->{$this->primary_key} ) {
-            $columns = array_filter(
-                $data,
-                function( $key ) use ( $protected ) {
-                    return ! in_array( $key, $protected, true );
-                },
-                ARRAY_FILTER_USE_KEY
-            );
-            // Add-on fields are excluded from the columns and saved by the `_updated` / `_saved` hooks.
-            // With only those there is no column to write, and `UPDATE … SET WHERE` is a syntax error.
-            $success = empty( $columns )
-                ? 0
-                : $wpdb->update( $this->tablename, $columns, [ $this->primary_key => $this->attributes[ $this->primary_key ] ] ); // phpcs:ignore
+            $success = $this->update_columns( $this->save_columns( $data ) );
             if ( false !== $success ) {
                 foreach ( $data as $key => $value ) {
                     // The hooks save add-on fields under this id; a payload must not move them to another record.
-                    if ( $key !== $this->primary_key ) {
+                    if ( $key !== $this->primary_key && ! in_array( $key, $this->read_only_properties, true ) ) {
                         $this->$key = $value;
                     }
                 }
@@ -211,6 +190,30 @@ abstract class DataModel {
             do_action( 'bookster_data_model_' . static::TABLE . '_saved', $this, $success );
         }//end if
         return $success;
+    }
+
+    /**
+     * The table columns of $data: without the fields `protected_properties` keeps out of the table.
+     *
+     * @param array $data
+     * @return array
+     */
+    protected function save_columns( array $data ) {
+        return array_diff_key( $data, array_flip( $this->protected_properties ) );
+    }
+
+    /**
+     * Add-on fields are excluded from the columns and saved by the `_updated` / `_saved` hooks.
+     * With only those there is no column to write, and `UPDATE … SET WHERE` is a syntax error.
+     *
+     * @param array $columns
+     * @return int|false Rows changed, or false on a database error.
+     */
+    private function update_columns( array $columns ) {
+        global $wpdb;
+        return empty( $columns )
+            ? 0
+            : $wpdb->update( $this->tablename, $columns, [ $this->primary_key => $this->attributes[ $this->primary_key ] ] ); // phpcs:ignore
     }
 
     /**

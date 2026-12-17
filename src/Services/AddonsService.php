@@ -1,12 +1,18 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Addons\AddonGate;
 use Bookster\Features\Constants\AddonData;
+use Bookster\Features\Logger;
+use Bookster\Models\ServiceModel;
+use Bookster\Models\ServiceMetaModel;
 use Bookster\Services\SettingsService;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\Enums\AddonStatusEnum;
 use Bookster\Features\License\LicenseHelper;
-use YayExtra\License\License;
+use Bookster\Services\Addons\AddonLicenseTrait;
+use Bookster\Services\Addons\AddonInstallerTrait;
+use Bookster\Features\Errors\InvalidArgumentException;
 
 /**
  * Addons Service
@@ -15,9 +21,13 @@ use YayExtra\License\License;
  */
 class AddonsService extends BaseService {
     use SingletonTrait;
+    use AddonLicenseTrait;
+    use AddonInstallerTrait;
 
     const ADDON_VERSIONS_TRANSIENT = 'bookster_addon_versions';
     const ADDON_VERSIONS_TTL       = 12 * HOUR_IN_SECONDS;
+
+    const GATEWAY_ADDONS = [ 'bookster-stripe', 'bookster-paypal' ];
 
     /** @var SettingsService */
     private $settings_service;
@@ -87,6 +97,7 @@ class AddonsService extends BaseService {
         $addon_infos = array_map(
             function( $addon_info ) use ( $installed_plugins ) {
                 $addon_info['link']          = $addon_info['link'] ?? null;
+                $addon_info['category']      = AddonData::DIRECTORY[ $addon_info['slug'] ]['category'] ?? null;
                 $addon_info['installStatus'] = AddonStatusEnum::NOT_INSTALLED;
 
                 $plugin_name = $addon_info['slug'] . '/' . $addon_info['slug'] . '.php';
@@ -111,6 +122,24 @@ class AddonsService extends BaseService {
      * @return string[]
      */
     public function get_active_addon_slugs() {
+        return array_column( $this->get_active_addon_infos(), 'slug' );
+    }
+
+    /**
+     * Active add-ons the mobile app may use: those built for this core's API generation. One behind keeps
+     * running on the site; the app treats it as inactive.
+     *
+     * @return string[]
+     */
+    public function get_app_addon_slugs() {
+        $current = array_filter(
+            $this->get_active_addon_infos(),
+            static fn( $addon ) => AddonGate::gen_of( $addon ) >= AddonGate::API_GEN
+        );
+        return array_column( $current, 'slug' );
+    }
+
+    private function get_active_addon_infos(): array {
         $addon_infos = array_map(
             static fn( $addon ) => [
                 'slug'          => $addon['slug'],
@@ -120,8 +149,34 @@ class AddonsService extends BaseService {
         );
         $addon_infos = apply_filters( 'bookster_addon_infos', $addon_infos );
 
-        $active = array_filter( $addon_infos, static fn( $addon ) => AddonStatusEnum::ACTIVATED === ( $addon['installStatus'] ?? null ) && self::is_addon_licensed( $addon['slug'] ) );
-        return array_values( array_map( static fn( $addon ) => $addon['slug'], $active ) );
+        return array_values(
+            array_filter( $addon_infos, static fn( $addon ) => AddonStatusEnum::ACTIVATED === ( $addon['installStatus'] ?? null ) && self::is_addon_licensed( $addon['slug'] ) )
+        );
+    }
+
+    /**
+     * Active add-ons built before 3.3, whose scripts need handles core no longer registers
+     * (EnqueueLogic::without_broken_deps() drops them).
+     *
+     * @return string[] Plugin names with their versions.
+     */
+    public function get_legacy_addon_names(): array {
+        if ( ! function_exists( 'get_plugin_data' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $names = [];
+        foreach ( AddonData::SUPPORTED_ADDONS as $addon ) {
+            $plugin_file = $addon['slug'] . '/' . $addon['slug'] . '.php';
+            if ( ! is_plugin_active( $plugin_file ) ) {
+                continue;
+            }
+            $data = get_plugin_data( WP_PLUGIN_DIR . '/' . $plugin_file, false, false );
+            if ( version_compare( $data['Version'] ?? '0', '3.3', '<' ) ) {
+                $names[] = $data['Name'] . ' ' . $data['Version'];
+            }
+        }
+        return $names;
     }
 
     /**
@@ -131,6 +186,185 @@ class AddonsService extends BaseService {
     private static function is_addon_licensed( $slug ) {
         $edd_item_id = LicenseHelper::get_edd_item_id_from_slug( $slug );
         return null === $edd_item_id || LicenseHelper::is_license_valid( $edd_item_id );
+    }
+
+    /**
+     * The Addons page's per-card data: category, control and page text, plus setup state from each
+     * running addon. Kept off `booksterAddons`, which public pages print too.
+     *
+     * @return array{addons: array<string, array>, proPage: array, proAdds: array[], hints: array<string, array>}
+     */
+    public function get_directory() {
+        $pages = AddonData::pages();
+
+        $addons = [];
+        foreach ( AddonData::DIRECTORY as $slug => $card ) {
+            $addons[ $slug ] = array_merge(
+                $card,
+                [
+                    'enabled'    => null,
+                    'setupState' => null,
+                    'usage'      => null,
+                    'page'       => $pages[ $slug ],
+                ]
+            );
+        }
+
+        /**
+         * A running add-on reports on its own card: `enabled` (bool, for a `switch` control), `setupState`
+         * ('ready' | 'needs_setup' | 'error') and `usage` ({count: int, text: string}, what it holds in its
+         * own words, such as "3 coupons" or "No coupon yet").
+         *
+         * @param array<string, array> $addons Cards by add-on slug.
+         */
+        $addons = apply_filters( 'bookster_addon_directory', $addons );
+
+        foreach ( $addons as $slug => $card ) {
+            if ( 'per_service' !== ( $card['control'] ?? null ) || null !== ( $card['usage'] ?? null ) ) {
+                continue;
+            }
+            // A failed count leaves plain Active rather than failing the whole Addons page.
+            try {
+                $addons[ $slug ]['usage'] = $this->get_service_usage( $slug );
+            } catch ( \Throwable $ex ) {
+                Logger::log_throwable( $ex );
+            }
+        }
+
+        return [
+            'addons'  => $addons,
+            'proPage' => $pages[ AddonData::PRO['slug'] ],
+            'proAdds' => AddonData::pro_adds(),
+            'hints'   => AddonData::hints(),
+        ];
+    }
+
+    /**
+     * Turns a `switch` addon on or off from its Addons page. The running addon writes the flag its own settings
+     * page writes, through `bookster_addon_switch_<slug>`; a gateway can't turn off the last way to pay.
+     *
+     * @param  string $slug
+     * @param  bool   $enabled
+     * @return array The addon's card, read again.
+     * @throws InvalidArgumentException When the addon can't switch, isn't set up, or is the last way to pay.
+     */
+    public function set_enabled( $slug, $enabled ) {
+        $card = $this->get_directory()['addons'][ $slug ] ?? null;
+        if ( null === $card || 'switch' !== $card['control'] ) {
+            throw new InvalidArgumentException( esc_html__( 'This addon has no on/off switch.', 'bookster' ) );
+        }
+        // An addon older than its card's switch doesn't report `enabled`, and has no handler either.
+        if ( null === $card['enabled'] ) {
+            throw new InvalidArgumentException( esc_html__( 'Update this addon to turn it on or off here.', 'bookster' ) );
+        }
+        if ( $enabled && 'needs_setup' === $card['setupState'] ) {
+            throw new InvalidArgumentException( esc_html__( 'Connect the addon’s account first.', 'bookster' ) );
+        }
+
+        $switch = function () use ( $slug, $enabled ) {
+            /**
+             * Writes the addon's own on/off flag. Return true once written.
+             *
+             * @param bool|null $handled
+             * @param bool      $enabled
+             */
+            if ( true !== apply_filters( 'bookster_addon_switch_' . $slug, null, $enabled ) ) {
+                throw new InvalidArgumentException( esc_html__( 'Update this addon to turn it on or off here.', 'bookster' ) );
+            }
+        };
+        if ( in_array( $slug, self::GATEWAY_ADDONS, true ) ) {
+            PaymentService::get_instance()->save_keeping_a_way_to_pay( $switch );
+        } else {
+            $switch();
+        }
+
+        return $this->get_directory()['addons'][ $slug ];
+    }
+
+    /**
+     * How many active services use a per-service add-on, for its card. Null when the add-on declares no list:
+     * it isn't running, or is too old to.
+     *
+     * @param  string $slug
+     * @return array{count: int, text: string}|null
+     */
+    private function get_service_usage( $slug ) {
+        // Asked first so an add-on that isn't running costs no query.
+        if ( ! apply_filters( 'bookster_addon_used_by_' . $slug, [] ) ) {
+            return null;
+        }
+        $lists = $this->get_used_by( $slug )['lists'];
+        if ( ! $lists ) {
+            return null;
+        }
+        // An add-on's lists don't overlap (Recurring: Repeat booking for slot services, Stays for day ones).
+        $count = array_sum( array_column( $lists, 'count' ) );
+        return [
+            'count' => $count,
+            /* translators: %d: number of services */
+            'text'  => $count ? sprintf( _n( 'Used by %d service', 'Used by %d services', $count, 'bookster' ), $count ) : __( 'No service uses it yet', 'bookster' ),
+        ];
+    }
+
+    /**
+     * Active services that use a per-service add-on, from the lists the add-on declares.
+     *
+     * @param  string $slug Add-on slug.
+     * @return array{total: int, lists: array<int, array{label: string, count: int, services: array<int, array{id: int, name: string}>}>}
+     */
+    public function get_used_by( $slug ) {
+        /**
+         * One list per way the add-on is used. `uses( $setting, $service )` gets the decoded service
+         * meta under `metaKey` and the service row (`service_id`, `name`, `booking_unit`).
+         *
+         * @param array<int, array{label: string, metaKey: string, uses: callable}> $lists
+         */
+        $lists = apply_filters( 'bookster_addon_used_by_' . $slug, [] );
+
+        global $wpdb;
+        $services = ServiceModel::get_tablename();
+        $metas    = ServiceMetaModel::get_tablename();
+        $total    = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$services} WHERE activated = 1" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+
+        $rows_by_key = [];
+        $out         = [];
+        foreach ( $lists as $list ) {
+            if ( empty( $list['metaKey'] ) || ! is_callable( $list['uses'] ?? null ) ) {
+                continue;
+            }
+            $key = (string) $list['metaKey'];
+            if ( ! isset( $rows_by_key[ $key ] ) ) {
+                $rows_by_key[ $key ] = (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                    $wpdb->prepare(
+                        "SELECT s.service_id, s.name, s.booking_unit, m.meta_value FROM {$metas} m JOIN {$services} s ON s.service_id = m.service_id WHERE m.meta_key = %s AND s.activated = 1 ORDER BY s.position, s.service_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                        $key
+                    ),
+                    ARRAY_A
+                );
+            }
+            $using = array_values(
+                array_filter(
+                    $rows_by_key[ $key ],
+                    static fn( $row ) => (bool) call_user_func( $list['uses'], json_decode( (string) $row['meta_value'], true ), $row )
+                )
+            );
+            $out[] = [
+                'label'    => (string) $list['label'],
+                'count'    => count( $using ),
+                'services' => array_map(
+                    static fn( $row ) => [
+                        'id'   => (int) $row['service_id'],
+                        'name' => (string) $row['name'],
+                    ],
+                    array_slice( $using, 0, 3 )
+                ),
+            ];
+        }//end foreach
+
+        return [
+            'total' => $total,
+            'lists' => $out,
+        ];
     }
 
     public function get_bookster_pro_info() {
@@ -159,612 +393,10 @@ class AddonsService extends BaseService {
         $info['newVersion'] = $update_cache->response[ $plugin_file ]->new_version ?? null;
         $info['eddItemId']  = LicenseHelper::PRO_CORE_ITEM_ID;
 
-        return $info;
-    }
-
-    public function process_plugin_installer( $slug ) {
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
-        require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
-
-        $api = plugins_api(
-            'plugin_information',
-            [
-                'slug'   => $slug,
-                'fields' => [
-                    'short_description' => false,
-                    'sections'          => false,
-                    'requires'          => false,
-                    'rating'            => false,
-                    'ratings'           => false,
-                    'downloaded'        => false,
-                    'last_updated'      => false,
-                    'added'             => false,
-                    'tags'              => false,
-                    'compatibility'     => false,
-                    'homepage'          => false,
-                    'donate_link'       => false,
-                ],
-            ]
+        return array_merge(
+            AddonData::PRO,
+            [ 'description' => AddonData::descriptions()[ AddonData::PRO['slug'] ] ],
+            $info
         );
-
-        // Initialize upgrader and attempt installation
-        $upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-
-        try {
-            $result = $upgrader->install( $api->download_link );
-
-            if ( is_wp_error( $result ) ) {
-
-                return false;
-
-            }
-            return true;
-
-        } catch ( \Exception $e ) {
-
-            return false;
-        }
-    }
-
-    public function process_plugin_updater( $slug ) {
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
-        require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
-
-        $upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-
-        try {
-            $plugin_file = "$slug/$slug.php";
-
-            $current = get_site_transient( 'update_plugins' );
-            if ( ! isset( $current->response[ $plugin_file ] ) ) {
-                delete_site_transient( 'update_plugins' );
-                wp_update_plugins();
-            }
-
-            $result = $upgrader->upgrade( $plugin_file );
-
-            if ( is_wp_error( $result ) ) {
-                return false;
-            }
-
-            $activated = activate_plugin( $plugin_file );
-            return true;
-
-        } catch ( \Exception $e ) {
-            return false;
-        }//end try
-    }
-
-    /**
-     * Activates the license key.
-     *
-     * @param string   $license The license key.
-     * @param int|null $edd_item_id Optional. EDD item ID for addon-specific license.
-     *
-     * @return \WP_Error|string
-     */
-    public function activate_license( $license, $edd_item_id = null ) {
-        // A pasted key often carries a tab or space, which the store reads as another key.
-        $license = trim( (string) $license );
-        if ( '' === $license ) {
-            return new \WP_Error( 'invalid_argument', __( 'Invalid arguments', 'bookster' ) );
-        }
-
-        $item_id   = $edd_item_id ?? LicenseHelper::ALL_ACCESS_ITEM_ID;
-        $item_name = $edd_item_id
-            ? LicenseHelper::get_addon_name_from_edd_item_id( $edd_item_id )
-            : LicenseHelper::ALL_ACCESS_ITEM_NAME;
-
-        $api_params = [
-            'edd_action'  => 'activate_license',
-            'license'     => $license,
-            'item_id'     => $item_id,
-            'item_name'   => rawurlencode( $item_name ),
-            'url'         => home_url(),
-            'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
-        ];
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => $api_params,
-            ]
-        );
-
-        if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-            if ( is_wp_error( $response ) ) {
-                $message = $response->get_error_message();
-            } else {
-                $message = __( 'An error occurred, please try again.', 'bookster' );
-            }
-        } else {
-
-            $license_data  = json_decode( wp_remote_retrieve_body( $response ) );
-            $is_all_access = ! empty( $license_data->is_all_access );
-
-            if ( is_object( $license_data ) && false === $license_data->success && 'invalid_item_id' === ( $license_data->error ?? '' ) && LicenseHelper::PRO_CORE_ITEM_ID === (int) $item_id ) {
-                // An All Access key entered as a Pro key: the store answers for the item asked about only.
-                return $this->activate_license( $license );
-            }
-
-            if ( false === $license_data->success ) {
-                switch ( $license_data->error ) {
-
-                    case 'invalid_item_id':
-                        $message = __( 'This license key is for a different product.', 'bookster' );
-                        break;
-
-                    case 'expired':
-                        $message = sprintf(
-                            /* translators: the license key expiration date */
-                            __( 'Your license key expired on %s.', 'bookster' ),
-                            date_i18n( get_option( 'date_format' ), strtotime( $license_data->expires, time() ) )
-                        );
-                        break;
-
-                    case 'disabled':
-                    case 'revoked':
-                        $message = __( 'Your license key has been disabled.', 'bookster' );
-                        break;
-
-                    case 'missing':
-                        $message = __( 'Invalid license.', 'bookster' );
-                        break;
-
-                    case 'invalid':
-                    case 'site_inactive':
-                        $message = __( 'Your license is not active for this URL.', 'bookster' );
-                        break;
-
-                    case 'item_name_mismatch':
-                        /* translators: the plugin name */
-                        $message = sprintf( __( 'This appears to be an invalid license key for %s.', 'bookster' ), LicenseHelper::ALL_ACCESS_ITEM_NAME );
-                        break;
-
-                    case 'no_activations_left':
-                        $message = __( 'Your license key has reached its activation limit.', 'bookster' );
-                        break;
-
-                    default:
-                        $message = __( 'An error occurred, please try again.', 'bookster' );
-                        break;
-                }//end switch
-            }//end if
-        }//end if
-
-        if ( 'valid' === $license_data->license ) {
-            $status_data = [
-                'status'  => $license_data->license,
-                'expires' => $license_data->expires,
-            ];
-
-            if ( $is_all_access ) {
-                update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
-                update_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME, $status_data );
-                LicenseHelper::remove_unusable_addon_licenses();
-            } elseif ( $edd_item_id ) {
-                LicenseHelper::store_addon_license(
-                    $edd_item_id,
-                    [
-                        'license_key' => $license,
-                        ...$status_data,
-                    ]
-                );
-            } else {
-                update_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, $license );
-                update_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME, $status_data );
-            }
-        }//end if
-
-        if ( ! empty( $message ) ) {
-            return new \WP_Error( 'license_activation_failed', $message );
-        }
-
-        return LicenseHelper::get_license_info();
-    }
-
-    /**
-     * Deactivates the license key.
-     *
-     * @param int|null $edd_item_id Optional.
-     * @return void
-     */
-    public function deactivate_license( $edd_item_id = null ) {
-        $license = null;
-
-        if ( $edd_item_id ) {
-            $license = LicenseHelper::get_raw_addon_license_key( $edd_item_id );
-        } else {
-            $license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, null );
-        }
-
-        if ( empty( $license ) ) {
-            return;
-        }
-
-        $item_id   = $edd_item_id ?? LicenseHelper::ALL_ACCESS_ITEM_ID;
-        $item_name = $edd_item_id
-            ? LicenseHelper::get_addon_name_from_edd_item_id( $edd_item_id )
-            : LicenseHelper::ALL_ACCESS_ITEM_NAME;
-
-        $api_params = [
-            'edd_action'  => 'deactivate_license',
-            'license'     => $license,
-            'item_id'     => $item_id,
-            'item_name'   => rawurlencode( $item_name ),
-            'url'         => home_url(),
-            'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
-        ];
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => $api_params,
-            ]
-        );
-
-        if ( is_wp_error( $response ) ) {
-            return new \WP_Error( 'license_deactivation_failed', $response->get_error_message() );
-        }
-
-        if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
-            return new \WP_Error( 'license_deactivation_failed', __( 'An error occurred, please try again.', 'bookster' ) );
-        }
-
-        $license_data = json_decode( wp_remote_retrieve_body( $response ) );
-
-        if ( isset( $license_data->item_id ) ) {
-            if ( $edd_item_id ) {
-                LicenseHelper::remove_addon_license( $edd_item_id );
-            } else {
-                delete_option( LicenseHelper::LICENSE_KEY_OPTION_NAME );
-                delete_option( LicenseHelper::LICENSE_STATUS_OPTION_NAME );
-            }
-        }
-
-        return LicenseHelper::get_license_info();
-    }
-
-
-    public function get_license_status() {
-        // Check all-access license
-        $all_access_license = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
-
-        if ( ! empty( $all_access_license ) ) {
-            return $this->check_single_license( $all_access_license, LicenseHelper::ALL_ACCESS_ITEM_ID );
-        }
-
-        // Check all addon-specific licenses
-        $addon_licenses         = LicenseHelper::get_addon_licenses();
-        $checked_addon_licenses = [];
-        foreach ( $addon_licenses as $edd_item_id => $license_data ) {
-            $addon_license_key = $license_data['license_key'] ?? null;
-            if ( ! empty( $addon_license_key ) ) {
-                $checked_addon_licenses[ $edd_item_id ] = $this->check_single_license( $addon_license_key, $edd_item_id );
-            }
-        }
-        return $checked_addon_licenses;
-    }
-
-
-    /**
-     * Check a single license key.
-     *
-     * @param string $license License key to check.
-     * @param int    $item_id EDD item ID.
-     * @return string Status message.
-     */
-    private function check_single_license( $license, $item_id ) {
-        $api_params = [
-            'edd_action'  => 'check_license',
-            'license'     => $license,
-            'item_id'     => $item_id,
-            'item_name'   => rawurlencode( LicenseHelper::ALL_ACCESS_ITEM_NAME ),
-            'url'         => home_url(),
-            'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
-        ];
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => $api_params,
-            ]
-        );
-
-        if ( is_wp_error( $response ) ) {
-            return 'Error checking license';
-        }
-
-        $license_data = json_decode( wp_remote_retrieve_body( $response ) );
-
-        $is_all_access = ! empty( $license_data->is_all_access );
-
-        if ( $is_all_access || $item_id === LicenseHelper::ALL_ACCESS_ITEM_ID ) {
-            // Update as all-access license
-            LicenseHelper::store_all_access_license(
-                [
-                    'status'  => $license_data->license,
-                    'expires' => $license_data->expires,
-                ]
-            );
-        } elseif ( in_array( $license_data->license, [ 'invalid', 'key_mismatch' ], true ) ) {
-            // Not a key for this add-on (e.g. a stray paste): keeping it would only block installs and updates.
-            LicenseHelper::remove_addon_license( $item_id );
-        } else {
-            // Update addon-specific license
-            LicenseHelper::store_addon_license(
-                $item_id,
-                [
-                    'license_key' => $license,
-                    'status'      => $license_data->license,
-                    'expires'     => $license_data->expires,
-                ]
-            );
-        }//end if
-        return $license_data->license;
-    }
-
-    /**
-     * A build that already holds Pro's code (dev, or a staging build) must not fetch the released Pro:
-     * BOOKSTER_FREE_MODE only hides that code, and a second copy would load older classes and hooks.
-     *
-     * @param int|string $item_id EDD item id.
-     * @return \WP_Error|null
-     */
-    private function pro_bundled_error( $item_id ) {
-        if ( (int) $item_id !== (int) LicenseHelper::PRO_CORE_ITEM_ID || ! class_exists( 'Bookster\Pro\InitializePro' ) ) {
-            return null;
-        }
-        return new \WP_Error(
-            'pro_bundled',
-            __( 'This build already includes Pro. Turn off BOOKSTER_FREE_MODE to use it.', 'bookster' )
-        );
-    }
-
-    public function process_edd_plugin_installer( $item_id, $license_key = null ) {
-        $bundled = $this->pro_bundled_error( $item_id );
-        if ( $bundled ) {
-            return $bundled;
-        }
-
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
-        require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
-
-        // Try provided key, then the add-on's own key while it is valid (raw key, not masked)
-        if ( empty( $license_key ) ) {
-            $license_key = LicenseHelper::get_usable_addon_license_key( $item_id );
-        }
-
-        // Fall back to all-access license
-        if ( empty( $license_key ) ) {
-            $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
-        }
-
-        if ( empty( $license_key ) ) {
-            return new \WP_Error( 'license_key_missing', __( 'License key is missing', 'bookster' ) );
-        }
-
-        $api_params = [
-            'edd_action'  => 'get_version',
-            'license'     => $license_key,
-            'item_id'     => $item_id,
-            'url'         => home_url(),
-            'environment' => wp_get_environment_type() ?? 'production',
-        ];
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => $api_params,
-                'headers'   => [ 'Accept' => 'application/json' ],
-            ]
-        );
-        if ( is_wp_error( $response ) ) {
-            return new \WP_Error( 'api_error', $response->get_error_message() );
-        }
-
-        $response_data = json_decode( wp_remote_retrieve_body( $response ) );
-        if ( ! $response_data || ! isset( $response_data->download_link ) ) {
-            return new \WP_Error( 'invalid_response', __( 'Invalid response from server', 'bookster' ) );
-        }
-
-        $upgrader        = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-        $filter_callback = function( $options ) {
-            $options['abort_if_destination_exists'] = false;
-            return $options;
-        };
-        add_filter( 'upgrader_package_options', $filter_callback );
-        $result = $upgrader->install( $response_data->download_link );
-        remove_filter( 'upgrader_package_options', $filter_callback );
-
-        if ( $result !== true ) {
-
-            $this->check_single_license( $license_key, $item_id );
-
-            if ( is_wp_error( $result ) ) {
-                return $result;
-            }
-
-            if ( is_wp_error( $upgrader->result ) ) {
-                return $upgrader->result;
-            }
-
-            return new \WP_Error( 'api_error', __( 'Plugin installation failed', 'bookster' ) );
-        }//end if
-
-        return true;
-    }
-
-
-    public function process_edd_plugin_updater( $slug, $item_id, $license_key = null ) {
-        $bundled = $this->pro_bundled_error( $item_id );
-        if ( $bundled ) {
-            return $bundled;
-        }
-
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-        require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
-        require_once ABSPATH . 'wp-admin/includes/class-plugin-upgrader.php';
-
-        // Try provided key, then the add-on's own key while it is valid (raw key, not masked)
-        if ( empty( $license_key ) ) {
-            $license_key = LicenseHelper::get_usable_addon_license_key( $item_id );
-        }
-
-        // Fall back to all-access license
-        if ( empty( $license_key ) ) {
-            $license_key = get_option( LicenseHelper::LICENSE_KEY_OPTION_NAME, '' );
-        }
-
-        if ( empty( $license_key ) ) {
-            return new \WP_Error( 'license_key_missing', __( 'License key is missing', 'bookster' ) );
-        }
-
-        $api_params = [
-            'edd_action'  => 'get_version',
-            'license'     => $license_key,
-            'item_id'     => $item_id,
-            'url'         => home_url(),
-            'environment' => wp_get_environment_type() ?? 'production',
-        ];
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => $api_params,
-                'headers'   => [ 'Accept' => 'application/json' ],
-            ]
-        );
-
-        if ( is_wp_error( $response ) ) {
-            return new \WP_Error( 'update_failed', __( 'Failed to check for updates', 'bookster' ) );
-        }
-
-        $license_data = json_decode( wp_remote_retrieve_body( $response ), false );
-
-        if ( ! $license_data || ! isset( $license_data->download_link ) ) {
-            $this->check_single_license( $license_key, $item_id );
-            $error_message = $license_data->msg ?? __( 'Invalid response from update server', 'bookster' );
-            throw new \Exception( $error_message, 500 );
-        }
-
-        $plugin_file = "$slug/$slug.php";
-        $was_active  = is_plugin_active( $plugin_file );
-        $current     = get_site_transient( 'update_plugins' );
-        if ( ! isset( $current->response[ $plugin_file ] ) ) {
-            delete_site_transient( 'update_plugins' );
-            wp_update_plugins();
-        }
-
-        $upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-        $result   = $upgrader->upgrade( $plugin_file );
-
-        if ( $result !== true ) {
-            $this->check_single_license( $license_key, $item_id );
-
-            if ( is_wp_error( $result ) ) {
-                return $result;
-            }
-
-            if ( is_wp_error( $upgrader->result ) ) {
-                return $upgrader->result;
-            }
-
-            return new \WP_Error( 'api_error', __( 'Plugin update failed', 'bookster' ) );
-        }
-
-        if ( $was_active ) {
-            activate_plugin( $plugin_file );
-        }
-
-        return true;
-    }
-
-    /**
-     * Fetch the latest version for an EDD-licensed addon from the store API.
-     *
-     * @param int $edd_item_id
-     * @return string|null
-     */
-    private function fetch_edd_version( $edd_item_id ) {
-
-        $response = wp_remote_post(
-            LicenseHelper::STORE_URL,
-            [
-                'timeout'   => 15,
-                'sslverify' => false,
-                'body'      => [
-                    'edd_action'  => 'get_version',
-                    'item_id'     => $edd_item_id,
-                    'url'         => home_url(),
-                    'environment' => function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production',
-                ],
-                'headers'   => [ 'Accept' => 'application/json' ],
-            ]
-        );
-
-        if ( is_wp_error( $response ) ) {
-            return null;
-        }
-
-        $data = json_decode( wp_remote_retrieve_body( $response ) );
-        return $data->new_version ?? null;
-    }
-
-    /**
-     * Fetch the latest version for a WP-hosted addon via plugins_api.
-     *
-     * @param string $slug
-     * @return string|null
-     */
-    private function fetch_wp_version( $slug ) {
-        if ( ! function_exists( 'plugins_api' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-        }
-
-        $api = plugins_api(
-            'plugin_information',
-            [
-                'slug'   => $slug,
-                'fields' => [
-                    'short_description' => false,
-                    'sections'          => false,
-                    'requires'          => false,
-                    'rating'            => false,
-                    'ratings'           => false,
-                    'downloaded'        => false,
-                    'last_updated'      => false,
-                    'added'             => false,
-                    'tags'              => false,
-                    'compatibility'     => false,
-                    'homepage'          => false,
-                    'donate_link'       => false,
-                ],
-            ]
-        );
-
-        if ( is_wp_error( $api ) || ! isset( $api->version ) ) {
-            return null;
-        }
-
-        return $api->version;
     }
 }

@@ -60,17 +60,19 @@ class FieldFormat {
      */
     public static function price( $amount, array $settings ): string {
         $value  = self::amount( $amount, $settings );
+        $sign   = '-' === substr( $value, 0, 1 ) ? '-' : '';
+        $value  = ltrim( $value, '-' );
         $symbol = $settings['currency_symbol'] ?? $settings['currency'] ?? '';
 
         switch ( $settings['currency_position'] ?? 'before' ) {
             case 'before_with_space':
-                return "$symbol $value";
+                return "$sign$symbol $value";
             case 'after':
-                return "$value$symbol";
+                return "$sign$value$symbol";
             case 'after_with_space':
-                return "$value $symbol";
+                return "$sign$value $symbol";
             default:
-                return "$symbol$value";
+                return "$sign$symbol$value";
         }
     }
 

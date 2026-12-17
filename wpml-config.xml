@@ -1,0 +1,17 @@
+<wpml-config>
+    <admin-texts>
+        <key name="bookster_core_settings_email">
+            <key name="general_options">
+                <key name="sender_name"/>
+                <key name="mail_footer"/>
+            </key>
+            <key name="notifications">
+                <key name="*">
+                    <key name="subject"/>
+                    <key name="heading"/>
+                    <key name="message"/>
+                </key>
+            </key>
+        </key>
+    </admin-texts>
+</wpml-config>

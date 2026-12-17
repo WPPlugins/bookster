@@ -147,6 +147,8 @@ class SetupWizardService extends BaseService {
      * @param string $run_id      See import_step().
      */
     public function import_extras( $template_id, string $run_id = '' ): array {
+        // An earlier template's extras would show on this template's services, also when it ships none.
+        CleanService::get_instance()->clean_imported_extras();
         return $this->import_step( $template_id, 'extras', $run_id );
     }
 
@@ -182,6 +184,8 @@ class SetupWizardService extends BaseService {
      * @param string $template_id Template ID (e.g., 'pet-care').
      */
     public function import_options( $template_id ): array {
+        $this->reset_step_labels();
+
         $site     = $this->load_site( $template_id );
         $settings = is_array( $site['sections']['settings'] ?? null ) ? $site['sections']['settings'] : [];
         $settings = array_intersect_key( $settings, array_flip( self::TEMPLATE_OPTIONS ) );
@@ -190,9 +194,76 @@ class SetupWizardService extends BaseService {
         }
 
         foreach ( $settings as $option_name => $option_value ) {
+            if ( 'bookster_template_settings' === $option_name ) {
+                $option_value = self::with_ring_css_for_old_addon( self::without_theme_preset_for_old_addon( $option_value ) );
+            }
             update_option( $option_name, $option_value );
         }
         return self::step( 'done', '', count( $settings ) );
+    }
+
+    /**
+     * Templates link their brand to a theme color (`theme:<slug>`), which a Booking Template add-on older than
+     * that feature reads as blue. For one, the brand is pinned to the linked color's hex on the default preset.
+     *
+     * @param array $template_settings The template's `bookster_template_settings`.
+     * @return array
+     */
+    public static function without_theme_preset_for_old_addon( $template_settings ) {
+        $color  = $template_settings['settingsColor'] ?? [];
+        $linked = is_string( $color['presetName'] ?? null ) && str_starts_with( $color['presetName'], 'theme:' );
+        $old    = class_exists( 'Bookster_Template\Features\ColorHelper' )
+            && ! defined( 'Bookster_Template\Features\ColorHelper::THEME_PRESET_PREFIX' );
+        if ( ! $linked || ! $old || empty( $color['themeColor']['hex'] ) ) {
+            return $template_settings;
+        }
+
+        $template_settings['settingsColor']['presetName']                = 'blue';
+        $template_settings['settingsColor']['bindingPalette']['primary'] = [ 'value', $color['themeColor']['hex'] ];
+        unset( $template_settings['settingsColor']['themeColor'] );
+        return $template_settings;
+    }
+
+    /**
+     * A Booking Template add-on older than the selected-ring color draws the ring in the active color. A template
+     * that picks its own ring, as a fixed hex, gets it back for one through Custom CSS.
+     *
+     * @param array $template_settings The template's `bookster_template_settings`.
+     * @return array
+     */
+    public static function with_ring_css_for_old_addon( $template_settings ) {
+        $color = $template_settings['settingsColor'] ?? [];
+        $ring  = $color['templateColors']['selectedRing'] ?? null;
+        if ( ! is_array( $ring ) || ! class_exists( 'Bookster_Template\Features\ColorHelper' )
+            || method_exists( 'Bookster_Template\Features\ColorHelper', 'readable_colors' )
+            || $ring === ( $color['templateColors']['primaryActive'] ?? null ) ) {
+            return $template_settings;
+        }
+
+        if ( 'binding' === ( $ring[0] ?? null ) ) {
+            $ring = $color['bindingPalette'][ $ring[1] ?? '' ] ?? null;
+        }
+        $hex = is_array( $ring ) && 'value' === ( $ring[0] ?? null ) ? (string) ( $ring[1] ?? '' ) : '';
+        if ( ! preg_match( '/^#[0-9a-f]{6}$/i', $hex ) ) {
+            return $template_settings;
+        }
+
+        $css                                        = (string) ( $template_settings['advanced']['customCss'] ?? '' );
+        $template_settings['advanced']['customCss'] = ltrim( $css . "\n[data-selected=true] { outline-color: {$hex} !important; }" );
+        return $template_settings;
+    }
+
+    /**
+     * Back to the default booking form step titles and descriptions: an earlier template's would
+     * stay, as no template sets its own. The rest of the merchant's customize settings stay.
+     */
+    private function reset_step_labels(): void {
+        $customize = get_option( SettingsService::CORE_SETTINGS_CUSTOMIZE_OPTION, [] );
+        if ( ! is_array( $customize ) || ! isset( $customize['content']['steps'] ) ) {
+            return;
+        }
+        unset( $customize['content']['steps'] );
+        update_option( SettingsService::CORE_SETTINGS_CUSTOMIZE_OPTION, $customize );
     }
 
     /**

@@ -2,8 +2,10 @@
 namespace Bookster\Engine;
 
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Addons\AddonGate;
 use Bookster\Features\Auth\Caps;
 use Bookster\Services\AdminNoticeService;
+use Bookster\Services\AddonsService;
 
 /**
  * Admin Notice Engine
@@ -27,7 +29,90 @@ class AdminNotice {
         $this->admin_notice_service = AdminNoticeService::get_instance();
 
         add_action( 'admin_notices', [ $this, 'render_notice' ] );
+        add_action( 'admin_notices', [ $this, 'render_legacy_addons_notice' ] );
+        add_action( 'admin_notices', [ $this, 'render_refused_addons_notice' ] );
+        add_action( 'in_plugin_update_message-' . BOOKSTER_PLUGIN_BASENAME, [ $this, 'render_addons_stopped_by_update' ], 10, 2 );
         add_action( 'wp_ajax_' . self::AJAX_DISMISS_ACTION, [ $this, 'ajax_dismiss_notice' ] );
+    }
+
+    /** Not dismissible: the add-on stays off until it is updated or core goes back to a version that runs it. */
+    public function render_refused_addons_notice() {
+        if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
+            return;
+        }
+        $names = AddonGate::names( AddonGate::refused() );
+        if ( empty( $names ) ) {
+            return;
+        }
+        ?>
+        <div class="notice notice-error">
+            <p>
+                <?php
+                /* translators: 1: add-on names with versions, e.g. Bookster Group 3.4.0 2: Bookster version */
+                echo esc_html( sprintf( __( 'These Bookster addons don\'t work with Bookster %2$s and are turned off: %1$s. Update them, renew your license to get the update, or contact support.', 'bookster' ), implode( ', ', $names ), BOOKSTER_VERSION ) );
+                ?>
+                <a href="<?php echo esc_url( admin_url( 'plugins.php?plugin_status=upgrade' ) ); ?>"><?php esc_html_e( 'Update now', 'bookster' ); ?></a>
+                · <a href="https://wpbookster.com/support/" target="_blank" rel="noopener"><?php esc_html_e( 'Contact support', 'bookster' ); ?></a>
+            </p>
+        </div>
+        <?php
+    }
+
+    /**
+     * Under core's row on the Plugins page: the add-ons the waiting update will stop, because their license
+     * can't fetch the version it needs. Without a minimum in the update's notice, nothing shows.
+     *
+     * @param array        $plugin_data Core's plugin data.
+     * @param object|array $response    The update response; the Pro updater passes the plugin data again.
+     */
+    public function render_addons_stopped_by_update( $plugin_data, $response ) {
+        if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
+            return;
+        }
+        $notice = is_object( $response ) ? ( $response->upgrade_notice ?? null ) : null;
+        if ( null === $notice ) {
+            $cache  = get_site_transient( 'update_plugins' );
+            $notice = $cache->response[ BOOKSTER_PLUGIN_BASENAME ]->upgrade_notice ?? null;
+        }
+        $minimum = AddonGate::minimum_from_notice( $notice );
+        if ( null === $minimum ) {
+            return;
+        }
+
+        $stopped = [];
+        foreach ( AddonGate::active_versions() as $slug => $version ) {
+            if ( AddonGate::asks_gate( $version ) && AddonGate::compare( $version, $minimum ) < 0 && ! AddonGate::can_update( $slug ) ) {
+                $stopped[ $slug ] = $version;
+            }
+        }
+        $names = AddonGate::names( $stopped );
+        if ( empty( $names ) ) {
+            return;
+        }
+        /* translators: %s: add-on names with versions, e.g. Bookster Group 3.4.0 */
+        echo '<br>' . esc_html( sprintf( __( 'This update turns off %s: its license can\'t get the version it needs. Renew it first, or contact support.', 'bookster' ), implode( ', ', $names ) ) );
+    }
+
+    /** Not dismissible: until the add-on is updated, its features are missing from the booking form. */
+    public function render_legacy_addons_notice() {
+        if ( ! current_user_can( Caps::MANAGE_SHOP_SETTINGS_CAP ) ) {
+            return;
+        }
+        $names = AddonsService::get_instance()->get_legacy_addon_names();
+        if ( empty( $names ) ) {
+            return;
+        }
+        ?>
+        <div class="notice notice-warning">
+            <p>
+                <?php
+                /* translators: %s: add-on names with versions, e.g. Bookster Custom Fields 3.2.0 */
+                echo esc_html( sprintf( __( 'These Bookster addons are too old for this version of Bookster and are turned off on the booking form until you update them: %s.', 'bookster' ), implode( ', ', $names ) ) );
+                ?>
+                <a href="<?php echo esc_url( admin_url( 'plugins.php?plugin_status=upgrade' ) ); ?>"><?php esc_html_e( 'Update now', 'bookster' ); ?></a>
+            </p>
+        </div>
+        <?php
     }
 
     public function marketing_notice_for_free_version() {

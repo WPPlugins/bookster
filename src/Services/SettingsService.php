@@ -32,6 +32,8 @@ class SettingsService extends BaseService {
 
     private $public_data;
     private $manager_data;
+    /** @var bool */
+    private $loading = false;
 
     /** @var EmailSettingsService */
     private $email_settings_service;
@@ -66,8 +68,9 @@ class SettingsService extends BaseService {
             'licenseInfo'                => $public_license_info,
 
             'paymentGateway'             => [
-                'later' => true === $payment_settings['payment-later']['enabled'] ? PaymentGatewayEnum::LATER : null,
-                'now'   => null,
+                'later'   => $this->is_pay_later_enabled() ? PaymentGatewayEnum::LATER : null,
+                'now'     => null,
+                'choices' => [],
             ],
 
             'agentBookingEditableFields' => $this->get_agent_booking_editable_fields(),
@@ -89,8 +92,14 @@ class SettingsService extends BaseService {
             'dismissedTips'       => $this->get_dismissed_tips(),
         ];
 
-        $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
-        $this->manager_data = apply_filters( 'bookster_manager_data', $this->manager_data );
+        // Before `init`, a filter that reads the data it is building must not see it forgotten and rebuild it.
+        $this->loading = true;
+        try {
+            $this->public_data  = apply_filters( 'bookster_public_data', $this->public_data );
+            $this->manager_data = apply_filters( 'bookster_manager_data', $this->manager_data );
+        } finally {
+            $this->loading = false;
+        }
     }
 
     public function get_public_data() {
@@ -98,7 +107,9 @@ class SettingsService extends BaseService {
             $this->load_data();
         }
 
-        return $this->public_data;
+        $public_data = $this->public_data;
+        $this->forget_before_init();
+        return $public_data;
     }
 
     public function get_manager_data() {
@@ -106,11 +117,21 @@ class SettingsService extends BaseService {
             $this->load_data();
         }
 
-        return $this->manager_data;
+        $manager_data = $this->manager_data;
+        $this->forget_before_init();
+        return $manager_data;
+    }
+
+    /** Add-ons hook the data filters and register gateways while plugins load; a read before `init` must not keep a copy without them. */
+    private function forget_before_init(): void {
+        if ( ! $this->loading && ! did_action( 'init' ) ) {
+            $this->public_data  = null;
+            $this->manager_data = null;
+        }
     }
 
     /**
-     * Feature tip screens the current user dismissed. Stored in WordPress core's
+     * Addon hints the current user hid. Stored in WordPress core's
      * `dismissed_wp_pointers` user meta (written by the `dismiss-wp-pointer` ajax action).
      *
      * @return string[]
@@ -355,6 +376,11 @@ class SettingsService extends BaseService {
             array_replace_recursive( SettingsData::DEFAULT_PERMISSION_SETTINGS, $stored ),
             $stored
         );
+    }
+
+    /** Read from the saved setting, not the public data: Pay later's switch is checked while that data is built. */
+    public function is_pay_later_enabled(): bool {
+        return true === ( $this->get_payment_settings()['payment-later']['enabled'] ?? null );
     }
 
     private function get_payment_settings() {

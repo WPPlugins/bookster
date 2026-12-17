@@ -275,6 +275,9 @@ class LocationsSection implements TransferSection {
                 $errors[] = "$key must be a list or an object.";
             }
         }
+        if ( ! empty( $location['weekly_schedule_enabled'] ) && is_array( $location['weekly_schedule'] ?? null ) ) {
+            $errors = array_merge( $errors, Rows::schedule_errors( $location['weekly_schedule'], 'weekly_schedule', 'schedule' ) );
+        }
 
         return array_merge(
             $errors,

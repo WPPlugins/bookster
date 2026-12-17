@@ -2,6 +2,7 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Auth\RestAuth;
 use Bookster\Services\AddonsService;
 use Bookster\Features\License\LicenseHelper;
 
@@ -22,6 +23,45 @@ class AddonsController extends BaseRestController {
     }
 
     protected function init_hooks() {
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addons/directory',
+            [
+                [
+                    'methods'             => 'GET',
+                    'callback'            => [ $this, 'exec_get_directory' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addons/(?P<slug>[a-z-]+)/used-by',
+            [
+                [
+                    'methods'             => 'GET',
+                    'callback'            => [ $this, 'exec_get_used_by' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/addons/(?P<slug>[a-z-]+)/enabled',
+            [
+                [
+                    'methods'             => 'POST',
+                    'callback'            => [ $this, 'exec_set_enabled' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                    'args'                => [
+                        'enabled' => [
+                            'type'     => 'boolean',
+                            'required' => true,
+                        ],
+                    ],
+                ],
+            ]
+        );
         register_rest_route(
             self::REST_NAMESPACE,
             '/addon/activate',
@@ -191,6 +231,21 @@ class AddonsController extends BaseRestController {
         }
 
         return activate_plugin( $plugin_name );
+    }
+
+    public function exec_get_directory( $request ) {
+        return $this->exec_read( fn() => $this->addons_service->get_directory(), $request );
+    }
+
+    public function exec_get_used_by( $request ) {
+        return $this->exec_read( fn() => $this->addons_service->get_used_by( $request->get_param( 'slug' ) ), $request );
+    }
+
+    public function exec_set_enabled( $request ) {
+        return $this->exec_write(
+            fn() => $this->addons_service->set_enabled( (string) $request->get_param( 'slug' ), (bool) $request->get_param( 'enabled' ) ),
+            $request
+        );
     }
 
     public function exec_activate_addon( $request ) {

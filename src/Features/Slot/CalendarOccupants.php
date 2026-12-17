@@ -2,6 +2,7 @@
 
 namespace Bookster\Features\Slot;
 
+use Bookster\Features\Booking\BookedRange;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Models\DTOs\BookedAppointmentDTO;
 use Bookster\Services\AppointmentsService;
@@ -71,13 +72,8 @@ class CalendarOccupants {
 
     private static function booked_rows( string $start_iso, string $end_iso, string $column, string $alias, int $id ): array {
         $appointments = AppointmentsService::get_instance()->query_booked_appts_with_info(
-            [
-                'datetime_start' => [
-                    'operator' => 'BETWEEN',
-                    'min'      => "{$start_iso} 00:00:00",
-                    'max'      => "{$end_iso} 23:59:59",
-                ],
-                'in_args'        => [
+            BookedRange::where( "{$start_iso} 00:00:00", "{$end_iso} 23:59:59" ) + [
+                'in_args' => [
                     $column       => [
                         'values'      => [ $id ],
                         'placeholder' => '%d',

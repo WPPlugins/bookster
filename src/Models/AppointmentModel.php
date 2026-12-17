@@ -191,19 +191,20 @@ class AppointmentModel extends DataModel {
     }
 
     /**
-     * Hidden staff_note and bookings.
-     * Only get the one booking with current customer_id.
+     * Hidden staff_note and bookings; `booking` is the one booking of this customer the caller means.
      *
-     * @param int $customer_id
+     * A customer may hold a canceled booking beside a new one in the same appointment
+     * (rejoining a group session), so with no id the latest active booking wins.
+     *
+     * @param int      $customer_id
+     * @param int|null $booking_id  The booking to show; null picks the customer's latest active one, else their latest one.
      */
-    public function to_array_for_customer_role( $customer_id ) {
+    public function to_array_for_customer_role( $customer_id, ?int $booking_id = null ) {
         $arr = $this->to_array();
         if ( isset( $arr['bookings'] ) && ! empty( $arr['bookings'] ) ) {
-            foreach ( $arr['bookings'] as $booking ) {
-                if ( $booking['customer_id'] === $customer_id ) {
-                    $arr['booking'] = $booking;
-                    break;
-                }
+            $picked = self::pick_customer_booking( $arr['bookings'], (int) $customer_id, $booking_id );
+            if ( null !== $picked ) {
+                $arr['booking'] = $picked;
             }
         }
 
@@ -215,6 +216,49 @@ class AppointmentModel extends DataModel {
         unset( $arr['staff_note'] );
 
         return apply_filters( 'bookster_appointment_to_array_for_customer_role', $arr, $this, $customer_id );
+    }
+
+    /**
+     * @param array<int,array<string,mixed>> $bookings
+     * @param int                            $customer_id
+     * @param int|null                       $booking_id
+     * @return array<string,mixed>|null
+     */
+    public static function pick_customer_booking( array $bookings, int $customer_id, ?int $booking_id = null ): ?array {
+        $own = array_values( array_filter( $bookings, static fn( $b ) => (int) $b['customer_id'] === $customer_id ) );
+        if ( null !== $booking_id ) {
+            foreach ( $own as $booking ) {
+                if ( (int) $booking['booking_id'] === $booking_id ) {
+                    return $booking;
+                }
+            }
+        }
+        if ( empty( $own ) ) {
+            return null;
+        }
+        usort( $own, static fn( $a, $b ) => (int) $b['booking_id'] <=> (int) $a['booking_id'] );
+        foreach ( $own as $booking ) {
+            if ( BookStatusEnum::CANCELED !== $booking['book_status'] ) {
+                return $booking;
+            }
+        }
+        return $own[0];
+    }
+
+    /**
+     * Its service or one of its agents is deactivated. Needs the `_service` and `_agents` relations
+     * (`find_by_id_with_info`); without them nothing reads as deactivated.
+     */
+    public function has_inactive_part(): bool {
+        if ( $this->service && false === $this->service->activated ) {
+            return true;
+        }
+        foreach ( $this->agents as $agent ) {
+            if ( false === $agent->activated ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -22,9 +22,7 @@
             "booking_unit": "slot",
             "description": "IronPeak Turf Arena, Westbrook City",
             "tagline": "Full-size 11-a-side pitch on premium artificial turf.",
-            "tags": [
-              "Football"
-            ],
+            "tags": ["Football"],
             "highlights": [
               "Full-size FIFA-quality turf pitch",
               "Two changing rooms with showers",
@@ -48,9 +46,7 @@
             "booking_unit": "slot",
             "description": "Northshore Active Park",
             "tagline": "Sprung-floor indoor court with regulation net height.",
-            "tags": [
-              "Volleyball"
-            ],
+            "tags": ["Volleyball"],
             "highlights": [
               "Regulation 18 x 9 m sprung court",
               "Adjustable net for men's, women's and youth play",
@@ -70,9 +66,7 @@
             "booking_unit": "slot",
             "description": "Falcon Ridge Sports Complex, Westbrook City",
             "tagline": "Groomed diamond with dugouts, bullpen and scoreboard.",
-            "tags": [
-              "Baseball"
-            ],
+            "tags": ["Baseball"],
             "highlights": [
               "Freshly groomed infield and chalked lines",
               "Two dugouts and a warm-up bullpen",
@@ -92,9 +86,7 @@
             "booking_unit": "slot",
             "description": "Falcon Ridge Athletic Park",
             "tagline": "Water-based turf field built for fast field hockey.",
-            "tags": [
-              "Hockey"
-            ],
+            "tags": ["Hockey"],
             "highlights": [
               "Water-based synthetic turf",
               "Goals, cones and practice balls",
@@ -114,9 +106,7 @@
             "booking_unit": "slot",
             "description": "Harbourview Athletic Park, Westbrook City",
             "tagline": "Floodlit stadium pitch with 500-seat spectator stand.",
-            "tags": [
-              "Football"
-            ],
+            "tags": ["Football"],
             "highlights": [
               "LED floodlights for night matches",
               "500-seat covered spectator stand",
@@ -136,9 +126,7 @@
             "booking_unit": "slot",
             "description": "Eastgate Sports Centre, Westbrook City",
             "tagline": "Full hardwood court with glass backboards and shot clocks.",
-            "tags": [
-              "Basketball"
-            ],
+            "tags": ["Basketball"],
             "highlights": [
               "Full-length maple hardwood court",
               "Glass backboards and shot clocks",
@@ -165,9 +153,7 @@
             "booking_unit": "slot",
             "description": "Riverside Tennis Club",
             "tagline": "Outdoor hard court resurfaced every season.",
-            "tags": [
-              "Tennis"
-            ],
+            "tags": ["Tennis"],
             "highlights": [
               "Acrylic hard court with fresh line markings",
               "Ball machine available on request",
@@ -191,9 +177,7 @@
             "booking_unit": "slot",
             "description": "Harbourview Athletic Park, Westbrook City",
             "tagline": "Panoramic glass-walled doubles court, indoors year-round.",
-            "tags": [
-              "Padel"
-            ],
+            "tags": ["Padel"],
             "highlights": [
               "Panoramic glass-walled court",
               "Four rental rackets and a can of balls",
@@ -213,9 +197,7 @@
             "booking_unit": "slot",
             "description": "Northshore Active Park",
             "tagline": "Draft-free hall with cushioned courts for singles or doubles.",
-            "tags": [
-              "Badminton"
-            ],
+            "tags": ["Badminton"],
             "highlights": [
               "Cushioned synthetic court surface",
               "Glare-free lighting and no drafts",
@@ -242,9 +224,7 @@
             "booking_unit": "slot",
             "description": "Falcon Ridge Trailhead, Westbrook City",
             "tagline": "A guided 4-mile loop with views over the valley.",
-            "tags": [
-              "Hiking"
-            ],
+            "tags": ["Hiking"],
             "highlights": [
               "Certified trail guide for the whole loop",
               "Trekking poles and a water bottle",
@@ -264,9 +244,7 @@
             "booking_unit": "slot",
             "description": "Redstone Desert Park",
             "tagline": "Guided ATV ride across open dunes and desert tracks.",
-            "tags": [
-              "Quad Biking"
-            ],
+            "tags": ["Quad Biking"],
             "highlights": [
               "Safety briefing and practice lap",
               "Helmet, goggles and gloves provided",
@@ -290,9 +268,7 @@
             "booking_unit": "slot",
             "description": "Northshore Lake Reserve",
             "tagline": "Calm-water stand-up paddleboarding with a lake instructor.",
-            "tags": [
-              "Paddleboarding"
-            ],
+            "tags": ["Paddleboarding"],
             "highlights": [
               "Board, paddle and life vest included",
               "Short land lesson before launch",
@@ -315,15 +291,8 @@
         "priority": 10,
         "job_title": "Head Coach, Field Sports",
         "bio": "Ryan coached high school football and baseball for 12 years before joining the club. He runs team practices, scrimmages and pre-season conditioning.",
-        "tags": [
-          "Football",
-          "Baseball"
-        ],
-        "highlights": [
-          "USSF D License",
-          "12 years coaching high school teams",
-          "CPR and First Aid certified"
-        ],
+        "tags": ["Football", "Baseball"],
+        "highlights": ["USSF D License", "12 years coaching high school teams", "CPR and First Aid certified"],
         "social_links": [
           {
             "service": "instagram",
@@ -393,14 +362,8 @@
         "priority": 10,
         "job_title": "Basketball & Volleyball Coach",
         "bio": "Daniel played college basketball and now leads indoor court sessions for youth and adult teams, with a focus on footwork and team play.",
-        "tags": [
-          "Basketball",
-          "Volleyball"
-        ],
-        "highlights": [
-          "Former NCAA Division II guard",
-          "USA Volleyball Level 1 coach"
-        ],
+        "tags": ["Basketball", "Volleyball"],
+        "highlights": ["Former NCAA Division II guard", "USA Volleyball Level 1 coach"],
         "social_links": [
           {
             "service": "instagram",
@@ -470,14 +433,8 @@
         "priority": 10,
         "job_title": "Field Hockey & Football Coach",
         "bio": "Sofia is a former regional field hockey captain who coaches skills clinics and small-sided games for players of all levels.",
-        "tags": [
-          "Hockey",
-          "Football"
-        ],
-        "highlights": [
-          "USA Field Hockey Level 2 coach",
-          "Former regional team captain"
-        ],
+        "tags": ["Hockey", "Football"],
+        "highlights": ["USA Field Hockey Level 2 coach", "Former regional team captain"],
         "transient_avatar_url": "https://demo.wpbookster.com/wp-content/uploads/bookster-assets/templates/sport/agent-sofia-alvarez-avatar.webp",
         "available_services": [
           {
@@ -541,15 +498,8 @@
         "priority": 10,
         "job_title": "Racket Sports Coach",
         "bio": "Emma coaches tennis, padel and badminton, from first lessons to competitive doubles strategy.",
-        "tags": [
-          "Tennis",
-          "Padel",
-          "Badminton"
-        ],
-        "highlights": [
-          "PTR certified tennis professional",
-          "8 years teaching racket sports"
-        ],
+        "tags": ["Tennis", "Padel", "Badminton"],
+        "highlights": ["PTR certified tennis professional", "8 years teaching racket sports"],
         "social_links": [
           {
             "service": "instagram",
@@ -619,11 +569,7 @@
         "priority": 10,
         "job_title": "Outdoor Adventure Guide",
         "bio": "Marcus leads every hike, quad bike and paddleboard trip, briefing each group on safety before heading out.",
-        "tags": [
-          "Hiking",
-          "Quad Biking",
-          "Paddleboarding"
-        ],
+        "tags": ["Hiking", "Quad Biking", "Paddleboarding"],
         "highlights": [
           "Wilderness First Responder",
           "ACA certified paddleboard instructor",
@@ -700,92 +646,39 @@
           "containerSlug": "fullWidth"
         },
         "settingsColor": {
-          "presetName": "lime",
+          "presetName": "theme:brandy-foreground",
+          "themeColor": {
+            "slug": "brandy-foreground",
+            "hex": "#0B0B0D"
+          },
           "bindingPalette": {
-            "primary": [
-              "preset"
-            ],
-            "primary2": [
-              "preset"
-            ],
-            "foreground": [
-              "preset"
-            ],
-            "foreground2": [
-              "preset"
-            ],
-            "foreground3": [
-              "preset"
-            ],
-            "foreground4": [
-              "preset"
-            ],
-            "background4": [
-              "preset"
-            ],
-            "background3": [
-              "preset"
-            ],
-            "background2": [
-              "preset"
-            ],
-            "background": [
-              "preset"
-            ]
+            "primary": ["preset"],
+            "primary2": ["preset"],
+            "primaryForeground": ["value", "#CCFB55"],
+            "foreground": ["value", "#0B0B0D"],
+            "foreground2": ["value", "#565754"],
+            "foreground3": ["value", "#8A8B87"],
+            "foreground4": ["value", "#C9CAC6"],
+            "background4": ["value", "#ECEEE8"],
+            "background3": ["value", "#F6F7F3"],
+            "background2": ["value", "#E9EAE6"],
+            "background": ["preset"]
           },
           "templateColors": {
-            "primary": [
-              "binding",
-              "primary"
-            ],
-            "primaryHover": [
-              "binding",
-              "primary2"
-            ],
-            "primaryActive": [
-              "binding",
-              "primary2"
-            ],
-            "surfaceHeading": [
-              "binding",
-              "foreground"
-            ],
-            "surfaceBody": [
-              "binding",
-              "foreground2"
-            ],
-            "surfaceBackground": [
-              "binding",
-              "background"
-            ],
-            "surfaceBackgroundHover": [
-              "binding",
-              "background"
-            ],
-            "surfaceBorder": [
-              "binding",
-              "background2"
-            ],
-            "surfaceBorderHover": [
-              "binding",
-              "primary2"
-            ],
-            "dropHeading": [
-              "binding",
-              "foreground3"
-            ],
-            "dropBody": [
-              "binding",
-              "foreground4"
-            ],
-            "dropBackground": [
-              "binding",
-              "background3"
-            ],
-            "dropBorder": [
-              "binding",
-              "background4"
-            ]
+            "primary": ["binding", "primary"],
+            "primaryHover": ["binding", "primary2"],
+            "primaryActive": ["binding", "primary2"],
+            "selectedRing": ["binding", "primaryForeground"],
+            "surfaceHeading": ["binding", "foreground"],
+            "surfaceBody": ["binding", "foreground2"],
+            "surfaceBackground": ["binding", "background"],
+            "surfaceBackgroundHover": ["binding", "background"],
+            "surfaceBorder": ["binding", "background2"],
+            "surfaceBorderHover": ["binding", "primary2"],
+            "dropHeading": ["binding", "foreground3"],
+            "dropBody": ["binding", "foreground4"],
+            "dropBackground": ["binding", "background3"],
+            "dropBorder": ["binding", "background4"]
           }
         },
         "settingsStyler": {
@@ -815,7 +708,8 @@
           }
         },
         "advanced": {
-          "customCss": "[data-selected=true] { outline-color: #CCFB55 !important; }"
+          "customCss": "",
+          "keepBrandReadable": false
         }
       }
     }

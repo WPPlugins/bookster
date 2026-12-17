@@ -4,6 +4,7 @@ namespace Bookster\Controllers;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Logger;
+use Bookster\Features\RecordPages\RecordPageSettings;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SetupWizardService;
 use Bookster\Services\SettingsService;
@@ -416,15 +417,30 @@ class SetupWizardController extends BaseRestController {
      */
     public function setup_welcome( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
+        if ( ! is_array( $json_params ) ) {
+            return new \WP_Error( 'invalid_params', 'The welcome step needs a JSON object.', [ 'status' => 400 ] );
+        }
+
+        // Checked before any save, so a refused slug leaves the other steps unsaved too.
+        $general = null;
+        if ( array_key_exists( 'general', $json_params ) ) {
+            $general = RecordPageSettings::sanitize_slugs( $json_params['general'] );
+            if ( is_wp_error( $general ) ) {
+                return $general;
+            }
+        }
 
         if ( isset( $json_params['schedule'] ) ) {
             $this->settings_service->update_schedule_settings( $json_params['schedule'] );
+            do_action( 'bookster_update_schedule_settings', [ 'schedule' => $json_params['schedule'] ] );
         }
-        if ( isset( $json_params['general'] ) ) {
-            $this->settings_service->update_general_settings( $json_params['general'] );
+        if ( null !== $general ) {
+            $this->settings_service->update_general_settings( $general );
+            do_action( 'bookster_update_general_settings', [ 'general' => $json_params['general'] ] );
         }
         if ( isset( $json_params['payment'] ) ) {
             $this->settings_service->update_payment_settings( $json_params['payment'] );
+            do_action( 'bookster_update_payment_settings', [ 'payment' => $json_params['payment'] ] );
         }
 
         // The site timezone is a WordPress setting: Bookster managers may lack `manage_options`.

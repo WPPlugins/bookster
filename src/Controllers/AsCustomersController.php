@@ -1,6 +1,9 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Models\BookingModel;
+use Bookster\Features\Record\RecordTypes;
+use Bookster\Services\RecordRefsService;
 use Bookster\Models\Database\WhereArgs;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\CustomersService;
@@ -9,6 +12,7 @@ use Bookster\Services\BookingsService;
 use Bookster\Services\BookingEventService;
 use Bookster\Services\SettingsService;
 use Bookster\Features\Auth\RestAuth;
+use Bookster\Features\Auth\CustomerOwnership;
 use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Errors\SlotUnavailableException;
@@ -159,6 +163,27 @@ class AsCustomersController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
+            '/as-customer/(?P<customer_id>\d+)/refs',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_ref' ],
+                    'permission_callback' => [ RestAuth::class, 'require_login' ],
+                    'args'                => array_merge(
+                        $customer_id_args,
+                        [
+                            'code' => [
+                                'type'     => 'string',
+                                'required' => true,
+                            ],
+                        ]
+                    ),
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
             '/as-customer/(?P<customer_id>\d+)/appointments/(?P<appointment_id>\d+)/details',
             [
                 [
@@ -207,11 +232,19 @@ class AsCustomersController extends BaseRestController {
         $customer = $this->customers_service->find_one_with_info( [ 'email' => $current_user->user_email ] );
 
         if ( null === $customer ) {
-            // create new customer record
+            // Names default to the account's: a package buy makes the record without a form, and insert() with
+            // auto-linking needs both as strings.
+            $update_args         += [
+                'first_name' => (string) $current_user->first_name,
+                'last_name'  => (string) $current_user->last_name,
+            ];
             $update_args['email'] = $current_user->user_email;
             $customer             = $this->customers_service->insert( $update_args );
         } else {
-            // customer record already existed
+            // A record linked to another live user stays theirs, as on every customer route.
+            if ( CustomerOwnership::DENY === $this->customers_service->ownership_of( $customer, $current_user ) ) {
+                throw new ForbiddenException( "You don't have Permisson to do this !!" );
+            }
             $customer->update( $update_args );
         }
 
@@ -267,6 +300,36 @@ class AsCustomersController extends BaseRestController {
         return [
             'appointment' => $data[0],
         ];
+    }
+
+    public function exec_get_ref( \WP_REST_Request $request ) {
+        return $this->exec_read( [ $this, 'get_ref' ], $request );
+    }
+
+    /**
+     * The customer's own booking by its ref, or their first booking of their own order.
+     *
+     * @param \WP_REST_Request $request
+     */
+    public function get_ref( \WP_REST_Request $request ) {
+        $customer_id = (int) $request->get_param( 'customer_id' );
+        $this->customers_service->require_customer_is_current_user( $customer_id );
+
+        $found = RecordRefsService::get_instance()->search(
+            (string) $request->get_param( 'code' ),
+            function ( string $type, int $id ) use ( $customer_id ) {
+                if ( RecordTypes::BOOKING !== $type && RecordTypes::ORDER !== $type ) {
+                    return false;
+                }
+                $row = RecordTypes::BOOKING === $type ? BookingModel::find( $id ) : OrderModel::find( $id );
+                return null !== $row && (int) $row->customer_id === $customer_id;
+            }
+        );
+        if ( null !== $found && RecordTypes::ORDER === $found['type'] ) {
+            $bookings                = OrdersService::get_instance()->get_bookings( $found['id'] );
+            $found['appointment_id'] = $bookings ? (int) $bookings[0]->appointment_id : null;
+        }
+        return $found;
     }
 
     public function patch_appointment_note( \WP_REST_Request $request ) {
@@ -346,6 +409,10 @@ class AsCustomersController extends BaseRestController {
         }
 
         $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        // The picker lists active agents only; staff may still move it.
+        if ( $old_appointment->has_inactive_part() ) {
+            throw new ForbiddenException( __( "This appointment can't be rescheduled online. Please contact us to change it.", 'bookster' ) );
+        }
 
         $min_hours = (int) ( $permissions_settings['customers_reschedule_min_hours_before'] ?? 24 );
         $now       = PlacementRequestBuilder::now();
@@ -373,6 +440,15 @@ class AsCustomersController extends BaseRestController {
             );
         }
         $check = $this->booking_placement_service->check( (int) $old_booking->booking_id, $datetime_start, $agent_id, 'customer' );
+        SlotEnforcementService::reject_customer_canceled(
+            $check['conflicts'],
+            'customer',
+            [
+                'customer_id'    => $customer_id,
+                'appointment_id' => $old_appointment->appointment_id,
+                'datetime_start' => $datetime_start,
+            ]
+        );
         if ( SlotEnforcementService::must_reject(
             [
                 'result' => [ 'conflicts' => $check['conflicts'] ],

@@ -2,10 +2,13 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Utils\AgentLock;
+use Bookster\Features\Utils\DbTransaction;
 use Bookster\Features\Errors\Interfaces\ResponsableException;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Logger;
-use Bookster\Services\TriggerService;
+use Bookster\Features\Payment\PaymentGateway;
+use Bookster\Features\Payment\RefundableGateway;
+use Bookster\Services\Payments\RefundService;
 
 /**
  * Base Rest API Controller
@@ -47,20 +50,13 @@ abstract class BaseRestController {
      * @return \WP_REST_Response|\WP_Error
      */
     public function exec_write( $callback, $request ) {
-        global $wpdb;
-
-        $trigger_mark = TriggerService::get_instance()->mark();
         try {
-            $wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB
-            if ( is_callable( $callback ) ) {
-                $response = $callback( $request );
-            }
-            if ( false === $wpdb->query( 'COMMIT' ) ) { // phpcs:ignore WordPress.DB
-                throw new \Exception( esc_html( 'Error Saving Data: ' . $wpdb->last_error ) );
-            }
+            $response = DbTransaction::run(
+                function () use ( $callback, $request ) {
+                    return is_callable( $callback ) ? $callback( $request ) : null;
+                }
+            );
         } catch ( \Throwable $ex ) {
-            $wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB
-            TriggerService::get_instance()->discard_since( $trigger_mark );
             Logger::log_throwable( $ex );
 
             if ( $ex instanceof ResponsableException ) {
@@ -71,6 +67,36 @@ abstract class BaseRestController {
         }
 
         return rest_ensure_response( $response );
+    }
+
+    /**
+     * A payment gateway's webhook. Events about refunds go to RefundService outside any DB transaction (it
+     * opens its own around the payment row lock); every other event goes to `$payment_event` in exec_write().
+     *
+     * @param PaymentGateway   $gateway       The add-on's gateway; a RefundableGateway is asked first.
+     * @param \WP_REST_Request $request
+     * @param callable         $payment_event ( $request ) => response data, for an event that isn't about refunds.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    public function exec_gateway_webhook( PaymentGateway $gateway, \WP_REST_Request $request, callable $payment_event ) {
+        if ( $gateway instanceof RefundableGateway ) {
+            $handled  = false;
+            $response = $this->exec_read(
+                function ( $request ) use ( $gateway, &$handled ) {
+                    $event = $gateway->parse_refund_event( $request );
+                    if ( null === $event ) {
+                        return null;
+                    }
+                    $handled = true;
+                    return [ 'message' => RefundService::get_instance()->consume_event( $gateway, $event ) > 0 ? 'Event processed' : 'Event ignored' ];
+                },
+                $request
+            );
+            if ( $handled || is_wp_error( $response ) ) {
+                return $response;
+            }
+        }
+        return $this->exec_write( $payment_event, $request );
     }
 
     /**

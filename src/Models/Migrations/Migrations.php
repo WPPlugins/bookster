@@ -41,6 +41,7 @@ class Migrations {
             '20240924_000001_v3_4'                      => [ self::class, 'migrate_v3_4' ],
             '20240925_000001_v3_4_prerelease'           => [ self::class, 'migrate_v3_4_prerelease' ],
             '20240926_000001_v3_4_service_rows'         => [ self::class, 'migrate_v3_4_service_rows' ],
+            V35Migration::SLUG                          => [ V35Migration::class, 'run' ],
         ];
     }
 
@@ -59,7 +60,9 @@ class Migrations {
         }
 
         foreach ( self::migrations() as $slug => $callback ) {
-            if ( $slug <= $last ) {
+            // A release's step migration runs again for steps added after a site ran its slug.
+            $stepped = is_array( $callback ) && is_subclass_of( $callback[0], StepMigration::class );
+            if ( $slug <= $last && ! ( $stepped && $callback[0]::pending() ) ) {
                 continue;
             }
             try {
@@ -81,8 +84,10 @@ class Migrations {
                 }
                 return false;
             }
-            $last = $slug;
-            update_option( self::LAST_OPTION, $last, false );
+            if ( $slug > $last ) {
+                $last = $slug;
+                update_option( self::LAST_OPTION, $last, false );
+            }
         }//end foreach
 
         delete_option( self::ERROR_OPTION );
@@ -97,8 +102,8 @@ class Migrations {
      * Each version_map entry must point to the LAST slug shipped in that release.
      * Update the entry whenever a new slug is added to an unreleased version's batch.
      *
-     * To re-run migrations in dev: delete bookster_last_migration AND reset
-     * bookster_core_db_version to an older version (e.g. 3.3.0), then reload admin.
+     * To re-run migrations in dev: delete bookster_last_migration (for a step migration's steps, its
+     * done-steps option) AND reset bookster_core_db_version to an older version (e.g. 3.3.0), then reload admin.
      */
     /** @param string $previous_version */
     private static function seed_from_version( string $previous_version ): string {
@@ -121,6 +126,7 @@ class Migrations {
 
         // Descending order — first match wins.
         $version_map = [
+            '3.5' => V35Migration::SLUG,
             '3.4' => '20240924_000001_v3_4',
             '3.3' => '20240101_000001_v3_3_book_status_schedule',
             '2.2' => '20230801_000001_v2_2_customer_id_nullable',
@@ -527,8 +533,8 @@ class Migrations {
      * customer_id 0 and never got a booking_id; they are matched when the appointment has
      * exactly one guest booking (several guests shared one row, so the value is unknown).
      * Invalid JSON and out-of-range values fall back to 1. Only bookings still at the default 1 seat
-     * are filled, so a re-run keeps seats an admin changed. The meta rows are left in place (bookings
-     * made from 3.4 on write none); delete them in v3.5.
+     * are filled, so a re-run keeps seats an admin changed. The meta rows are deleted by a later step,
+     * {@see V35Migration::delete_group_booking_meta()}.
      */
     public static function migrate_v3_4_booking_seats() {
         global $wpdb;

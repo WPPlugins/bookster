@@ -1,0 +1,1 @@
+import{cx as e}from"@bookster/components";function t({product:t,className:r}){return React.createElement("div",{className:e("bw:flex bw:size-12 bw:flex-none bw:items-center bw:justify-center bw:overflow-hidden bw:rounded-base bw:bg-primary/4","pro"===t.kind&&"bw:p-2",r)},React.createElement("img",{alt:"",src:t.logo,className:"bw:size-full"}))}export{t as A};

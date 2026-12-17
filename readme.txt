@@ -3,9 +3,9 @@ Contributors: bookster
 Donate link: https://wpbookster.com/
 Tags: appointment scheduling, appointment calendar, contact form, appointments, appointment booking
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.0
+Stable tag: 3.5.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -441,6 +441,34 @@ If Bookster helps your business, please leave us a review on WordPress.org! It t
 9. Easily navigate your scheduling dashboard, manage bookings, and view performance
 
 == Changelog ==
+
+= Dec 17, 2026 - Version 3.5.0 =
+- New: Refunds — refund all or part of a payment through Stripe or PayPal, or record a refund made outside Bookster; failed refunds wait on their own page to retry
+- New: Record payments taken in person, and see each appointment's full payment history
+- New: Offer Stripe and PayPal side by side at checkout
+- New: Notifications page — every email and text in one place, grouped by who gets it, with a message editor, preview and test send
+- New: Sent log of every email and text, with Resend for failed ones
+- New: Booking moved and Refund issued messages
+- New: Messages in the customer's language with WPML or Polylang
+- New: History tab on appointments and orders, also in the agent app — changes, messages sent and team comments
+- New: Booking and order refs, shown in emails, the dashboard and search
+- New: Addons page — see which addons run, set them up, and switch one off without losing its settings
+- New: Settings search finds a setting down to the field
+- New: Troubleshoot tools — copy your site details for support from Settings › Tools or with Report crash
+- Improvement: Find a time in the New Appointment form lists free times and fills in the date, time and agent
+- Improvement: Dashboard shows revenue, bookings and appointments compared with the previous period
+- Improvement: Settings grouped into Business, Payments and Advanced
+- Improvement: The booking form fits every phone screen, scrolls with the page and keeps each step's button in view
+- Improvement: Link the booking form's brand color to your theme, and pick a font pair
+- Improvement: Holidays as a list, with the calendar a click away
+- Improvement: Shortcode height option, like the block's Height
+- Improvement: Webhooks send a new body and signature, retry failed deliveries and keep a delivery log; receivers built for 3.4 need updating
+- Improvement: External API lists come in pages, a token can leave out customer data, `contact` replaces `guest_info`, and `paid_amount` records the amount paid
+- Fix: A holiday or day off saved as a working day with no hours keeps the weekly hours
+- Fix: The booking form keeps working next to addons older than 3.3
+- Fix: Changing an appointment's customer keeps the booking and its payments
+- Fix: A queued email or text is sent at most once
+- Fix: Service rows decide price and duration everywhere
 
 = Nov 9, 2026 - Version 3.4.0 =
 - New: Repeat booking — customers book a weekly series or a multi-night stay in one go (Recurring addon)

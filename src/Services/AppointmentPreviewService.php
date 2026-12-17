@@ -34,7 +34,7 @@ class AppointmentPreviewService extends BaseService {
     public function get_preview_appt_booking( $appointment_id, $customer_id, $preview_code ) {
         try {
             $preview_code_meta = $this->booking_metas_service->get_by_meta_key( $appointment_id, $customer_id, DataKey::BOOKING_META_PREVIEW_CODE );
-            if ( null === $preview_code_meta || $preview_code_meta->meta_value !== $preview_code ) {
+            if ( null === $preview_code_meta || ! is_string( $preview_code ) || ! hash_equals( (string) $preview_code_meta->meta_value, $preview_code ) ) {
                 return false;
             }
 

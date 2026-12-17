@@ -1,0 +1,1 @@
+import{_ as __}from"./prefetch.helper-qGJd1Iso.js";const o=["Booking","Payment","Integration"],t={Booking:__("Booking","bookster"),Payment:__("Payments & Pricing","bookster"),Integration:__("Integrations","bookster")},e=["All",...o,"Updates"];export{t as A,e as T,o as a};

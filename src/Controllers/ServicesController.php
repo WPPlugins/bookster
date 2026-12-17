@@ -5,6 +5,7 @@ use Bookster\Models\Database\WhereArgs;
 use Bookster\Services\ServicesCategoriesService;
 use Bookster\Services\ServicesService;
 use Bookster\Features\Auth\PublicScope;
+use Bookster\Features\RecordPages\ServicePage;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 
@@ -134,11 +135,13 @@ class ServicesController extends BaseRestController {
 
     public function get_services_group_by_category() {
         $services = $this->services_service->find_where_with_info( [] );
-        $services = array_map(
-            function( $service ) {
-                return $service->to_array();
-            },
-            $services
+        $services = $this->with_page_urls(
+            array_map(
+                function( $service ) {
+                    return $service->to_array();
+                },
+                $services
+            )
         );
 
         $categories = $this->categories_service->find_where(
@@ -186,9 +189,17 @@ class ServicesController extends BaseRestController {
             $services
         );
         return [
-            'data'  => $data,
+            'data'  => $this->with_page_urls( $data ),
             'total' => $total,
         ];
+    }
+
+    /**
+     * @param array[] $services
+     * @return array[]
+     */
+    private function with_page_urls( array $services ): array {
+        return ServicePage::get_instance()->with_page_urls( $services, 'service_id' );
     }
 
     public function count_services( \WP_REST_Request $request ) {
@@ -198,12 +209,12 @@ class ServicesController extends BaseRestController {
 
     public function get_service( \WP_REST_Request $request ) {
         $data = $this->services_service->find_by_id_with_info( $request->get_param( 'service_id' ) );
-        return $data->to_array();
+        return $this->with_page_urls( [ $data->to_array() ] )[0];
     }
 
     public function post_service( \WP_REST_Request $request ) {
         $service = $this->services_service->insert( $request->get_json_params() );
-        return $service->to_array();
+        return $this->with_page_urls( [ $service->to_array() ] )[0];
     }
 
     public function patch_service( \WP_REST_Request $request ) {
@@ -211,7 +222,7 @@ class ServicesController extends BaseRestController {
             $request->get_param( 'service_id' ),
             $request->get_json_params()
         );
-        return $service->to_array();
+        return $this->with_page_urls( [ $service->to_array() ] )[0];
     }
 
     public function patch_service_update_position( \WP_REST_Request $request ) {
@@ -222,7 +233,7 @@ class ServicesController extends BaseRestController {
             $args['position']
         );
 
-        return $service_data->to_array();
+        return $this->with_page_urls( [ $service_data->to_array() ] )[0];
     }
 
     public function delete_service( \WP_REST_Request $request ) {

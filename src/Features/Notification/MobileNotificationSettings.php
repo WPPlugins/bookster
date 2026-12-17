@@ -30,7 +30,7 @@ class MobileNotificationSettings {
      */
     public static function defaults() {
         $all = [
-            'enabled'    => self::FILTER_ENABLED,
+            'enabled'     => self::FILTER_ENABLED,
             'enabled_ids' => [],
         ];
 
@@ -181,7 +181,7 @@ class MobileNotificationSettings {
         }
 
         return [
-            'enabled'    => $value['enabled'],
+            'enabled'     => $value['enabled'],
             'enabled_ids' => self::FILTER_ENABLED_BY_ID === $value['enabled'] ? array_values( array_unique( $ids ) ) : [],
         ];
     }

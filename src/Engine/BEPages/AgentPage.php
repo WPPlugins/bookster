@@ -18,6 +18,8 @@ class AgentPage {
     private $auth_service;
 
     public const MENU_SLUG = 'bookster-agent';
+    // A person, so an agent who is also a manager tells My Bookster from Bookster.
+    public const MENU_ICON = 'dashicons-businessperson';
     private $page_suffix   = null;
 
     /** Hooks Initialization */
@@ -47,7 +49,7 @@ class AgentPage {
         if ( empty( $this->auth_service->get_agent_record_of_current_user() ) ) {
             return;
         }
-        $icon  = '<span class="ab-icon dashicons-before dashicons-calendar" aria-hidden="true"></span>';
+        $icon  = ManagerPage::admin_bar_icon( self::MENU_ICON );
         $title = '<span class="ab-label" aria-hidden="true">' . __( 'My Bookster', 'bookster' ) . '</span>';
 
         $wp_admin_bar->add_node(
@@ -106,7 +108,7 @@ class AgentPage {
             $default_cap,
             self::MENU_SLUG,
             [ $this, 'render_agent_page' ],
-            'dashicons-calendar',
+            self::MENU_ICON,
             30
         );
 

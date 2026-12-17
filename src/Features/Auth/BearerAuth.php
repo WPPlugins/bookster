@@ -16,7 +16,7 @@ class BearerAuth {
     private const SKIPPED_PREFIXES = [ '/bookster/v1/external/', '/bookster/v1/auth/token/' ];
 
     private const CAPS_DENIED_TO_TOKENS = [ Caps::MANAGE_SHOP_SETTINGS_CAP, Caps::MANAGE_AGENT_SETTINGS_CAP ];
-    private const TOKEN_CAP_PREFIX = 'bookster_';
+    private const TOKEN_CAP_PREFIX      = 'bookster_';
 
     /** @var int|null */
     private static $token_user_id = null;

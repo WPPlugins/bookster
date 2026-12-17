@@ -2,6 +2,8 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Errors\InvalidArgumentException;
+use Bookster\Features\Errors\NotFoundException;
+use Bookster\Features\Logger;
 use Bookster\Services\CustomersService;
 use Bookster\Services\AuthService;
 use Bookster\Services\SettingsService;
@@ -174,58 +176,80 @@ class AuthController extends BaseRestController {
         return $result;
     }
 
+    /**
+     * Gives a guest who just booked a WordPress account, linked to their customer record.
+     * Public route: the email must match a customer on the appointment and the preview code must be
+     * that booking's, which only the guest's confirmation page and email carry.
+     *
+     * @param \WP_REST_Request $request
+     */
     public function create_account( $request ) {
-        $args           = $request->get_json_params();
-        $email          = $args['email'];
-        $appointment_id = $args['appointment_id'];
-        $preview_code   = $args['preview_code'];
+        $args           = (array) $request->get_json_params();
+        $email          = is_string( $args['email'] ?? null ) ? $args['email'] : '';
+        $appointment_id = is_numeric( $args['appointment_id'] ?? null ) ? (int) $args['appointment_id'] : 0;
+        $preview_code   = is_string( $args['preview_code'] ?? null ) ? $args['preview_code'] : '';
 
-        $unauthorized_error = new \WP_Error(
-            'bookster_unauthorized',
-            __( 'Sorry, do not have permission to create account.', 'bookster' ),
-            [ 'status' => 403 ]
-        );
+        // One answer for every refusal, so a caller can't tell which appointments or customers exist.
+        // Only refusals past the input checks are logged: anyone can post to this route.
+        $refuse = function ( string $reason ) use ( $appointment_id ) {
+            if ( ! in_array( $reason, [ 'settings', 'input', 'user_exists' ], true ) ) {
+                Logger::log_warning(
+                    'Guest account creation refused',
+                    [
+                        'reason'         => $reason,
+                        'appointment_id' => $appointment_id,
+                    ]
+                );
+            }
+            return new \WP_Error(
+                'bookster_unauthorized',
+                __( 'Sorry, do not have permission to create account.', 'bookster' ),
+                [ 'status' => 403 ]
+            );
+        };
 
         $account_settings = $this->settings_service->get_permissions_settings()['account'];
         if ( true !== $account_settings['enable_guest_booking'] || true !== $account_settings['allow_account_create_when_booking'] ) {
-            return $unauthorized_error;
+            return $refuse( 'settings' );
+        }
+        if ( '' === $email || $appointment_id <= 0 || '' === $preview_code ) {
+            return $refuse( 'input' );
+        }
+        if ( false !== get_user_by( 'email', $email ) ) {
+            return $refuse( 'user_exists' );
         }
 
-        $user = get_user_by( 'email', $email );
-        if ( false !== $user ) {
-            return $unauthorized_error;
+        try {
+            $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
+        } catch ( NotFoundException $e ) {
+            return $refuse( 'appointment' );
         }
 
-        $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        if ( null === $appointment ) {
-            return $unauthorized_error;
-        }
-
-        $customer = false;
+        $customer = null;
         foreach ( $appointment->bookings as $appt_booking ) {
             // Guest bookings have no customer record to attach an account to.
             if ( empty( $appt_booking->customer_id ) ) {
                 continue;
             }
             if ( $appt_booking->customer->email === $email ) {
-                $customer = $this->customers_service->find_by_id_with_info( $appt_booking->customer->customer_id );
+                $customer = $this->customers_service->find_by_id_with_info( (int) $appt_booking->customer_id );
                 break;
             }
         }
-        if ( false === $customer ) {
-            return $unauthorized_error;
+        if ( null === $customer ) {
+            return $refuse( 'email' );
+        }
+        // A linked customer already has an account; a new one would take the record from it.
+        if ( ! empty( $customer->wp_user_id ) ) {
+            return $refuse( 'linked' );
         }
 
         $preview_code_meta = $this->booking_metas_service->get_by_meta_key( $appointment_id, $customer->customer_id, DataKey::BOOKING_META_PREVIEW_CODE );
-        if ( null === $preview_code_meta || $preview_code_meta->meta_value !== $preview_code ) {
-            return $unauthorized_error;
+        if ( null === $preview_code_meta || ! hash_equals( (string) $preview_code_meta->meta_value, $preview_code ) ) {
+            return $refuse( 'preview_code' );
         }
 
-        // Validation Passed
-        $first_name = $customer->first_name;
-        $last_name  = $customer->last_name;
-
-        $wp_user_id = $this->customers_service->connect( $email, $first_name, $last_name );
+        $wp_user_id = $this->customers_service->connect( $email, $customer->first_name, $customer->last_name );
         do_action( 'register_new_user', $wp_user_id );
 
         $this->customers_service->update( $customer->customer_id, [ 'wp_user_id' => $wp_user_id ] );

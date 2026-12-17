@@ -11,8 +11,9 @@ class WpErrorException extends \Exception implements ResponsableException {
     /** @var \WP_Error */
     private $inner_error;
 
+    // The message reaches the log row a rejected request leaves.
     public function __construct( \WP_Error $inner_error ) {
-
+        parent::__construct( $inner_error->get_error_message() );
         $this->inner_error = $inner_error;
     }
 

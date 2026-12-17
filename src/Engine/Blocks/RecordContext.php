@@ -9,9 +9,9 @@ use Bookster\Services\QueryCacheService;
 class RecordContext {
 
     /**
-     * Collection templates give their items only their own id, so inside a template the record is unambiguous. Single
-     * blocks add their id to the page's context; service comes first so a Single Service on an agent page reads the
-     * service.
+     * A collection item keeps the ids around it (an agent card on a service page has both), so its own record, named
+     * by `bookster/recordKey`, comes first. Elsewhere service comes first, so a Single Service on an agent page reads
+     * the service.
      *
      * @param \WP_Block $block
      * @return object|null Service, agent or location model.
@@ -20,16 +20,26 @@ class RecordContext {
         $context  = $block->context;
         $query_id = $context['bookster/queryId'] ?? null;
         $cache    = QueryCacheService::get_instance();
+        $keys     = [ 'bookster/serviceId', 'bookster/agentId', 'bookster/locationId' ];
+        if ( in_array( $context['bookster/recordKey'] ?? '', $keys, true ) ) {
+            $keys = array_unique( array_merge( [ $context['bookster/recordKey'] ], $keys ) );
+        }
 
-        if ( ! empty( $context['bookster/serviceId'] ) ) {
-            return $cache->get_service( (int) $context['bookster/serviceId'], $query_id );
-        }
-        if ( ! empty( $context['bookster/agentId'] ) ) {
-            return $cache->get_agent( (int) $context['bookster/agentId'], $query_id );
-        }
-        if ( ! empty( $context['bookster/locationId'] ) && class_exists( '\Bookster_Location\Services\QueryCacheService' ) ) {
-            $location = \Bookster_Location\Services\QueryCacheService::get_instance()->get_location( (int) $context['bookster/locationId'], $query_id );
-            return $location && $location->activated ? $location : null;
+        foreach ( $keys as $key ) {
+            $id = (int) ( $context[ $key ] ?? 0 );
+            if ( ! $id ) {
+                continue;
+            }
+            if ( 'bookster/serviceId' === $key ) {
+                return $cache->get_service( $id, $query_id );
+            }
+            if ( 'bookster/agentId' === $key ) {
+                return $cache->get_agent( $id, $query_id );
+            }
+            if ( class_exists( '\Bookster_Location\Services\QueryCacheService' ) ) {
+                $location = \Bookster_Location\Services\QueryCacheService::get_instance()->get_location( $id, $query_id );
+                return $location && $location->activated ? $location : null;
+            }
         }
         return null;
     }

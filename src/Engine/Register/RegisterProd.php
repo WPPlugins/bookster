@@ -25,9 +25,8 @@ class RegisterProd {
                 if ( isset( $file_metadata['isEntry'] ) && $file_metadata['isEntry'] === true && isset( $file_metadata['name'] ) && isset( $file_metadata['file'] ) ) {
                     $handle = '@bookster/' . $file_metadata['name'];
                     if ( in_array( $handle, $valid_entries, true ) ) {
-                        $deps = apply_filters( 'bookster_scripts_module_dependencies', $core_deps, $handle );
+                        $deps = apply_filters( 'bookster_scripts_module_dependencies', ScriptName::with_admin_libs( $core_deps, $handle ), $handle );
                         wp_register_script_module( $handle, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/' . $file_metadata['file'], $deps, null );
-                        // wp_set_script_translations( $handle, 'bookster', BOOKSTER_PLUGIN_PATH . 'languages' );
                         if ( function_exists( 'wp_set_script_module_translations' ) ) {
                             wp_set_script_module_translations( $handle, 'bookster', BOOKSTER_PLUGIN_PATH . 'languages' );
                         }

@@ -153,12 +153,36 @@ class CustomersService extends BaseService {
         $assignment_meta_table  = AssignmentMetaModel::get_tablename();
         $booking_table          = BookingModel::get_tablename();
         $booking_meta_table     = BookingMetaModel::get_tablename();
-        $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
+        // Money rows outlive the customer; gateway meta holds only the provider's ids.
+        if ( false === TransactionModel::update_where( [ 'customer_id' => null ], [ 'customer_id' => $customer_id ] ) ) {
+            throw new \Exception( esc_html( 'Error Unlinking Customer Payments: ' . $wpdb->last_error ) );
+        }
+        /**
+         * A customer is being removed: an add-on removes what belongs to them (package purchases) in the
+         * same database write. Money rows already lost the customer and stay.
+         *
+         * @param int $customer_id
+         */
+        do_action( 'bookster_customer_deleted', $customer_id );
+        // Every booking in the appointments the query below deletes, other customers' too.
+        $booking_ids = array_map(
+            'intval',
+            $wpdb->get_col( // phpcs:ignore WordPress.DB
+                $wpdb->prepare(
+                    "SELECT DISTINCT booking_of_appointment.booking_id FROM $booking_table as booking
+                    JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = booking.appointment_id
+                    WHERE booking.customer_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    $customer_id
+                )
+            )
+        );
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleting', $booking_ids, $customer_id );
         $query  = $wpdb->prepare(
             "DELETE customer, customer_meta, booking,
-                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
+                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment
             FROM $customer_table as customer
             LEFT JOIN $customer_meta_table as customer_meta ON customer_meta.customer_id = customer.customer_id
 
@@ -171,13 +195,14 @@ class CustomersService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE customer.customer_id=%d",
             $customer_id
         );
         $result = $this->exec_wpdb_query( $query, 'Deleting Customer' );
         OrdersService::get_instance()->delete_empty_orders();
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleted', $booking_ids, $customer_id );
         return $result;
     }
 

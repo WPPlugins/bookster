@@ -1,0 +1,1 @@
+import{Tabs as t}from"@bookster/components";import{booksterHooks as o,HOOK_NAMES as e}from"@bookster/hooks";import{useParams as r}from"@bookster/utils-admin";function s(){var s;const n=(null==(s=r()["*"])?void 0:s.split("/")[0])??"";return React.createElement(t,{value:n},o.applyFilters(e.settings.TabsContent,[]))}export{s as default};

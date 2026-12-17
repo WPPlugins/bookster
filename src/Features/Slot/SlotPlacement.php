@@ -106,6 +106,13 @@ class SlotPlacement {
                         'with'  => $occupant['appointment_id'],
                     ];
                 }
+                if ( PlacementCore::holds_canceled( $occupant, $request ) ) {
+                    $conflicts[] = [
+                        'code'  => 'customer_canceled',
+                        'layer' => 'appointment',
+                        'with'  => $occupant['appointment_id'],
+                    ];
+                }
                 continue;
             }
             if ( ! PlacementCore::occupies( $occupant, $request['busy_condition'], $request['moving_booking_ids'] ) ) {
@@ -198,7 +205,8 @@ class SlotPlacement {
     }
 
     /**
-     * First joinable occupant; failing that, the first one that matches but has no seats left.
+     * First joinable occupant without a canceled booking of the requester; failing that, the first
+     * joinable one with it; failing that, the first one that matches but has no seats left.
      *
      * @param array $request
      * @return array{index: int, full: bool}|null Index into $request['agent_occupants'].
@@ -208,23 +216,33 @@ class SlotPlacement {
             return null;
         }
 
-        $full = null;
+        $canceled = null;
+        $full     = null;
         foreach ( $request['agent_occupants'] as $index => $occupant ) {
             if ( $occupant['real_start'] !== $request['start'] ) {
                 continue;
             }
             $reason = PlacementCore::can_join( $occupant, $request )['reason'];
-            if ( null === $reason ) {
+            if ( null === $reason && ! PlacementCore::holds_canceled( $occupant, $request ) ) {
                 return [
                     'index' => $index,
                     'full'  => false,
                 ];
+            }
+            if ( null === $reason && null === $canceled ) {
+                $canceled = $index;
             }
             if ( 'seats' === $reason && null === $full ) {
                 $full = $index;
             }
         }
 
+        if ( null !== $canceled ) {
+            return [
+                'index' => $canceled,
+                'full'  => false,
+            ];
+        }
         return null === $full ? null : [
             'index' => $full,
             'full'  => true,

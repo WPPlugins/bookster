@@ -33,38 +33,41 @@ class DaySchedule {
         $year_key = DateMath::get_year_key( $date_iso );
         $day_key  = DateMath::get_month_day_key( $date_iso );
 
-        $agent_day_off = self::normalize_holiday_option( $schedule['dayoff'][ $year_key ][ $day_key ] ?? null );
-        if ( $agent_day_off !== null ) {
-            return [
-                'isDayOff'    => $agent_day_off['isDayOff'],
-                'dayOffLabel' => $agent_day_off['name'],
-                'periods'     => $agent_day_off['isDayOff'] ? [] : ( $agent_day_off['periods'] ?? [] ),
-            ];
-        }
-
         $specific_year_holiday = $schedule['holiday']['specific_year'][ $year_key ][ $day_key ] ?? null;
         $every_year_holiday    = $schedule['holiday']['every_year'][ $day_key ] ?? null;
-        $site_holiday          = self::normalize_holiday_option( $specific_year_holiday ?? $every_year_holiday );
-        if ( $site_holiday !== null ) {
+        $entry                 = self::normalize_holiday_option( $schedule['dayoff'][ $year_key ][ $day_key ] ?? null )
+            ?? self::normalize_holiday_option( $specific_year_holiday ?? $every_year_holiday );
+
+        if ( $entry !== null && ( $entry['isDayOff'] || ! empty( $entry['periods'] ) ) ) {
             return [
-                'isDayOff'    => $site_holiday['isDayOff'],
-                'dayOffLabel' => $site_holiday['name'],
-                'periods'     => $site_holiday['isDayOff'] ? [] : ( $site_holiday['periods'] ?? [] ),
+                'isDayOff'    => $entry['isDayOff'],
+                'dayOffLabel' => $entry['name'],
+                'periods'     => $entry['isDayOff'] ? [] : $entry['periods'],
             ];
         }
 
+        $weekly = $schedule['weekly'];
         if ( ! empty( $schedule['weeklyPattern'] ) ) {
-            $pattern_index           = self::get_week_pattern_index(
+            $pattern_index = self::get_week_pattern_index(
                 $date_iso,
                 $schedule['weeklyPattern']['startOn'],
                 count( $schedule['weeklyPattern']['patternSchedule'] )
             );
-            $weekly_pattern_schedule = $schedule['weeklyPattern']['patternSchedule'][ $pattern_index ];
-
-            return self::resolve_from_weekly( $weekly_pattern_schedule, $weekday );
+            $weekly        = $schedule['weeklyPattern']['patternSchedule'][ $pattern_index ];
         }
 
-        return self::resolve_from_weekly( $schedule['weekly'], $weekday );
+        // A working-day entry with no hours of its own keeps the weekly hours, as the booking form
+        // shows it. The JS side takes the weekly periods without the weekday's `working` flag;
+        // mirrored for parity.
+        if ( $entry !== null ) {
+            return [
+                'isDayOff'    => false,
+                'dayOffLabel' => $entry['name'],
+                'periods'     => $weekly[ $weekday ]['periods'] ?? [],
+            ];
+        }
+
+        return self::resolve_from_weekly( $weekly, $weekday );
     }
 
     private static function resolve_from_weekly( array $weekly, int $weekday ): array {

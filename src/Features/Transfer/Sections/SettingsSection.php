@@ -6,6 +6,7 @@ use Bookster\Features\Transfer\SectionResult;
 use Bookster\Features\Transfer\SettingsPolicy;
 use Bookster\Features\Transfer\TransferSection;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Services\EmailSettingsService;
 use Bookster\Services\SettingsService;
 
 /**
@@ -26,6 +27,13 @@ class SettingsSection implements TransferSection {
         'service'  => [ 'serviceId', IdMap::SERVICE ],
         'agent'    => [ 'agentId', IdMap::AGENT ],
         'location' => [ 'locationId', IdMap::LOCATION ],
+    ];
+
+    /** Notice options => the service that keeps only their edited text. */
+    private const NOTICE_TEXT_OPTIONS = [
+        EmailSettingsService::CORE_SETTINGS_EMAIL_OPTION => EmailSettingsService::class,
+        'bookster_core_settings_twilio'                  => 'Bookster_Twilio\Services\TwilioSettingsService',
+        'bookster_reminder_settings'                     => 'Bookster_Reminder\Services\ReminderService',
     ];
 
     public function key(): string {
@@ -92,6 +100,10 @@ class SettingsSection implements TransferSection {
                 SettingsService::get_instance()->update_permissions_settings( $value );
             } else {
                 update_option( $option, $value );
+            }
+            // An export from before 3.5 holds every default text; its upgrade has already run here.
+            if ( isset( self::NOTICE_TEXT_OPTIONS[ $option ] ) && class_exists( self::NOTICE_TEXT_OPTIONS[ $option ] ) ) {
+                call_user_func( [ self::NOTICE_TEXT_OPTIONS[ $option ], 'get_instance' ] )->drop_saved_defaults();
             }
             $result->add_imported( 'option', $option );
         }//end foreach

@@ -13,12 +13,6 @@ use Bookster\Services\SettingsService;
  */
 class RecordFields {
 
-    /** @var array<int, string>|null */
-    private static $agent_page_urls = null;
-
-    /** @var array<int, string>|null */
-    private static $service_page_urls = null;
-
     /**
      * @param string      $key
      * @param array       $args
@@ -49,10 +43,7 @@ class RecordFields {
             case 'image':
                 return $service->cover_id ? (string) wp_get_attachment_image_url( $service->cover_id, 'large' ) : '';
             case 'page_url':
-                if ( null === self::$service_page_urls ) {
-                    self::$service_page_urls = ServicePage::get_instance()->urls( 'publish' );
-                }
-                return (string) ( self::$service_page_urls[ $service_id ] ?? '' );
+                return (string) ( ServicePage::get_instance()->urls( 'publish' )[ $service_id ] ?? '' );
             case 'book_label':
                 return self::text( self::book_label( (string) $service->name, $args['format'] ?? 'book' ), $attribute );
         }//end switch
@@ -82,10 +73,7 @@ class RecordFields {
             case 'photo':
                 return $agent->avatar_id ? (string) wp_get_attachment_image_url( $agent->avatar_id, 'medium_large' ) : '';
             case 'profile_url':
-                if ( null === self::$agent_page_urls ) {
-                    self::$agent_page_urls = AgentBookingPage::get_all_agent_page_urls( 'publish' );
-                }
-                return (string) ( self::$agent_page_urls[ $agent_id ] ?? '' );
+                return (string) ( AgentBookingPage::get_all_agent_page_urls( 'publish' )[ $agent_id ] ?? '' );
             case 'book_label':
                 return self::text( self::book_label( (string) $agent->first_name, $args['format'] ?? 'book_with' ), $attribute );
         }

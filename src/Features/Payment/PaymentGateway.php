@@ -17,6 +17,8 @@ interface PaymentGateway {
     const FEATURE_SERIES = 'series';
     /** Feature for `supports()`: the customer approves a session (`create_session()`) before the charge. */
     const FEATURE_SESSION = 'session';
+    /** Feature for `supports()`: a saved booking's failed or pending payment can be charged again with new details (`charge()` on its transaction). */
+    const FEATURE_RETRY = 'retry';
 
     /** @return string The `payment_gateway` value, e.g. `payment-stripe`. */
     public function id(): string;

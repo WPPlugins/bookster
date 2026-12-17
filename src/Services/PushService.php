@@ -40,6 +40,8 @@ class PushService extends BaseService {
     public const HELD_SUMMARY_TYPE = 'held_summary';
     /** A push held by notifications being off or a sign-out must not arrive days later. */
     private const MAX_HOLD_SECONDS = DAY_IN_SECONDS;
+    /** Seconds a writer waits for another to finish with a user's held list. */
+    private const HELD_LOCK_TIMEOUT = 2;
 
     /** @var array[] */
     private $pending = [];
@@ -126,16 +128,56 @@ class PushService extends BaseService {
         $this->pending[] = $message;
     }
 
+    /**
+     * A busy lock drops the push, as a failed send does: the in-app list still has it.
+     *
+     * @param int    $user_id
+     * @param string $scope
+     * @param array  $notification
+     * @param int    $agent_id
+     */
     private function hold( int $user_id, string $scope, array $notification, int $agent_id ) {
-        $held   = self::get_held( $user_id );
-        $held[] = [
-            'id'         => (int) $notification['id'],
-            'created_at' => $notification['created_at'] ?? null,
-            'scope'      => $scope,
-            'agent_id'   => $agent_id,
-            'held_at'    => time(),
-        ];
-        update_user_meta( $user_id, self::HELD_META_KEY, $held );
+        $written = self::with_held_lock(
+            $user_id,
+            function () use ( $user_id, $scope, $notification, $agent_id ) {
+                $held   = self::get_held( $user_id );
+                $held[] = [
+                    'id'         => (int) $notification['id'],
+                    'created_at' => $notification['created_at'] ?? null,
+                    'scope'      => $scope,
+                    'agent_id'   => $agent_id,
+                    'held_at'    => time(),
+                ];
+                return update_user_meta( $user_id, self::HELD_META_KEY, $held );
+            }
+        );
+        if ( null !== $written ) {
+            SendPushTask::get_instance()->schedule_release();
+        }
+    }
+
+    /**
+     * A request holding a push and the release cron both rewrite the user's whole list, so one would drop
+     * what the other added. A MySQL session lock, as in {@see \Bookster\Features\Utils\AgentLock}, frees
+     * itself if the process dies. Lock names are server-wide, so the name carries the site.
+     *
+     * @param  int      $user_id
+     * @param  callable $callback Reads and writes the list.
+     * @return mixed The callback's result, or null when the lock stayed busy and the callback did not run.
+     */
+    private static function with_held_lock( int $user_id, callable $callback ) {
+        global $wpdb;
+        $lock_name = 'bookster_push_held_' . substr( md5( $wpdb->dbname . $wpdb->prefix ), 0, 8 ) . '_' . $user_id;
+        if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock_name, self::HELD_LOCK_TIMEOUT ) ) ) { // phpcs:ignore WordPress.DB
+            return null;
+        }
+        try {
+            // Another process wrote the list since this request may have cached it.
+            wp_cache_delete( $user_id, 'user_meta' );
+            return $callback();
+        } finally {
+            $wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock_name ) ); // phpcs:ignore WordPress.DB
+        }
     }
 
     /**
@@ -147,27 +189,50 @@ class PushService extends BaseService {
         return is_array( $held ) ? $held : [];
     }
 
-    /** Sends what can go out now for every user with held pushes. Run by the release task. */
+    /**
+     * Sends what can go out now for every user with held pushes. Run by the release task.
+     *
+     * @return bool Whether pushes are still held, so the task runs again.
+     */
     public function release_held() {
         if ( null === $this->relay_service->get_connected_account() ) {
-            return;
+            return false;
         }
+        $still_held = false;
+        foreach ( self::held_user_ids() as $user_id ) {
+            // A busy list counts as waiting.
+            $waits      = self::with_held_lock( $user_id, fn() => $this->release_held_for_user( $user_id ) );
+            $still_held = $still_held || false !== $waits;
+        }
+        return $still_held;
+    }
+
+    /** Whether a release has anything to do: pushes held on a site connected to the relay. */
+    public function has_held(): bool {
+        return null !== $this->relay_service->get_connected_account() && ! empty( self::held_user_ids( 1 ) );
+    }
+
+    /**
+     * @param  int $limit -1 for all.
+     * @return int[]
+     */
+    private static function held_user_ids( int $limit = -1 ): array {
         $user_ids = get_users(
             [
                 'meta_key' => self::HELD_META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- held pushes are rare and short-lived.
                 'fields'   => 'ID',
+                'number'   => $limit,
             ]
         );
-        foreach ( $user_ids as $user_id ) {
-            $this->release_held_for_user( (int) $user_id );
-        }
+        return array_map( 'intval', $user_ids );
     }
 
     /**
      * Gone, read or too old is dropped. Sendable goes out. Anything else, such as still being in quiet hours or
      * notifications turned off for now, waits for the next run.
      *
-     * @param int $user_id
+     * @param  int $user_id
+     * @return bool Whether some wait.
      */
     private function release_held_for_user( int $user_id ) {
         $settings = $this->settings_service->get( $user_id );
@@ -198,6 +263,7 @@ class PushService extends BaseService {
         } elseif ( count( $sendable ) > 1 ) {
             $this->add_pending( self::build_held_summary( $user_id, count( $sendable ) ) );
         }
+        return ! empty( $waiting );
     }
 
     /**
@@ -250,18 +316,45 @@ class PushService extends BaseService {
      * @return array{user_id: int, title: string, body: string, data: array}
      */
     public static function build_message( int $user_id, array $notification ) {
-        $data = is_array( $notification['data'] ?? null ) ? $notification['data'] : [];
-        return [
+        $data    = is_array( $notification['data'] ?? null ) ? $notification['data'] : [];
+        $message = [
             'user_id' => $user_id,
             'title'   => self::fit( (string) $notification['title'], self::MAX_TITLE_CHARS, self::MAX_TITLE_BYTES ),
             'body'    => self::fit( (string) $notification['message'], self::MAX_BODY_CHARS, self::MAX_BODY_BYTES ),
-            'data'    => [
-                'id'             => (int) $notification['id'],
-                'type'           => (string) $notification['type'],
-                'date'           => $data['datetime_start'] ?? null,
-                'appointment_id' => isset( $data['appointment_id'] ) ? (int) $data['appointment_id'] : null,
-            ],
+            'data'    => array_merge(
+                [
+                    'id'             => (int) $notification['id'],
+                    'type'           => (string) $notification['type'],
+                    'date'           => $data['datetime_start'] ?? null,
+                    'appointment_id' => isset( $data['appointment_id'] ) ? (int) $data['appointment_id'] : null,
+                ],
+                self::build_text_data( $data )
+            ),
         ];
+        if ( is_string( $notification['locale'] ?? null ) ) {
+            $message['locale'] = $notification['locale'];
+        }
+        return $message;
+    }
+
+    /**
+     * @param  array $data
+     * @return array
+     */
+    private static function build_text_data( array $data ) {
+        $text = [];
+        if ( isset( $data['customer'] ) ) {
+                $text['customer'] = self::fit( (string) $data['customer'], self::MAX_TITLE_CHARS, self::MAX_TITLE_BYTES );
+        }
+
+        if ( isset( $data['license_name'] ) ) {
+            $text['license_name'] = self::fit( (string) $data['license_name'], self::MAX_TITLE_CHARS, self::MAX_TITLE_BYTES );
+        }
+
+        if ( isset( $data['count'] ) ) {
+            $text['count'] = (int) $data['count'];
+        }
+        return $text;
     }
 
     /**
@@ -274,10 +367,14 @@ class PushService extends BaseService {
     private static function build_held_summary( int $user_id, int $count ) {
         return [
             'user_id' => $user_id,
+            'locale'  => determine_locale(),
             'title'   => __( 'New notifications', 'bookster' ),
             /* translators: %d: number of notifications */
             'body'    => sprintf( _n( '%d notification during your quiet hours.', '%d notifications during your quiet hours.', $count, 'bookster' ), $count ),
-            'data'    => [ 'type' => self::HELD_SUMMARY_TYPE ],
+            'data'    => [
+                'type'  => self::HELD_SUMMARY_TYPE,
+                'count' => $count,
+            ],
         ];
     }
 

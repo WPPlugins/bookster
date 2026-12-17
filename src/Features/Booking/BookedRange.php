@@ -7,7 +7,7 @@ use Bookster\Features\Errors\InvalidArgumentException;
  * The time range of a booked-appointments read: both ends `Y-m-d H:i:s`, forward, at most
  * 400 days, so one request can't page through a customer's or agent's whole history.
  *
- * @parity none — request validation, no TS counterpart.
+ * @parity none — request validation and query args, no TS counterpart.
  */
 class BookedRange {
 
@@ -36,5 +36,20 @@ class BookedRange {
             throw new InvalidArgumentException( 'The range must run forward and span at most 400 days.' );
         }
         return [ $min, $max ];
+    }
+
+    /**
+     * @param string $min 'Y-m-d H:i:s'.
+     * @param string $max 'Y-m-d H:i:s'.
+     * @return array Args for AppointmentsService::query_booked_appts_with_info().
+     */
+    public static function where( string $min, string $max ): array {
+        return [
+            'datetime_start' => [
+                'operator' => 'BETWEEN',
+                'min'      => $min,
+                'max'      => $max,
+            ],
+        ];
     }
 }

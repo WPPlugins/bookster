@@ -11,7 +11,6 @@ use Bookster\Models\BookingModel;
 use Bookster\Models\BookingMetaModel;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
-use Bookster\Models\TransactionModel;
 use Bookster\Features\License\ProFeatures;
 use Bookster\Features\Slot\ServiceLength;
 use Bookster\Features\Slot\ServiceRows;
@@ -274,12 +273,24 @@ class ServicesService extends BaseService {
         $assignment_meta_table  = AssignmentMetaModel::get_tablename();
         $booking_table          = BookingModel::get_tablename();
         $booking_meta_table     = BookingMetaModel::get_tablename();
-        $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
+        $booking_ids = array_map(
+            'intval',
+            $wpdb->get_col( // phpcs:ignore WordPress.DB
+                $wpdb->prepare(
+                    "SELECT booking.booking_id FROM $booking_table as booking
+                    JOIN $appointment_table as appointment ON appointment.appointment_id = booking.appointment_id
+                    WHERE appointment.service_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    $service_id
+                )
+            )
+        );
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleting', $booking_ids, 0 );
         $query  = $wpdb->prepare(
             "DELETE service, service_meta, available_agent_service,
-                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
+                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment
             FROM $service_table as service
             LEFT JOIN $service_meta_table as service_meta ON service_meta.service_id = service.service_id
             LEFT JOIN $available_agent_service_table as available_agent_service ON available_agent_service.service_id = service.service_id
@@ -292,13 +303,14 @@ class ServicesService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE service.service_id=%d",
             $service_id
         );
         $result = $this->exec_wpdb_query( $query, 'Deleting Service' );
         OrdersService::get_instance()->delete_empty_orders();
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleted', $booking_ids, 0 );
 
         // Close the gap
         $this->exec_wpdb_query(

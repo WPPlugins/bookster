@@ -151,6 +151,22 @@ class PlacementCore {
     }
 
     /**
+     * The occupant has a canceled, non-moving booking of a requesting customer. Joining it would
+     * write a second booking for that customer and appointment, which the bookings table refuses.
+     *
+     * @param array $occupant SlotOccupant.
+     * @param array $request  ['customer_ids' => int[], 'moving_booking_ids' => int[]].
+     */
+    public static function holds_canceled( array $occupant, array $request ): bool {
+        foreach ( self::live_bookings( $occupant, $request['moving_booking_ids'] ) as $booking ) {
+            if ( 'canceled' === $booking['status'] && null !== $booking['customer_id'] && in_array( $booking['customer_id'], $request['customer_ids'], true ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 'whole' when every non-canceled booking moves (or the bookings are linked); 'split' otherwise.
      *
      * @param array $bookings           List of ['booking_id' => int, 'status' => string].

@@ -11,7 +11,7 @@
  * Plugin Name:       Bookster
  * Plugin URI:        https://wpbookster.com/
  * Description:       An awesome Booking system for WordPress.
- * Version:           3.4.0
+ * Version:           3.5.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            WPBookster
@@ -46,7 +46,7 @@ if ( defined( 'BOOKSTER_VERSION' ) ) {
     return;
 }//end if
 
-define( 'BOOKSTER_VERSION', '3.4.0' );
+define( 'BOOKSTER_VERSION', '3.5.0' );
 
 define( 'BOOKSTER_PLUGIN_FILE', __FILE__ );
 define( 'BOOKSTER_PLUGIN_PATH', plugin_dir_path( BOOKSTER_PLUGIN_FILE ) );
@@ -66,6 +66,29 @@ add_action(
     function() {
         load_plugin_textdomain( 'bookster', false, dirname( BOOKSTER_PLUGIN_BASENAME ) . '/languages' );
     }
+);
+
+/*
+ * WordPress loads one file per domain and locale, a wordpress.org language pack before the plugin's own,
+ * so an installed pack hides the bundled file even where the pack lacks most strings. Load the bundled
+ * file behind it; the pack's wording still wins. Runs on every load, so a locale switch gets both too.
+ */
+add_filter(
+    'override_load_textdomain',
+    function( $override, $domain, $mofile, $locale = null ) {
+        static $loading = false;
+        if ( $override || $loading || 'bookster' !== $domain || 0 !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
+            return $override;
+        }
+        $locale  = $locale ?? determine_locale();
+        $loading = true;
+        $loaded  = load_textdomain( $domain, $mofile, $locale );
+        $loaded  = load_textdomain( $domain, BOOKSTER_PLUGIN_PATH . "languages/bookster-{$locale}.mo", $locale ) || $loaded;
+        $loading = false;
+        return $loaded;
+    },
+    10,
+    4
 );
 
 function bookster_activate( $network_wide ) {

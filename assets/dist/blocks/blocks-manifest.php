@@ -364,7 +364,8 @@ return array(
 			'bookster/service',
 			'bookster/agentId',
 			'bookster/agent',
-			'bookster/queryId'
+			'bookster/queryId',
+			'bookster/recordKey'
 		),
 		'example' => array(
 			
@@ -588,6 +589,10 @@ return array(
 			)
 		),
 		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
 			'anchor' => true,
 			'html' => true,
 			'spacing' => array(
@@ -656,7 +661,8 @@ return array(
 			'bookster/agent',
 			'bookster/locationId',
 			'bookster/location',
-			'bookster/queryId'
+			'bookster/queryId',
+			'bookster/recordKey'
 		),
 		'example' => array(
 			
@@ -770,7 +776,8 @@ return array(
 			'bookster/agent',
 			'bookster/locationId',
 			'bookster/location',
-			'bookster/queryId'
+			'bookster/queryId',
+			'bookster/recordKey'
 		),
 		'example' => array(
 			
@@ -981,7 +988,18 @@ return array(
 			'queryId' => array(
 				'type' => 'string',
 				'default' => 'services-0'
+			),
+			'categoryScope' => array(
+				'type' => 'string',
+				'enum' => array(
+					'all',
+					'agent'
+				),
+				'default' => 'all'
 			)
+		),
+		'usesContext' => array(
+			'bookster/agentId'
 		),
 		'supports' => array(
 			'align' => array(
@@ -1739,7 +1757,8 @@ return array(
 		'usesContext' => array(
 			'bookster/agentId',
 			'bookster/agent',
-			'bookster/queryId'
+			'bookster/queryId',
+			'bookster/recordKey'
 		),
 		'example' => array(
 			
@@ -1861,7 +1880,8 @@ return array(
 			'bookster/service',
 			'bookster/agentId',
 			'bookster/agent',
-			'bookster/queryId'
+			'bookster/queryId',
+			'bookster/recordKey'
 		),
 		'example' => array(
 			

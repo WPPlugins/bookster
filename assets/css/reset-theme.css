@@ -38,7 +38,22 @@ html body[data-scroll-locked] {
   overflow-y: auto !important;
 }
 
-div.bookster-root :is(input, button, select, optgroup, textarea, label, legend) {
+div.bookster-root :is(button, input, select, optgroup, textarea) {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 0;
+}
+
+div.bookster-root :is(select, optgroup) {
+  color: inherit;
+}
+
+div.bookster-root :is(label, legend) {
   font-family: inherit;
 }
 

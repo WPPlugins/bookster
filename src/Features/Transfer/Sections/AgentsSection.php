@@ -19,7 +19,7 @@ use Bookster\Services\CleanService;
  * WP user links and agent meta (Google tokens, notifications) belong to the source site.
  * Exports from before v3.4 carry the job title as `tagline`.
  * Import skips an agent whose email already exists, except a demo agent a clean kept (CleanService::kept_ids()),
- * which a demo import updates. Callers keep agents out on the Free plan.
+ * which a demo import updates. A skipped agent's ref maps to the existing agent. Callers keep agents out on the Free plan.
  *
  * @method static AgentsSection get_instance()
  */
@@ -138,6 +138,10 @@ class AgentsSection implements TransferSection {
                 if ( ! empty( $existing ) && null === $kept_id ) {
                     $result->skip( $label, 'An agent with this email already exists.' );
                     self::link_skipped_agent( (int) $existing[0]->agent_id, $agent_data, $map, $label, $result );
+                    // Later sections' links to this agent (locations, coupons, field rules, auto-select) go to the existing one.
+                    if ( isset( $agent_data['ref'] ) ) {
+                        $map->set( IdMap::AGENT, $agent_data['ref'], (int) $existing[0]->agent_id );
+                    }
                     continue;
                 }
 
@@ -283,6 +287,13 @@ class AgentsSection implements TransferSection {
                 $errors[] = 'available_services must hold objects.';
                 break;
             }
+        }
+        // Checked only when in use, as the slot engine reads them.
+        if ( ! empty( $agent['weekly_schedule_enabled'] ) && is_array( $agent['weekly_schedule'] ?? null ) ) {
+            $errors = array_merge( $errors, Rows::schedule_errors( $agent['weekly_schedule'], 'weekly_schedule', 'schedule' ) );
+        }
+        if ( ! empty( $agent['dayoff_schedule_enabled'] ) && is_array( $agent['dayoff_schedule'] ?? null ) ) {
+            $errors = array_merge( $errors, Rows::schedule_errors( $agent['dayoff_schedule'], 'dayoff_schedule', 'dayoff' ) );
         }
 
         return array_merge(

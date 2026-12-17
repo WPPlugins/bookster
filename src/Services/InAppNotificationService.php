@@ -185,6 +185,7 @@ class InAppNotificationService extends BaseService {
             'title'      => $data['title'],
             'message'    => $data['message'],
             'data'       => $data['data'] ?? null,
+            'locale'     => determine_locale(),
             'created_at' => current_time( 'mysql' ),
             'read_at'    => null,
         ];
@@ -253,6 +254,7 @@ class InAppNotificationService extends BaseService {
             'title'      => $data['title'],
             'message'    => $data['message'],
             'data'       => $data['data'] ?? null,
+            'locale'     => determine_locale(),
             'created_at' => current_time( 'mysql' ),
             'read_at'    => null,
         ];

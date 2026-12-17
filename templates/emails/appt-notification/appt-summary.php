@@ -21,8 +21,8 @@ $service_name  = $this->placeholders['{service_name}'];
 ?>
 
 <p style="margin: 0 0 16px; font-size: 22px; font-weight: 600; text-align: center; color: <?php echo esc_attr( $primary_color ); ?>;">
-    <?php esc_html_e( 'Appointment', 'bookster' ); ?> <a href="<?php echo esc_attr( $appt_url ); ?>" target="_blank" style="color: inherit; text-decoration: underline;">
-        #<?php echo esc_html( $appt->appointment_id ); ?>
+    <?php esc_html_e( 'Booking', 'bookster' ); ?> <a href="<?php echo esc_attr( $appt_url ); ?>" target="_blank" style="color: inherit; text-decoration: underline;">
+        <?php echo esc_html( $this->placeholders['{booking_ref}'] ); ?>
     </a>
 </p>
     

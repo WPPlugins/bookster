@@ -66,26 +66,34 @@ class AsyncDispatcher extends BaseDispatcher {
     }
 
     protected function execute_tasks() {
-        $this->lock_process();
+        if ( ! $this->lock_process() ) {
+            return;
+        }
 
         // Flags to start next process when done
-        $need_await     = false;
-        $limit_exceeded = false;
+        $need_await = false;
 
         // Each process, run 3 queues
         $queues = $this->async_task_service->get_queues( $this->task_name, 3 );
 
-        foreach ( $queues as $index => $queue ) {
+        foreach ( $queues as $queue ) {
             $awaiting = $this->need_await( $queue );
             if ( $awaiting ) {
                 $need_await = true;
                 continue;
             }
 
-            $queue_items = $queue['queue_items'];
-            $queue_id    = $queue['queue_id'];
-
-            foreach ( $queue_items as $queue_item_id => $args ) {
+            foreach ( array_keys( $queue['queue_items'] ?? [] ) as $queue_item_id ) {
+                // A process whose item outlasted the lock finds another holding it: it stops.
+                if ( ! $this->renew_lock() ) {
+                    return;
+                }
+                // Taken off the stored queue before it runs, so no process runs it again: one that stops
+                // mid-item loses it, as an item that throws is dropped.
+                $args = $this->take_item( $queue['queue_id'], $queue_item_id );
+                if ( null === $args ) {
+                    continue;
+                }
                 try {
                     do_action( $this->task_name . '_callback', $args );
                 } catch ( \Throwable $ex ) {
@@ -93,24 +101,10 @@ class AsyncDispatcher extends BaseDispatcher {
                     Logger::log_throwable( $ex, true );
                 }
 
-                unset( $queue_items[ $queue_item_id ] );
-
                 if ( $this->is_limit_exceeded() ) {
-                    $limit_exceeded = true;
-                    break;
+                    break 2;
                 }
             }//end foreach
-
-            if ( ! empty( $queue_items ) ) {
-                $this->async_task_service->update_queue( $this->task_name, $queue_id, $queue_items );
-            } else {
-                unset( $queues[ $index ] );
-                $this->async_task_service->delete_queue( $this->task_name, $queue_id );
-            }
-
-            if ( $limit_exceeded ) {
-                break;
-            }
         }//end foreach
 
         $this->unlock_process();
@@ -170,7 +164,8 @@ class AsyncDispatcher extends BaseDispatcher {
             $memory_limit = '128M';
         }
 
-        if ( ! $memory_limit || -1 === $memory_limit ) {
+        // ini_get returns a string: '-1' is unlimited.
+        if ( ! $memory_limit || '-1' === (string) $memory_limit ) {
             // Unlimited, set to 32GB.
             $memory_limit = '32000M';
         }
@@ -180,20 +175,99 @@ class AsyncDispatcher extends BaseDispatcher {
 
     // Lock Region
 
-    protected function is_process_locked() {
-        if ( get_transient( $this->task_name . '_process_locked' ) ) {
-            return true;
-        }
-        return false;
+    /*
+     * The lock is one wp_options row, `<token>|<expires>|<renewals>`, read and written by SQL: a transient
+     * is read from this request's cache and set without checking, so two processes could both hold it.
+     */
+
+    /** @var string This process's lock token. */
+    protected $lock_token = '';
+    /** @var int */
+    protected $renewals = 0;
+
+    protected function lock_name(): string {
+        return $this->task_name . '_process_lock';
     }
 
-    public function lock_process() {
+    protected function lock_value(): string {
+        return $this->lock_token . '|' . ( time() + $this->lock_duration ) . '|' . ( ++$this->renewals );
+    }
+
+    protected function is_process_locked() {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $value = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $this->lock_name() ) );
+        return '' !== $value && (int) explode( '|', $value . '||' )[1] > time();
+    }
+
+    /** Takes the lock unless another process holds a live one. */
+    public function lock_process(): bool {
+        global $wpdb;
         $this->start_time = time();
-        set_transient( $this->task_name . '_process_locked', microtime(), $this->lock_duration );
+        $this->lock_token = wp_generate_password( 20, false );
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery
+        $taken = $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE {$wpdb->options} SET option_value = %s
+                WHERE option_name = %s AND CAST( SUBSTRING_INDEX( SUBSTRING_INDEX( option_value, '|', 2 ), '|', -1 ) AS UNSIGNED ) <= %d",
+                $this->lock_value(),
+                $this->lock_name(),
+                time()
+            )
+        );
+        if ( 1 !== $taken ) {
+            $taken = $wpdb->query(
+                $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} ( option_name, option_value, autoload ) VALUES ( %s, %s, 'no' )", $this->lock_name(), $this->lock_value() )
+            );
+        }
+        // phpcs:enable
+        return 1 === $taken;
+    }
+
+    /** Extends the lock for the next item. False when another process holds it now. */
+    protected function renew_lock(): bool {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        return 1 === $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value LIKE %s",
+                $this->lock_value(),
+                $this->lock_name(),
+                $wpdb->esc_like( $this->lock_token . '|' ) . '%'
+            )
+        );
     }
 
     protected function unlock_process() {
-        delete_transient( $this->task_name . '_process_locked' );
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query(
+            $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value LIKE %s", $this->lock_name(), $wpdb->esc_like( $this->lock_token . '|' ) . '%' )
+        );
+    }
+
+    /**
+     * Removes one item from its stored queue, read fresh from the database.
+     *
+     * @param string $queue_id
+     * @param string $queue_item_id
+     * @return array|null The item's args; null when it's no longer stored.
+     */
+    protected function take_item( string $queue_id, string $queue_item_id ) {
+        $name = $this->async_task_service->get_queue_option_name( $this->task_name, $queue_id );
+        wp_cache_delete( $name, 'options' );
+        $queue = get_option( $name );
+        if ( ! is_array( $queue ) || ! isset( $queue['queue_items'][ $queue_item_id ] ) ) {
+            return null;
+        }
+        $args = $queue['queue_items'][ $queue_item_id ];
+        unset( $queue['queue_items'][ $queue_item_id ] );
+        if ( $queue['queue_items'] ) {
+            update_option( $name, $queue, false );
+        } else {
+            delete_option( $name );
+        }
+        return $args;
     }
 
     // Dispatch Region

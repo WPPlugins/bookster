@@ -9,13 +9,18 @@ namespace Bookster\Features\Order;
  * Parity fixture: packages/booking/src/order/__fixtures__/orderPolicy.cases.json.
  *
  * A policy is stored on the order at creation and never edited. A value's meaning never changes;
- * new behavior gets a new value. Core ships `linked`; addons register more through the filter
- * `bookster_order_policies`, applied by callers.
+ * new behavior gets a new value. Core ships `linked` and `linked_v2`; addons register more through
+ * the filter `bookster_order_policies`, applied by callers.
  */
 class OrderPolicy {
 
-    const LINKED  = 'linked';
+    const LINKED = 'linked';
+    /** As `linked`, and staff may add to one booking. */
+    const LINKED_V2 = 'linked_v2';
+    /** What an unregistered value reads as: the strictest core policy. */
     const DEFAULT = self::LINKED;
+    /** What a new order gets unless its kind names another. */
+    const NEW_ORDER = self::LINKED_V2;
 
     const ACTION_STATUS = 'status';
     const ACTION_MOVE   = 'move';
@@ -27,6 +32,10 @@ class OrderPolicy {
      * series discount), so recalculating one alone can be wrong.
      */
     const ACTION_PRICE = 'price';
+    /**
+     * Add extras and adjustment lines on top of a booking's price lines, every stored line kept.
+     */
+    const ACTION_ADD = 'add';
 
     const ACTOR_STAFF    = 'staff';
     const ACTOR_CUSTOMER = 'customer';
@@ -41,30 +50,52 @@ class OrderPolicy {
     /** @return array<string, array<string, array<string, string>>> */
     public static function core_policies(): array {
         return [
-            self::LINKED => [
-                // Staff act on one booking (e.g. canceling one class); customers act on their purchase.
-                self::ACTION_STATUS => [
-                    self::ACTOR_STAFF    => self::SCOPE_CHILD,
-                    self::ACTOR_CUSTOMER => self::SCOPE_ORDER,
-                ],
-                self::ACTION_MOVE   => [
-                    self::ACTOR_STAFF    => self::SCOPE_CHILD,
-                    self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
-                ],
-                self::ACTION_DELETE => [
-                    self::ACTOR_STAFF    => self::SCOPE_ORDER,
-                    self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
-                ],
-                self::ACTION_EDIT   => [
-                    self::ACTOR_STAFF    => self::SCOPE_BLOCKED,
-                    self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
-                ],
-                self::ACTION_PRICE  => [
-                    self::ACTOR_STAFF    => self::SCOPE_BLOCKED,
-                    self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
-                ],
+            self::LINKED    => self::linked(),
+            self::LINKED_V2 => self::with_staff_add( self::linked() ),
+        ];
+    }
+
+    /** @return array<string, array<string, string>> */
+    private static function linked(): array {
+        return [
+            // Staff act on one booking (e.g. canceling one class); customers act on their purchase.
+            self::ACTION_STATUS => [
+                self::ACTOR_STAFF    => self::SCOPE_CHILD,
+                self::ACTOR_CUSTOMER => self::SCOPE_ORDER,
+            ],
+            self::ACTION_MOVE   => [
+                self::ACTOR_STAFF    => self::SCOPE_CHILD,
+                self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
+            ],
+            self::ACTION_DELETE => [
+                self::ACTOR_STAFF    => self::SCOPE_ORDER,
+                self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
+            ],
+            self::ACTION_EDIT   => [
+                self::ACTOR_STAFF    => self::SCOPE_BLOCKED,
+                self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
+            ],
+            self::ACTION_PRICE  => [
+                self::ACTOR_STAFF    => self::SCOPE_BLOCKED,
+                self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
+            ],
+            self::ACTION_ADD    => [
+                self::ACTOR_STAFF    => self::SCOPE_BLOCKED,
+                self::ACTOR_CUSTOMER => self::SCOPE_BLOCKED,
             ],
         ];
+    }
+
+    /**
+     * A policy's matrix with staff allowed to add to one booking: what an addon's `_v2` value builds on.
+     *
+     * @param array<string, array<string, string>> $matrix
+     * @return array<string, array<string, string>>
+     */
+    public static function with_staff_add( array $matrix ): array {
+        $matrix[ self::ACTION_ADD ][ self::ACTOR_STAFF ]    = self::SCOPE_CHILD;
+        $matrix[ self::ACTION_ADD ][ self::ACTOR_CUSTOMER ] = self::SCOPE_BLOCKED;
+        return $matrix;
     }
 
     /**
@@ -83,7 +114,7 @@ class OrderPolicy {
      * Move has no whole-order shift, so a move cell of `order` is `blocked`.
      *
      * @param string     $policy
-     * @param string     $action   status | move | delete | edit | price.
+     * @param string     $action   status | move | delete | edit | price | add.
      * @param string     $actor    staff | customer.
      * @param array|null $policies Registry; core policies when null.
      * @return string child | order | blocked.

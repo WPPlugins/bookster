@@ -1,7 +1,7 @@
 <?php
 namespace Bookster\Controllers;
 
-use Bookster\Features\Booking\BookedRange;
+use Bookster\Services\RecordRefsService;
 use Bookster\Models\Database\WhereArgs;
 use Bookster\Services\AppointmentsService;
 use Bookster\Services\OrdersService;
@@ -11,15 +11,18 @@ use Bookster\Services\AppointmentMetasService;
 use Bookster\Services\TransactionsService;
 use Bookster\Services\CustomersService;
 use Bookster\Services\ServicesService;
+use Bookster\Services\OrderGuardService;
 use Bookster\Services\StaffSlotCheckService;
 use Bookster\Services\EmailService;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
-use Bookster\Features\Booking\GuestInfo;
+use Bookster\Features\Booking\BookingContact;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\PaymentStatusEnum;
 use Bookster\Models\AppointmentModel;
+use Bookster\Controllers\Appointments\BookedAppointmentRoutesTrait;
+use Bookster\Controllers\Appointments\AppointmentBatchRoutesTrait;
 
 /**
  * API Controller for Appointment Models
@@ -28,6 +31,8 @@ use Bookster\Models\AppointmentModel;
  */
 class AppointmentsController extends BaseRestController {
     use SingletonTrait;
+    use BookedAppointmentRoutesTrait;
+    use AppointmentBatchRoutesTrait;
 
     /** @var AppointmentsService */
     private $appointments_service;
@@ -57,6 +62,24 @@ class AppointmentsController extends BaseRestController {
     }
 
     protected function init_hooks() {
+        register_rest_route(
+            self::REST_NAMESPACE,
+            '/refs',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_get_ref' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_records_cap' ],
+                    'args'                => [
+                        'code' => [
+                            'type'     => 'string',
+                            'required' => true,
+                        ],
+                    ],
+                ],
+            ]
+        );
+
         register_rest_route(
             self::REST_NAMESPACE,
             '/appointments',
@@ -239,104 +262,6 @@ class AppointmentsController extends BaseRestController {
         );
     }
 
-    public function query_booked_appointments_by_agent( \WP_REST_Request $request ) {
-        $payload                         = $request->get_json_params();
-        [ $datetime_min, $datetime_max ] = BookedRange::require( $payload );
-        $agent_ids                       = array_values( array_filter( array_map( 'absint', (array) ( $payload['agent_ids'] ?? [] ) ) ) );
-        if ( ! $agent_ids || count( $agent_ids ) > 100 ) {
-            throw new InvalidArgumentException( 'agent_ids must list 1 to 100 agents.' );
-        }
-
-        $appts_by_agent = $this->appointments_service->query_booked_appts_with_info(
-            [
-                'datetime_start' => [
-                    'operator' => 'BETWEEN',
-                    'min'      => $datetime_min,
-                    'max'      => $datetime_max,
-                ],
-
-                'in_args'        => [
-                    'agent_id'    => [
-                        'values'      => $agent_ids,
-                        'placeholder' => '%d',
-                        'alias'       => 'assignment',
-                    ],
-
-                    'book_status' => [
-                        'values'      => [ BookStatusEnum::PENDING, BookStatusEnum::APPROVED ],
-                        'placeholder' => '%s',
-                        'alias'       => 'booking',
-                    ],
-                ],
-            ]
-        );
-
-        $appts_by_agent = array_map(
-            function( $appointment ) {
-                return $appointment->to_array();
-            },
-            $appts_by_agent
-        );
-        return $appts_by_agent;
-    }
-
-    public function query_booked_appointments_by_user( \WP_REST_Request $request ) {
-        [ $datetime_min, $datetime_max ] = BookedRange::require( $request->get_json_params() );
-
-        $user_id = get_current_user_id();
-        if ( 0 === $user_id ) {
-            return [];
-        }
-        $customer_record = $this->customers_service->find_one_with_info( [ 'wp_user_id' => $user_id ] );
-        if ( null === $customer_record ) {
-            return [];
-        }
-
-        $appts_by_customer = $this->appointments_service->query_booked_appts_with_info(
-            [
-                'datetime_start' => [
-                    'operator' => 'BETWEEN',
-                    'min'      => $datetime_min,
-                    'max'      => $datetime_max,
-                ],
-
-                'in_args'        => [
-                    'customer_id' => [
-                        'values'      => [ $customer_record->customer_id ],
-                        'placeholder' => '%d',
-                        'alias'       => 'booking',
-                    ],
-
-                    'book_status' => [
-                        'values'      => [ BookStatusEnum::PENDING, BookStatusEnum::APPROVED ],
-                        'placeholder' => '%s',
-                        'alias'       => 'booking',
-                    ],
-                ],
-            ],
-            true
-        );
-
-        // Only the requester's own bookings keep their customer_id; co-attendees stay anonymous.
-        $own_customer_id   = (int) $customer_record->customer_id;
-        $appts_by_customer = array_map(
-            function( $appointment ) use ( $own_customer_id ) {
-                $data             = $appointment->to_array();
-                $data['bookings'] = array_map(
-                    static function ( $booking ) use ( $own_customer_id ) {
-                        $booking                = (array) $booking;
-                        $booking['customer_id'] = (int) ( $booking['customer_id'] ?? 0 ) === $own_customer_id ? $own_customer_id : null;
-                        return $booking;
-                    },
-                    $data['bookings'] ?? []
-                );
-                return $data;
-            },
-            $appts_by_customer
-        );
-        return $appts_by_customer;
-    }
-
     public function query_appointments( \WP_REST_Request $request ) {
         $params                   = (array) $request->get_json_params();
         $group_orders             = ! empty( $params['group_orders'] );
@@ -428,8 +353,9 @@ class AppointmentsController extends BaseRestController {
     public function post_appointment( \WP_REST_Request $request ) {
         $payload        = $request->get_json_params();
         $appt_input     = $payload['apptInput'];
-        $bookings_input = GuestInfo::normalize_bookings_input( $payload['bookingsInput'] ?? [] );
+        $bookings_input = BookingContact::normalize_bookings_input( $payload['bookingsInput'] ?? [] );
         $appt_input     = $this->with_time_fields( (array) $appt_input, null );
+        $bookings_input = $this->bookings_service->staff_contacts( $bookings_input );
 
         $appointment = $this->appointments_service->create_new( $appt_input, $bookings_input );
 
@@ -442,15 +368,17 @@ class AppointmentsController extends BaseRestController {
     public function patch_appointment_bookings( \WP_REST_Request $request ) {
         $payload               = $request->get_json_params();
         $appt_input            = $payload['apptInput'];
-        $bookings_input        = GuestInfo::normalize_bookings_input( $payload['bookingsInput'] ?? [] );
+        $bookings_input        = BookingContact::normalize_bookings_input( $payload['bookingsInput'] ?? [] );
         $booking_ids_to_delete = $payload['bookingIdsToDelete'] ?? [];
         $appointment_id        = $request->get_param( 'appointment_id' );
 
         $old_appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
         $appt_input      = $this->with_time_fields( (array) $appt_input, $old_appointment );
+        $bookings_input  = $this->bookings_service->staff_contacts( $bookings_input );
 
-        $this->appointments_service->update( $appointment_id, $appt_input );
+        $this->appointments_service->update( $appointment_id, $appt_input, $bookings_input );
         $this->bookings_service->update_by_bookings_input( $appointment_id, $bookings_input, $booking_ids_to_delete );
+        OrderGuardService::get_instance()->require_swaps_saved();
 
         $appointment = $this->appointments_service->find_by_id_with_info( $appointment_id );
         do_action( 'bookster_manager_update_appointment', $appointment, $old_appointment );
@@ -527,84 +455,6 @@ class AppointmentsController extends BaseRestController {
         return $success;
     }
 
-    public function patch_appointments_bulk( \WP_REST_Request $request ) {
-        $payload         = $request->get_json_params();
-        $appointment_ids = $payload['ids'];
-        $booking_input   = $payload['values']['bookingInput'];
-
-        $this->validate_arguments( array_keys( $booking_input ), [ 'book_status' ] );
-
-        $old_appointments = $this->appointments_service->find_by_ids_with_info( $appointment_ids );
-
-        foreach ( $old_appointments as $old_appointment ) {
-            foreach ( $old_appointment->bookings as $booking ) {
-                $this->bookings_service->update( $booking->booking_id, $booking_input );
-            }
-
-            $new_appointment = $this->appointments_service->find_by_id_with_info( $old_appointment->appointment_id );
-            do_action( 'bookster_manager_update_appointment', $new_appointment, $old_appointment );
-            $this->booking_event_service->fire_appointment_updated_and_booking_events( $new_appointment, $old_appointment, [ 'trigger_by' => [ 'bookster', 'manager' ] ] );
-        }
-
-        return count( $old_appointments );
-    }
-
-    public function delete_appointments_bulk( \WP_REST_Request $request ) {
-        $payload         = $request->get_json_params();
-        $appointment_ids = $payload['ids'];
-
-        $old_appointments = $this->appointments_service->find_by_ids_with_info( $appointment_ids );
-
-        foreach ( $old_appointments as $appointment ) {
-            do_action( 'bookster_manager_delete_appointment', $appointment );
-            $this->booking_event_service->fire_appointment_before_delete( $appointment, [ 'trigger_by' => [ 'bookster', 'manager' ] ] );
-
-            $this->appointments_service->delete( $appointment->appointment_id );
-
-            $this->booking_event_service->fire_appointment_deleted( $appointment, [ 'trigger_by' => [ 'bookster', 'manager' ] ] );
-        }
-        return count( $old_appointments );
-    }
-
-    public function send_appointment_details_to_customer( \WP_REST_Request $request ) {
-        $appointment_id  = $request->get_param( 'appointment_id' );
-        $payload         = $request->get_json_params();
-        $customer_emails = $payload['customer_emails'] ?? null;
-
-        $appt = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        $sent = 0;
-        foreach ( $appt->bookings as $booking ) {
-            $email = $booking->customer->email ?? $booking->guest_info['email'] ?? null;
-            if ( empty( $email ) ) {
-                continue;
-            }
-            if ( null !== $customer_emails && ! in_array( $email, $customer_emails, true ) ) {
-                continue;
-            }
-            $this->email_service->send_appt_notice_customer( $appt, $booking, 'manual_resend_appt_customer' );
-            ++$sent;
-        }
-
-        if ( 0 === $sent ) {
-            return new \WP_Error( 'bookster_no_customer_email', __( 'This appointment has no customer email.', 'bookster' ), [ 'status' => 400 ] );
-        }
-        return true;
-    }
-
-    public function send_appointment_details_to_agent( \WP_REST_Request $request ) {
-        $appointment_id = $request->get_param( 'appointment_id' );
-        $appt           = $this->appointments_service->find_by_id_with_info( $appointment_id );
-        return $this->email_service->send_appt_notice_agent( $appt, $appt->bookings[0], 'manual_resend_appt_agent' );
-    }
-
-    public function exec_query_booked_appointments_by_agent( \WP_REST_Request $request ) {
-        return $this->exec_read( [ $this, 'query_booked_appointments_by_agent' ], $request );
-    }
-
-    public function exec_query_booked_appointments_by_user( \WP_REST_Request $request ) {
-        return $this->exec_read( [ $this, 'query_booked_appointments_by_user' ], $request );
-    }
-
     public function exec_query_appointments( \WP_REST_Request $request ) {
         return $this->exec_read( [ $this, 'query_appointments' ], $request );
     }
@@ -645,19 +495,21 @@ class AppointmentsController extends BaseRestController {
         return $this->exec_write( [ $this, 'delete_appointment' ], $request );
     }
 
-    public function exec_patch_appointments_bulk( \WP_REST_Request $request ) {
-        return $this->exec_write( [ $this, 'patch_appointments_bulk' ], $request );
+    public function exec_get_ref( \WP_REST_Request $request ) {
+        return $this->exec_read( [ $this, 'get_ref' ], $request );
     }
 
-    public function exec_delete_appointments_bulk( \WP_REST_Request $request ) {
-        return $this->exec_write( [ $this, 'delete_appointments_bulk' ], $request );
-    }
-
-    public function exec_send_appointment_details_to_customer( \WP_REST_Request $request ) {
-        return $this->exec_read( [ $this, 'send_appointment_details_to_customer' ], $request );
-    }
-
-    public function exec_send_appointment_details_to_agent( \WP_REST_Request $request ) {
-        return $this->exec_read( [ $this, 'send_appointment_details_to_agent' ], $request );
+    /**
+     * A booking or order by its ref, for staff search.
+     *
+     * @param \WP_REST_Request $request
+     */
+    public function get_ref( \WP_REST_Request $request ) {
+        return RecordRefsService::get_instance()->search(
+            (string) $request->get_param( 'code' ),
+            function () {
+                return true;
+            }
+        );
     }
 }

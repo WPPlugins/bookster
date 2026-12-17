@@ -13,8 +13,8 @@ use Bookster\Models\BookingModel;
 use Bookster\Models\BookingMetaModel;
 use Bookster\Models\AppointmentModel;
 use Bookster\Models\AppointmentMetaModel;
-use Bookster\Models\TransactionModel;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Errors\ForbiddenException;
 use Bookster\Features\Errors\NotFoundException;
 use Bookster\Models\Database\QueryBuilder;
 
@@ -98,6 +98,20 @@ class AgentsService extends BaseService {
         return AgentPermissions::is_agents_user( $agent->wp_user_id, (int) $wp_user->ID );
     }
 
+    /**
+     * The agent, when the logged-in user is that agent: `as-agent` routes take any agent id with the agent cap.
+     *
+     * @param int $agent_id
+     * @throws ForbiddenException For another agent's id.
+     */
+    public function require_current_user_agent( int $agent_id ): AgentModel {
+        $agent = $this->find_by_id_with_info( $agent_id );
+        if ( ! $this->user_may_act_as( $agent, wp_get_current_user() ) ) {
+            throw new ForbiddenException( "You don't have Permisson to do this !!" );
+        }
+        return $agent;
+    }
+
     public function find_by_id_with_info( int $agent_id ): AgentModel {
         $builder    = $this->create_builder_find_where_with_info( [ 'agent.agent_id' => $agent_id ] );
         $attributes = $builder->first();
@@ -179,12 +193,24 @@ class AgentsService extends BaseService {
         $assignment_meta_table  = AssignmentMetaModel::get_tablename();
         $booking_table          = BookingModel::get_tablename();
         $booking_meta_table     = BookingMetaModel::get_tablename();
-        $transaction_table      = TransactionModel::get_tablename();
 
         global $wpdb;
+        $booking_ids = array_map(
+            'intval',
+            $wpdb->get_col( // phpcs:ignore WordPress.DB
+                $wpdb->prepare(
+                    "SELECT DISTINCT booking.booking_id FROM $booking_table as booking
+                    JOIN $assignment_table as assignment ON assignment.appointment_id = booking.appointment_id
+                    WHERE assignment.agent_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    $agent_id
+                )
+            )
+        );
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleting', $booking_ids, 0 );
         $query  = $wpdb->prepare(
             "DELETE agent, agent_meta, available_agent_service, assignment,
-                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment, transaction_of_appointment
+                appointment, appointment_meta_of_appointment, assignment_of_appointment, assignment_meta_of_appointment, booking_of_appointment, booking_meta_of_appointment
             FROM $agent_table as agent
             LEFT JOIN $agent_meta_table as agent_meta ON agent_meta.agent_id = agent.agent_id
             LEFT JOIN $available_agent_service_table as available_agent_service ON available_agent_service.agent_id = agent.agent_id
@@ -198,13 +224,14 @@ class AgentsService extends BaseService {
 
             LEFT JOIN $booking_table as booking_of_appointment ON booking_of_appointment.appointment_id = appointment.appointment_id
             LEFT JOIN $booking_meta_table as booking_meta_of_appointment ON booking_meta_of_appointment.appointment_id = appointment.appointment_id
-            LEFT JOIN $transaction_table as transaction_of_appointment ON transaction_of_appointment.appointment_id = appointment.appointment_id AND transaction_of_appointment.order_id IS NULL
 
             WHERE agent.agent_id=%d",
             $agent_id
         );
         $result = $this->exec_wpdb_query( $query, 'Deleting Agent' );
         OrdersService::get_instance()->delete_empty_orders();
+        /** This action is documented in AppointmentsService::delete(). */
+        do_action( 'bookster_bookings_deleted', $booking_ids, 0 );
         $this->invalidate_records_cache();
         do_action( 'bookster_after_delete_agent', $agent_id );
         return $result;

@@ -53,6 +53,7 @@ class BookingFormBlock {
      * @param array $shortcode_attributes
      */
     public function render_booking_form_shortcode( $shortcode_attributes ) {
+        $height               = self::shortcode_height( $shortcode_attributes );
         $shortcode_attributes = shortcode_atts(
             $this->get_default_attributes(),
             $this->cast_block_attributes( $shortcode_attributes ),
@@ -60,12 +61,26 @@ class BookingFormBlock {
         );
 
         $content = '<div class="bookster-root shortcode-bookster-booking-form"
-        style="min-height: 42rem; height: 42rem; margin-left: auto; margin-right: auto;"
+        style="min-height: ' . esc_attr( $height ) . '; height: ' . esc_attr( $height ) . '; margin-left: auto; margin-right: auto;"
         data-id="' . esc_attr( uniqid( '', true ) ) . '"
         data-attributes="' . esc_attr( wp_json_encode( $shortcode_attributes ) ) . '">
         </div>';
 
         return $content;
+    }
+
+    /**
+     * The shortcode's `height` in pixels, like the block's Height; 42rem without one or with a value that isn't a
+     * positive number up to 10000. Below 600px screen width the form takes its content height instead (bookster.css).
+     *
+     * @param array|string $shortcode_attributes A shortcode with no attributes passes ''.
+     */
+    public static function shortcode_height( $shortcode_attributes ): string {
+        $height = is_array( $shortcode_attributes ) ? ( $shortcode_attributes['height'] ?? '' ) : '';
+        if ( ! is_numeric( $height ) || ! is_finite( (float) $height ) || (float) $height <= 0 || (float) $height > 10000 ) {
+            return '42rem';
+        }
+        return (int) round( (float) $height ) . 'px';
     }
 
     public function enqueue_booking_form_scripts() {

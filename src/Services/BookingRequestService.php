@@ -223,12 +223,14 @@ class BookingRequestService extends BaseService {
     }
 
     /**
+     * The booking line a service (or its advanced duration row) is priced at, before extras and adjustments.
+     *
      * @param ServiceModel $service
      * @param mixed        $advanced_duration_id
      */
-    private function make_blueprint_details( $service, $advanced_duration_id ): Details {
-        $row          = ServiceLength::for_service( $service, $advanced_duration_id, ProFeatures::on() )['row'];
-        $service_item = new BookingItem(
+    public function service_line( $service, $advanced_duration_id ): BookingItem {
+        $row = ServiceLength::for_service( $service, $advanced_duration_id, ProFeatures::on() )['row'];
+        return new BookingItem(
             RandomUtils::gen_unique_id(),
             $service->name,
             1,
@@ -239,6 +241,14 @@ class BookingRequestService extends BaseService {
                 'id'   => $service->service_id,
             ]
         );
+    }
+
+    /**
+     * @param ServiceModel $service
+     * @param mixed        $advanced_duration_id
+     */
+    private function make_blueprint_details( $service, $advanced_duration_id ): Details {
+        $service_item = $this->service_line( $service, $advanced_duration_id );
 
         $booking    = new Booking( [ $service_item ], Decimal::zero() );
         $adjustment = new Adjustment( [], Decimal::zero() );

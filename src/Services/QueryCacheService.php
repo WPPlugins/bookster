@@ -45,12 +45,9 @@ class QueryCacheService extends BaseService {
      * @return AgentModel|null
      */
     public function get_agent( int $agent_id, $query_id ) {
-        if ( $query_id && isset( $this->cached_agents[ $query_id ] ) ) {
-            foreach ( $this->cached_agents[ $query_id ] as $agent ) {
-                if ( $agent->agent_id === $agent_id ) {
-                    return $agent;
-                }
-            }
+        $agent = self::find_cached( $this->cached_agents, $query_id, 'agent_id', $agent_id );
+        if ( $agent ) {
+            return $agent;
         }
 
         $agent = $this->agent_records_service->get_agent( $agent_id );
@@ -66,7 +63,7 @@ class QueryCacheService extends BaseService {
      */
     public function get_agents( string $query_id = 'agents-0', int $per_page = 0, array $agent_ids = [], int $service_id = 0 ): array {
         // One service-filtered collection can render for several services on a page.
-        $cache_key = $service_id ? "$query_id|service-$service_id" : $query_id;
+        $cache_key = self::cache_key( $query_id, [ $per_page, $agent_ids, $service_id ] );
         if ( isset( $this->cached_agents[ $cache_key ] ) ) {
             return $this->cached_agents[ $cache_key ];
         }
@@ -99,18 +96,9 @@ class QueryCacheService extends BaseService {
      * @return ServiceModel|null
      */
     public function get_service( int $service_id, $query_id ) {
-        if ( $query_id ) {
-            // Agent-filtered lists are cached as "$query_id|agent-N" (see get_services()).
-            foreach ( $this->cached_services as $key => $services ) {
-                if ( $key !== $query_id && 0 !== strpos( (string) $key, $query_id . '|' ) ) {
-                    continue;
-                }
-                foreach ( $services as $service ) {
-                    if ( $service->service_id === $service_id ) {
-                        return $service;
-                    }
-                }
-            }
+        $service = self::find_cached( $this->cached_services, $query_id, 'service_id', $service_id );
+        if ( $service ) {
+            return $service;
         }
 
         $service = $this->service_records_service->get_service( $service_id );
@@ -127,7 +115,7 @@ class QueryCacheService extends BaseService {
      */
     public function get_services( string $query_id = 'services-0', int $per_page = 0, int $category_id = 0, array $service_ids = [], int $agent_id = 0 ) {
         // One agent-filtered collection can render for several agents on a page (a pattern placed twice).
-        $cache_key = $agent_id ? "$query_id|agent-$agent_id" : $query_id;
+        $cache_key = self::cache_key( $query_id, [ $per_page, $category_id, $service_ids, $agent_id ] );
         if ( isset( $this->cached_services[ $cache_key ] ) ) {
             return $this->cached_services[ $cache_key ];
         }
@@ -161,6 +149,43 @@ class QueryCacheService extends BaseService {
 
         $this->cached_services[ $cache_key ] = $services;
         return $services;
+    }
+
+    /**
+     * Two collections can share a query id (a pattern placed twice, a copied block) with different settings.
+     *
+     * @param string $query_id
+     * @param array  $args
+     */
+    public static function cache_key( string $query_id, array $args ): string {
+        return $query_id . '|' . md5( (string) wp_json_encode( $args ) );
+    }
+
+    /**
+     * A record from any list cached under the query id.
+     *
+     * @param array<string, object[]> $cache
+     * @param string|null             $query_id
+     * @param string                  $id_field
+     * @param int                     $id
+     * @return object|null
+     */
+    public static function find_cached( array $cache, $query_id, string $id_field, int $id ) {
+        if ( ! $query_id ) {
+            return null;
+        }
+        $prefix = $query_id . '|';
+        foreach ( $cache as $key => $records ) {
+            if ( 0 !== strpos( (string) $key, $prefix ) ) {
+                continue;
+            }
+            foreach ( $records as $record ) {
+                if ( (int) $record->$id_field === $id ) {
+                    return $record;
+                }
+            }
+        }
+        return null;
     }
 
     /**

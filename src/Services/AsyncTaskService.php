@@ -36,6 +36,31 @@ class AsyncTaskService extends BaseService {
         $this->dispatch_queue[ $task_name ][ $queue_item_id ] = $args;
     }
 
+    /**
+     * Items queued so far in this request, per task, for discard_since().
+     *
+     * @return array<string, int>
+     */
+    public function mark(): array {
+        return array_map( 'count', $this->dispatch_queue );
+    }
+
+    /**
+     * Drops the items queued since $mark: their write was rolled back, so their records are gone.
+     *
+     * @param array<string, int> $mark From mark().
+     */
+    public function discard_since( array $mark ) {
+        foreach ( array_keys( $this->dispatch_queue ) as $task_name ) {
+            $kept = array_slice( $this->dispatch_queue[ $task_name ], 0, $mark[ $task_name ] ?? 0, true );
+            if ( empty( $kept ) ) {
+                unset( $this->dispatch_queue[ $task_name ] );
+            } else {
+                $this->dispatch_queue[ $task_name ] = $kept;
+            }
+        }
+    }
+
     public function dispatch_async_request( string $task_name ) {
         $this->schedule_healthcheck_event( $task_name, time() + 15 );
 

@@ -31,6 +31,56 @@ class ReminderAnchor {
     }
 
     /**
+     * The group an order's reminders take before `bookster_reminder_anchor`: an order attended as one
+     * visit (a bundle) shares one, any other order reminds each booking.
+     *
+     * @param string   $kind          The order's stored kind.
+     * @param string[] $grouped_kinds OrderKinds::grouped().
+     */
+    public static function group_of_kind( string $kind, array $grouped_kinds ): string {
+        return '' !== $kind && in_array( $kind, $grouped_kinds, true ) ? self::GROUP_ORDER : self::GROUP_BOOKING;
+    }
+
+    /**
+     * The time an order reminder's claim counts from: the first start ("before") or the last end ("after")
+     * of the bookings on the reminded booking's day, canceled ones included. A canceled first part of a visit
+     * leaves it as it was, so the next part doesn't remind again; moving the order changes it, so a new
+     * reminder goes out.
+     *
+     * @param string  $direction      before | after.
+     * @param array[] $order_bookings booking_id, book_status, datetime_start, datetime_end.
+     * @return string|null Site time; null when no booking is reminded.
+     */
+    public static function claim_time_of( string $direction, array $order_bookings ): ?string {
+        $anchor = self::anchor_of( $direction, $order_bookings );
+        if ( null === $anchor ) {
+            return null;
+        }
+        $field = 'after' === $direction ? 'datetime_end' : 'datetime_start';
+        $time  = '';
+        foreach ( $order_bookings as $booking ) {
+            if ( $anchor === (int) $booking['booking_id'] ) {
+                $time = $booking[ $field ];
+            }
+        }
+        // A whole-order move leaves canceled parts where they were: only those on the anchor's day count.
+        $same_day = array_filter(
+            array_column( $order_bookings, $field ),
+            fn( $other ) => substr( $other, 0, 10 ) === substr( $time, 0, 10 )
+        );
+        return 'after' === $direction ? max( $same_day ) : min( $same_day );
+    }
+
+    /**
+     * The TriggerCatalog trigger a reminder of this group fires.
+     *
+     * @param string $group booking | order.
+     */
+    public static function trigger_of( string $group ): string {
+        return self::GROUP_ORDER === $group ? TriggerCatalog::ORDER_REMINDER : TriggerCatalog::BOOKING_REMINDER;
+    }
+
+    /**
      * The TriggerCatalog anchor a reminder uses.
      *
      * @param string $group     booking | order.

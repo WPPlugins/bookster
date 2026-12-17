@@ -2,6 +2,7 @@
 namespace Bookster\Features\License;
 
 use Bookster\Features\Constants\AddonData;
+use Bookster\Features\Gates\Entitlements;
 use Bookster\Services\InAppNotificationService;
 
 /**
@@ -18,6 +19,9 @@ class LicenseHelper {
     public const ALL_ACCESS_ITEM_NAME = 'All Access License';
     public const PRO_CORE_ITEM_ID     = 14772;
     public const PRO_CORE_ITEM_NAME   = 'Bookster Pro';
+
+    /** Display statuses that keep paid features: the store said valid or expired (LicenseRule). */
+    public const FEATURE_STATUSES = [ 'active', 'expired' ];
 
     /**
      * Mask the license key
@@ -100,38 +104,72 @@ class LicenseHelper {
         }
 
         $license_status = get_option( self::LICENSE_STATUS_OPTION_NAME );
-        $status         = $license_status['status'] ?? null;
-        $expiry_date    = null;
-
-        if ( ! empty( $license_status ) ) {
-            $expiry_timestamp = strtotime( $license_status['expires'] ?? '' );
-            $expiry_date      = gmdate( 'Y-m-d', $expiry_timestamp );
-        }
-
-        // Narrowing down the statuses
-        if ( 'valid' === $status ) {
-            $status = 'active';
-        } elseif ( 'site_inactive' === $status ) {
-            $status = 'deactivated';
-        }
-
-        if ( isset( $expiry_timestamp ) && 'active' !== $status ) {
-            $status = time() > $expiry_timestamp ? 'expired' : $status;
-        }
-
-        if ( ! empty( $license_key ) && empty( $status ) ) {
-            $status = 'active';
-        }
-
-        if ( str_contains( (string) $status, 'invalid' ) ) {
-            $status = 'invalid';
-        }
+        $license_status = is_array( $license_status ) ? $license_status : [];
 
         return [
             'masked_license_key' => self::mask_license_key( $license_key ),
-            'status'             => $status ?? 'deactivated',
-            'expiry_date'        => $expiry_date,
+            'status'             => self::display_status( self::stored_word( $license_status['status'] ?? null, true ) ),
+            'expiry_date'        => self::display_expiry( $license_status['expires'] ?? null ),
         ];
+    }
+
+    /**
+     * The store's word as the admin shows it. The expiry date plays no part: only the store says
+     * `expired`, and a key it calls deactivated stays deactivated after its date.
+     *
+     * @param mixed $store_status Stored `license` answer from the store.
+     * @return 'active'|'expired'|'deactivated'|'disabled'|'invalid'
+     */
+    public static function display_status( $store_status ): string {
+        switch ( $store_status ) {
+            case LicenseRule::VALID:
+                return 'active';
+            case LicenseRule::EXPIRED:
+                return 'expired';
+            case 'site_inactive':
+            case 'inactive':
+            case 'deactivated':
+                return 'deactivated';
+            case 'disabled':
+            case 'revoked':
+                return 'disabled';
+            default:
+                return 'invalid';
+        }
+    }
+
+    /**
+     * A key saved with no status is a row the old daily check left after a failed request; it read
+     * as active before, and keeps that until the next check stores a real answer.
+     *
+     * @param mixed $status  Stored status.
+     * @param bool  $has_key A key is stored with it.
+     * @return mixed
+     */
+    private static function stored_word( $status, bool $has_key ) {
+        return null === $status && $has_key ? LicenseRule::VALID : $status;
+    }
+
+    /**
+     * Paid features run for this formatted license.
+     *
+     * @param array|null $license From get_all_access_license() or get_addon_license().
+     */
+    public static function has_features( $license ): bool {
+        return in_array( $license['status'] ?? null, self::FEATURE_STATUSES, true );
+    }
+
+    /**
+     * `Y-m-d`, `lifetime`, or null when the store sent no readable date.
+     *
+     * @param mixed $expires Stored `expires` answer from the store.
+     */
+    public static function display_expiry( $expires ): ?string {
+        if ( 'lifetime' === $expires ) {
+            return 'lifetime';
+        }
+        $timestamp = is_string( $expires ) && '' !== $expires ? strtotime( $expires ) : false;
+        return false === $timestamp ? null : gmdate( 'Y-m-d', $timestamp );
     }
 
     /**
@@ -159,37 +197,11 @@ class LicenseHelper {
         }
 
         $license_key = $license_data['license_key'] ?? null;
-        $status      = $license_data['status'] ?? null;
-        $expiry_date = null;
-
-        if ( isset( $license_data['expires'] ) ) {
-            $expiry_timestamp = strtotime( $license_data['expires'] );
-            $expiry_date      = gmdate( 'Y-m-d', $expiry_timestamp );
-        }
-
-        // Narrowing down the statuses
-        if ( 'valid' === $status ) {
-            $status = 'active';
-        } elseif ( 'site_inactive' === $status ) {
-            $status = 'deactivated';
-        }
-
-        if ( isset( $expiry_timestamp ) && 'active' !== $status ) {
-            $status = time() > $expiry_timestamp ? 'expired' : $status;
-        }
-
-        if ( ! empty( $license_key ) && empty( $status ) ) {
-            $status = 'active';
-        }
-
-        if ( str_contains( (string) $status, 'invalid' ) ) {
-            $status = 'invalid';
-        }
 
         return [
             'masked_license_key' => $license_key ? self::mask_license_key( $license_key ) : null,
-            'status'             => $status ?? 'deactivated',
-            'expiry_date'        => $expiry_date,
+            'status'             => self::display_status( self::stored_word( $license_data['status'] ?? null, ! empty( $license_key ) ) ),
+            'expiry_date'        => self::display_expiry( $license_data['expires'] ?? null ),
         ];
     }
 
@@ -319,13 +331,13 @@ class LicenseHelper {
      */
     public static function get_public_license_info( $license_info ) {
         $all_access         = $license_info['all_access'];
-        $all_access_valid   = null !== $all_access && isset( $all_access['status'] ) && in_array( $all_access['status'], [ 'active', 'expired' ], true );
+        $all_access_valid   = self::has_features( $all_access );
         $bookster_pro       = $license_info['bookster_pro'];
-        $bookster_pro_valid = null !== $bookster_pro && isset( $bookster_pro['status'] ) && in_array( $bookster_pro['status'], [ 'active', 'expired' ], true );
+        $bookster_pro_valid = self::has_features( $bookster_pro );
 
         $addon_licenses = [ -1 => null ];
         foreach ( $license_info['addon_licenses'] as $edd_item_id => $single_addon_license ) {
-            $single_addon_valid             = null !== $single_addon_license && isset( $single_addon_license['status'] ) && in_array( $single_addon_license['status'], [ 'active', 'expired' ], true );
+            $single_addon_valid             = self::has_features( $single_addon_license );
             $addon_licenses[ $edd_item_id ] = [ 'status' => $single_addon_valid ? 'valid' : 'invalid' ];
         }
 
@@ -340,17 +352,13 @@ class LicenseHelper {
      * @return 'AllAccess'|'Pro'|'Free'
      */
     public static function get_license_plan() {
-        $license_info      = self::get_license_info();
-        $all_access_status = $license_info['all_access']['status'] ?? null;
-        if ( in_array( $all_access_status, [ 'active', 'expired' ], true ) ) {
-            return 'AllAccess';
+        if ( self::has_features( self::get_all_access_license() ) ) {
+            return Entitlements::PLAN_ALL_ACCESS;
         }
-
-        $pro_status = $license_info['bookster_pro']['status'] ?? null;
-        if ( in_array( $pro_status, [ 'active', 'expired' ], true ) ) {
-            return 'Pro';
+        if ( self::has_features( self::get_addon_license( self::PRO_CORE_ITEM_ID ) ) ) {
+            return Entitlements::PLAN_PRO;
         }
-        return 'Free';
+        return Entitlements::PLAN_FREE;
     }
 
     /**
@@ -360,18 +368,6 @@ class LicenseHelper {
      * @return bool
      */
     public static function is_license_valid( $edd_item_id ) {
-        $license_info = self::get_license_info();
-
-        $all_access_status = $license_info['all_access']['status'] ?? null;
-        if ( in_array( $all_access_status, [ 'active', 'expired' ], true ) ) {
-            return true;
-        }
-
-        $addon_status = $license_info['addon_licenses'][ $edd_item_id ]['status'] ?? null;
-        if ( in_array( $addon_status, [ 'active', 'expired' ], true ) ) {
-            return true;
-        }
-
-        return false;
+        return self::has_features( self::get_all_access_license() ) || self::has_features( self::get_addon_license( $edd_item_id ) );
     }
 }

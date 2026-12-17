@@ -5,6 +5,7 @@ use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SiteTransferService;
+use Bookster\Services\Tools\HealthcheckService;
 
 /**
  * Tools Controller: site export and import.
@@ -49,6 +50,18 @@ class ToolsController extends BaseRestController {
 
         register_rest_route(
             self::REST_NAMESPACE,
+            '/tools/healthcheck',
+            [
+                [
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => [ $this, 'exec_healthcheck' ],
+                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
+                ],
+            ]
+        );
+
+        register_rest_route(
+            self::REST_NAMESPACE,
             '/tools/import',
             [
                 [
@@ -60,6 +73,14 @@ class ToolsController extends BaseRestController {
         );
     }
 
+    public function healthcheck() {
+        return HealthcheckService::get_instance()->get_sections( true );
+    }
+
+    public function exec_healthcheck( $request ) {
+        return $this->exec_read( [ $this, 'healthcheck' ], $request );
+    }
+
     public function export() {
         return $this->site_transfer_service->export();
     }
@@ -69,7 +90,8 @@ class ToolsController extends BaseRestController {
     }
 
     /**
-     * Multipart: `file` (the export JSON) and `sections` (JSON list of section keys, or `sections[]`).
+     * Multipart: `file` (the export JSON), `sections` (JSON list of section keys, or `sections[]`), and `force`
+     * to import a file imported before.
      *
      * @param  \WP_REST_Request $request
      * @return array{sections: array<string, array>}
@@ -85,7 +107,8 @@ class ToolsController extends BaseRestController {
         }
 
         // Local uploaded temp file, not a remote URL.
-        $data = json_decode( (string) file_get_contents( $file['tmp_name'] ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+        $contents = (string) file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+        $data     = json_decode( $contents, true );
         if ( null === $data && JSON_ERROR_NONE !== json_last_error() ) {
             throw new InvalidArgumentException( 'The file is not valid JSON.' );
         }
@@ -100,7 +123,9 @@ class ToolsController extends BaseRestController {
             throw new InvalidArgumentException( esc_html( implode( ' ', $errors ) ) );
         }
 
-        return [ 'sections' => $this->site_transfer_service->import( $data, $keys ) ];
+        $hash  = hash( 'sha256', $contents );
+        $force = rest_sanitize_boolean( $request->get_param( 'force' ) ?? false );
+        return [ 'sections' => $this->site_transfer_service->import( $data, $keys, $hash, $force ) ];
     }
 
     public function exec_import( $request ) {

@@ -5,7 +5,16 @@
  * @var WP_Block $block The block instance.
  */
 
+use Bookster\Engine\Blocks\CollectionFilterPairs;
 use Bookster\Services\QueryCacheService;
+
+$query_id = CollectionFilterPairs::get_instance()->paired_query_id( $attributes['queryId'] ?? 'services-0' );
+if ( CollectionFilterPairs::get_instance()->is_hand_picked( $query_id ) ) {
+    return;
+}
+
+// "This agent's categories": the agent from a Single Agent block or the agent page; without one, every category.
+$agent_id = 'agent' === ( $attributes['categoryScope'] ?? 'all' ) ? (int) ( $block->context['bookster/agentId'] ?? 0 ) : 0;
 
 // A category with nothing for the collection to list would show an empty grid.
 $listed     = array_flip(
@@ -13,7 +22,7 @@ $listed     = array_flip(
         function( $service ) {
             return (int) $service->service_category_id;
         },
-        QueryCacheService::get_instance()->get_services( 'service-collection-filter' )
+        QueryCacheService::get_instance()->get_services( 'service-collection-filter', 0, 0, [], $agent_id )
     )
 );
 $categories = array_filter(
@@ -27,7 +36,6 @@ if ( empty( $categories ) ) {
 }
 
 $namespace = 'bookster/service-collection-filter';
-$query_id  = $attributes['queryId'] ?? 'services-0';
 
 // No pill is active until one is picked: the collection lists all services by default.
 $selected_category_id = (int) ( $_GET[ "query-{$query_id}-category" ] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended

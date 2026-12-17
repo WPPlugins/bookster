@@ -13,6 +13,8 @@ class CheckoutAmount {
     private $lines;
     /** @var int */
     private $due;
+    /** @var int[] Minor units by line index, paid by payment sources. */
+    private $covered = [];
     /** @var int */
     private $decimals;
     /** @var string */
@@ -50,6 +52,26 @@ class CheckoutAmount {
         return $copy;
     }
 
+    /**
+     * The same checkout with parts already paid by payment sources: each line's covered part kept between 0
+     * and its total, and due now at most the total less everything covered.
+     *
+     * @param int[] $covered Minor units by line index.
+     */
+    public function with_covered( array $covered ): self {
+        $copy          = clone $this;
+        $copy->covered = [];
+        foreach ( $this->lines as $index => $line ) {
+            $copy->covered[ $index ] = min( $line['total'], max( 0, (int) ( $covered[ $index ] ?? 0 ) ) );
+        }
+        $copy->due = min( $this->due, $this->total_minor() - $copy->covered_minor() );
+        return $copy;
+    }
+
+    public function covered_minor(): int {
+        return array_sum( $this->covered );
+    }
+
     /** @return array<int, array{total: int, due: int}> */
     public function lines(): array {
         return $this->lines;
@@ -71,6 +93,16 @@ class CheckoutAmount {
     /** @return string Decimal string, as the transaction table stores it. */
     public function due(): string {
         return $this->format( $this->due );
+    }
+
+    /** @return string Decimal string: what payment sources pay. */
+    public function covered(): string {
+        return $this->format( $this->covered_minor() );
+    }
+
+    /** @return string Decimal string: the total less what is covered and what is due now. */
+    public function due_later(): string {
+        return $this->format( $this->total_minor() - $this->covered_minor() - $this->due );
     }
 
     public function decimals(): int {

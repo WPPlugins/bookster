@@ -66,8 +66,9 @@ class CollectionTemplate {
                 array_merge(
                     $block->context,
                     [
-                        $context_key       => $record->$id_key,
-                        'bookster/queryId' => $query_id,
+                        $context_key         => $record->$id_key,
+                        'bookster/recordKey' => $context_key,
+                        'bookster/queryId'   => $query_id,
                     ]
                 )
             );

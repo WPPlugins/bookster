@@ -24,7 +24,7 @@ class AgentPermissions {
     public const BOOKING_FIELD = 'booking_field';
 
     /** Booking fields the agent appointment form edits. */
-    public const BOOKING_EDITABLE_FIELDS = [ 'customer_note', 'guest_info' ];
+    public const BOOKING_EDITABLE_FIELDS = [ 'customer_note', 'contact' ];
 
     /** Keys that only identify a booking; every agent edit may send them. */
     public const BOOKING_IDENTIFIERS = [ 'booking_id', 'customer_id' ];
@@ -147,7 +147,40 @@ class AgentPermissions {
         } catch ( InvalidArgumentException $e ) {
             return self::BOOKING_FIELD;
         }
-        return in_array( null, array_column( $plan, 'booking_id' ), true ) ? self::BOOKING_FIELD : null;
+        foreach ( $plan as $entry ) {
+            if ( null === $entry['booking_id'] ) {
+                return self::BOOKING_FIELD;
+            }
+            $sent = $entry['input'];
+            if ( array_key_exists( 'customer_id', $sent ) && BookingsInputMatch::customer_id_of( $sent['customer_id'] ) !== BookingsInputMatch::customer_id_of( $existing[ $entry['booking_id'] ] ?? null ) ) {
+                return self::BOOKING_FIELD;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Agents edit the contact of a walk-in only, as in 3.4: a customer's contact receives their notices, so
+     * only a manager changes it. A customer booking's `contact` is dropped; a new one copies the customer's.
+     *
+     * @param array                $bookings_input
+     * @param array<int, int|null> $existing booking_id => customer_id of each existing booking.
+     * @return array
+     */
+    public static function walk_in_contact_only( array $bookings_input, array $existing ): array {
+        return array_map(
+            static function ( $input ) use ( $existing ) {
+                if ( ! is_array( $input ) ) {
+                    return $input;
+                }
+                $customer_id = array_key_exists( 'customer_id', $input ) ? $input['customer_id'] : ( $existing[ (int) ( $input['booking_id'] ?? 0 ) ] ?? null );
+                if ( $customer_id ) {
+                    unset( $input['contact'] );
+                }
+                return $input;
+            },
+            $bookings_input
+        );
     }
 
     /**

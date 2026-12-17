@@ -113,7 +113,17 @@ class BookingPlacementService extends BaseService {
      * @throws InvalidArgumentException When conflicts are not fully acknowledged.
      */
     public function commit( int $booking_id, string $datetime_start, ?int $agent_id, array $acknowledged_codes, array $trigger_by ): AppointmentModel {
-        $check    = $this->check( $booking_id, $datetime_start, $agent_id, 'staff' );
+        $check = $this->check( $booking_id, $datetime_start, $agent_id, 'staff' );
+        // The manager override doesn't pass it: the write itself would fail.
+        SlotEnforcementService::reject_customer_canceled(
+            $check['conflicts'],
+            'staff',
+            [
+                'booking_id'     => $booking_id,
+                'datetime_start' => $datetime_start,
+                'trigger_by'     => $trigger_by,
+            ]
+        );
         $override = in_array( AppointmentMoveService::MANAGER_OVERRIDE, $acknowledged_codes, true );
         $missing  = PlacementCore::acknowledgement_missing( $check['conflicts'], $acknowledged_codes, $override );
         if ( ! empty( $missing ) ) {
@@ -159,7 +169,7 @@ class BookingPlacementService extends BaseService {
 
         // Writes first; listeners with outside effects (calendar sync, notifications) run after.
         $delete_source = 'delete' === $outcome['source'];
-        $this->rehome( $outcome['rehomed_booking_ids'], $old_source, $target_id, $delete_source );
+        $this->rehome( $outcome['rehomed_booking_ids'], $old_source, $target_id, $delete_source, in_array( 'customer', $trigger_by, true ) ? 'customer' : 'staff' );
         if ( $delete_source ) {
             // Calendar sync reads the source's metas, so this runs before they are removed.
             $this->booking_event_service->fire_appointment_before_delete( $old_source, $context );
@@ -237,8 +247,9 @@ class BookingPlacementService extends BaseService {
      * @param AppointmentModel $source
      * @param int              $target_id
      * @param bool             $all        The source is deleted after this.
+     * @param string           $audience   'customer' or 'staff', for the duplicate-booking message.
      */
-    private function rehome( array $booking_ids, AppointmentModel $source, int $target_id, bool $all ): void {
+    private function rehome( array $booking_ids, AppointmentModel $source, int $target_id, bool $all, string $audience ): void {
         global $wpdb;
         if ( empty( $booking_ids ) ) {
             return;
@@ -262,8 +273,17 @@ class BookingPlacementService extends BaseService {
             $owned = "($by_booking OR (booking_id IS NULL AND $on_source AND " . BookingModel::build_in_query( $customer_ids, '%d', 'customer_id' ) . '))';
         }
 
+        if ( false === BookingModel::update_where( [ 'appointment_id' => $target_id ], [ 'raw' => $by_booking ] ) ) {
+            SlotEnforcementService::reject_duplicate_booking(
+                (string) $wpdb->last_error,
+                $audience,
+                $target_id,
+                $customer_ids,
+                [ 'booking_ids' => $booking_ids ]
+            );
+            throw new \Exception( esc_html( 'Error Moving Booking: ' . $wpdb->last_error ) );
+        }
         $results = [
-            BookingModel::update_where( [ 'appointment_id' => $target_id ], [ 'raw' => $by_booking ] ),
             BookingMetaModel::update_where( [ 'appointment_id' => $target_id ], [ 'raw' => $owned ] ),
             TransactionModel::update_where( [ 'appointment_id' => $target_id ], [ 'raw' => $owned ] ),
         ];

@@ -3,6 +3,7 @@ namespace Bookster\Services;
 
 use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Errors\InvalidArgumentException;
+use Bookster\Features\Booking\BookedRange;
 use Bookster\Features\Slot\DayPlacement;
 use Bookster\Features\Slot\PlacementCore;
 use Bookster\Features\Slot\PlacementRequestBuilder;
@@ -220,80 +221,11 @@ class PlacementService {
             ];
         }
 
-        $day_before   = ( new \DateTimeImmutable( $date ) )->modify( '-1 day' )->format( 'Y-m-d' );
         $appointments = $this->appointments_service->query_booked_appts_with_info(
-            [
-                'datetime_start'    => [
-                    'operator' => 'BETWEEN',
-                    'min'      => "{$day_before} 00:00:00",
-                    'max'      => "{$date} 23:59:59",
-                ],
-                'busy_datetime_end' => [
-                    'operator' => '>',
-                    'value'    => "{$date} 00:00:00",
-                ],
-                'in_args'           => $in_args,
-            ],
+            BookedRange::where( "{$date} 00:00:00", "{$date} 23:59:59" ) + [ 'in_args' => $in_args ],
             true
         );
 
-        return self::rows_on_date( array_map( static fn( BookedAppointmentDTO $appointment ) => $appointment->to_array(), $appointments ), $date );
-    }
-
-    /**
-     * The part of each booked row that falls on one date. Before 3.4 a staff write could store an
-     * appointment past midnight, with minute columns that wrap or collapse to an empty range; the
-     * datetime columns stay right, so the split reads them. The part on the next date gets
-     * capacity 1: its 00:00 start is not the appointment's, so nobody may join it there.
-     *
-     * @param array  $rows BookedAppointmentDTO::to_array() rows starting on $date or the date before.
-     * @param string $date 'Y-m-d'.
-     * @return array Rows for PlacementRequestBuilder::occupants().
-     */
-    public static function rows_on_date( array $rows, string $date ): array {
-        $on_date = [];
-        foreach ( $rows as $row ) {
-            if ( substr( (string) $row['datetime_start'], 0, 10 ) === $date ) {
-                if ( substr( (string) $row['datetime_end'], 0, 10 ) > $date ) {
-                    $row['abs_min_end'] = PlacementCore::DAY_MINUTES;
-                }
-                if ( substr( (string) $row['busy_datetime_end'], 0, 10 ) > $date ) {
-                    $row['busy_abs_min_end'] = PlacementCore::DAY_MINUTES;
-                }
-                if ( substr( (string) $row['busy_datetime_start'], 0, 10 ) < $date ) {
-                    $row['busy_abs_min_start'] = 0;
-                }
-                $on_date[] = $row;
-                continue;
-            }
-
-            $busy_end = self::minute_on( (string) $row['busy_datetime_end'], $date );
-            if ( $busy_end <= 0 ) {
-                continue;
-            }
-            $on_date[] = array_merge(
-                $row,
-                [
-                    'abs_min_start'      => 0,
-                    'abs_min_end'        => self::minute_on( (string) $row['datetime_end'], $date ),
-                    'busy_abs_min_start' => 0,
-                    'busy_abs_min_end'   => $busy_end,
-                    'capacity'           => 1,
-                ]
-            );
-        }//end foreach
-        return $on_date;
-    }
-
-    /**
-     * @param string $datetime 'Y-m-d H:i:s'.
-     * @param string $date     'Y-m-d'.
-     * @return int Minutes past $date's midnight; 0 when $datetime is on another date.
-     */
-    private static function minute_on( string $datetime, string $date ): int {
-        if ( substr( $datetime, 0, 10 ) !== $date ) {
-            return 0;
-        }
-        return (int) substr( $datetime, 11, 2 ) * 60 + (int) substr( $datetime, 14, 2 );
+        return array_map( static fn( BookedAppointmentDTO $appointment ) => $appointment->to_array(), $appointments );
     }
 }

@@ -1,7 +1,9 @@
 <?php
 namespace Bookster\Services;
 
-use Bookster\Features\License\LicenseHelper;
+use Bookster\Features\Errors\AlreadyImportedException;
+use Bookster\Features\Gates\Entitlements;
+use Bookster\Features\Runs\RunClaims;
 use Bookster\Features\Transfer\IdMap;
 use Bookster\Features\Transfer\SectionResult;
 use Bookster\Features\Transfer\TransferSection;
@@ -13,6 +15,7 @@ use Bookster\Features\Transfer\Sections\LocationsSection;
 use Bookster\Features\Transfer\Sections\ServicesSection;
 use Bookster\Features\Transfer\Sections\SettingsSection;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Models\Runs\RunClaimModel;
 
 /**
  * Export and import of a site's Bookster setup, to clone it to another site.
@@ -59,9 +62,10 @@ class SiteTransferService extends BaseService {
      * @return array{key: string, available: bool, reason: string|null}[]
      */
     public function sections_info(): array {
+        $multiple_agents = Entitlements::can( Entitlements::MULTIPLE_AGENTS );
         return array_map(
-            function ( TransferSection $section ) {
-                $reason = self::import_blocker( $section->key(), $section->is_available(), LicenseHelper::get_license_plan() );
+            function ( TransferSection $section ) use ( $multiple_agents ) {
+                $reason = self::import_blocker( $section->key(), $section->is_available(), $multiple_agents );
                 return [
                     'key'       => $section->key(),
                     'available' => null === $reason,
@@ -91,20 +95,20 @@ class SiteTransferService extends BaseService {
     }
 
     /**
-     * Why a section cannot be imported here: its add-on is inactive, or the plan has no agents.
+     * Why a section cannot be imported here: its add-on is inactive, or the plan has one agent.
      *
      * Export only checks the add-on, so a Free site can still export its agents.
      *
      * @param  string $key
      * @param  bool   $available The section's is_available().
-     * @param  string $plan      LicenseHelper::get_license_plan().
+     * @param  bool   $multiple_agents Entitlements::can( MULTIPLE_AGENTS ).
      * @return string|null One of the BLOCKER_* constants, or null when it can be imported.
      */
-    public static function import_blocker( string $key, bool $available, string $plan ): ?string {
+    public static function import_blocker( string $key, bool $available, bool $multiple_agents ): ?string {
         if ( ! $available ) {
             return self::BLOCKER_ADDON;
         }
-        if ( 'agents' === $key && 'Free' === $plan ) {
+        if ( 'agents' === $key && ! $multiple_agents ) {
             return self::BLOCKER_PLAN;
         }
         return null;
@@ -145,23 +149,82 @@ class SiteTransferService extends BaseService {
     }
 
     /**
-     * Run the chosen sections in import order. Call validate_file() first.
+     * Run the chosen sections in import order. Call validate_file() first, and run it in a transaction:
+     * the claims taken here roll back with a failed import.
      *
-     * @param  array    $data A valid export file.
-     * @param  string[] $keys Section keys to import.
+     * @param  array    $data      A valid export file.
+     * @param  string[] $keys      Section keys to import.
+     * @param  string   $file_hash sha256 of the file, to refuse it a second time.
+     * @param  bool     $force     Import sections this file already imported.
      * @return array<string, array> Section key => SectionResult::to_array().
+     * @throws AlreadyImportedException When a section was imported before and $force is off.
      */
-    public function import( array $data, array $keys ): array {
-        $map     = new IdMap();
-        $plan    = LicenseHelper::get_license_plan();
-        $results = [];
+    public function import( array $data, array $keys, string $file_hash, bool $force ): array {
+        $claimed = self::claimed_sections( $keys, $file_hash );
+        if ( ! empty( $claimed ) && ! $force ) {
+            throw new AlreadyImportedException( $claimed );
+        }
+
+        $map             = new IdMap();
+        $multiple_agents = Entitlements::can( Entitlements::MULTIPLE_AGENTS );
+        $results         = [];
         foreach ( $this->sections() as $section ) {
             $key = $section->key();
             if ( in_array( $key, $keys, true ) ) {
-                $results[ $key ] = $this->import_one( $section, $data['sections'][ $key ], $map, false, $plan )[0]->to_array();
+                $results[ $key ] = $this->import_one( $section, $data['sections'][ $key ], $map, false, $multiple_agents )[0]->to_array();
             }
         }
+
+        $this->claim_sections( $results, $file_hash, $force );
         return $results;
+    }
+
+    /**
+     * Sections of this file imported here before. A plain read, so it locks nothing.
+     *
+     * @param  string[] $keys
+     * @param  string   $file_hash
+     * @return string[]
+     */
+    private static function claimed_sections( array $keys, string $file_hash ): array {
+        global $wpdb;
+        $claim_keys = [];
+        foreach ( $keys as $key ) {
+            $claim_keys[ self::claim_key( $file_hash, $key ) ] = $key;
+        }
+        $table = RunClaimModel::get_tablename();
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+        $found = $wpdb->get_col( $wpdb->prepare( "SELECT claim_key FROM $table WHERE claim_key IN ( " . implode( ', ', array_fill( 0, count( $claim_keys ), '%s' ) ) . ' )', array_keys( $claim_keys ) ) );
+        return array_values( array_intersect_key( $claim_keys, array_flip( $found ) ) );
+    }
+
+    /**
+     * A claim per file and section that added records. Settings overwrite rather than add, so they take
+     * none. Taken last, so the claim's locks are held only until the commit: a request importing the same
+     * file meanwhile finds the claim here, waits for this commit, and rolls its own import back.
+     *
+     * @param array<string, array> $results
+     * @param string               $file_hash
+     * @param bool                 $force
+     * @throws AlreadyImportedException When another request claimed a section meanwhile and $force is off.
+     */
+    private function claim_sections( array $results, string $file_hash, bool $force ): void {
+        $repeated = [];
+        foreach ( $results as $key => $result ) {
+            if ( 'settings' === $key || $result['imported'] < 1 ) {
+                continue;
+            }
+            if ( ! RunClaims::take( self::claim_key( $file_hash, $key ), [ 'workflow_key' => 'import' ] ) ) {
+                $repeated[] = $key;
+            }
+        }
+        if ( ! empty( $repeated ) && ! $force ) {
+            throw new AlreadyImportedException( $repeated );
+        }
+    }
+
+    public static function claim_key( string $file_hash, string $key ): string {
+        return 'import:' . $file_hash . ':' . $key;
     }
 
     /**
@@ -176,7 +239,7 @@ class SiteTransferService extends BaseService {
     public function import_section( string $key, array $rows, IdMap $map, bool $as_demo_data ): array {
         foreach ( $this->sections() as $section ) {
             if ( $section->key() === $key ) {
-                return $this->import_one( $section, $rows, $map, $as_demo_data, LicenseHelper::get_license_plan() );
+                return $this->import_one( $section, $rows, $map, $as_demo_data, Entitlements::can( Entitlements::MULTIPLE_AGENTS ) );
             }
         }
         throw new \InvalidArgumentException( esc_html( "Unknown section: $key" ) );
@@ -187,12 +250,12 @@ class SiteTransferService extends BaseService {
      * @param  array           $rows
      * @param  IdMap           $map
      * @param  bool            $as_demo_data
-     * @param  string          $plan         LicenseHelper::get_license_plan(), read once per import.
+     * @param  bool            $multiple_agents Entitlements::can( MULTIPLE_AGENTS ), read once per import.
      * @return array{0: SectionResult, 1: string|null}
      */
-    private function import_one( TransferSection $section, array $rows, IdMap $map, bool $as_demo_data, string $plan ): array {
+    private function import_one( TransferSection $section, array $rows, IdMap $map, bool $as_demo_data, bool $multiple_agents ): array {
         $key    = $section->key();
-        $reason = self::import_blocker( $key, $section->is_available(), $plan );
+        $reason = self::import_blocker( $key, $section->is_available(), $multiple_agents );
         if ( null === $reason ) {
             return [ $section->import( $rows, $map, $as_demo_data ), null ];
         }

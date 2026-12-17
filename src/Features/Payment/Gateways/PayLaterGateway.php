@@ -22,7 +22,7 @@ class PayLaterGateway implements PaymentGateway {
     }
 
     public function is_enabled(): bool {
-        return null !== SettingsService::get_instance()->get_public_data()['paymentGateway']['later'];
+        return SettingsService::get_instance()->is_pay_later_enabled();
     }
 
     public function supports( string $feature ): bool {

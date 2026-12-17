@@ -113,6 +113,107 @@ class Rows {
     }
 
     /**
+     * Errors in a schedule field, checked against what the slot engine reads (ScheduleResolver, DaySchedule).
+     * An empty value is fine: the engine skips it.
+     *
+     * @param  mixed  $value
+     * @param  string $key   Field name, for the message.
+     * @param  string $kind  `weekly`: seven weekdays (a service). `schedule`: { weekly, weeklyPatternEnabled,
+     *                       weeklyPattern } (an agent, a location). `dayoff`: year => day => day off.
+     * @return string[]
+     */
+    public static function schedule_errors( $value, string $key, string $kind ): array {
+        if ( empty( $value ) ) {
+            return [];
+        }
+        if ( 'weekly' === $kind ) {
+            return self::weekly_valid( $value ) ? [] : [ "$key must hold seven weekdays, each with working and periods." ];
+        }
+        if ( 'dayoff' === $kind ) {
+            return self::dayoff_valid( $value ) ? [] : [ "$key must map years to days, each a day off or its periods." ];
+        }
+
+        if ( ! is_array( $value ) || ! self::weekly_valid( $value['weekly'] ?? null ) ) {
+            return [ "$key.weekly must hold seven weekdays, each with working and periods." ];
+        }
+        if ( empty( $value['weeklyPatternEnabled'] ) ) {
+            return [];
+        }
+        $pattern  = $value['weeklyPattern'] ?? null;
+        $start_on = is_array( $pattern ) ? ( $pattern['startOn'] ?? null ) : null;
+        $weeks    = is_array( $pattern ) ? ( $pattern['patternSchedule'] ?? null ) : null;
+        $valid    = is_string( $start_on ) && 1 === preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $start_on, $date )
+            && checkdate( (int) $date[2], (int) $date[3], (int) $date[1] )
+            && is_array( $weeks ) && ! empty( $weeks ) && array_values( $weeks ) === $weeks;
+        foreach ( $valid ? $weeks : [] as $week ) {
+            $valid = $valid && self::weekly_valid( $week );
+        }
+        return $valid ? [] : [ "$key.weeklyPattern needs a startOn date (YYYY-MM-DD) and a list of weeks." ];
+    }
+
+    /**
+     * @param mixed $weekly Index 0 (Sunday) to 6.
+     */
+    private static function weekly_valid( $weekly ): bool {
+        if ( ! is_array( $weekly ) || array_keys( $weekly ) !== range( 0, 6 ) ) {
+            return false;
+        }
+        foreach ( $weekly as $day ) {
+            if ( ! is_array( $day ) || ! is_bool( $day['working'] ?? null ) ) {
+                return false;
+            }
+            if ( ( $day['working'] || isset( $day['periods'] ) ) && ! self::periods_valid( $day['periods'] ?? null ) ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @param mixed $dayoff
+     */
+    private static function dayoff_valid( $dayoff ): bool {
+        if ( ! is_array( $dayoff ) ) {
+            return false;
+        }
+        foreach ( $dayoff as $days ) {
+            if ( ! is_array( $days ) ) {
+                return false;
+            }
+            foreach ( $days as $day ) {
+                if ( null === $day || is_bool( $day ) ) {
+                    continue;
+                }
+                if ( ! is_array( $day ) || ! is_bool( $day['isDayOff'] ?? null ) || ! is_string( $day['name'] ?? null ) ) {
+                    return false;
+                }
+                if ( isset( $day['periods'] ) && ! self::periods_valid( $day['periods'] ) ) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @param mixed $periods
+     */
+    private static function periods_valid( $periods ): bool {
+        if ( ! is_array( $periods ) ) {
+            return false;
+        }
+        foreach ( $periods as $period ) {
+            foreach ( [ 'start', 'end' ] as $edge ) {
+                $minute = is_array( $period ) && is_array( $period[ $edge ] ?? null ) ? ( $period[ $edge ]['absMinute'] ?? null ) : null;
+                if ( ! is_int( $minute ) || $minute < 0 || $minute > 1440 ) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
      * Label of a row in result messages: its name, or its position.
      *
      * @param  mixed  $row

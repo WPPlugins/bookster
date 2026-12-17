@@ -111,7 +111,8 @@
     "bookster/service",
     "bookster/agentId",
     "bookster/agent",
-    "bookster/queryId"
+    "bookster/queryId",
+    "bookster/recordKey"
   ],
   "example": {},
   "textdomain": "bookster",

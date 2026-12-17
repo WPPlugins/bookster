@@ -18,6 +18,7 @@ class Initialize {
     protected function __construct() {
         \Bookster\Engine\ActDeact::get_instance();
         \Bookster\Engine\RestAPI::get_instance();
+        \Bookster\Controllers\AnalyticsController::watch_changes();
         \Bookster\Engine\Ajax::get_instance();
         \Bookster\Engine\Auth::get_instance();
         \Bookster\Engine\Admin::get_instance();
@@ -25,7 +26,11 @@ class Initialize {
 
         \Bookster\Engine\Booking\CheckoutLogic::get_instance();
         \Bookster\Engine\Booking\RecordLogic::get_instance();
+        \Bookster\Engine\Booking\LedgerHealth::get_instance();
         \Bookster\Engine\Tasks\RegisterTasks::get_instance();
+        \Bookster\Features\Runs\RunWorker::get_instance();
+        \Bookster\Engine\RecordRefs::get_instance();
+        add_filter( 'bookster_run_handlers', [ \Bookster\Features\Booking\ContactBackfill::class, 'register' ] );
         \Bookster\Engine\Register\RegisterFacade::get_instance();
 
         \Bookster\Engine\BEPages\ManagerPage::get_instance();
@@ -36,6 +41,7 @@ class Initialize {
         \Bookster\Engine\RegisterBlocks::get_instance();
         \Bookster\Engine\Blocks\Bindings\RecordBindings::get_instance();
         \Bookster\Engine\Blocks\RecordPatterns::get_instance();
+        \Bookster\Engine\Blocks\CollectionFilterPairs::get_instance();
         \Bookster\Engine\FEBlocks\BookingButtonBlock::get_instance();
         \Bookster\Engine\FEBlocks\CustomerDashboardBlock::get_instance();
         \Bookster\Engine\FEBlocks\BookingFormBlock::get_instance();
@@ -44,6 +50,8 @@ class Initialize {
         \Bookster\Services\NoticeService::get_instance();
         \Bookster\Engine\Intergration\EmailNotification::get_instance();
         \Bookster\Engine\Intergration\InAppNotification::get_instance();
+        \Bookster\Features\Activity\ActivityWriter::get_instance();
+        \Bookster\Features\Activity\ActivityPrivacy::get_instance();
         \Bookster\Engine\Intergration\BrandyStarterTemplates::get_instance();
 
         \Bookster\Features\AgentBookingPage::get_instance();
@@ -52,6 +60,8 @@ class Initialize {
         \Bookster\Features\RecordPages\ServicePageSync::get_instance();
 
         $this->load_pro_engine();
+
+        add_action( 'init', [ \Bookster\Features\License\LicenseHandler::class, 'register_missing_updaters' ] );
     }
 
     /**

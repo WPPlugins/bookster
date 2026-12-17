@@ -18,8 +18,19 @@
     "queryId": {
       "type": "string",
       "default": "services-0"
+    },
+    "categoryScope": {
+      "type": "string",
+      "enum": [
+        "all",
+        "agent"
+      ],
+      "default": "all"
     }
   },
+  "usesContext": [
+    "bookster/agentId"
+  ],
   "supports": {
     "align": [
       "left",

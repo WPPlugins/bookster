@@ -3,6 +3,7 @@ namespace Bookster\Controllers;
 
 use Bookster\Models\Database\WhereArgs;
 use Bookster\Services\AgentsService;
+use Bookster\Features\AgentBookingPage;
 use Bookster\Features\Auth\PublicScope;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
@@ -150,7 +151,7 @@ class AgentsController extends BaseRestController {
             )
         );
         return [
-            'data'  => $data,
+            'data'  => $this->with_page_urls( $data ),
             'total' => count( $data ),
         ];
     }
@@ -168,9 +169,17 @@ class AgentsController extends BaseRestController {
             $agents
         );
         return [
-            'data'  => $data,
+            'data'  => $this->with_page_urls( $data ),
             'total' => $total,
         ];
+    }
+
+    /**
+     * @param array[] $agents
+     * @return array[]
+     */
+    private function with_page_urls( array $agents ): array {
+        return AgentBookingPage::get_instance()->with_page_urls( $agents, 'agent_id' );
     }
 
     public function count_agents( \WP_REST_Request $request ) {
@@ -184,14 +193,14 @@ class AgentsController extends BaseRestController {
         if ( empty( $agent ) ) {
             throw new NotFoundException( 'Agent Not Found', ObjectTypeEnum::AGENT, $agent_id );
         }
-        return $agent[0];
+        return $this->with_page_urls( $agent )[0];
     }
 
     public function post_agent( \WP_REST_Request $request ) {
         $args = $request->get_json_params();
 
         $agent = $this->agents_service->insert( $args );
-        return $agent->to_array();
+        return $this->with_page_urls( [ $agent->to_array() ] )[0];
     }
 
     public function patch_agent( \WP_REST_Request $request ) {
@@ -217,7 +226,7 @@ class AgentsController extends BaseRestController {
         }
 
         $agent = $this->agents_service->update( $request->get_param( 'agent_id' ), $args );
-        return $agent->to_array();
+        return $this->with_page_urls( [ $agent->to_array() ] )[0];
     }
 
     public function link_agent( \WP_REST_Request $request ) {
@@ -236,7 +245,7 @@ class AgentsController extends BaseRestController {
                 'wp_user_id' => $wp_user_id,
             ]
         );
-        return $agent->to_array();
+        return $this->with_page_urls( [ $agent->to_array() ] )[0];
     }
 
     public function delete_agent( \WP_REST_Request $request ) {

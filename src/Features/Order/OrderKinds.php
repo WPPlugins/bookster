@@ -25,9 +25,10 @@ class OrderKinds {
     }
 
     /**
-     * Every kind add-ons register, each with its visits; a missing or unknown value reads `each_booking`.
+     * Every kind add-ons register, each with its visits and the label staff read on the Orders page.
+     * A missing or unknown visits reads `each_booking`; a missing label reads empty.
      *
-     * @return array<string, array{visits: string}>
+     * @return array<string, array{visits: string, label: string}>
      */
     public static function registered(): array {
         $kinds = [];
@@ -36,9 +37,35 @@ class OrderKinds {
                 continue;
             }
             $visits         = is_array( $definition ) ? ( $definition['visits'] ?? null ) : null;
-            $kinds[ $kind ] = [ 'visits' => self::VISITS_ONE === $visits ? self::VISITS_ONE : self::VISITS_EACH_BOOKING ];
+            $label          = is_array( $definition ) ? ( $definition['label'] ?? '' ) : '';
+            $kinds[ $kind ] = [
+                'visits' => self::VISITS_ONE === $visits ? self::VISITS_ONE : self::VISITS_EACH_BOOKING,
+                'label'  => is_string( $label ) ? $label : '',
+            ];
         }
         return $kinds;
+    }
+
+    /**
+     * Turns a list query's `kind` (one kind or several) into an IN clause. An empty list filters nothing.
+     *
+     * @param array $args Query args.
+     * @return array
+     */
+    public static function where_args( array $args ): array {
+        if ( ! array_key_exists( 'kind', $args ) ) {
+            return $args;
+        }
+        $kinds = array_values( array_unique( array_filter( (array) $args['kind'], static fn( $kind ) => is_string( $kind ) && '' !== $kind ) ) );
+        unset( $args['kind'] );
+        if ( [] !== $kinds ) {
+            $args['in_args']         = $args['in_args'] ?? [];
+            $args['in_args']['kind'] = [
+                'values'      => $kinds,
+                'placeholder' => '%s',
+            ];
+        }
+        return $args;
     }
 
     /**

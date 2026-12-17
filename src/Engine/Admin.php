@@ -3,6 +3,7 @@ namespace Bookster\Engine;
 
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\SettingsService;
+use Bookster\Services\Tools\HealthcheckService;
 
 /**
  * Admin enqueue logic
@@ -20,6 +21,11 @@ class Admin {
 
         add_filter( 'display_post_states', [ $this, 'add_display_post_states' ], 10, 2 );
         add_action( 'admin_init', [ $this, 'add_privacy_policy_content' ] );
+        add_filter( 'debug_information', [ $this, 'add_site_health_info' ] );
+    }
+
+    public function add_site_health_info( $info ) {
+        return HealthcheckService::get_instance()->add_site_health_info( $info );
     }
 
     public function add_privacy_policy_content() {

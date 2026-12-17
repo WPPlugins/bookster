@@ -1,23 +1,30 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Checkout\ChargeGuard;
 use Bookster\Features\Checkout\CheckoutAmount;
 use Bookster\Features\Checkout\PaymentReversedException;
 use Bookster\Features\Checkout\PriceChangedException;
+use Bookster\Features\Enums\BookStatusEnum;
 use Bookster\Features\Enums\ObjectTypeEnum;
+use Bookster\Features\Enums\PaymentStatusEnum;
 use Bookster\Features\Enums\TransactionStatusEnum;
 use Bookster\Features\Errors\InvalidArgumentException;
 use Bookster\Features\Errors\NotFoundException;
 use Bookster\Features\Errors\WpErrorException;
-use Bookster\Features\Payment\BookingPayable;
-use Bookster\Features\Payment\OrderPayable;
+use Bookster\Features\Logger;
 use Bookster\Features\Payment\Payable;
 use Bookster\Features\Payment\PaymentGateway;
 use Bookster\Features\Payment\PaymentResult;
+use Bookster\Features\Record\RecordTypes;
 use Bookster\Features\Utils\Decimal;
 use Bookster\Features\Utils\RandomUtils;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Models\AppointmentModel;
+use Bookster\Models\BookingModel;
+use Bookster\Models\ServiceModel;
 use Bookster\Models\TransactionModel;
+use Bookster\Services\Payments\RefundService;
 
 /**
  * The checkout's money side: prices a booking request, keeps the gateway session, records what a
@@ -28,17 +35,10 @@ use Bookster\Models\TransactionModel;
 class CheckoutService extends BaseService {
     use SingletonTrait;
 
-    /** Refunds that failed after a booking failed; listed in an admin notice until cleared. */
-    public const REFUND_FAILURES_OPTION = 'bookster_refund_failures';
-
     /** @var BookingRequestService */
     private $booking_request_service;
     /** @var TransactionsService */
     private $transactions_service;
-    /** @var BookingsService */
-    private $bookings_service;
-    /** @var OrdersService */
-    private $orders_service;
     /** @var PaymentApplierService */
     private $payment_applier;
     /** @var SettingsService */
@@ -47,8 +47,6 @@ class CheckoutService extends BaseService {
     protected function __construct() {
         $this->booking_request_service = BookingRequestService::get_instance();
         $this->transactions_service    = TransactionsService::get_instance();
-        $this->bookings_service        = BookingsService::get_instance();
-        $this->orders_service          = OrdersService::get_instance();
         $this->payment_applier         = PaymentApplierService::get_instance();
         $this->settings_service        = SettingsService::get_instance();
     }
@@ -204,21 +202,16 @@ class CheckoutService extends BaseService {
     }
 
     /**
-     * What a transaction paid for: its order, or its booking.
+     * What a transaction paid for: its payable, or on an older row its order or booking.
      *
      * @param TransactionModel $transaction
      */
     public function payable_of( TransactionModel $transaction ): Payable {
-        // Read into locals: DataModel has no __isset, so empty() on an attribute is always true.
-        $order_id   = (int) $transaction->order_id;
-        $booking_id = (int) $transaction->booking_id;
-        if ( $order_id > 0 ) {
-            return new OrderPayable( $this->orders_service->get_order( $order_id ), $this->orders_service->get_bookings( $order_id ) );
+        $ref = $transaction->payable_ref();
+        if ( null === $ref ) {
+            throw new NotFoundException( 'Payment is not linked to a booking', ObjectTypeEnum::TRANSACTION, (int) $transaction->transaction_id );
         }
-        if ( $booking_id > 0 ) {
-            return new BookingPayable( $this->bookings_service->get_booking( $booking_id ) );
-        }
-        throw new NotFoundException( 'Payment is not linked to a booking', ObjectTypeEnum::TRANSACTION, (int) $transaction->transaction_id );
+        return RecordTypes::payable_of( $ref['type'], $ref['id'] );
     }
 
     /**
@@ -227,11 +220,13 @@ class CheckoutService extends BaseService {
      *
      * @param PaymentGateway   $gateway
      * @param \WP_REST_Request $request
+     * @param bool             $refund_unknown False when the provider's events can belong to another site
+     *                                         (a PayPal app shared between sites): one with no transaction here is dropped.
      * @return TransactionModel|null Null for an event core does not act on.
      */
-    public function consume_event( PaymentGateway $gateway, \WP_REST_Request $request ): ?TransactionModel {
+    public function consume_event( PaymentGateway $gateway, \WP_REST_Request $request, bool $refund_unknown = true ): ?TransactionModel {
         $result = $gateway->parse_event( $request );
-        return null === $result ? null : $this->apply_result( $gateway, $result );
+        return null === $result ? null : $this->apply_result( $gateway, $result, $refund_unknown );
     }
 
     /**
@@ -239,12 +234,16 @@ class CheckoutService extends BaseService {
      * Run it inside a DB transaction so the bookings are locked.
      *
      * @param PaymentGateway $gateway
-     * @param PaymentResult  $result With `secret_id` set.
+     * @param PaymentResult  $result         With `secret_id` set.
+     * @param bool           $refund_unknown See consume_event().
      */
-    public function apply_result( PaymentGateway $gateway, PaymentResult $result ): ?TransactionModel {
+    public function apply_result( PaymentGateway $gateway, PaymentResult $result, bool $refund_unknown = true ): ?TransactionModel {
         // Locked: an event that arrives while the booking request still holds the session waits for
         // its COMMIT and then sees the booked payment, instead of skipping it for good.
         $transaction = null === $result->secret_id ? null : $this->find_by_secret( $gateway, $result->secret_id, null, true );
+        if ( null === $transaction && ! $refund_unknown ) {
+            return null;
+        }
         // A payment nothing was booked with: no session (cleaned up), a session still open (paid with the
         // client secret alone), or an earlier payment of a reopened session. Refunded, not kept; a failed
         // refund throws so the provider sends the event again. A declined card must not end the session;
@@ -266,12 +265,31 @@ class CheckoutService extends BaseService {
         if ( PaymentResult::SUCCEEDED === $result->status ) {
             // The amount the provider took, not the one asked for.
             $transaction = $this->transactions_service->update( (int) $transaction->transaction_id, [ 'amount' => $result->amount ] );
-            $this->apply( $transaction, $this->payable_of( $transaction ) );
+            try {
+                $payable = $this->payable_of( $transaction );
+            } catch ( NotFoundException $ex ) {
+                // Staff deleted the booking while the payment was pending; the row stays as a record.
+                $gateway->void_or_refund( $result );
+                return $this->transactions_service->update(
+                    (int) $transaction->transaction_id,
+                    [
+                        'transaction_status'  => TransactionStatusEnum::FAILED,
+                        'transaction_message' => 'Refunded: its booking was deleted before the payment completed',
+                    ]
+                );
+            }
+            $this->apply( $transaction, $payable );
             return TransactionModel::find( (int) $transaction->transaction_id );
         }
 
-        $status = PaymentResult::FAILED === $result->status ? TransactionStatusEnum::FAILED : TransactionStatusEnum::PROCESSING;
-        return $this->transactions_service->update( (int) $transaction->transaction_id, [ 'transaction_status' => $status ] );
+        $was     = (string) $transaction->transaction_status;
+        $status  = PaymentResult::FAILED === $result->status ? TransactionStatusEnum::FAILED : TransactionStatusEnum::PROCESSING;
+        $updated = $this->transactions_service->update( (int) $transaction->transaction_id, [ 'transaction_status' => $status ] );
+        $ref     = $updated->payable_ref();
+        if ( TransactionStatusEnum::FAILED === $status && TransactionStatusEnum::PROCESSING === $was && null !== $ref ) {
+            RecordTypes::failed( $ref['type'], $ref['id'], $updated );
+        }
+        return $updated;
     }
 
     /**
@@ -297,29 +315,131 @@ class CheckoutService extends BaseService {
     }
 
     /**
-     * Keeps a refund that failed for the admin notice. Call after ROLLBACK, or it is lost with it.
+     * Keeps a refund that failed, as a payment with no booking and its failed refund, for the failed
+     * refunds list. Call after ROLLBACK, or it is lost with it.
      *
      * @param PaymentReversedException $ex
      */
     public function remember_refund_failure( PaymentReversedException $ex ) {
-        $failures   = $this->get_refund_failures();
-        $failures[] = [
-            'gateway'   => $ex->gateway_id(),
-            'reference' => $ex->result()->reference,
-            'amount'    => $ex->result()->amount,
-            'at'        => current_time( 'mysql' ),
-        ];
-        update_option( self::REFUND_FAILURES_OPTION, array_slice( $failures, -20 ), false );
+        try {
+            RefundService::get_instance()->record_unbooked_failure(
+                $ex->gateway_id(),
+                $ex->result(),
+                null === $ex->refund_error() ? '' : $ex->refund_error()->getMessage()
+            );
+        } catch ( \Throwable $record_ex ) {
+            // The customer still gets the payment error; the log is what is left of the money.
+            Logger::log_throwable(
+                new \RuntimeException(
+                    esc_html( sprintf( 'Refund failed and could not be recorded: %s %s via %s', $ex->result()->amount, (string) $ex->result()->reference, $ex->gateway_id() ) ),
+                    0,
+                    $record_ex
+                )
+            );
+        }
     }
 
-    /** @return array<int, array{gateway: string, reference: ?string, amount: string, at: string}> */
-    public function get_refund_failures(): array {
-        $failures = get_option( self::REFUND_FAILURES_OPTION, [] );
-        return is_array( $failures ) ? $failures : [];
+    /**
+     * Charges a saved booking's failed or pending payment again, with new details from the form
+     * (after a declined card or failed 3D Secure). The form's session id proves ownership: an
+     * unknown id and another customer's booking get the same 404. Run it inside a DB transaction.
+     *
+     * @param PaymentGateway $gateway           One that supports FEATURE_RETRY.
+     * @param string         $secret_id         The form's `sessionId`.
+     * @param array          $transaction_input The gateway's input, e.g. Stripe's `confirmationToken`.
+     * @param callable       $on_charged        Gets the result once money moved, before it is written: a failed COMMIT must give it back.
+     * @return array{status: string, gateway: array}
+     * @throws WpErrorException 404 `not_found`, 409 `already_paid` or `booking_closed`, 402 `payment_failed`.
+     * @throws PaymentReversedException When the payment was taken but could not be written; it was given back.
+     */
+    public function retry( PaymentGateway $gateway, string $secret_id, array $transaction_input, callable $on_charged ): array {
+        $transaction = $this->find_by_secret( $gateway, $secret_id, null, true );
+        $bookings    = null === $transaction ? [] : $this->bookings_of( $transaction );
+        if ( [] === $bookings ) {
+            throw self::retry_error( 'not_found', __( 'This payment was not found.', 'bookster' ), 404 );
+        }
+        $paid = TransactionStatusEnum::SUCCEEDED === $transaction->transaction_status
+            || [] !== array_filter( $bookings, fn( $b ) => PaymentStatusEnum::COMPLETE === $b['payment_status'] );
+        if ( $paid ) {
+            throw self::retry_error( 'already_paid', __( 'This booking is already paid.', 'bookster' ), 409 );
+        }
+        if ( ! in_array( $transaction->transaction_status, [ TransactionStatusEnum::PROCESSING, TransactionStatusEnum::FAILED ], true ) ) {
+            throw self::retry_error( 'not_found', __( 'This payment was not found.', 'bookster' ), 404 );
+        }
+        if ( [] !== array_filter( $bookings, fn( $b ) => BookStatusEnum::CANCELED === $b['book_status'] ) ) {
+            throw self::retry_error( 'booking_closed', __( 'This booking was canceled.', 'bookster' ), 409 );
+        }
+
+        // What the customer agreed at booking, not priced again.
+        $minor  = Decimal::from_string( (string) $transaction->amount )->to_minor_units();
+        $amount = new CheckoutAmount(
+            [
+                [
+                    'total' => $minor,
+                    'due'   => $minor,
+                ],
+            ],
+            (int) $this->settings_service->get_public_data()['paymentSettings']['number_of_decimals'],
+            (string) $bookings[0]['service_name']
+        );
+        // The provider's payment is renewed if it can't be used again (canceled after a failed write, or
+        // still waiting on an abandoned 3D Secure); a later event for the old one has another reference and is refunded.
+        $session     = $gateway->create_session( $amount, (string) $transaction->transaction_secret_id, $transaction );
+        $transaction = $this->transactions_service->update(
+            (int) $transaction->transaction_id,
+            [
+                'transaction_meta' => array_merge( (array) $transaction->transaction_meta, self::meta_of( $session ) ),
+                'transaction_link' => $session->link ?? $transaction->transaction_link,
+            ]
+        );
+        $result      = $gateway->charge( $amount, $transaction, $transaction_input );
+        if ( null === $result || ! $result->holds_money() ) {
+            throw self::retry_error( 'payment_failed', __( 'The payment did not go through. Please try again.', 'bookster' ), 402 );
+        }
+        $on_charged( $result );
+
+        return ChargeGuard::run(
+            $gateway,
+            $result,
+            function () use ( $gateway, $result, $transaction ) {
+                $recorded = $this->record( $gateway, $result, $transaction, [] );
+                if ( PaymentResult::SUCCEEDED === $result->status ) {
+                    $this->apply( $recorded, $this->payable_of( $recorded ) );
+                }
+                return [
+                    'status'  => PaymentResult::SUCCEEDED === $result->status ? PaymentResult::SUCCEEDED : PaymentResult::PENDING,
+                    'gateway' => $result->client_data,
+                ];
+            }
+        );
     }
 
-    public function clear_refund_failures() {
-        delete_option( self::REFUND_FAILURES_OPTION );
+    /**
+     * The bookings a transaction pays for: its booking, or its order's.
+     *
+     * @param TransactionModel $transaction
+     * @return array[] booking_id, book_status, payment_status, service_name.
+     */
+    private function bookings_of( TransactionModel $transaction ): array {
+        global $wpdb;
+        // Read into locals: DataModel has no __isset, so empty() on an attribute is always true.
+        $order_id = (int) $transaction->order_id;
+        $column   = $order_id > 0 ? 'order_id' : 'booking_id';
+        $id       = $order_id > 0 ? $order_id : (int) $transaction->booking_id;
+        if ( 0 === $id ) {
+            return [];
+        }
+        $bookings     = BookingModel::get_tablename();
+        $appointments = AppointmentModel::get_tablename();
+        $services     = ServiceModel::get_tablename();
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $rows = $wpdb->get_results( $wpdb->prepare( "SELECT b.booking_id, b.book_status, b.payment_status, s.name AS service_name FROM $bookings b JOIN $appointments a ON a.appointment_id = b.appointment_id LEFT JOIN $services s ON s.service_id = a.service_id WHERE b.$column = %d ORDER BY b.booking_id FOR UPDATE", $id ), ARRAY_A );
+        $this->validate_wpdb_query( 'Finding Bookings' );
+        return $rows;
+    }
+
+    private static function retry_error( string $code, string $message, int $status ): WpErrorException {
+        return new WpErrorException( new \WP_Error( $code, $message, [ 'status' => $status ] ) );
     }
 
     /**
@@ -363,6 +483,13 @@ class CheckoutService extends BaseService {
         }
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
         $id = $wpdb->get_var( $wpdb->prepare( $sql . ( $lock ? ' FOR UPDATE' : '' ), $args ) );
+        // MariaDB 11.6+ (innodb_snapshot_isolation): a request that waited on this lock while another
+        // one paid or booked this payment is refused, not shown the new row.
+        if ( $lock && false !== strpos( (string) $wpdb->last_error, 'Record has changed since last read' ) ) {
+            throw new WpErrorException(
+                new \WP_Error( 'payment_changed', __( 'This payment just changed. Please refresh to see whether it went through.', 'bookster' ), [ 'status' => 409 ] )
+            );
+        }
         $this->validate_wpdb_query( 'Finding Transaction' );
         return null === $id ? null : TransactionModel::find( (int) $id );
     }

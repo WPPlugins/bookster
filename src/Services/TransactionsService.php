@@ -3,6 +3,10 @@ namespace Bookster\Services;
 
 use Bookster\Features\Enums\ObjectTypeEnum;
 use Bookster\Features\Utils\SingletonTrait;
+use Bookster\Features\Enums\TransactionStatusEnum;
+use Bookster\Models\AppointmentModel;
+use Bookster\Models\BookingModel;
+use Bookster\Models\OrderModel;
 use Bookster\Models\TransactionModel;
 use Bookster\Features\Errors\NotFoundException;
 
@@ -90,23 +94,42 @@ class TransactionsService extends BaseService {
     }
 
     /**
-     * Order payments stay with their order: they are removed with the order, not with one of its appointments.
-     *
-     * @param int $appointment_id
+     * After a delete: rows of deleted appointments, bookings and orders keep their money and lines but lose
+     * those ids, which MySQL 5.7 can give a new record after a restart, so a new record never shows them. A
+     * payment still pending loses its payable too: if it completes, it is refunded, not applied to a record
+     * that reused the id.
      */
-    public function delete_by_appt_id( $appointment_id ) {
-        $success = TransactionModel::delete_where(
-            [
-                'appointment_id' => $appointment_id,
-                'order_id'       => null,
-            ]
-        );
-
-        if ( false === $success ) {
-            global $wpdb;
-            throw new \Exception( esc_html( 'Error Editing Data: ' . $wpdb->last_error ) );
+    public function detach_orphans() {
+        global $wpdb;
+        $transactions = TransactionModel::get_tablename();
+        $links        = [
+            'appointment_id' => AppointmentModel::get_tablename(),
+            'booking_id'     => BookingModel::get_tablename(),
+            'order_id'       => OrderModel::get_tablename(),
+        ];
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        foreach ( $links as $column => $table ) {
+            $this->exec_wpdb_query(
+                "UPDATE $transactions t LEFT JOIN $table r ON r.$column = t.$column
+                SET t.$column = NULL WHERE t.$column IS NOT NULL AND r.$column IS NULL",
+                'Detaching Payments'
+            );
         }
-
-        return $success;
+        $bookings = $links['booking_id'];
+        $orders   = $links['order_id'];
+        $this->exec_wpdb_query(
+            $wpdb->prepare(
+                "UPDATE $transactions t
+                LEFT JOIN $bookings b ON t.payable_type = 'booking' AND b.booking_id = t.payable_id
+                LEFT JOIN $orders o ON t.payable_type = 'order' AND o.order_id = t.payable_id
+                SET t.payable_type = NULL, t.payable_id = NULL
+                WHERE t.transaction_status IN ( %s, %s ) AND t.payable_type IN ( 'booking', 'order' )
+                    AND b.booking_id IS NULL AND o.order_id IS NULL",
+                TransactionStatusEnum::CREATED,
+                TransactionStatusEnum::PROCESSING
+            ),
+            'Detaching Pending Payments'
+        );
+        // phpcs:enable
     }
 }

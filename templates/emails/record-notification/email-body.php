@@ -1,0 +1,26 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+use Bookster\Features\Email\EmailLoader\RecordNoticeEmailLoader;
+
+/** @var string $body_background */
+/** @var string $text_color */
+/** @var RecordNoticeEmailLoader $this */
+
+?>
+
+<table style="border: 0; border-spacing: 0; width: 100%; border-radius: 0 0 8px 8px; background-color: <?php echo esc_attr( $body_background ); ?>;">
+    <tbody>
+        <tr>
+            <td style="padding: 24px; vertical-align: 0; text-align: left; font-size: 16px; color: <?php echo esc_attr( $text_color ); ?>;">
+                <div>
+                    <?php
+                    if ( ! empty( $this->template_options->message ) ) {
+                        $this->print_textarea_input( $this->template_options->message );
+                    }
+                    ?>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>

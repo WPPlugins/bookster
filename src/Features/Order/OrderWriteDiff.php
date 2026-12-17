@@ -2,10 +2,13 @@
 
 namespace Bookster\Features\Order;
 
-use Bookster\Features\Enums\PaymentStatusEnum;
+use Bookster\Features\Booking\Details;
+use Bookster\Features\Payment\PaymentStatusRule;
+use Bookster\Features\Utils\Decimal;
 
 /**
- * Which order-policy actions a write to an order's booking or appointment implies — no WP, no DB.
+ * Which order-policy actions a write to an order's booking or appointment implies — no DB. Totals are
+ * checked with Decimal, which reads the currency's decimals from the settings.
  * Only fields that actually change count, so a form that re-sends stored values is not rejected.
  *
  * @parity none — server guard glue; the client reads the policy, it never diffs writes. Only
@@ -14,7 +17,7 @@ use Bookster\Features\Enums\PaymentStatusEnum;
 class OrderWriteDiff {
 
     /** Never client-writable on an order's booking: dropped, not rejected. */
-    const IGNORED_BOOKING_FIELDS = [ 'order_id', 'paid_amount', 'payment_status' ];
+    const IGNORED_BOOKING_FIELDS = [ 'order_id', 'paid_amount', 'refunded_amount', 'payment_status' ];
 
     /** Fields that set what was booked. `extraBookingItems` exists only with the extras add-on. */
     const EDIT_BOOKING_FIELDS = [ 'seats', 'customer_id', 'extraBookingItems' ];
@@ -40,20 +43,162 @@ class OrderWriteDiff {
     /**
      * @param array $old        Stored booking (to_array shape).
      * @param array $attributes Booking write payload, after strip_ignored.
-     * @return string[] Subset of [status, edit, price].
+     * @param bool  $as_add     False: an addition counts as the edit and price it is, for a policy that
+     *                          doesn't let the actor add but may allow those.
+     * @return string[] Subset of [status, edit, price, add].
      */
-    public static function booking_actions( array $old, array $attributes ): array {
+    public static function booking_actions( array $old, array $attributes, bool $as_add = true ): array {
         $actions = [];
         if ( array_key_exists( 'book_status', $attributes ) && $attributes['book_status'] !== ( $old['book_status'] ?? null ) ) {
             $actions[] = OrderPolicy::ACTION_STATUS;
         }
-        if ( self::any_changed( $old, $attributes, self::EDIT_BOOKING_FIELDS ) ) {
+        $edit  = self::any_changed( $old, $attributes, self::EDIT_BOOKING_FIELDS );
+        $price = self::any_changed( $old, $attributes, self::PRICE_BOOKING_FIELDS );
+        if ( $as_add && ( $edit || $price ) && self::is_addition( $old, $attributes ) ) {
+            $actions[] = OrderPolicy::ACTION_ADD;
+            return $actions;
+        }
+        if ( $edit ) {
             $actions[] = OrderPolicy::ACTION_EDIT;
         }
-        if ( self::any_changed( $old, $attributes, self::PRICE_BOOKING_FIELDS ) ) {
+        if ( $price ) {
             $actions[] = OrderPolicy::ACTION_PRICE;
         }
         return $actions;
+    }
+
+    /**
+     * Whether a write only adds to the booking: every stored extra and price line kept as it was, with
+     * only extras and adjustment lines added, none of them a discount, and a total that the new lines add
+     * up to and that is not below the stored one. A rate line's
+     * amount follows the new subtotal, so lines compare by what sets them, not by their amounts.
+     *
+     * @param array $old        Stored booking (to_array shape).
+     * @param array $attributes Booking write payload, after strip_ignored.
+     */
+    public static function is_addition( array $old, array $attributes ): bool {
+        foreach ( [ 'seats', 'customer_id' ] as $field ) {
+            if ( array_key_exists( $field, $attributes ) && ! self::same( $old[ $field ] ?? null, $attributes[ $field ] ) ) {
+                return false;
+            }
+        }
+        if ( array_key_exists( 'extraBookingItems', $attributes )
+            && ! self::keeps_all( self::extras_key( $old['extraBookingItems'] ?? null ), self::extras_key( $attributes['extraBookingItems'] ) ) ) {
+            return false;
+        }
+
+        $old_total = $old['total_amount'] ?? 0;
+        if ( ! array_key_exists( 'booking_details', $attributes ) ) {
+            return ! array_key_exists( 'total_amount', $attributes ) || self::same( $old_total, $attributes['total_amount'] );
+        }
+        $stored = Details::normalize_json( self::decoded( $old['booking_details'] ?? null ), $old_total );
+        $sent   = self::decoded( $attributes['booking_details'] );
+        if ( ! is_array( $sent ) || ! array_key_exists( 'total_amount', $attributes ) ) {
+            return false;
+        }
+        $sent = Details::normalize_json( $sent, $attributes['total_amount'] );
+
+        $old_lines = array_map( [ self::class, 'booking_line_key' ], $stored['booking']['items'] );
+        $new_lines = array_map( [ self::class, 'booking_line_key' ], $sent['booking']['items'] );
+        $added     = self::added( $old_lines, $new_lines );
+        if ( null === $added ) {
+            return false;
+        }
+        foreach ( $added as $index ) {
+            $item     = $sent['booking']['items'][ $index ];
+            $meta     = is_array( $item['meta'] ?? null ) ? $item['meta'] : [];
+            $quantity = $item['quantity'] ?? null;
+            // Staff price extras in the form; any other new line would replace the creator's price.
+            if ( 'extra' !== ( $meta['code'] ?? null ) || ! is_numeric( $item['unitPrice'] ?? null ) || (float) $item['unitPrice'] < 0
+                || ! is_numeric( $quantity ) || (int) $quantity < 1 || (float) $quantity !== (float) (int) $quantity ) {
+                return false;
+            }
+        }
+
+        $old_adjust = array_map( [ self::class, 'formula_line_key' ], $stored['adjustment']['items'] );
+        $new_adjust = array_map( [ self::class, 'formula_line_key' ], $sent['adjustment']['items'] );
+        $added      = self::added( $old_adjust, $new_adjust );
+        if ( null === $added ) {
+            return false;
+        }
+        foreach ( $added as $index ) {
+            $formula = $sent['adjustment']['items'][ $index ]['formula'] ?? null;
+            // A discount lowers what the order's creator set: that is a price change.
+            if ( ! is_array( $formula ) || ! is_numeric( $formula[1] ?? null ) || (float) $formula[1] < 0 ) {
+                return false;
+            }
+        }
+        $old_tax = array_map( [ self::class, 'formula_line_key' ], $stored['tax']['items'] );
+        $new_tax = array_map( [ self::class, 'formula_line_key' ], $sent['tax']['items'] );
+        if ( self::added( $old_tax, $new_tax ) !== [] ) {
+            return false;
+        }
+
+        try {
+            $total = Details::from_json( $sent )->calculate();
+        } catch ( \Throwable $e ) {
+            return false;
+        }
+        if ( ! is_numeric( $attributes['total_amount'] ) || ! is_numeric( $old_total ) ) {
+            return false;
+        }
+        $sent_total = Decimal::from_string( (string) $attributes['total_amount'] )->to_minor_units();
+        return $total->to_minor_units() === $sent_total && $sent_total >= Decimal::from_string( (string) $old_total )->to_minor_units();
+    }
+
+    /**
+     * Indexes of the sent list's lines that are not stored ones, each stored line matched once.
+     *
+     * @param string[] $stored
+     * @param string[] $sent
+     * @return int[]|null Null when a stored line is missing or changed.
+     */
+    private static function added( array $stored, array $sent ): ?array {
+        $left = $sent;
+        foreach ( $stored as $key ) {
+            $found = array_search( $key, $left, true );
+            if ( false === $found ) {
+                return null;
+            }
+            unset( $left[ $found ] );
+        }
+        return array_keys( $left );
+    }
+
+    /**
+     * @param string[] $stored
+     * @param string[] $sent
+     */
+    private static function keeps_all( array $stored, array $sent ): bool {
+        return null !== self::added( $stored, $sent );
+    }
+
+    /**
+     * What sets a booking line's price: its amount follows from these.
+     *
+     * @param mixed $item
+     */
+    private static function booking_line_key( $item ): string {
+        $item = (array) $item;
+        return (string) json_encode( self::normalize( [ $item['id'] ?? null, $item['title'] ?? null, $item['quantity'] ?? null, $item['unitPrice'] ?? null ] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- no WP here.
+    }
+
+    /**
+     * What sets an adjustment or tax line: its amount follows from the formula and the subtotal.
+     *
+     * @param mixed $item
+     */
+    private static function formula_line_key( $item ): string {
+        $item = (array) $item;
+        return (string) json_encode( self::normalize( [ $item['id'] ?? null, $item['title'] ?? null, $item['formula'] ?? null ] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- no WP here.
+    }
+
+    /**
+     * @param mixed $value Array or JSON string.
+     * @return mixed
+     */
+    private static function decoded( $value ) {
+        return is_string( $value ) ? json_decode( $value, true ) : $value;
     }
 
     /**
@@ -68,20 +213,10 @@ class OrderWriteDiff {
         if ( ! array_key_exists( 'total_amount', $attributes ) || self::same( $old['total_amount'] ?? null, $attributes['total_amount'] ) ) {
             return null;
         }
-        $status = (string) ( $old['payment_status'] ?? '' );
-        if ( PaymentStatusEnum::REFUNDED === $status ) {
-            return null;
-        }
-        $paid  = (int) round( (float) ( $old['paid_amount'] ?? 0 ) * 100 );
-        $total = (int) round( (float) $attributes['total_amount'] * 100 );
-        if ( $paid >= $total ) {
-            $next = PaymentStatusEnum::COMPLETE;
-        } elseif ( 0 === $paid && PaymentStatusEnum::UNPAID === $status ) {
-            $next = PaymentStatusEnum::UNPAID;
-        } else {
-            $next = PaymentStatusEnum::INCOMPLETE;
-        }
-        return $next === $status ? null : $next;
+        $paid     = (int) round( (float) ( $old['paid_amount'] ?? 0 ) * 100 );
+        $refunded = (int) round( (float) ( $old['refunded_amount'] ?? 0 ) * 100 );
+        $total    = (int) round( (float) $attributes['total_amount'] * 100 );
+        return PaymentStatusRule::repriced( (string) ( $old['payment_status'] ?? '' ), $paid + $refunded, $total, $refunded );
     }
 
     /**
@@ -160,6 +295,88 @@ class OrderWriteDiff {
             $actions[] = OrderPolicy::ACTION_MOVE;
         }
         return $actions;
+    }
+
+    /**
+     * What an appointment edit is, when it is one an addition may make: `service` when the service
+     * changes, `longer` when only the length grows. Null for any other edit.
+     *
+     * @param array $old  Stored appointment (to_array shape).
+     * @param array $data Appointment write payload.
+     */
+    public static function edit_kind( array $old, array $data ): ?string {
+        if ( array_key_exists( 'service_id', $data ) && ! self::same( $old['service_id'] ?? null, $data['service_id'] ) ) {
+            return 'service';
+        }
+        if ( self::any_changed( $old, $data, self::EDIT_APPOINTMENT_FIELDS ) ) {
+            return null;
+        }
+        $old_length = self::length( $old['datetime_start'] ?? null, $old['datetime_end'] ?? null );
+        $new_length = self::length( $data['datetime_start'] ?? $old['datetime_start'] ?? null, $data['datetime_end'] ?? $old['datetime_end'] ?? null );
+        return null !== $old_length && null !== $new_length && $new_length > $old_length ? 'longer' : null;
+    }
+
+    /**
+     * The extras a booking write adds, when the write is an addition: what may make a visit longer.
+     *
+     * @param array $old        Stored booking (to_array shape).
+     * @param array $attributes Booking write payload, after strip_ignored.
+     * @return array[] Extra items (extraBookingItems shape); empty when none is added or it is no addition.
+     */
+    public static function added_extras( array $old, array $attributes ): array {
+        if ( ! array_key_exists( 'extraBookingItems', $attributes ) || ! self::is_addition( $old, $attributes ) ) {
+            return [];
+        }
+        $sent  = array_values( array_filter( array_map( fn( $item ) => (array) $item, (array) self::decoded( $attributes['extraBookingItems'] ) ), fn( $item ) => isset( $item['id'] ) ) );
+        $keys  = array_map( fn( $item ) => self::extras_key( [ $item ] )[0], $sent );
+        $added = self::added( self::extras_key( $old['extraBookingItems'] ?? null ), $keys );
+        return null === $added ? [] : array_map( fn( $index ) => $sent[ $index ], $added );
+    }
+
+    /**
+     * A booking's details with its service line replaced, every other line kept, amounts and total
+     * recalculated. What a date of a series is worth after its service is swapped.
+     *
+     * The service line is the one marked `service`; lines saved without meta have no mark, and then it is
+     * the first, where every blueprint puts it. TS: swapServiceLines().
+     *
+     * @param mixed            $details_json Stored or sent details (array or JSON).
+     * @param int|float|string $total        Its total, for partial details.
+     * @param array            $service_line The new service's line (BookingItem JSON with meta).
+     * @return array{0: array, 1: string} Details JSON, each booking line's meta kept, and the total.
+     */
+    public static function with_service_line( $details_json, $total, array $service_line ): array {
+        $json  = Details::normalize_json( self::decoded( $details_json ), $total );
+        $items = array_values( $json['booking']['items'] );
+        $codes = array_map( fn( $item ) => is_array( $item['meta'] ?? null ) ? ( $item['meta']['code'] ?? null ) : null, $items );
+        $at    = array_search( 'service', $codes, true );
+        if ( false !== $at ) {
+            $lines = array_values( array_filter( $items, fn( $item, $index ) => 'service' !== $codes[ $index ], ARRAY_FILTER_USE_BOTH ) );
+        } else {
+            $at    = 0;
+            $lines = array_slice( $items, 1 );
+        }
+        array_splice( $lines, min( $at, count( $lines ) ), 0, [ $service_line ] );
+        $json['booking']['items'] = $lines;
+        $details                  = Details::from_json( $json );
+        $details->calculate();
+        $priced = $details->to_json();
+        // BookingItem::to_json() leaves out `meta`; the form reads it to find each line's service or extra.
+        foreach ( $lines as $index => $line ) {
+            if ( isset( $line['meta'] ) ) {
+                $priced['booking']['items'][ $index ]['meta'] = $line['meta'];
+            }
+        }
+        return [ $priced, $details->tax->total->to_string() ];
+    }
+
+    /**
+     * @param string|null $start
+     * @param string|null $end
+     * @return int Minutes between two datetimes; 0 when either is missing.
+     */
+    public static function length_minutes( $start, $end ): int {
+        return intdiv( (int) self::length( $start, $end ), 60 );
     }
 
     /**

@@ -61,43 +61,4 @@ class HexColorUtils {
         }
         return [ $r, $g, $b ];
     }
-
-    /**
-     * Convert RGB to HSB
-     *
-     * @param array $rgb
-     *
-     * @return array
-     */
-    private static function to_hsb( $rgb ) {
-        list($r, $g, $b) = $rgb;
-
-        $r = $r / 255;
-        $g = $g / 255;
-        $b = $b / 255;
-
-        $max    = max( $r, $g, $b );
-        $min    = min( $r, $g, $b );
-        $delta  = $max - $min;
-        $bright = $max;
-        $sat    = 0 !== $max ? $delta / $max : 0;
-
-        if ( 0 === $sat ) {
-            $hue = 0;
-        } else {
-            if ( $r === $max ) {
-                $hue = ( $g - $b ) / $delta;
-            } elseif ( $g === $max ) {
-                $hue = 2 + ( $b - $r ) / $delta;
-            } else {
-                $hue = 4 + ( $r - $g ) / $delta;
-            }
-            $hue = $hue * 60;
-            if ( $hue < 0 ) {
-                $hue = $hue + 360;
-            }
-        }
-
-        return [ $hue, $sat, $bright ];
-    }
 }

@@ -30,7 +30,9 @@ class RegisterFacade {
     }
 
     public function register_all_assets() {
-        wp_register_style( ScriptName::STYLE_BOOKSTER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/style.css', [], BOOKSTER_VERSION );
+        // On the front end the theme reset must load before Bookster's styles, whoever enqueues them.
+        $bookster_deps = is_admin() ? [] : [ ScriptName::STYLE_RESET_THEME ];
+        wp_register_style( ScriptName::STYLE_BOOKSTER, BOOKSTER_PLUGIN_URL . 'assets/dist/bookster/style.css', $bookster_deps, BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_ADMIN_HIDDEN, BOOKSTER_PLUGIN_URL . 'assets/css/admin-hidden.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_RESET_THEME, BOOKSTER_PLUGIN_URL . 'assets/css/reset-theme.css', [], BOOKSTER_VERSION );
         wp_register_style( ScriptName::STYLE_INCLUDE, BOOKSTER_PLUGIN_URL . 'assets/css/include-style.min.css', [], BOOKSTER_VERSION );
@@ -39,9 +41,9 @@ class RegisterFacade {
     }
 
     /**
-     * Enqueue all the libraries:
-     * decimal, day, hooks, utils, booking, components, icons.
-     * Use manifest file to preload all chunk together.
+     * Register the libraries from the manifest, each with the chunks it imports, so a page preloads only what its entries reach.
+     * `@bookster/libs` holds utils-admin as a dynamic dependency: it is in the import map, loads where an entry imports it,
+     * and pages that use it list ES_MODULE_LIBS_ADMIN to preload it.
      */
     private function register_libs() {
         $lib_handles   = [];
@@ -50,16 +52,28 @@ class RegisterFacade {
         if ( file_exists( $manifest_path ) ) {
             $lib_modules = wp_json_file_decode( $manifest_path, [ 'associative' => true ] );
 
-            foreach ( $lib_modules as $filename => $file_metadata ) {
-                $handle = '@bookster/' . $file_metadata['file'];
-                if ( isset( $file_metadata['isEntry'] ) && $file_metadata['isEntry'] === true ) {
-                    $handle = '@bookster/' . $file_metadata['name'];
+            $handles = [];
+            $entries = [];
+            foreach ( $lib_modules as $key => $file_metadata ) {
+                $entries[ $key ] = isset( $file_metadata['isEntry'] ) && $file_metadata['isEntry'] === true;
+                $handles[ $key ] = '@bookster/' . ( $entries[ $key ] ? $file_metadata['name'] : $file_metadata['file'] );
+            }
+
+            foreach ( $lib_modules as $key => $file_metadata ) {
+                $deps = [];
+                foreach ( $file_metadata['imports'] ?? [] as $import_key ) {
+                    if ( isset( $handles[ $import_key ] ) ) {
+                        $deps[] = $handles[ $import_key ];
+                    }
                 }
-                wp_register_script_module( $handle, BOOKSTER_PLUGIN_URL . 'assets/dist/libs/' . $file_metadata['file'], [], null );
-                $lib_handles[] = [
-                    'id'     => $handle,
-                    'import' => 'static',
-                ];
+                wp_register_script_module( $handles[ $key ], BOOKSTER_PLUGIN_URL . 'assets/dist/libs/' . $file_metadata['file'], $deps, null );
+
+                if ( $entries[ $key ] ) {
+                    $lib_handles[] = [
+                        'id'     => $handles[ $key ],
+                        'import' => ScriptName::ES_MODULE_LIBS_ADMIN === $handles[ $key ] ? 'dynamic' : 'static',
+                    ];
+                }
             }
 
             wp_register_script_module( ScriptName::ES_MODULE_LIBS, '', $lib_handles, null );

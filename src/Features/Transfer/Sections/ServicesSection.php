@@ -2,7 +2,7 @@
 namespace Bookster\Features\Transfer\Sections;
 
 use Bookster\Engine\Tasks\ImageUploadTask;
-use Bookster\Features\License\LicenseHelper;
+use Bookster\Features\Gates\Entitlements;
 use Bookster\Features\License\ProFeatures;
 use Bookster\Features\Logger;
 use Bookster\Features\Transfer\IdMap;
@@ -150,9 +150,9 @@ class ServicesSection implements TransferSection {
         $kept_categories  = $as_demo_data ? self::names_by_id( $categories, $clean->kept_ids( 'categories' ) ) : [];
         $kept_services    = $as_demo_data ? self::names_by_id( $services, $clean->kept_ids( 'services' ) ) : [];
 
-        // Rows with `service_category_id` reuse that category: setup-wizard data, or the Free-plan merge.
+        // Rows with `service_category_id` reuse that category: setup-wizard data, or the one-category merge.
         $use_existing = $as_demo_data;
-        if ( ! empty( $data ) && 'Free' === LicenseHelper::get_license_plan() ) {
+        if ( ! empty( $data ) && ! Entitlements::can( Entitlements::MULTIPLE_CATEGORIES ) ) {
             $existing     = $categories->find_where( [ 'order_by' => 'position' ] );
             $data         = self::merge_categories( $data, empty( $existing ) ? null : $existing[0]->service_category_id, __( 'General', 'bookster' ) );
             $use_existing = true;
@@ -168,7 +168,7 @@ class ServicesSection implements TransferSection {
             }
 
             // ServicesService::insert() puts each new service first, so reverse to keep the file's order.
-            $service_rows = array_reverse( array_values( $category_data['services'] ?? [] ) );
+            $service_rows = array_reverse( array_values( $category_data['services'] ?? [] ), true );
 
             try {
                 $kept_id = array_search( $category_data['name'] ?? null, $kept_categories, true );
@@ -189,9 +189,8 @@ class ServicesSection implements TransferSection {
                     $category_id = $category->service_category_id;
                     $result->add_created( IdMap::SERVICE_CATEGORY, $category_id );
                 }
-                $refs = $category_data['merged_refs'] ?? ( isset( $category_data['ref'] ) ? [ $category_data['ref'] ] : [] );
-                foreach ( $refs as $ref ) {
-                    $map->set( IdMap::SERVICE_CATEGORY, $ref, $category_id );
+                if ( isset( $category_data['ref'] ) ) {
+                    $map->set( IdMap::SERVICE_CATEGORY, $category_data['ref'], $category_id );
                 }
             } catch ( \Exception $e ) {
                 Logger::log_throwable( $e );
@@ -293,16 +292,17 @@ class ServicesSection implements TransferSection {
     /**
      * The Free plan has one category: put every service into the target's first category, or a new one.
      *
-     * Rows that are not valid categories are kept as they are, so the import reports them.
+     * Rows that are not valid categories are kept as they are, so the import reports them. The source
+     * categories stay out of the IdMap: a custom-field rule on one of them would match every merged
+     * service, so it is dropped instead.
      *
      * @param  array    $data                 Category rows.
      * @param  int|null $existing_category_id The target's first category, if any.
      * @param  string   $new_category_name    Name for a new category when there is none.
-     * @return array[]  The merged row first, when there are services. Its `merged_refs` lists the source category refs.
+     * @return array[]  The merged row first, when there are services.
      */
     public static function merge_categories( array $data, $existing_category_id, string $new_category_name ): array {
         $services = [];
-        $refs     = [];
         $invalid  = [];
         foreach ( $data as $category ) {
             if ( ! is_array( $category ) || ! is_array( $category['services'] ?? [] ) ) {
@@ -310,9 +310,6 @@ class ServicesSection implements TransferSection {
                 continue;
             }
             $services = array_merge( $services, array_values( $category['services'] ?? [] ) );
-            if ( isset( $category['ref'] ) ) {
-                $refs[] = $category['ref'];
-            }
         }
 
         if ( empty( $services ) ) {
@@ -326,8 +323,7 @@ class ServicesSection implements TransferSection {
             ]
             : [ 'service_category_id' => (int) $existing_category_id ];
 
-        $merged['services']    = $services;
-        $merged['merged_refs'] = $refs;
+        $merged['services'] = $services;
         return array_merge( [ $merged ], $invalid );
     }
 
@@ -441,6 +437,10 @@ class ServicesSection implements TransferSection {
             if ( isset( $service[ $key ] ) && ! is_array( $service[ $key ] ) ) {
                 $errors[] = "$key must be a list or an object.";
             }
+        }
+
+        if ( ! empty( $service['weekly_schedule_enabled'] ) && is_array( $service['weekly_schedule'] ?? null ) ) {
+            $errors = array_merge( $errors, Rows::schedule_errors( $service['weekly_schedule'], 'weekly_schedule', 'weekly' ) );
         }
 
         return array_merge(

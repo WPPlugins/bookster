@@ -43,6 +43,22 @@ trait DataTrait {
         return $value;
     }
     /**
+     * Without this, `isset()` and `empty()` on an attribute never reach `__get` and read it as missing.
+     * Like `__get`, an alias is called, so it can lazy-load.
+     *
+     * @param string $property
+     */
+    public function __isset( $property ) {
+        if ( property_exists( $this, $property ) ) {
+            return isset( $this->$property );
+        }
+        if ( isset( $this->attributes[ $property ] ) ) {
+            return true;
+        }
+        $alias = 'get' . ucfirst( $property ) . 'Alias';
+        return method_exists( $this, $alias ) && null !== call_user_func( [ $this, $alias ] );
+    }
+    /**
      * Setter property values.
      *
      * @param string $property

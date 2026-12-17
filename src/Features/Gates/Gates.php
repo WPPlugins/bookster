@@ -12,19 +12,23 @@ use Bookster\Services\OrdersService;
  * - dev:    on only when BOOKSTER_IS_DEVELOPMENT is true.
  *
  * Override per site with `define( 'BOOKSTER_GATES', [ 'name' => true|false ] )` in wp-config.
- * Addons register their own gates through the `bookster_gates` filter.
+ * Addons register their own gates through the `bookster_gates` filter, as stable or dev: beta
+ * follows core's version, which says nothing about an add-on's, so an add-on beta acts as dev.
  */
 class Gates {
     const STABLE = 'stable';
     const BETA   = 'beta';
     const DEV    = 'dev';
 
+    const ACTIVITY = 'activity';
+    // Orders page, menu item and booking-details link. Data, REST and guard are ungated. Stable on any
+    // site that can create or already has orders (with_orders()).
+    const ORDERS = 'orders';
+
     /** Core gates: name => stage. Promote a feature by changing its stage to stable. */
     const REGISTRY = [
-        'activity' => self::DEV,
-        // Orders page, menu item and booking-details link. Data, REST and guard are ungated. Stable on any
-        // site that can create or already has orders (with_orders()).
-        'orders'   => self::DEV,
+        self::ACTIVITY => self::STABLE,
+        self::ORDERS   => self::DEV,
     ];
 
     public static function on( string $gate ): bool {
@@ -43,7 +47,7 @@ class Gates {
         $registry   = apply_filters( 'bookster_gates', $core );
 
         return self::resolve(
-            is_array( $registry ) ? $registry : $core,
+            is_array( $registry ) ? self::close_addon_beta( $registry, $core ) : $core,
             BOOKSTER_VERSION,
             defined( 'BOOKSTER_IS_DEVELOPMENT' ) && true === BOOKSTER_IS_DEVELOPMENT,
             defined( 'BOOKSTER_GATES' ) && is_array( BOOKSTER_GATES ) ? BOOKSTER_GATES : []
@@ -60,7 +64,21 @@ class Gates {
      */
     public static function with_orders( array $registry, bool $has_orders ): array {
         if ( $has_orders ) {
-            $registry['orders'] = self::STABLE;
+            $registry[ self::ORDERS ] = self::STABLE;
+        }
+        return $registry;
+    }
+
+    /**
+     * @param array<string, string> $registry name => stage, after the filter.
+     * @param array<string, string> $core     core's own gates.
+     * @return array<string, string>
+     */
+    public static function close_addon_beta( array $registry, array $core ): array {
+        foreach ( $registry as $name => $stage ) {
+            if ( self::BETA === $stage && ! array_key_exists( $name, $core ) ) {
+                $registry[ $name ] = self::DEV;
+            }
         }
         return $registry;
     }

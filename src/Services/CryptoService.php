@@ -19,7 +19,7 @@ class CryptoService extends BaseService {
     public const TICKET_VERSION    = 1;
     public const TICKET_SCOPE      = 'push';
     public const TICKET_TTL        = 5 * 60;
-    private const B64 = SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING;
+    private const B64              = SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING;
 
     /**
      * @return array{secret: string, public: string}

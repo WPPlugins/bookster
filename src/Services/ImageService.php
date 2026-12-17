@@ -43,8 +43,15 @@ class ImageService extends BaseService {
                 'numberposts' => 1,
             ]
         );
+        $broken_id = 0;
         if ( count( $attachments ) > 0 ) {
-            return [ (int) $attachments[0]->ID, false ];
+            $attachment_id = (int) $attachments[0]->ID;
+            if ( $this->is_usable( $attachment_id ) ) {
+                return [ $attachment_id, false ];
+            }
+            // A site moved without its uploads. Kept tagged until a new copy arrives, and kept after that too,
+            // as the merchant may use it elsewhere.
+            $broken_id = $attachment_id;
         }
 
         if ( ! function_exists( 'media_sideload_image' ) ) {
@@ -61,8 +68,39 @@ class ImageService extends BaseService {
             return [ 0, false ];
         }
 
+        if ( $broken_id ) {
+            delete_post_meta( $broken_id, self::ORIGIN_URL );
+        }
         // Store origin URL for caching
         update_post_meta( $image_id, self::ORIGIN_URL, $image_url );
         return [ (int) $image_id, true ];
+    }
+
+    /**
+     * Whether an attachment's image can be shown: its file exists, or an offload plugin (S3, a CDN) serves it
+     * from outside the uploads URL, where the local copy is often deleted.
+     *
+     * @param int $attachment_id
+     */
+    private function is_usable( int $attachment_id ): bool {
+        $file = get_attached_file( $attachment_id );
+        if ( ! $file ) {
+            // No file path, so wp_get_attachment_url() falls back to the GUID, which keeps an old site's domain.
+            return false;
+        }
+        if ( file_exists( $file ) ) {
+            return true;
+        }
+
+        $url     = wp_get_attachment_url( $attachment_id );
+        $uploads = wp_get_upload_dir()['baseurl'];
+        if ( ! $url || ! $uploads ) {
+            return false;
+        }
+        // wp_get_attachment_url() may switch the scheme to https, so compare without it.
+        $strip = static function ( string $u ): string {
+            return preg_replace( '#^https?:#i', '', $u );
+        };
+        return strpos( $strip( $url ), trailingslashit( $strip( $uploads ) ) ) !== 0;
     }
 }

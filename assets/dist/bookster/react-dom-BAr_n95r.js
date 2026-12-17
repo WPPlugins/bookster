@@ -1,0 +1,1 @@
+const e=ReactDOM.createPortal;ReactDOM.createRoot,ReactDOM.findDOMNode,ReactDOM.flushSync,ReactDOM.hydrate,ReactDOM.hydrateRoot;const t=ReactDOM.render;ReactDOM.unmountComponentAtNode,ReactDOM.unstable_batchedUpdates,ReactDOM.unstable_renderSubtreeIntoContainer,ReactDOM.version,ReactDOM;export{e as c,t as r};

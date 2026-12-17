@@ -13,13 +13,17 @@ use Bookster\Features\Utils\Decimal;
 /** @var string $text40 */
 /** @var ApptNoticeEmailLoader $this */
 
-$details           = $this->details;
-$appt              = $this->appointment;
-$booking           = $this->booking;
-$paid_amount       = Decimal::from_string( $booking->paid_amount );
+$details         = $this->details;
+$appt            = $this->appointment;
+$booking         = $this->booking;
+$refunded_amount = Decimal::from_string( (string) ( $booking->refunded_amount ?? '0' ) );
+// What was received: a refund shows beside it and never makes money owed.
+$paid_amount       = Decimal::from_string( $booking->paid_amount )->add( $refunded_amount );
 $has_paid_amount   = $paid_amount->greater_than( Decimal::zero() );
 $total_amount      = $details->tax->total;
 $remaining_balance = $total_amount->subtract( $paid_amount );
+// Overpaid after a price drop: nothing is due.
+$remaining_balance = $remaining_balance->is_negative() ? Decimal::zero() : $remaining_balance;
 ?>
 
 <div>
@@ -122,6 +126,17 @@ $remaining_balance = $total_amount->subtract( $paid_amount );
                     <?php echo esc_html( $this->payment_service->format_price( $paid_amount->to_string() ) ); ?>
                 </td>
             </tr>
+
+            <?php if ( $refunded_amount->greater_than( Decimal::zero() ) ) : ?>
+                <tr>
+                    <td style="padding: 8px 0 0 0; margin: 0;">
+                        <?php esc_html_e( 'Refunded', 'bookster' ); ?>
+                    </td>
+                    <td style="padding: 8px 0 0 0; margin: 0; text-align: right;">
+                        <?php echo esc_html( $this->payment_service->format_price( $refunded_amount->to_string() ) ); ?>
+                    </td>
+                </tr>
+            <?php endif; ?>
 
             <tr>
                 <td style="padding: 8px 0 0 0; margin: 0; font-size: 17px; font-weight: 600;">

@@ -1,6 +1,8 @@
 <?php
 namespace Bookster\Services;
 
+use Bookster\Features\Notice\Data\Variables;
+use Bookster\Features\Logger;
 use Bookster\Features\License\ProFeatures;
 
 use Bookster\Services\SettingsService;
@@ -19,7 +21,10 @@ use Bookster\Services\OrderGuardService;
 use Bookster\Features\AgentBookingPage;
 use Bookster\Features\RecordPages\RecordPage;
 use Bookster\Features\RecordPages\ServicePage;
+use Bookster\Features\Gates\Entitlements;
+use Bookster\Features\Record\RecordTypes;
 use Bookster\Features\Gates\Gates;
+use Bookster\Features\Addons\AddonGate;
 use Bookster\Features\Auth\Caps;
 use Bookster\Features\Auth\PublicScope;
 
@@ -119,6 +124,21 @@ class LocalizeService extends BaseService {
         );
     }
 
+    /**
+     * Ref prefixes add-ons registered, so search boxes read them (`recordPrefixes()` in recordCode.ts).
+     *
+     * @return array<string, string> Prefix => record type.
+     */
+    private function added_record_prefixes(): array {
+        $prefixes = [];
+        foreach ( RecordTypes::with_prefix() as $type ) {
+            if ( ! in_array( $type, [ RecordTypes::BOOKING, RecordTypes::ORDER ], true ) ) {
+                $prefixes[ (string) RecordTypes::prefix_of( $type ) ] = $type;
+            }
+        }
+        return $prefixes;
+    }
+
     public function localize_meta() {
         if ( in_array( self::VAR_META, $this->localized, true ) ) {
             return;
@@ -129,12 +149,12 @@ class LocalizeService extends BaseService {
 
         $customer_dashboard_page_id = $this->settings_service->get_permissions_settings()['customer_dashboard_page_id'];
         $bookster_meta              = [
-            'restPath'      => [
+            'restPath'        => [
                 'root'  => esc_url_raw( rest_url() ),
                 'base'  => BaseRestController::REST_NAMESPACE,
                 'nonce' => wp_create_nonce( 'wp_rest' ),
             ],
-            'wpPath'        => [
+            'wpPath'          => [
                 'lossPasswordUrl' => wp_lostpassword_url(),
                 'registerUrl'     => get_option( 'users_can_register' ) ? wp_registration_url() : null,
                 'logoutUrl'       => str_replace( '&amp;', '&', wp_logout_url() ),
@@ -146,38 +166,47 @@ class LocalizeService extends BaseService {
                 'siteUrl'         => site_url(),
                 'homeUrl'         => home_url(),
             ],
-            'appPath'       => [
+            'appPath'         => [
                 'bookster' => [
                     'base'   => BOOKSTER_PLUGIN_URL . 'assets/dist/bookster',
                     'assets' => BOOKSTER_PLUGIN_URL . 'assets',
                 ],
             ],
 
-            'auth'          => [
+            'auth'            => [
                 'wpUserInfo'     => $this->auth_service->get_wp_user_info(),
                 'agentRecord'    => null !== $agent_model ? $agent_model->to_array() : null,
                 'customerRecord' => null !== $customer_model ? $customer_model->to_array() : null,
             ],
-            'pages'         => [
+            'pages'           => [
                 'customerDashboardUrl' => null !== $customer_dashboard_page_id ? get_permalink( $customer_dashboard_page_id ) : site_url(),
                 'agentBookingPageUrl'  => null !== $agent_model
                     ? AgentBookingPage::get_agent_page_url( $agent_model->agent_id )
                     : AgentBookingPage::get_first_agent_page_url(),
-                'agentBookingPageUrls' => AgentBookingPage::get_all_agent_page_urls(),
+                'agentBookingPageUrls' => AgentBookingPage::get_all_agent_page_urls( 'publish' ),
                 'servicePageUrls'      => ServicePage::get_instance()->urls( 'publish' ),
                 'recordPageTypes'      => array_map( fn( $page ) => $page->type(), RecordPage::all() ),
             ],
-            'meta'          => [
+            'meta'            => [
                 'siteTitle'        => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
                 'isRtl'            => is_rtl(),
+                // Polylang and WPML set it to the page's language.
+                'locale'           => determine_locale(),
                 'showWizardNotice' => $this->settings_service->should_show_setup_wizard_notice(),
                 'wizardCaps'       => SetupWizardController::wizard_caps(),
                 'licenseIssues'    => $this->admin_notice_service->get_license_issues(),
+                'stoppedAddons'    => is_admin() ? AddonGate::names( AddonGate::stopped( AddonGate::active_versions(), BOOKSTER_VERSION ) ) : [],
             ],
-            'features'      => $this->settings_service->get_core_features(),
-            'gates'         => Gates::all(),
+            'features'        => $this->settings_service->get_core_features(),
+            // Admin and agent screens read gates; public pages get yes/no answers for their own features only.
+            'gates'           => is_admin() ? Gates::all() : [],
+            'entitlements'    => Entitlements::answers( is_admin() ? array_keys( Entitlements::PLANS ) : Entitlements::PUBLIC_FEATURES ),
             // Add-ons register policies with `bookster_order_policies`; orderScope() reads them.
-            'orderPolicies' => OrderGuardService::get_instance()->policies(),
+            'orderPolicies'   => OrderGuardService::get_instance()->policies(),
+            'notice'          => $this->notice_registry(),
+            // Notifications shows its Reminders tab only for a reminder add-on that registers with it.
+            'noticeReminders' => \Bookster\Features\Notice\NoticeReminders::is_available(),
+            'recordPrefixes'  => $this->added_record_prefixes(),
         ];
 
         // Backward compatibility. Remove in v3.2
@@ -192,6 +221,23 @@ class LocalizeService extends BaseService {
     }
 
     /**
+     * The notice registry for the manager app's tag lists; null elsewhere, which never reads it.
+     */
+    private function notice_registry(): ?array {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads which admin page this is.
+        if ( ! is_admin() || ManagerPage::MENU_SLUG !== sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ) ) {
+            return null;
+        }
+        try {
+            return Variables::export();
+        } catch ( \Throwable $ex ) {
+            // An add-on's broken filter must not take down the manager app.
+            Logger::log_throwable( $ex );
+            return null;
+        }
+    }
+
+    /**
      * Services grouped by category — `booksterServices`.
      * Staff also get inactive services (rendered as read-only in the UI).
      */
@@ -201,10 +247,18 @@ class LocalizeService extends BaseService {
         }
         $this->localized = array_merge( $this->localized, [ self::VAR_SERVICES ] );
 
+        // Lists hand their row to the drawer as its cached record, so rows carry the drawer's `page_url` too.
+        $categories = array_map(
+            function( $category ) {
+                $category['services'] = ServicePage::get_instance()->with_page_urls( $category['services'] ?? [], 'service_id' );
+                return $category;
+            },
+            PublicScope::services_by_category( $this->service_records_service->get_services_by_category() )
+        );
         wp_localize_script(
             ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_SERVICES,
-            PublicScope::services_by_category( $this->service_records_service->get_services_by_category() )
+            $categories
         );
     }
 
@@ -230,7 +284,7 @@ class LocalizeService extends BaseService {
         wp_localize_script(
             ScriptName::CLASSIC_SCRIPT_LIBS,
             self::VAR_AGENTS,
-            $data
+            AgentBookingPage::get_instance()->with_page_urls( $data, 'agent_id' )
         );
     }
 

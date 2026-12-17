@@ -116,7 +116,7 @@ class OrdersController extends BaseRestController {
 
     public function query_orders( \WP_REST_Request $request ) {
         $args = $request->get_json_params() ?? [];
-        $args = array_intersect_key( $args, array_flip( [ 'customer_id', 'source', 'policy', 'limit', 'offset', 'order_by', 'order' ] ) );
+        $args = array_intersect_key( $args, array_flip( [ 'customer_id', 'source', 'kind', 'policy', 'limit', 'offset', 'order_by', 'order' ] ) );
         if ( isset( $args['order_by'] ) && ! in_array( $args['order_by'], [ 'order_id', 'created_at', 'updated_at' ], true ) ) {
             unset( $args['order_by'] );
         }

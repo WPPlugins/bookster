@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T04:38:53+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:29:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bookster\n"
@@ -92,6 +92,15 @@ msgstr ""
 msgid "This appointment has no customer email."
 msgstr ""
 
+msgid "There is no email address to send it to."
+msgstr ""
+
+msgid "It was refused for now and will be tried again automatically."
+msgstr ""
+
+msgid "The email could not be sent."
+msgstr ""
+
 msgid "This time is not available. Please pick another slot."
 msgstr ""
 
@@ -99,6 +108,9 @@ msgid "Sorry. You are not allowed to cancel this appointment."
 msgstr ""
 
 msgid "Sorry. You are not allowed to reschedule this appointment."
+msgstr ""
+
+msgid "This appointment can't be rescheduled online. Please contact us to change it."
 msgstr ""
 
 #. translators: %d: minimum hours
@@ -117,16 +129,16 @@ msgstr ""
 msgid "Sorry, do not have permission to create account."
 msgstr ""
 
-msgid "The payment did not go through. Please try again."
-msgstr ""
-
 msgid "This payment method cannot pay for a series."
 msgstr ""
 
-msgid "Please enter a valid email address."
+msgid "Nothing is due now for this booking."
 msgstr ""
 
 msgid "This email belongs to another account."
+msgstr ""
+
+msgid "Please enter a valid email address."
 msgstr ""
 
 msgid "This service cannot be booked as a series."
@@ -140,7 +152,13 @@ msgstr ""
 msgid "Some of these times are no longer available. Please check the dates again."
 msgstr ""
 
-msgid "Nothing is due now for this booking."
+msgid "The payment did not go through. Please try again."
+msgstr ""
+
+msgid "This payment method cannot be retried. Please check out again."
+msgstr ""
+
+msgid "This payment was not found."
 msgstr ""
 
 msgid "The file could not be uploaded."
@@ -164,6 +182,9 @@ msgid "Too many sign-in attempts. Try again in %d minute."
 msgid_plural "Too many sign-in attempts. Try again in %d minutes."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Use a date as YYYY-MM-DD."
+msgstr ""
 
 #. translators: %s: request parameter name
 #, php-format
@@ -191,6 +212,27 @@ msgid "When an appointment is booked, changed, canceled or deleted, we send a no
 msgstr ""
 
 msgid "Bookster Customer Dashboard Page"
+msgstr ""
+
+#. translators: 1: add-on names with versions, e.g. Bookster Group 3.4.0 2: Bookster version
+#, php-format
+msgid "These Bookster addons don't work with Bookster %2$s and are turned off: %1$s. Update them, renew your license to get the update, or contact support."
+msgstr ""
+
+msgid "Update now"
+msgstr ""
+
+msgid "Contact support"
+msgstr ""
+
+#. translators: %s: add-on names with versions, e.g. Bookster Group 3.4.0
+#, php-format
+msgid "This update turns off %s: its license can't get the version it needs. Renew it first, or contact support."
+msgstr ""
+
+#. translators: %s: add-on names with versions, e.g. Bookster Custom Fields 3.2.0
+#, php-format
+msgid "These Bookster addons are too old for this version of Bookster and are turned off on the booking form until you update them: %s."
 msgstr ""
 
 msgid "Invalid nonce"
@@ -305,21 +347,42 @@ msgstr ""
 msgid "%s needs an update to take payments with this version of Bookster. Until then, the booking form does not offer it."
 msgstr ""
 
-msgid "Update now"
+msgid "Bookster Booking Template needs an update for this version of Bookster. Its booking forms keep working, with the older payment step."
 msgstr ""
 
-msgid "Bookster: refund these payments by hand"
+msgid "Bookster:"
 msgstr ""
 
-msgid "These bookings failed after the customer paid, and the automatic refund did not go through. Refund each payment in your payment provider's dashboard."
-msgstr ""
-
-#. translators: 1: amount, 2: gateway name, 3: payment reference, 4: date
+#. translators: %d: how many refunds
 #, php-format
-msgid "%1$s via %2$s, payment %3$s, on %4$s"
+msgid "%d refund failed and needs you."
+msgid_plural "%d refunds failed and need you."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Open Failed refunds"
 msgstr ""
 
-msgid "I have refunded these"
+msgid "Bookster payment record"
+msgstr ""
+
+msgid "Bookster paid amounts match their payments"
+msgstr ""
+
+msgid "Every booking’s paid amount is the sum of its recorded payments, refunds and adjustments."
+msgstr ""
+
+msgid "Some Bookster paid amounts don’t match their payments"
+msgstr ""
+
+#. translators: %s: booking refs, e.g. BK-7F3K9Q
+#, php-format
+msgid "These bookings’ paid amounts were changed outside Bookster, for example by a database edit or a restore: %s. Nothing was changed; check each booking’s payments."
+msgstr ""
+
+#. translators: %s: booking refs, the first 20
+#, php-format
+msgid "Bookings whose paid amounts were changed outside Bookster, for example by a database edit or a restore, the first 20 of them: %s. Nothing was changed; check each booking’s payments."
 msgstr ""
 
 #. translators: %d: number of bookings
@@ -330,47 +393,28 @@ msgstr ""
 msgid "Paid Amount"
 msgstr ""
 
-msgid "Remaining Balance"
+msgid "Refunded"
 msgstr ""
 
-msgid "New Appointment"
+msgid "Due"
 msgstr ""
 
-#. translators: %s: Customer name and email
-#, php-format
-msgid "%s has booked a service."
+msgid "Email"
 msgstr ""
 
-msgid "A new appointment is on your schedule."
+msgid "Subject"
 msgstr ""
 
-msgid "Appointment Rescheduled"
+msgid "Heading"
 msgstr ""
 
-msgid "Your appointment schedule has been changed."
+msgid "Message"
 msgstr ""
 
-msgid "Appointment Approved"
+msgid "Recipient"
 msgstr ""
 
-msgid "Your appointment is approved."
-msgstr ""
-
-msgid "Appointment Canceled"
-msgstr ""
-
-msgid "Your appointment is canceled."
-msgstr ""
-
-msgid "Appointment Deleted"
-msgstr ""
-
-msgid "Your appointment has been deleted."
-msgstr ""
-
-#. translators: %d: number of appointments
-#, php-format
-msgid "(%d appointments)"
+msgid "No email address"
 msgstr ""
 
 msgid "License Expiring Soon"
@@ -389,6 +433,9 @@ msgstr ""
 msgid "Your %s license has expired and system features may be restricted."
 msgstr ""
 
+msgid "Guest"
+msgstr ""
+
 msgid "A customer"
 msgstr ""
 
@@ -396,6 +443,83 @@ msgid "Every 5 Minutes"
 msgstr ""
 
 msgid "Once Monthly"
+msgstr ""
+
+msgid "Write a comment first."
+msgstr ""
+
+#. translators: %d: most characters a comment may have
+#, php-format
+msgid "A comment can have at most %d characters."
+msgstr ""
+
+msgid "You can delete only your own comments."
+msgstr ""
+
+msgid "service"
+msgstr ""
+
+msgid "location"
+msgstr ""
+
+msgid "end time"
+msgstr ""
+
+msgid "seats"
+msgstr ""
+
+msgid "price"
+msgstr ""
+
+msgid "customer"
+msgstr ""
+
+msgid "booking details"
+msgstr ""
+
+msgid "guests"
+msgstr ""
+
+msgid "Admin"
+msgstr ""
+
+msgid "Manager"
+msgstr ""
+
+msgid "Agent"
+msgstr ""
+
+msgid "Google Calendar"
+msgstr ""
+
+msgid "Payment gateway"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "the customer"
+msgstr ""
+
+msgid "the agent"
+msgstr ""
+
+msgid "managers"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "API"
+msgstr ""
+
+msgid "Bookster staff comments"
 msgstr ""
 
 msgid "Agent Booking Pages"
@@ -452,6 +576,591 @@ msgstr ""
 msgid "Too many payment attempts. Please wait a few minutes and try again."
 msgstr ""
 
+msgid "Too many price checks. Please wait a few minutes and try again."
+msgstr ""
+
+msgid "Booking form"
+msgstr ""
+
+msgid "Welcome to Bookster Pro. Here is what you can do now: shape your services, grow your team and make every page feel like your brand."
+msgstr ""
+
+msgid "Services that fit your business"
+msgstr ""
+
+msgid "Offer several durations, full-day bookings and deposits."
+msgstr ""
+
+msgid "Grow with a team"
+msgstr ""
+
+msgid "Add more agents and sort your services into categories."
+msgstr ""
+
+msgid "Your brand on every page"
+msgstr ""
+
+msgid "Add your logo and colors, and use Pro blocks on your site."
+msgstr ""
+
+msgid "Safer bookings"
+msgstr ""
+
+msgid "Set a booking policy, block spam and let people sign in with social accounts."
+msgstr ""
+
+msgid "Make the booking form look like your business, step by step, without touching code."
+msgstr ""
+
+msgid "Ready-made looks"
+msgstr ""
+
+msgid "Pick a template, then adjust its colors and fonts."
+msgstr ""
+
+msgid "Each step its own layout"
+msgstr ""
+
+msgid "Choose how services, agents and times are shown."
+msgstr ""
+
+msgid "Good on any screen"
+msgstr ""
+
+msgid "Every template fits phones as well as desktops."
+msgstr ""
+
+msgid "Templates"
+msgstr ""
+
+msgid "Choose a template and style each step of the form."
+msgstr ""
+
+msgid "Customers book in the look you picked."
+msgstr ""
+
+msgid "Bring customers back with a coupon, and cover your costs with a fee, right in the booking form."
+msgstr ""
+
+msgid "Coupons that bring them back"
+msgstr ""
+
+msgid "Give a code for a price off or a percentage."
+msgstr ""
+
+msgid "Fees added for you"
+msgstr ""
+
+msgid "Add a booking or service fee to the total."
+msgstr ""
+
+msgid "Each one its own switch"
+msgstr ""
+
+msgid "Turn a discount, coupon or fee on or off at any time."
+msgstr ""
+
+msgid "Discounts"
+msgstr ""
+
+msgid "Create discounts, coupons and fees, and set when they apply."
+msgstr ""
+
+msgid "Customers enter a coupon and see the new total."
+msgstr ""
+
+msgid "Earn more from every booking by offering extras like a longer massage or a product to take home."
+msgstr ""
+
+msgid "Bigger bookings"
+msgstr ""
+
+msgid "Customers add paid options while they book."
+msgstr ""
+
+msgid "Time is counted for you"
+msgstr ""
+
+msgid "An option can add minutes to the appointment."
+msgstr ""
+
+msgid "Your menu, your prices"
+msgstr ""
+
+msgid "Set the options and the price for each service."
+msgstr ""
+
+msgid "Extras"
+msgstr ""
+
+msgid "Add the extras you offer and set their prices."
+msgstr ""
+
+msgid "Service form"
+msgstr ""
+
+msgid "Pick which extras each service offers."
+msgstr ""
+
+msgid "Let customers pay by card while they book, and get your money straight into your Stripe account."
+msgstr ""
+
+msgid "Paid before they arrive"
+msgstr ""
+
+msgid "Customers pay by card when they book, so fewer people skip."
+msgstr ""
+
+msgid "Money in your account"
+msgstr ""
+
+msgid "Payments go straight to your own Stripe account."
+msgstr ""
+
+msgid "Safe card payments"
+msgstr ""
+
+msgid "Card details stay with Stripe, never on your site."
+msgstr ""
+
+msgid "Payment methods"
+msgstr ""
+
+msgid "Turn card payments on or off."
+msgstr ""
+
+msgid "Customers pay by card right after they book."
+msgstr ""
+
+msgid "Give customers the payment method they already trust, right inside your booking form."
+msgstr ""
+
+msgid "A payment people trust"
+msgstr ""
+
+msgid "Customers pay with their PayPal balance or card."
+msgstr ""
+
+msgid "Quick checkout"
+msgstr ""
+
+msgid "No forms to fill in, so more bookings get finished."
+msgstr ""
+
+msgid "Paid and recorded"
+msgstr ""
+
+msgid "Every payment shows up next to its booking."
+msgstr ""
+
+msgid "Turn PayPal on or off."
+msgstr ""
+
+msgid "Customers pay with PayPal right after they book."
+msgstr ""
+
+msgid "Fewer clicks to a booking: skip choices that have one answer and put steps in your order."
+msgstr ""
+
+msgid "Auto-select"
+msgstr ""
+
+msgid "A step with one choice picks it and moves on."
+msgstr ""
+
+msgid "Your step order"
+msgstr ""
+
+msgid "Ask for the agent before the service, or the date first."
+msgstr ""
+
+msgid "Any agent"
+msgstr ""
+
+msgid "Customers can let Bookster pick a random free agent."
+msgstr ""
+
+msgid "Set auto-select, step order and random agent for the form."
+msgstr ""
+
+msgid "Booking form block"
+msgstr ""
+
+msgid "Preselect a service, agent or location in the block settings."
+msgstr ""
+
+msgid "Add the right tax to every booking, so the price customers see is the price they pay."
+msgstr ""
+
+msgid "Tax added for you"
+msgstr ""
+
+msgid "Set your rate once and it applies to every booking."
+msgstr ""
+
+msgid "No surprises at checkout"
+msgstr ""
+
+msgid "Customers see the total with tax before they pay."
+msgstr ""
+
+msgid "Different rates"
+msgstr ""
+
+msgid "Use a different rate for each service when you need to."
+msgstr ""
+
+msgid "Tax"
+msgstr ""
+
+msgid "Set your tax rates and how prices are shown to customers."
+msgstr ""
+
+msgid "Customers see the tax in the total before they pay."
+msgstr ""
+
+msgid "Know your customer before they arrive by asking the questions that matter to your work."
+msgstr ""
+
+msgid "Ask what you need"
+msgstr ""
+
+msgid "Add questions to the booking form: text, choices, dates and more."
+msgstr ""
+
+msgid "Come prepared"
+msgstr ""
+
+msgid "Answers appear on the booking, ready before the visit."
+msgstr ""
+
+msgid "Per service"
+msgstr ""
+
+msgid "Show different questions for different services."
+msgstr ""
+
+msgid "Custom fields"
+msgstr ""
+
+msgid "Add your questions and choose where each one shows."
+msgstr ""
+
+msgid "Customers answer your questions while they book."
+msgstr ""
+
+msgid "Run more than one place without a second website or a second calendar."
+msgstr ""
+
+msgid "Every place in one calendar"
+msgstr ""
+
+msgid "See bookings from all your places side by side."
+msgstr ""
+
+msgid "Services at the right place"
+msgstr ""
+
+msgid "Choose which locations offer each service."
+msgstr ""
+
+msgid "Customers choose"
+msgstr ""
+
+msgid "They pick the place that suits them when they book."
+msgstr ""
+
+msgid "Locations"
+msgstr ""
+
+msgid "Add your places, each with its address and map."
+msgstr ""
+
+msgid "Pick the locations where each service is offered."
+msgstr ""
+
+msgid "Keep your calendar full: gentle reminders bring customers back on time, with no work from you."
+msgstr ""
+
+msgid "Fewer no-shows"
+msgstr ""
+
+msgid "Customers get a nudge before their appointment."
+msgstr ""
+
+msgid "Your words, your timing"
+msgstr ""
+
+msgid "Write the message and choose when it goes out."
+msgstr ""
+
+msgid "Email and SMS"
+msgstr ""
+
+msgid "Reach people by email, or by text with the Twilio addon."
+msgstr ""
+
+msgid "Reminders"
+msgstr ""
+
+msgid "Choose when reminders go out and what they say."
+msgstr ""
+
+msgid "Fill every slot: let several people book the same time for classes, tours and workshops."
+msgstr ""
+
+msgid "Fuller sessions"
+msgstr ""
+
+msgid "Set how many people can join each time slot."
+msgstr ""
+
+msgid "Friends book together"
+msgstr ""
+
+msgid "A customer can bring guests in one booking."
+msgstr ""
+
+msgid "No overbooking"
+msgstr ""
+
+msgid "Bookster closes the slot when it is full."
+msgstr ""
+
+msgid "Set how many people can book the same time slot."
+msgstr ""
+
+msgid "Customers choose how many people are coming."
+msgstr ""
+
+msgid "Your bookings and your own calendar, always in step."
+msgstr ""
+
+msgid "Never double-booked"
+msgstr ""
+
+msgid "Busy times in Google block your slots, and new bookings appear in Google."
+msgstr ""
+
+msgid "Each agent their own calendar"
+msgstr ""
+
+msgid "Every agent connects their own Google account."
+msgstr ""
+
+msgid "Meet links for online visits"
+msgstr ""
+
+msgid "Each online appointment gets its own Google Meet link."
+msgstr ""
+
+msgid "Google settings"
+msgstr ""
+
+msgid "Connect your Google app, sync options and Meet links."
+msgstr ""
+
+msgid "Agent profile"
+msgstr ""
+
+msgid "Each agent connects their own Google Calendar."
+msgstr ""
+
+msgid "Reach people where they look first: a text message lands in seconds and gets read."
+msgstr ""
+
+msgid "Texts that get read"
+msgstr ""
+
+msgid "Send booking updates and reminders by SMS."
+msgstr ""
+
+msgid "Customers and agents"
+msgstr ""
+
+msgid "Agents get a text for every new booking too."
+msgstr ""
+
+msgid "Your own wording"
+msgstr ""
+
+msgid "Edit each message to sound like you."
+msgstr ""
+
+msgid "Twilio settings"
+msgstr ""
+
+msgid "Connect your Twilio account and send a test SMS."
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "Write the text messages your customers receive."
+msgstr ""
+
+msgid "Regulars book once and keep coming back, with no need to rebook every visit."
+msgstr ""
+
+msgid "Book once, repeat"
+msgstr ""
+
+msgid "Weekly or monthly visits are created in one go."
+msgstr ""
+
+msgid "Several days as one stay"
+msgstr ""
+
+msgid "Customers book a run of days in a row as one booking."
+msgstr ""
+
+msgid "A steady calendar"
+msgstr ""
+
+msgid "Regular customers fill your calendar ahead of time."
+msgstr ""
+
+msgid "Turn on Repeat booking or Stays for a service."
+msgstr ""
+
+msgid "Customers pick how often and how many times."
+msgstr ""
+
+msgid "Sell a full visit as one item: several services, one booking, one price."
+msgstr ""
+
+msgid "One click, one visit"
+msgstr ""
+
+msgid "Customers book every service in the bundle together."
+msgstr ""
+
+msgid "Your bundle price"
+msgstr ""
+
+msgid "Set one price for the whole bundle."
+msgstr ""
+
+msgid "Back to back"
+msgstr ""
+
+msgid "The services are booked one after another."
+msgstr ""
+
+msgid "Group services you already have into a bundle."
+msgstr ""
+
+msgid "Customers book the bundle like any service."
+msgstr ""
+
+msgid "Sell a pack of visits up front and let customers use them as they go."
+msgstr ""
+
+msgid "Paid up front"
+msgstr ""
+
+msgid "Sell several appointments at one price."
+msgstr ""
+
+msgid "Track what is left"
+msgstr ""
+
+msgid "See how many visits each customer has left."
+msgstr ""
+
+msgid "They come back"
+msgstr ""
+
+msgid "A paid pack brings customers back to use it."
+msgstr ""
+
+msgid "Packages"
+msgstr ""
+
+msgid "Create packages and set what each one holds."
+msgstr ""
+
+msgid "Customer profile"
+msgstr ""
+
+msgid "Sell a package from the customer's Packages tab."
+msgstr ""
+
+msgid "Multiple durations"
+msgstr ""
+
+msgid "Deposits"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid "Multiple agents"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Pro blocks"
+msgstr ""
+
+msgid "Booking policy"
+msgstr ""
+
+msgid "QR code"
+msgstr ""
+
+msgid "reCAPTCHA"
+msgstr ""
+
+msgid "Social login"
+msgstr ""
+
+msgid "Branding"
+msgstr ""
+
+msgid "API tokens"
+msgstr ""
+
+msgid "Webhooks"
+msgstr ""
+
+msgid "%(customers)s pick a date and the %(agent)s is held for the whole day."
+msgstr ""
+
+msgid "Need several lengths and prices?"
+msgstr ""
+
+msgid "Choose which %(agents)s offer this %(service)s."
+msgstr ""
+
+msgid "a choice of %(agents)s"
+msgstr ""
+
+msgid "Let groups book one time slot."
+msgstr ""
+
+msgid "group slots"
+msgstr ""
+
+msgid "Add extras %(customers)s can pick."
+msgstr ""
+
+msgid "extras"
+msgstr ""
+
+msgid "Send reminders before each appointment"
+msgstr ""
+
+msgid "Email or text %(customers)s a set time before they come, so fewer miss it."
+msgstr ""
+
+msgid "Several durations, deposits, more agents, Pro blocks and more."
+msgstr ""
+
 msgid "Choose a layout and style for each booking form step."
 msgstr ""
 
@@ -497,13 +1206,13 @@ msgstr ""
 msgid "Sell several services as one menu item, booked in one visit at one price."
 msgstr ""
 
+msgid "Sell packs of appointments at the desk and track what each customer has left."
+msgstr ""
+
 msgid "Service Selection"
 msgstr ""
 
 msgid "Please select a service for your appointment"
-msgstr ""
-
-msgid "Agent"
 msgstr ""
 
 msgid "Please select an agent for your appointment"
@@ -536,9 +1245,9 @@ msgstr ""
 msgid "Call Us: +123-456-789"
 msgstr ""
 
-#. translators: %d: order number
-#, php-format,js-format
-msgid "Order #%d"
+#. translators: %s: order reference, e.g. OR-7F3K9Q
+#, php-format
+msgid "Order reference %s"
 msgstr ""
 
 msgid "Approved"
@@ -553,23 +1262,23 @@ msgstr ""
 msgid "Unpaid"
 msgstr ""
 
-msgid "Refunded"
-msgstr ""
-
 msgid "Completed"
 msgstr ""
 
 msgid "Incomplete"
 msgstr ""
 
-#. translators: %d: order id
-#, php-format
-msgid "This booking is part of Order #%d. Apply this change to the whole order."
+msgid "This file was already imported here. Importing it again adds the records a second time."
 msgstr ""
 
-#. translators: %d: order id
+#. translators: %s: order reference, e.g. OR-7F3K9Q
 #, php-format
-msgid "This booking is part of Order #%d and cannot be changed this way."
+msgid "This booking is part of Order %s. Apply this change to the whole order."
+msgstr ""
+
+#. translators: %s: order reference, e.g. OR-7F3K9Q
+#, php-format
+msgid "This booking is part of Order %s and cannot be changed this way."
 msgstr ""
 
 #. translators: %d: number of minutes
@@ -626,6 +1335,96 @@ msgstr ""
 msgid "Advanced durations need Bookster Pro."
 msgstr ""
 
+msgid "%(agent)s Full Name"
+msgstr ""
+
+msgid "%(agent)s First Name"
+msgstr ""
+
+msgid "%(agent)s Last Name"
+msgstr ""
+
+msgid "%(agent)s Email"
+msgstr ""
+
+msgid "%(agent)s Phone"
+msgstr ""
+
+msgid "Appointment"
+msgstr ""
+
+msgid "Appointment Date & Time"
+msgstr ""
+
+msgid "Number of bookings"
+msgstr ""
+
+msgid "Booking"
+msgstr ""
+
+msgid "Booking reference"
+msgstr ""
+
+msgid "Booking Date & Time"
+msgstr ""
+
+msgid "Appointment Book Status"
+msgstr ""
+
+msgid "Appointment Payment Status"
+msgstr ""
+
+msgid "Customer Note"
+msgstr ""
+
+msgid "Appointment URL"
+msgstr ""
+
+msgid "Seats"
+msgstr ""
+
+msgid "%(customer)s Full Name"
+msgstr ""
+
+msgid "%(customer)s First Name"
+msgstr ""
+
+msgid "%(customer)s Last Name"
+msgstr ""
+
+msgid "%(customer)s Email"
+msgstr ""
+
+msgid "%(customer)s Phone"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Order reference"
+msgstr ""
+
+msgid "A booking without an order"
+msgstr ""
+
+msgid "What was booked, e.g. \"Your stay\""
+msgstr ""
+
+msgid "Order URL"
+msgstr ""
+
+msgid "Booking list"
+msgstr ""
+
+msgid "Order total"
+msgstr ""
+
+msgid "%(agent)s Names"
+msgstr ""
+
+msgid "Your bookings"
+msgstr ""
+
 #. translators: 1: first appointment date and time, 2: number of other appointments
 #, php-format
 msgid "%1$s (+%2$d more)"
@@ -638,13 +1437,188 @@ msgid_plural "%1$d bookings, first %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Refund"
+msgstr ""
+
+msgid "Refund amount"
+msgstr ""
+
+msgid "Refund reason"
+msgstr ""
+
+msgid "Where the refund goes, e.g. \"Stripe\""
+msgstr ""
+
+msgid "How the money comes back, as a sentence"
+msgstr ""
+
+msgid "Appointment canceled."
+msgstr ""
+
+msgid "We gave the money back to you directly."
+msgstr ""
+
+#. translators: %s: the payment gateway, e.g. Stripe
+#, php-format
+msgid "The money goes back to %s; your bank may take a few days to show it."
+msgstr ""
+
+msgid "you directly"
+msgstr ""
+
+msgid "%(service)s Name"
+msgstr ""
+
+msgid "Site"
+msgstr ""
+
+msgid "WordPress Site Title"
+msgstr ""
+
+msgid "WordPress Site Address (URL)"
+msgstr ""
+
+msgid "Bookster Credit Link"
+msgstr ""
+
+msgid "Booking received"
+msgstr ""
+
+msgid "Booking approved"
+msgstr ""
+
+msgid "Booking canceled"
+msgstr ""
+
+msgid "Booking moved"
+msgstr ""
+
+msgid "Refund issued"
+msgstr ""
+
+msgid "Resent by staff"
+msgstr ""
+
+msgid "New booking"
+msgstr ""
+
+msgid "This channel has no test send."
+msgstr ""
+
+msgid "Enter a valid email address."
+msgstr ""
+
+msgid "The email could not be sent. Check the site can send mail."
+msgstr ""
+
+msgid "The test could not be sent. Check the number, then the channel settings."
+msgstr ""
+
+msgid "This notice has no on switch."
+msgstr ""
+
+msgid "Nothing to save."
+msgstr ""
+
+msgid "No such notice."
+msgstr ""
+
+msgid "No such channel."
+msgstr ""
+
+#. translators: %s: field name, e.g. subject
+#, php-format
+msgid "Missing field: %s."
+msgstr ""
+
+#. translators: %s: field label, e.g. Recipient
+#, php-format
+msgid "%s: enter a valid email address."
+msgstr ""
+
+#. translators: %s: field label, e.g. Subject
+#, php-format
+msgid "%s: enter a value."
+msgstr ""
+
+#. translators: 1: field label, 2: most characters allowed
+#, php-format
+msgid "%1$s: %2$d characters at most."
+msgstr ""
+
+#. translators: %d: how many people booked one appointment.
+#. translators: %d: number of people
+#, php-format,js-format
+msgid "%d person"
+msgid_plural "%d people"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No such reminder."
+msgstr ""
+
+msgid "Send on or off."
+msgstr ""
+
+msgid "Choose who gets the reminder."
+msgstr ""
+
+msgid "Name: 1 to 100 characters."
+msgstr ""
+
+msgid "Choose when it is sent."
+msgstr ""
+
+msgid "Choose the hour it is sent."
+msgstr ""
+
 #. translators: 1: first day, 2: last day, 3: number of days, e.g. "5 days"
 #, php-format
 msgid "%1$s – %2$s · %3$s"
 msgstr ""
 
-#. translators: %d: number of days
+msgid "New Appointment"
+msgstr ""
+
+#. translators: %s: Customer name and email
 #, php-format
+msgid "%s has booked a service."
+msgstr ""
+
+msgid "A new appointment is on your schedule."
+msgstr ""
+
+msgid "Appointment Approved"
+msgstr ""
+
+msgid "Your appointment is approved."
+msgstr ""
+
+msgid "Appointment Canceled"
+msgstr ""
+
+msgid "Your appointment is canceled."
+msgstr ""
+
+msgid "Appointment Rescheduled"
+msgstr ""
+
+msgid "Your appointment schedule has been changed."
+msgstr ""
+
+msgid "Appointment Deleted"
+msgstr ""
+
+msgid "Your appointment has been deleted."
+msgstr ""
+
+#. translators: %d: number of appointments
+#, php-format
+msgid "(%d appointments)"
+msgstr ""
+
+#. translators: %d: number of days
+#, php-format,js-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
@@ -661,6 +1635,12 @@ msgid "Free"
 msgstr ""
 
 msgid "Pay Later"
+msgstr ""
+
+msgid "The payment status follows the paid amount. Change the paid amount instead."
+msgstr ""
+
+msgid "The paid amount must be a number of 0 or more."
 msgstr ""
 
 msgid "Page slugs can't be empty."
@@ -693,9 +1673,6 @@ msgstr ""
 msgid "Sorry, we're processing another request for this time. Please try again."
 msgstr ""
 
-msgid "Guest"
-msgstr ""
-
 msgid "Invalid API token."
 msgstr ""
 
@@ -711,7 +1688,16 @@ msgstr ""
 msgid "This API token only has read access."
 msgstr ""
 
+msgid "This API token cannot read customer data."
+msgstr ""
+
 msgid "Dates must use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS."
+msgstr ""
+
+msgid "Pick an event to send."
+msgstr ""
+
+msgid "This site's address changed, so it may be a copy. Turn the webhook on again to send from here."
 msgstr ""
 
 msgid "Please complete the reCAPTCHA verification."
@@ -741,6 +1727,11 @@ msgstr ""
 msgid "Network error occurred during verification."
 msgstr ""
 
+#. translators: %s: the customer fields the request sent.
+#, php-format
+msgid "This API token cannot write customer data: %s."
+msgstr ""
+
 msgid "Both site key and secret key are required."
 msgstr ""
 
@@ -756,10 +1747,45 @@ msgstr ""
 msgid "reCAPTCHA verification failed. Please check your keys and try again."
 msgstr ""
 
+msgid "this site's address changed, so it may be a copy. Turn it on to send from here."
+msgstr ""
+
+msgid "every delivery failed for 7 days. Fix the receiver, then turn it on."
+msgstr ""
+
+#. translators: 1: webhook title, 2: why it paused.
+#, php-format
+msgid "Bookster webhook \"%1$s\" is paused: %2$s"
+msgstr ""
+
+msgid "Bookster 3.5 sends webhooks in a new format, with a new signature. Check that your receivers read it."
+msgstr ""
+
+msgid "What changed"
+msgstr ""
+
+msgid "License key is missing"
+msgstr ""
+
+msgid "Invalid response from server"
+msgstr ""
+
+msgid "Plugin installation failed"
+msgstr ""
+
+msgid "Failed to check for updates"
+msgstr ""
+
+msgid "Invalid response from update server"
+msgstr ""
+
+msgid "Plugin update failed"
+msgstr ""
+
 msgid "Invalid arguments"
 msgstr ""
 
-msgid "An error occurred, please try again."
+msgid "The license server could not be reached. Nothing was changed; please try again."
 msgstr ""
 
 msgid "This license key is for a different product."
@@ -768,6 +1794,9 @@ msgstr ""
 #. translators: the license key expiration date
 #, php-format
 msgid "Your license key expired on %s."
+msgstr ""
+
+msgid "Your license key has expired."
 msgstr ""
 
 msgid "Your license key has been disabled."
@@ -787,25 +1816,30 @@ msgstr ""
 msgid "Your license key has reached its activation limit."
 msgstr ""
 
+msgid "An error occurred, please try again."
+msgstr ""
+
 msgid "This build already includes Pro. Turn off BOOKSTER_FREE_MODE to use it."
 msgstr ""
 
-msgid "License key is missing"
+msgid "This addon has no on/off switch."
 msgstr ""
 
-msgid "Invalid response from server"
+msgid "Update this addon to turn it on or off here."
 msgstr ""
 
-msgid "Plugin installation failed"
+msgid "Connect the addon’s account first."
 msgstr ""
 
-msgid "Failed to check for updates"
-msgstr ""
+#. translators: %d: number of services
+#, php-format
+msgid "Used by %d service"
+msgid_plural "Used by %d services"
+msgstr[0] ""
+msgstr[1] ""
 
-msgid "Invalid response from update server"
-msgstr ""
-
-msgid "Plugin update failed"
+#. translators: %d: number of services
+msgid "No service uses it yet"
 msgstr ""
 
 #. translators: %s: expiry date
@@ -837,6 +1871,9 @@ msgstr ""
 #. translators: %s: addon name
 #, php-format
 msgid "%s license is deactivated on this site."
+msgstr ""
+
+msgid "Sorry. An appointment must end by midnight."
 msgstr ""
 
 msgid "Could not connect to Google."
@@ -878,7 +1915,19 @@ msgstr ""
 msgid "This duration is no longer available. Please go back and choose another."
 msgstr ""
 
+msgid "This booking is part of an order and keeps the order's customer."
+msgstr ""
+
 msgid "This payment was already used or has expired. Please check out again."
+msgstr ""
+
+msgid "This booking is already paid."
+msgstr ""
+
+msgid "This booking was canceled."
+msgstr ""
+
+msgid "This payment just changed. Please refresh to see whether it went through."
 msgstr ""
 
 msgid "The file could not be read."
@@ -909,10 +1958,10 @@ msgstr ""
 msgid "Row %d"
 msgstr ""
 
-msgid "[{site_title}]: New appointment #{appt_number}"
+msgid "[{site_title}]: New appointment {booking_ref}"
 msgstr ""
 
-msgid "New appointment: #{appt_number}"
+msgid "New appointment: {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -923,7 +1972,7 @@ msgstr ""
 msgid "Your {site_title} appointment request has been received!"
 msgstr ""
 
-msgid "Appointment received #{appt_number}"
+msgid "Appointment received {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -934,7 +1983,7 @@ msgstr ""
 msgid "Your {site_title} appointment has been confirmed!"
 msgstr ""
 
-msgid "Appointment confirmed #{appt_number}"
+msgid "Appointment confirmed {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -945,7 +1994,7 @@ msgstr ""
 msgid "Your {site_title} appointment has been canceled!"
 msgstr ""
 
-msgid "Appointment canceled #{appt_number}"
+msgid "Appointment canceled {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -953,10 +2002,10 @@ msgid ""
 "Your {service_name} appointment has been canceled."
 msgstr ""
 
-msgid "[{site_title}]: Approved appointment #{appt_number}"
+msgid "[{site_title}]: Approved appointment {booking_ref}"
 msgstr ""
 
-msgid "Approved appointment: #{appt_number}"
+msgid "Approved appointment: {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -964,10 +2013,10 @@ msgid ""
 "Congratulation on the {service_name} appointment with {customer_name}!"
 msgstr ""
 
-msgid "[{site_title}]: Canceled appointment #{appt_number}"
+msgid "[{site_title}]: Canceled appointment {booking_ref}"
 msgstr ""
 
-msgid "Canceled appointment: #{appt_number}"
+msgid "Canceled appointment: {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -975,10 +2024,41 @@ msgid ""
 "Your {service_name} appointment with {customer_name} has been canceled."
 msgstr ""
 
-msgid "Details for appointment #{appt_number} on {site_title}"
+msgid "Your {site_title} appointment has a new time"
 msgstr ""
 
-msgid "Details for appointment #{appt_number}"
+msgid "Appointment moved {booking_ref}"
+msgstr ""
+
+msgid ""
+"Hi <strong>{customer_name}</strong>,\n"
+"Your {service_name} appointment has moved to {appt_datetime}."
+msgstr ""
+
+msgid "[{site_title}]: Moved appointment {booking_ref}"
+msgstr ""
+
+msgid "Moved appointment: {booking_ref}"
+msgstr ""
+
+msgid ""
+"Hi <strong>{agent_name}</strong>,\n"
+"Your {service_name} appointment with {customer_name} has moved to {appt_datetime}."
+msgstr ""
+
+msgid "Refund issued: {refund_amount}"
+msgstr ""
+
+msgid "Your refund is on its way"
+msgstr ""
+
+msgid "Hi {customer_first_name}, we have refunded {refund_amount}. {refund_reason} {refund_how}"
+msgstr ""
+
+msgid "Details for appointment {booking_ref} on {site_title}"
+msgstr ""
+
+msgid "Details for appointment {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -986,7 +2066,7 @@ msgid ""
 "You have a {service_name} appointment with {agent_name}."
 msgstr ""
 
-msgid "[{site_title}]: Details for appointment #{appt_number}"
+msgid "[{site_title}]: Details for appointment {booking_ref}"
 msgstr ""
 
 msgid ""
@@ -1021,10 +2101,30 @@ msgstr ""
 msgid "Invalid access token."
 msgstr ""
 
-msgid "Your stay"
+msgid "This notice was not found."
 msgstr ""
 
-msgid "Your bookings"
+msgid "Only a notice that failed, or may not have gone out, can be resent."
+msgstr ""
+
+msgid "Its channel is no longer active, so it can't be resent."
+msgstr ""
+
+msgid "This notice was resent already."
+msgstr ""
+
+msgid "reminder"
+msgstr ""
+
+#. translators: %s: notice channels, such as SMS
+#, php-format
+msgid "Bookster: your %s notices are sent by an older addon, with no record of what was sent and no retry. Update your Bookster addons."
+msgstr ""
+
+msgid "Plugins"
+msgstr ""
+
+msgid "Your stay"
 msgstr ""
 
 msgid "Some appointments in this series are not available."
@@ -1049,10 +2149,90 @@ msgstr ""
 msgid "This order is already paid."
 msgstr ""
 
-msgid "Sorry. Invalid datetime format!"
+msgid "This payment can be recorded once the Bookster database update finishes."
 msgstr ""
 
-msgid "Sorry. An appointment must end by midnight."
+msgid "Refunds are available once the Bookster database update finishes."
+msgstr ""
+
+msgid "A refund can’t be more than what is left of the payment."
+msgstr ""
+
+msgid "A refund cannot be more than the payment gave the booking."
+msgstr ""
+
+msgid "Enter an amount above 0."
+msgstr ""
+
+msgid "Nothing is due on this appointment."
+msgstr ""
+
+#. translators: %s: amount due
+#, php-format
+msgid "Only %s is due. Record that or less."
+msgstr ""
+
+msgid "Say why Paid is corrected."
+msgstr ""
+
+msgid "Paid is already that amount."
+msgstr ""
+
+msgid "This appointment is paid through its order."
+msgstr ""
+
+msgid "Log in to use what your account holds, such as a package."
+msgstr ""
+
+msgid "This way to pay is not available."
+msgstr ""
+
+msgid "What your account holds can no longer pay for this booking. Please check the amount and confirm again."
+msgstr ""
+
+msgid "Pick the customer whose package pays for this booking."
+msgstr ""
+
+msgid "Choose an amount to refund."
+msgstr ""
+
+msgid "This refund is already done."
+msgstr ""
+
+msgid "This refund can’t be sent again from Bookster."
+msgstr ""
+
+msgid "This refund was marked handled."
+msgstr ""
+
+msgid "This payment has too little left to send this refund again."
+msgstr ""
+
+msgid "Only a failed refund can be marked handled."
+msgstr ""
+
+msgid "No booking was made"
+msgstr ""
+
+msgid "A refund can’t be more than what is left of the payment for that booking."
+msgstr ""
+
+msgid "A package payment goes back when its booking is canceled, not as a refund."
+msgstr ""
+
+msgid "This payment can’t be refunded from Bookster. Refund it in its payment gateway."
+msgstr ""
+
+msgid "Only a succeeded payment can be refunded."
+msgstr ""
+
+msgid "Each refund amount must be more than 0."
+msgstr ""
+
+msgid "Keep at least one way to pay switched on."
+msgstr ""
+
+msgid "Sorry. Invalid datetime format!"
 msgstr ""
 
 msgid "New notifications"
@@ -1068,13 +2248,7 @@ msgstr[1] ""
 msgid "Service"
 msgstr ""
 
-msgid "Customer"
-msgstr ""
-
 msgid "Location"
-msgstr ""
-
-msgid "Locations"
 msgstr ""
 
 msgid "This template has nothing to import here."
@@ -1118,6 +2292,18 @@ msgid "This template has no landing page."
 msgstr ""
 
 msgid "The landing page needs the Brandy theme to be active."
+msgstr ""
+
+msgid "This customer canceled their booking in that session. Open it and set the booking back to Approved."
+msgstr ""
+
+msgid "You canceled this session earlier. To join it again, please contact us."
+msgstr ""
+
+msgid "This customer already has a booking in that session."
+msgstr ""
+
+msgid "You already have a booking at this time."
 msgstr ""
 
 msgid "This time is not available."
@@ -1174,9 +2360,6 @@ msgstr ""
 msgid "Contact Us"
 msgstr ""
 
-msgid "Booking"
-msgstr ""
-
 msgid "Activities"
 msgstr ""
 
@@ -1201,7 +2384,7 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-msgid "Appointment"
+msgid "Remaining Balance"
 msgstr ""
 
 msgid "entry"
@@ -1420,6 +2603,18 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
+msgid "Pills"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "This agent's categories"
+msgstr ""
+
+msgid "On an agent page or inside a Single Agent block. Pills are hidden beside a hand-picked collection."
+msgstr ""
+
 msgid "Choose pattern"
 msgstr ""
 
@@ -1438,13 +2633,13 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-msgid "Default"
-msgstr ""
-
 msgid "Hand-picked"
 msgstr ""
 
 msgid "Select a category"
+msgstr ""
+
+msgid "All services"
 msgstr ""
 
 msgid "Category"
@@ -1495,187 +2690,101 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-msgid "Booking essentials"
-msgstr ""
-
-msgid "Appointments, calendar, booking form, %(agent)s dashboard"
-msgstr ""
-
-msgid "Free addons"
-msgstr ""
-
-msgid "Discounts and fees, extras, PayPal, tax"
-msgstr ""
-
-msgid "Flexible %(service)s length"
-msgstr ""
-
-msgid "Full-day services, several lengths and prices"
-msgstr ""
-
-msgid "Multiple %(agents)s"
-msgstr ""
-
-msgid "%(agents)s per %(service)s, %(service)s categories"
-msgstr ""
-
-msgid "Advanced settings"
-msgstr ""
-
-msgid "Booking rules, custom labels, social login, captcha, webhooks, API access"
-msgstr ""
-
-msgid "Every premium addon"
-msgstr ""
-
-msgid "Groups, reminders, SMS, Google Calendar, Stripe, locations and more"
-msgstr ""
-
-msgid "Plans"
-msgstr ""
-
-msgid "Pro adds advanced scheduling. All Access includes Pro and every premium addon."
-msgstr ""
-
-msgid "Your plan"
-msgstr ""
-
-msgid "Included"
-msgstr ""
-
-msgid "Not included"
-msgstr ""
-
-msgid "See All Access"
-msgstr ""
-
-msgid "See Pro"
-msgstr ""
-
-msgid "I have a license key"
-msgstr ""
-
-msgid "Activate Premium License"
-msgstr ""
-
-msgid "Enter License Key to unlock all premium addons and advanced features!"
-msgstr ""
-
-msgid "License Key"
-msgstr ""
-
-msgid "Your license expired on"
-msgstr ""
-
-msgid "Your license is"
-msgstr ""
-
-msgid "Submit"
-msgstr ""
-
-msgid "Don't have a license key?"
-msgstr ""
-
-msgid "Purchase a license"
-msgstr ""
-
-msgid "Upgrading"
-msgstr ""
-
-msgid "Upgrade"
-msgstr ""
-
-msgid "Activating"
-msgstr ""
-
-msgid "Activate Pro"
-msgstr ""
-
-msgid "Updating"
-msgstr ""
-
-msgid "Update Pro"
-msgstr ""
-
-msgid "Renew License"
-msgstr ""
-
-msgid "You're now an All Access user"
-msgstr ""
-
-msgid "You're in! Enjoy all Premium features!"
-msgstr ""
-
-msgid "Your license includes Lifetime Access"
-msgstr ""
-
-msgid "The expiration date of this product is"
-msgstr ""
-
-msgid "Deactivating"
-msgstr ""
-
-msgid "Deactivate"
-msgstr ""
-
-msgid "You're now a Pro user"
-msgstr ""
-
-msgid "You're in! Enjoy the Pro features!"
-msgstr ""
-
-msgid "Upload Image"
-msgstr ""
-
-msgid "Choose an image"
-msgstr ""
-
-msgid "Image Selected"
-msgstr ""
-
-msgid "Choose images"
-msgstr ""
-
-msgid "Add Images"
-msgstr ""
-
-msgid "Drag to reorder"
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
 msgid "Payments & Pricing"
 msgstr ""
 
-msgid "All licenses"
+msgid "View"
 msgstr ""
 
-msgid "Premium"
+msgid "All payment methods"
 msgstr ""
 
-msgid "All status"
+msgid "No service uses it yet."
 msgstr ""
 
-msgid "Installed"
+#. translators: 1: services using the add-on, 2: all active services
+#, js-format
+msgid "Used by %1$d of %2$d service"
+msgid_plural "Used by %1$d of %2$d services"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "See all in Services"
 msgstr ""
 
-msgid "Not installed"
+#, js-format
+msgid "v%s"
 msgstr ""
 
-msgid "All"
+#, js-format
+msgid "Update to v%s"
 msgstr ""
 
-msgid "Updates Available"
+#, js-format
+msgid "Open %s"
 msgstr ""
 
-msgid "Updates available for"
+msgid "Docs"
 msgstr ""
 
-msgid "Addon"
+msgid "More"
 msgstr ""
 
-msgid "Update All"
+msgid "More details"
+msgstr ""
+
+msgid "Deactivate plugin"
+msgstr ""
+
+msgid "Where you’ll find it"
+msgstr ""
+
+msgid "Coming soon."
+msgstr ""
+
+msgid "Buy"
+msgstr ""
+
+msgid "Enter license"
+msgstr ""
+
+msgid "Your license has expired. The addon keeps working, but gets no updates."
+msgstr ""
+
+msgid "Your license is deactivated on this site, so the addon is off."
+msgstr ""
+
+msgid "Renew"
+msgstr ""
+
+msgid "Reactivate"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Installed, not activated yet."
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "Enter your account details to start using it."
+msgstr ""
+
+msgid "Set up"
+msgstr ""
+
+msgid "The connection stopped working."
+msgstr ""
+
+msgid "Reconnect"
+msgstr ""
+
+msgid "See it"
+msgstr ""
+
+msgid "All Pro features"
 msgstr ""
 
 msgid "View docs"
@@ -1684,10 +2793,10 @@ msgstr ""
 msgid "License"
 msgstr ""
 
-msgid "Enter License"
+msgid "Installed"
 msgstr ""
 
-msgid "Install"
+msgid "License expired. Renew your license to update."
 msgstr ""
 
 msgid "Updated"
@@ -1699,64 +2808,95 @@ msgstr ""
 msgid "Activated"
 msgstr ""
 
-msgid "Activate"
-msgstr ""
-
 msgid "Coming soon"
 msgstr ""
 
-msgid "Expired"
+#, js-format
+msgid "Ver %s"
 msgstr ""
 
-msgid "Deactivated"
+msgid "All"
 msgstr ""
 
-msgid "Licensed"
+msgid "Updates Available"
 msgstr ""
 
-msgid "Useful Addons"
+msgid "All licenses"
 msgstr ""
 
-msgid "Title"
+msgid "Paid"
 msgstr ""
 
-msgid "Enabled"
+msgid "All status"
 msgstr ""
 
-msgid "Enable API Token to grant access to external applications."
+msgid "Not installed"
 msgstr ""
 
-msgid "API Token"
+msgid "Active"
 msgstr ""
 
-msgid "••••••••••••"
+msgid "Inactive"
 msgstr ""
 
-msgid "Expires"
+msgid "License deactivated"
 msgstr ""
 
-msgid "Permissions"
+msgid "License expired"
 msgstr ""
 
-msgid "Read Only"
+msgid "Connection error"
 msgstr ""
 
-msgid "Read and Write"
+msgid "Not connected"
 msgstr ""
 
-msgid "Copy this token now. For your security, it will not be shown again."
+msgid "Disabled"
 msgstr ""
 
-msgid "API Token Created"
+msgid "Pro"
 msgstr ""
 
-msgid "Done"
+msgid "All Access"
 msgstr ""
 
-msgid "Create API Token"
+msgid "Status"
 msgstr ""
 
-msgid "API Token has been created successfully!"
+msgid "Nothing to show right now."
+msgstr ""
+
+msgid "Selected"
+msgstr ""
+
+msgid "Payment"
+msgstr ""
+
+msgid "Date / Time"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Day Schedule"
+msgstr ""
+
+msgid "Week Schedule"
+msgstr ""
+
+msgid "Month Schedule"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Appointment has been Saved Successfully!"
 msgstr ""
 
 msgid "Cancel"
@@ -1765,76 +2905,492 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-msgid "Regenerate"
+msgid "Choose an image"
 msgstr ""
 
-msgid "Regenerate API Token"
+msgid "%(agent)s Profile"
 msgstr ""
 
-msgid "This will invalidate the current token immediately. Any application using it will lose access until updated with the new token."
+msgid "Booking Page"
 msgstr ""
 
-msgid "API Token has been regenerated successfully!"
+msgid "You can change your personal information here. "
 msgstr ""
 
-msgid "Confirm Regenerate"
+msgid "%(customers)s will see this information when they contact you."
 msgstr ""
 
-msgid "Revoke"
+msgid "Profile have been Saved Successfully!"
 msgstr ""
 
-msgid "Revoke API Token"
+msgid "Change Photo"
 msgstr ""
 
-msgid "This action cannot be undone. This will permanently delete this token."
+msgid "Remove"
 msgstr ""
 
-msgid "API Token has been revoked successfully!"
+msgid "Upload a 256x256 Jpeg or Png (max 2MB)"
 msgstr ""
 
-msgid "Confirm Revoke"
+msgid "First Name"
 msgstr ""
 
-msgid "API Token Regenerated"
+msgid "Last Name"
 msgstr ""
 
-msgid "Edit API Token"
+msgid "Phone"
 msgstr ""
 
-msgid "API Token has been updated successfully!"
+msgid "Phone Number"
 msgstr ""
 
-msgid "Last Used"
+msgid "Bio"
 msgstr ""
 
-msgid "Never"
+msgid "Mobile app login"
 msgstr ""
 
-msgid "API Tokens"
+msgid "Settings have been Saved Successfully!"
 msgstr ""
 
-msgid "The Bookster REST API allows external apps to view and manage booking data."
+msgid "Custom days off"
 msgstr ""
 
-msgid "Access is granted only to those with valid API tokens."
+msgid "Add my own days off"
 msgstr ""
 
-msgid "Status"
+msgid "Off: only the business days off apply to you."
 msgstr ""
 
-msgid "Loading"
+msgid "Day Off"
 msgstr ""
 
-msgid "No API Token Yet"
+msgid "Edit Schedule"
 msgstr ""
 
-msgid "Create your first API Token to get started."
+msgid "Schedule has been Saved Successfully!"
 msgstr ""
 
-msgid "Disabled"
+msgid "Custom"
 msgstr ""
 
-msgid "Read & Write"
+msgid "Use custom week hours"
+msgstr ""
+
+msgid "Weekly Pattern"
+msgstr ""
+
+msgid "Use a weekly pattern for this %(agent)s"
+msgstr ""
+
+msgid "Pattern Start On Week"
+msgstr ""
+
+msgid "Pattern Repeats Every"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Week hours"
+msgstr ""
+
+msgid "Week Hours"
+msgstr ""
+
+msgid "Days Off"
+msgstr ""
+
+msgid "Add link"
+msgstr ""
+
+msgid "No links yet"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Selected %(services)s"
+msgstr ""
+
+msgid "No %(services)s found."
+msgstr ""
+
+msgid "This %(agent)s is available for all %(services)s"
+msgstr ""
+
+msgid "Available only apply to %(customer)s Booking Form. For Manager, there is no restriction."
+msgstr ""
+
+msgid "Add More Custom Days Off for this %(agent)s"
+msgstr ""
+
+msgid "The first 2 show on booking form cards."
+msgstr ""
+
+msgid "10 years of experience"
+msgstr ""
+
+msgid "No highlights yet"
+msgstr ""
+
+msgid "Deactivate %(agent)s to avoid Deleting referencing Appointment, Analytics Data in the past."
+msgstr ""
+
+msgid "Active %(agents)s are available for booking."
+msgstr ""
+
+msgid "Visibility"
+msgstr ""
+
+msgid "Private %(agents)s are visible to Staff only."
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+msgid "Private"
+msgstr ""
+
+msgid "Photo"
+msgstr ""
+
+msgid "Add Photo"
+msgstr ""
+
+msgid "Wordpress User"
+msgstr ""
+
+msgid "Link %(agent)s with WP User to allow them to login and browse Working Calendar."
+msgstr ""
+
+msgid "Linked to the WP User"
+msgstr ""
+
+msgid "Not Linked to any WP User."
+msgstr ""
+
+msgid "Unlink Now"
+msgstr ""
+
+msgid "Link Now"
+msgstr ""
+
+msgid "Job Title"
+msgstr ""
+
+msgid "Senior Stylist"
+msgstr ""
+
+msgid "Please change Email from"
+msgstr ""
+
+msgid "Wordpress Profile"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Display priority (from 0 to 100)"
+msgstr ""
+
+msgid "Use custom week hours for this %(agent)s"
+msgstr ""
+
+msgid "Delete Agent"
+msgstr ""
+
+#, js-format
+msgid "This action cannot be undone. This will permanently delete this %1$s and %2$s appointments."
+msgstr ""
+
+msgid "Confirm Delete"
+msgstr ""
+
+msgid "Edit %(agent)s"
+msgstr ""
+
+msgid "%(agent)s has been Saved Successfully!"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "New %(agent)s"
+msgstr ""
+
+msgid "No results found."
+msgstr ""
+
+msgid "WP User"
+msgstr ""
+
+msgid "Not Linked"
+msgstr ""
+
+msgid "Delete Data"
+msgstr ""
+
+msgid "Delete Multiple Agents"
+msgstr ""
+
+#, js-format
+msgid "This action cannot be undone. This will permanently delete %1$s agents and their %2$s appointments."
+msgstr ""
+
+#. translators: %d: number of failed refunds
+#, js-format
+msgid "Failed refunds · %d"
+msgstr ""
+
+msgid "Selection includes an order booking — cancel it instead"
+msgstr ""
+
+msgid "Delete Multiple Appointments"
+msgstr ""
+
+#, js-format
+msgid "This action cannot be undone. This will permanently delete %s appointments."
+msgstr ""
+
+msgid "Add a booking form to your website and start accepting bookings."
+msgstr ""
+
+msgid "Learn More"
+msgstr ""
+
+msgid "Received"
+msgstr ""
+
+msgid "Ref."
+msgstr ""
+
+msgid "No %(agents)s found."
+msgstr ""
+
+msgid "Report crash"
+msgstr ""
+
+msgid "Healthcheck"
+msgstr ""
+
+msgid "Copy this and send it to support. It holds no keys, emails or customer data, and nothing is sent automatically."
+msgstr ""
+
+msgid "Support may also ask for the WordPress report: the \"Copy site info to clipboard\" button in Site Health › Info."
+msgstr ""
+
+msgid "Open Site Health"
+msgstr ""
+
+msgid "Could not load the site details."
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Open support"
+msgstr ""
+
+msgid "Copied."
+msgstr ""
+
+msgid "Could not copy. Select the text and copy it by hand."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "An Error has Occurred!"
+msgstr ""
+
+msgid "Please Contact Your Administrator."
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Refresh Page"
+msgstr ""
+
+msgid "Return to Wordpress"
+msgstr ""
+
+msgid "My Profile"
+msgstr ""
+
+msgid "Logout"
+msgstr ""
+
+msgid "Booked together"
+msgstr ""
+
+#. translators: %d: number of bookings in the order
+#, js-format
+msgid "Total for %d booking"
+msgid_plural "Total for all %d bookings"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The appointment is not found!"
+msgstr ""
+
+msgid "Your upcoming bookings have been Canceled Successfully!"
+msgstr ""
+
+msgid "Appointment has been Canceled Successfully!"
+msgstr ""
+
+msgid "Call me"
+msgstr ""
+
+msgid "Say hello"
+msgstr ""
+
+msgid "Reschedule"
+msgstr ""
+
+#. translators: %d: minimum hours
+#, js-format
+msgid "Reschedule closes %d hours before the start"
+msgstr ""
+
+msgid "Cancel all upcoming"
+msgstr ""
+
+msgid "Booked together with other dates or services — contact us to change it."
+msgstr ""
+
+msgid "Cancel all upcoming?"
+msgstr ""
+
+msgid "This cancels every upcoming date or service booked together with this one. Past ones stay. Refunds, if any, are handled by the business."
+msgstr ""
+
+msgid "Keep them"
+msgstr ""
+
+msgid "Appointment rescheduled."
+msgstr ""
+
+#. translators: %s: booking reference, e.g. BK-7F3K9Q
+#, js-format
+msgid "Booking %s"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Payment Status"
+msgstr ""
+
+msgid "Comment Note"
+msgstr ""
+
+msgid "Billing Summary"
+msgstr ""
+
+msgid "Booking details"
+msgstr ""
+
+msgid "Bookster Logo"
+msgstr ""
+
+msgid "Call"
+msgstr ""
+
+msgid "Enter your booking reference, e.g. BK-7F3K9Q"
+msgstr ""
+
+msgid "No booking with this reference."
+msgstr ""
+
+#, js-format
+msgid "with %s"
+msgstr ""
+
+msgid "Upcoming"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "All %(services)s"
+msgstr ""
+
+msgid "Book Appointment"
+msgstr ""
+
+msgid "Ref"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Load more..."
+msgstr ""
+
+msgid "No Appointments Yet"
+msgstr ""
+
+msgid "Click to book your first appointment "
+msgstr ""
+
+msgid "Sign in to your account"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Username or Email Address"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Remember me"
+msgstr ""
+
+msgid "Forgot password?"
+msgstr ""
+
+msgid "Login"
+msgstr ""
+
+msgid "Or Register Now"
+msgstr ""
+
+msgid "No appointment found"
+msgstr ""
+
+msgid "Period"
+msgstr ""
+
+msgid "Profile Settings"
+msgstr ""
+
+msgid "%(customer)s has been Saved successfully!"
+msgstr ""
+
+msgid "Please enter first name"
+msgstr ""
+
+msgid "Please enter last name"
+msgstr ""
+
+msgid "Please enter email"
+msgstr ""
+
+msgid "Save Changes"
 msgstr ""
 
 msgid "Select timezone(s)"
@@ -1844,6 +3400,9 @@ msgid "Search timezone..."
 msgstr ""
 
 msgid "No timezone found."
+msgstr ""
+
+msgid "Changes saved."
 msgstr ""
 
 msgid "Advanced Booking Options"
@@ -1915,7 +3474,10 @@ msgstr ""
 msgid "Only %(agents)s and Managers could scan to quickly view the appointment details."
 msgstr ""
 
-msgid "Save Changes"
+msgid "Show a QR code on appointment details."
+msgstr ""
+
+msgid "Save changes"
 msgstr ""
 
 msgid "Brand Logo"
@@ -1999,911 +3561,6 @@ msgstr ""
 msgid "E.g. Locations, Spas, Salons, Clinics, Branches, etc. "
 msgstr ""
 
-msgid "Complete reCAPTCHA Verification"
-msgstr ""
-
-msgid "Please complete the reCAPTCHA verification to test your keys."
-msgstr ""
-
-msgid "Loading reCAPTCHA..."
-msgstr ""
-
-msgid "This will test both your site key and secret key with Google's servers."
-msgstr ""
-
-msgid "reCAPTCHA"
-msgstr ""
-
-msgid "Configure Google reCAPTCHA to protect your booking forms from spam and abuse."
-msgstr ""
-
-msgid "reCAPTCHA only applies to guest bookings. Enable \"Allow guest booking\" in Permission Settings for it to take effect."
-msgstr ""
-
-msgid "Enable Google Captcha"
-msgstr ""
-
-msgid "Site Key"
-msgstr ""
-
-msgid "The public site key from your Google reCAPTCHA configuration."
-msgstr ""
-
-msgid "Enter your reCAPTCHA site key"
-msgstr ""
-
-msgid "Secret Key"
-msgstr ""
-
-msgid "The private secret key from your Google reCAPTCHA configuration."
-msgstr ""
-
-msgid "Enter your reCAPTCHA secret key"
-msgstr ""
-
-msgid "How to get your reCAPTCHA keys:"
-msgstr ""
-
-msgid "Go to https://www.google.com/recaptcha/admin and sign in with your Google account"
-msgstr ""
-
-msgid "Click the \"+\" button to register a new site"
-msgstr ""
-
-msgid "Choose \"reCAPTCHA v2\" and \"I'm not a robot\" Checkbox"
-msgstr ""
-
-msgid "Add your domain(s) and click \"Submit\""
-msgstr ""
-
-msgid "Copy the Site Key and Secret Key to the fields above"
-msgstr ""
-
-msgid "Please enter both Site Key and Secret Key before testing"
-msgstr ""
-
-msgid "Test Connection"
-msgstr ""
-
-msgid "Google Login"
-msgstr ""
-
-msgid "Let customers sign in with their Google account using your own Google OAuth credentials."
-msgstr ""
-
-msgid "Enable Google Login"
-msgstr ""
-
-msgid "Client ID"
-msgstr ""
-
-msgid "The OAuth Client ID from your Google Cloud project."
-msgstr ""
-
-msgid "Enter your Google Client ID"
-msgstr ""
-
-msgid "Client Secret"
-msgstr ""
-
-msgid "The OAuth Client secret from your Google Cloud project."
-msgstr ""
-
-msgid "Enter your Google Client Secret"
-msgstr ""
-
-msgid "How to get your Google OAuth credentials:"
-msgstr ""
-
-msgid "Go to https://console.cloud.google.com/apis/credentials and sign in with your Google account"
-msgstr ""
-
-msgid "Click \"Create Credentials\" and choose \"OAuth client ID\""
-msgstr ""
-
-msgid "Choose \"Web application\" as the application type"
-msgstr ""
-
-msgid "Add your site URL to \"Authorized JavaScript origins: \""
-msgstr ""
-
-msgid "Copy the Client ID and Client Secret to the fields above"
-msgstr ""
-
-msgid "Facebook Login"
-msgstr ""
-
-msgid "Let customers sign in with their Facebook account using your own Facebook App credentials."
-msgstr ""
-
-msgid "Enable Facebook Login"
-msgstr ""
-
-msgid "App ID"
-msgstr ""
-
-msgid "The App ID from your Facebook for Developers app."
-msgstr ""
-
-msgid "Enter your Facebook App ID"
-msgstr ""
-
-msgid "App Secret"
-msgstr ""
-
-msgid "The App secret from your Facebook for Developers app."
-msgstr ""
-
-msgid "Enter your Facebook App Secret"
-msgstr ""
-
-msgid "How to get your Facebook App credentials:"
-msgstr ""
-
-msgid "Go to https://developers.facebook.com/apps and sign in with your Facebook account"
-msgstr ""
-
-msgid "Click \"Create App\" and choose \"Consumer\" as the app type"
-msgstr ""
-
-msgid "Add the \"Facebook Login\" product to your app"
-msgstr ""
-
-msgid "Add your site URL to \"Valid OAuth Redirect URIs\": "
-msgstr ""
-
-msgid "Copy the App ID and App Secret to the fields above"
-msgstr ""
-
-msgid "Service Extras"
-msgstr ""
-
-msgid "Coupons & Fees"
-msgstr ""
-
-msgid "Custom Fields"
-msgstr ""
-
-msgid "Export Bookster Data"
-msgstr ""
-
-msgid "Copy this site's setup to another Bookster site."
-msgstr ""
-
-msgid "Import the file using the \"Import Bookster Data\" button."
-msgstr ""
-
-msgid "Preparing export…"
-msgstr ""
-
-msgid "Could not prepare the export."
-msgstr ""
-
-msgid "Retry"
-msgstr ""
-
-msgid "In this file"
-msgstr ""
-
-msgid "Addon not active"
-msgstr ""
-
-msgid "None yet"
-msgstr ""
-
-msgid "There is nothing to export yet."
-msgstr ""
-
-msgid "Sensitive data not included: %(customers)s, appointments, license keys, API tokens, webhooks, and every third-party service connection."
-msgstr ""
-
-msgid "Export file downloaded."
-msgstr ""
-
-msgid "Download file"
-msgstr ""
-
-msgid "From %(host)s, exported %(date)s"
-msgstr ""
-
-#, js-format
-msgid "From %s"
-msgstr ""
-
-#, js-format
-msgid "Exported %s"
-msgstr ""
-
-msgid "Import Bookster Data"
-msgstr ""
-
-#. translators: %(section)s: section name
-msgid "%(section)s: imported"
-msgstr ""
-
-#. translators: %(section)s: section name
-msgid "%(section)s: not imported"
-msgstr ""
-
-#. translators: %(section)s: section name, %(imported)d and %(skipped)d: record counts
-msgid "%(section)s: %(imported)d imported, %(skipped)d skipped"
-msgstr ""
-
-msgid "Not imported"
-msgstr ""
-
-msgid "Imported with changes"
-msgstr ""
-
-msgid "Images are uploading in the background and will appear in a few minutes."
-msgstr ""
-
-msgid "Reload the page to see the imported settings."
-msgstr ""
-
-msgid "Use a file from \"Export Bookster Data\" (bookster-data-YYYY-MM-DD.json) on another website."
-msgstr ""
-
-msgid "Choose file"
-msgstr ""
-
-msgid "No file chosen"
-msgstr ""
-
-msgid "Choose a .json file."
-msgstr ""
-
-#, js-format
-msgid "File is too large (max %d MB)."
-msgstr ""
-
-msgid "The file is not valid JSON."
-msgstr ""
-
-msgid "This is not a Bookster export file."
-msgstr ""
-
-msgid "This export file comes from an unsupported version of Bookster."
-msgstr ""
-
-msgid "The file has nothing to import."
-msgstr ""
-
-msgid "Could not check which sections this site can import."
-msgstr ""
-
-msgid "Checking this site…"
-msgstr ""
-
-msgid "Needs a Pro license on this site."
-msgstr ""
-
-msgid "Its addon is not active on this site."
-msgstr ""
-
-msgid "Overwrites the settings here. Licenses and API keys are never included."
-msgstr ""
-
-msgid "Importing… keep this page open."
-msgstr ""
-
-msgid "The import may have partly finished. Check your data before importing again."
-msgstr ""
-
-msgid "Records are added as copies; existing records are not changed. The settings here are overwritten. %(agents)s whose email already exists here are skipped."
-msgstr ""
-
-msgid "Records are added as copies; nothing here is changed or removed. %(agents)s whose email already exists here are skipped."
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-msgid "Reload page"
-msgstr ""
-
-msgid "Could not import the file."
-msgstr ""
-
-msgid "Import"
-msgstr ""
-
-msgid "Import/Export Tools"
-msgstr ""
-
-msgid "Use these tools to copy your Bookster setup to another website."
-msgstr ""
-
-msgid "Onboarding Bookster"
-msgstr ""
-
-msgid "If you need to access the setup wizard again, please click on the button below."
-msgstr ""
-
-msgid "Setup Wizard"
-msgstr ""
-
-msgid "Feature Hint"
-msgstr ""
-
-msgid "Show feature tips"
-msgstr ""
-
-msgid "Short notes on the service form about what plans and addons add."
-msgstr ""
-
-msgid "Settings saved."
-msgstr ""
-
-msgid "Booking Created"
-msgstr ""
-
-msgid "Booking Updated"
-msgstr ""
-
-msgid "Booking Deleted"
-msgstr ""
-
-msgid "Enable Webhook to receive event notifications."
-msgstr ""
-
-msgid "Delivery URL"
-msgstr ""
-
-msgid "Signing Secret"
-msgstr ""
-
-msgid "Generate"
-msgstr ""
-
-msgid "Topics"
-msgstr ""
-
-msgid "Please select at least 1 topic"
-msgstr ""
-
-msgid "Create Webhook"
-msgstr ""
-
-msgid "Webhook has been created successfully!"
-msgstr ""
-
-msgid "Delete"
-msgstr ""
-
-msgid "Delete Webhook"
-msgstr ""
-
-msgid "This action cannot be undone. This will permanently delete this webhook."
-msgstr ""
-
-msgid "Webhook has been deleted successfully!"
-msgstr ""
-
-msgid "Confirm Delete"
-msgstr ""
-
-msgid "Edit Webhook"
-msgstr ""
-
-msgid "Webhook has been updated successfully!"
-msgstr ""
-
-msgid "Webhooks"
-msgstr ""
-
-msgid "Webhooks are event notifications sent to URLs of your choice."
-msgstr ""
-
-msgid "They can be used to integrate with third-party services which support them."
-msgstr ""
-
-msgid "No Webhook Yet"
-msgstr ""
-
-msgid "Create your first Webhook to get started."
-msgstr ""
-
-msgid "Brand"
-msgstr ""
-
-msgid "Google Captcha"
-msgstr ""
-
-msgid "Social Login"
-msgstr ""
-
-msgid "Tools"
-msgstr ""
-
-msgid "Nothing to show right now."
-msgstr ""
-
-msgid "Selected"
-msgstr ""
-
-msgid "Payment"
-msgstr ""
-
-msgid "Date / Time"
-msgstr ""
-
-msgid "Payment Incomplete"
-msgstr ""
-
-msgid "Filters"
-msgstr ""
-
-msgid "Day Schedule"
-msgstr ""
-
-msgid "Week Schedule"
-msgstr ""
-
-msgid "Month Schedule"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "Performance"
-msgstr ""
-
-msgid "Day"
-msgstr ""
-
-msgid "Revenue"
-msgstr ""
-
-msgid "View Appointment"
-msgstr ""
-
-msgid "View Calendar"
-msgstr ""
-
-msgid "New %(customers)s"
-msgstr ""
-
-msgid "Total New %(customers)s in the Last 30 Days"
-msgstr ""
-
-msgid "Appointment has been Saved Successfully!"
-msgstr ""
-
-msgid "%(agent)s Profile"
-msgstr ""
-
-msgid "Booking Page"
-msgstr ""
-
-msgid "You can change your personal information here. "
-msgstr ""
-
-msgid "%(customers)s will see this information when they contact you."
-msgstr ""
-
-msgid "Profile have been Saved Successfully!"
-msgstr ""
-
-msgid "Change Photo"
-msgstr ""
-
-msgid "Upload a 256x256 Jpeg or Png (max 2MB)"
-msgstr ""
-
-msgid "First Name"
-msgstr ""
-
-msgid "Last Name"
-msgstr ""
-
-msgid "Phone"
-msgstr ""
-
-msgid "Phone Number"
-msgstr ""
-
-msgid "Email"
-msgstr ""
-
-msgid "Bio"
-msgstr ""
-
-msgid "Mobile app login"
-msgstr ""
-
-msgid "Settings have been Saved Successfully!"
-msgstr ""
-
-msgid "Custom"
-msgstr ""
-
-msgid "Add More Custom Days Off"
-msgstr ""
-
-msgid "Days Off"
-msgstr ""
-
-msgid "Edit Schedule"
-msgstr ""
-
-msgid "Schedule has been Saved Successfully!"
-msgstr ""
-
-msgid "Use Custom Weekly Schedule"
-msgstr ""
-
-msgid "Weekly Pattern"
-msgstr ""
-
-msgid "Use Weekly Pattern Schedule for this %(agent)s"
-msgstr ""
-
-msgid "Pattern Start On Week"
-msgstr ""
-
-msgid "Pattern Repeats Every"
-msgstr ""
-
-msgid "Weeks"
-msgstr ""
-
-msgid "Work Schedule"
-msgstr ""
-
-msgid "Day Off"
-msgstr ""
-
-msgid "Schedule"
-msgstr ""
-
-msgid "Website"
-msgstr ""
-
-msgid "Add link"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Selected %(services)s"
-msgstr ""
-
-msgid "No %(services)s found."
-msgstr ""
-
-msgid "This %(agent)s is available for all %(services)s"
-msgstr ""
-
-msgid "Available only apply to %(customer)s Booking Form. For Manager, there is no restriction."
-msgstr ""
-
-msgid "Add More Custom Days Off for this %(agent)s"
-msgstr ""
-
-msgid "Job Title"
-msgstr ""
-
-msgid "Senior Stylist"
-msgstr ""
-
-msgid "10 years of experience"
-msgstr ""
-
-msgid "Active"
-msgstr ""
-
-msgid "Deactivate %(agent)s to avoid Deleting referencing Appointment, Analytics Data in the past."
-msgstr ""
-
-msgid "Active %(agents)s are available for booking."
-msgstr ""
-
-msgid "Visibility"
-msgstr ""
-
-msgid "Private %(agents)s are visible to Staff only."
-msgstr ""
-
-msgid "Public"
-msgstr ""
-
-msgid "Private"
-msgstr ""
-
-msgid "Wordpress User"
-msgstr ""
-
-msgid "Link %(agent)s with WP User to allow them to login and browse Working Calendar."
-msgstr ""
-
-msgid "Linked to the WP User"
-msgstr ""
-
-msgid "Not Linked to any WP User."
-msgstr ""
-
-msgid "Unlink Now"
-msgstr ""
-
-msgid "Link Now"
-msgstr ""
-
-msgid "Please change Email from"
-msgstr ""
-
-msgid "Wordpress Profile"
-msgstr ""
-
-msgid "Priority"
-msgstr ""
-
-msgid "Display priority (from 0 to 100)"
-msgstr ""
-
-msgid "Use Custom Weekly Schedule for this %(agent)s"
-msgstr ""
-
-msgid "Delete Agent"
-msgstr ""
-
-#, js-format
-msgid "This action cannot be undone. This will permanently delete this %1$s and %2$s appointments."
-msgstr ""
-
-msgid "Edit %(agent)s"
-msgstr ""
-
-msgid "%(agent)s has been Saved Successfully!"
-msgstr ""
-
-msgid "Display"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "New %(agent)s"
-msgstr ""
-
-msgid "Inactive"
-msgstr ""
-
-msgid "No results found."
-msgstr ""
-
-msgid "WP User"
-msgstr ""
-
-msgid "Not Linked"
-msgstr ""
-
-msgid "Delete Data"
-msgstr ""
-
-msgid "Delete Multiple Agents"
-msgstr ""
-
-#, js-format
-msgid "This action cannot be undone. This will permanently delete %1$s agents and their %2$s appointments."
-msgstr ""
-
-msgid "Selection includes an order booking — cancel it instead"
-msgstr ""
-
-msgid "Delete Multiple Appointments"
-msgstr ""
-
-#, js-format
-msgid "This action cannot be undone. This will permanently delete %s appointments."
-msgstr ""
-
-msgid "Add a booking form to your website and start accepting bookings."
-msgstr ""
-
-msgid "Learn More"
-msgstr ""
-
-msgid "Paid"
-msgstr ""
-
-msgid "Due"
-msgstr ""
-
-msgid "ID"
-msgstr ""
-
-msgid "No %(agents)s found."
-msgstr ""
-
-msgid "An Error has Occurred!"
-msgstr ""
-
-msgid "Please Contact Your Administrator."
-msgstr ""
-
-msgid "Go Back"
-msgstr ""
-
-msgid "Refresh Page"
-msgstr ""
-
-msgid "Return to Wordpress"
-msgstr ""
-
-msgid "My Profile"
-msgstr ""
-
-msgid "Logout"
-msgstr ""
-
-msgid "Booked together"
-msgstr ""
-
-#. translators: %d: number of bookings in the order
-#, js-format
-msgid "Total for %d booking"
-msgid_plural "Total for all %d bookings"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "The appointment is not found!"
-msgstr ""
-
-msgid "Your upcoming bookings have been Canceled Successfully!"
-msgstr ""
-
-msgid "Appointment has been Canceled Successfully!"
-msgstr ""
-
-msgid "Call me"
-msgstr ""
-
-msgid "Say hello"
-msgstr ""
-
-msgid "Reschedule"
-msgstr ""
-
-#. translators: %d: minimum hours
-#, js-format
-msgid "Reschedule closes %d hours before the start"
-msgstr ""
-
-msgid "Cancel all upcoming"
-msgstr ""
-
-msgid "Booked together with other dates or services — contact us to change it."
-msgstr ""
-
-msgid "Cancel all upcoming?"
-msgstr ""
-
-msgid "This cancels every upcoming date or service booked together with this one. Past ones stay. Refunds, if any, are handled by the business."
-msgstr ""
-
-msgid "Keep them"
-msgstr ""
-
-msgid "Appointment rescheduled."
-msgstr ""
-
-#, js-format
-msgid "Appointment Detail #%s"
-msgstr ""
-
-msgid "Date"
-msgstr ""
-
-msgid "Time"
-msgstr ""
-
-msgid "Payment Status"
-msgstr ""
-
-msgid "Comment Note"
-msgstr ""
-
-msgid "Billing Summary"
-msgstr ""
-
-#, js-format
-msgid "Appointment #%s"
-msgstr ""
-
-msgid "Bookster Logo"
-msgstr ""
-
-msgid "Price"
-msgstr ""
-
-msgid "Search code, e.g. #1234"
-msgstr ""
-
-msgid "Appointments Results"
-msgstr ""
-
-msgid "No Matched Appointment found!"
-msgstr ""
-
-msgid "Upcoming"
-msgstr ""
-
-msgid "History"
-msgstr ""
-
-msgid "All %(services)s"
-msgstr ""
-
-msgid "Book Appointment"
-msgstr ""
-
-msgid "Load more..."
-msgstr ""
-
-msgid "No Appointments Yet"
-msgstr ""
-
-msgid "Click to book your first appointment "
-msgstr ""
-
-msgid "Sign in to your account"
-msgstr ""
-
-msgid "Username"
-msgstr ""
-
-msgid "Username or Email Address"
-msgstr ""
-
-msgid "Password"
-msgstr ""
-
-msgid "Remember me"
-msgstr ""
-
-msgid "Forgot password?"
-msgstr ""
-
-msgid "Login"
-msgstr ""
-
-msgid "Or Register Now"
-msgstr ""
-
-msgid "No appointment found"
-msgstr ""
-
-msgid "Period"
-msgstr ""
-
-msgid "Profile Settings"
-msgstr ""
-
-msgid "%(customer)s has been Saved successfully!"
-msgstr ""
-
-msgid "Please enter first name"
-msgstr ""
-
-msgid "Please enter last name"
-msgstr ""
-
-msgid "Please enter email"
-msgstr ""
-
-msgid "Booking Form"
-msgstr ""
-
 #. translators: %s: new day
 #, js-format
 msgid "Move to %s (full day)?"
@@ -2932,6 +3589,18 @@ msgstr ""
 msgid "Wait for the last move to save, then try again."
 msgstr ""
 
+msgid "Invalid drop."
+msgstr ""
+
+msgid "A full-day appointment can only move to another date."
+msgstr ""
+
+msgid "Only full-day appointments go in the Full day row."
+msgstr ""
+
+msgid "An appointment cannot run past midnight."
+msgstr ""
+
 #. translators: %s: reason the time is not available
 #, js-format
 msgid "Cannot move here: %s"
@@ -2956,6 +3625,9 @@ msgid "You're busy"
 msgstr ""
 
 msgid "Part of an order"
+msgstr ""
+
+msgid "Day"
 msgstr ""
 
 msgid "Currency Format"
@@ -2991,10 +3663,13 @@ msgstr ""
 msgid "Delete Customer"
 msgstr ""
 
+msgid "%(customer)s has been Saved Successfully!"
+msgstr ""
+
 msgid "Edit %(customer)s"
 msgstr ""
 
-msgid "%(customer)s has been Saved Successfully!"
+msgid "Customer sections"
 msgstr ""
 
 msgid "%(customer)s has been Deleted Successfully!"
@@ -3030,7 +3705,19 @@ msgstr ""
 msgid "%d already here (same email)"
 msgstr ""
 
+msgid "Not imported"
+msgstr ""
+
+msgid "Imported with changes"
+msgstr ""
+
 msgid "Use a CSV file whose first row holds column names. %(customers)s whose email already exists here are skipped."
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "No file chosen"
 msgstr ""
 
 #, js-format
@@ -3058,6 +3745,9 @@ msgstr ""
 msgid "The import stopped after %(processed)d of %(total)d rows."
 msgstr ""
 
+msgid "Retry"
+msgstr ""
+
 msgid "New Customer"
 msgstr ""
 
@@ -3076,6 +3766,9 @@ msgstr ""
 msgid "Step"
 msgstr ""
 
+msgid "Title"
+msgstr ""
+
 msgid "Step booking"
 msgstr ""
 
@@ -3083,9 +3776,6 @@ msgid "Previous step"
 msgstr ""
 
 msgid "Next step"
-msgstr ""
-
-msgid "Save changes"
 msgstr ""
 
 msgid "NO"
@@ -3097,16 +3787,10 @@ msgstr ""
 msgid "% of Sales"
 msgstr ""
 
-msgid "Total revenue"
+msgid "Booked"
 msgstr ""
 
 msgid "Service name"
-msgstr ""
-
-msgid "View Customers"
-msgstr ""
-
-msgid "Sorry, the Payment is not available. Please contact the admin for more information."
 msgstr ""
 
 msgid "Back"
@@ -3136,16 +3820,43 @@ msgstr ""
 msgid "Total pay"
 msgstr ""
 
-msgid "Couldn't book this appointment. Please try again."
+#. translators: 1: package name, 2: appointments left
+#, js-format
+msgid "Use %1$s (%2$d left)"
+msgid_plural "Use %1$s (%2$d left)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: service name, 2: appointments the package pays
+#, js-format
+msgid "%1$s covered · %2$d appointment"
+msgid_plural "%1$s covered · %2$d appointments"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: amount, 2: extra names
+#, js-format
+msgid " · %1$s still due for %2$s"
 msgstr ""
 
-msgid "Confirm appointment"
+#. translators: %s: amount
+#, js-format
+msgid " · %s still due"
 msgstr ""
 
-msgid "Pay Now"
+msgid "Nothing to pay now"
+msgstr ""
+
+msgid "No payment required"
+msgstr ""
+
+msgid "The total is due later."
 msgstr ""
 
 msgid "Payment Methods"
+msgstr ""
+
+msgid "The payment will be done on-site."
 msgstr ""
 
 msgid "You will Pay Later"
@@ -3160,22 +3871,31 @@ msgstr ""
 msgid "Bookster could not retrieve bookingDetailsValue"
 msgstr ""
 
+#. translators: %s: total paid later
+#, js-format
+msgid "Due later %s"
+msgstr ""
+
+#. translators: 1: amount due now, 2: amount due later
+#, js-format
+msgid "Due now %1$s · %2$s later"
+msgstr ""
+
+#. translators: %s: amount due now
+#, js-format
+msgid "Due now %s"
+msgstr ""
+
 msgid "Booking your appointment…"
 msgstr ""
 
-msgid "Please select a payment option"
-msgstr ""
-
-msgid "Continue"
+msgid "Couldn't book this appointment. Please try again."
 msgstr ""
 
 msgid "Add to Calendar"
 msgstr ""
 
 msgid "Apple Calendar"
-msgstr ""
-
-msgid "Google Calendar"
 msgstr ""
 
 msgid "Create an account to view your Customer Dashboard."
@@ -3199,43 +3919,7 @@ msgstr ""
 msgid "Your appointment has been successfully booked."
 msgstr ""
 
-msgid "Appointment info"
-msgstr ""
-
-msgid "Copied!"
-msgstr ""
-
-msgid "Date & time"
-msgstr ""
-
-msgid "Not specified"
-msgstr ""
-
-msgid "Guest info"
-msgstr ""
-
-msgid "Service details"
-msgstr ""
-
-msgid "min"
-msgstr ""
-
-msgid "mins"
-msgstr ""
-
-msgid "With"
-msgstr ""
-
-msgid "Total Payment"
-msgstr ""
-
 msgid "Print"
-msgstr ""
-
-msgid "Appointment Details"
-msgstr ""
-
-msgid "Popup blocked. Please allow popups for this site."
 msgstr ""
 
 msgid "Book another"
@@ -3247,7 +3931,7 @@ msgstr ""
 msgid "Add comments"
 msgstr ""
 
-msgid "You already have an account!"
+msgid "Submit"
 msgstr ""
 
 msgid "Your First Name"
@@ -3263,9 +3947,6 @@ msgid "Email Address"
 msgstr ""
 
 msgid "Forgot password"
-msgstr ""
-
-msgid "Not supported this settings"
 msgstr ""
 
 msgid "tabs settings"
@@ -3307,13 +3988,366 @@ msgstr ""
 msgid "Select Appointment Time"
 msgstr ""
 
-msgid "Confirm"
+msgid "mins"
+msgstr ""
+
+#, js-format
+msgid "From %s"
 msgstr ""
 
 msgid "No services are available."
 msgstr ""
 
 msgid "Confirm & Next Step"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Enable API Token to grant access to external applications."
+msgstr ""
+
+msgid "API Token"
+msgstr ""
+
+msgid "••••••••••••"
+msgstr ""
+
+msgid "Expires"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Read Only"
+msgstr ""
+
+msgid "Read and Write"
+msgstr ""
+
+msgid "Include customer data"
+msgstr ""
+
+msgid "Off: the token can't read customers, and bookings come without customer details."
+msgstr ""
+
+msgid "Copy this token now. For your security, it will not be shown again."
+msgstr ""
+
+msgid "API Token Created"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Create API Token"
+msgstr ""
+
+msgid "Give an outside app access to your booking data."
+msgstr ""
+
+msgid "API Token has been created successfully!"
+msgstr ""
+
+msgid "Regenerate"
+msgstr ""
+
+msgid "Regenerate API Token"
+msgstr ""
+
+msgid "This will invalidate the current token immediately. Any application using it will lose access until updated with the new token."
+msgstr ""
+
+msgid "API Token has been regenerated successfully!"
+msgstr ""
+
+msgid "Confirm Regenerate"
+msgstr ""
+
+msgid "Revoke"
+msgstr ""
+
+msgid "Revoke API Token"
+msgstr ""
+
+msgid "This action cannot be undone. This will permanently delete this token."
+msgstr ""
+
+msgid "API Token has been revoked successfully!"
+msgstr ""
+
+msgid "Confirm Revoke"
+msgstr ""
+
+msgid "API Token Regenerated"
+msgstr ""
+
+msgid "Edit API Token"
+msgstr ""
+
+msgid "Change its name or access, or make a new token."
+msgstr ""
+
+msgid "API Token has been updated successfully!"
+msgstr ""
+
+msgid "Last Used"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "API Tokens"
+msgstr ""
+
+msgid "The Bookster REST API allows external apps to view and manage booking data. Access is granted only to those with valid API tokens."
+msgstr ""
+
+msgid "No API Token Yet"
+msgstr ""
+
+msgid "Create your first API Token to get started."
+msgstr ""
+
+msgid "Read & Write"
+msgstr ""
+
+msgid "No customer data"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Booking created"
+msgstr ""
+
+msgid "Booking updated"
+msgstr ""
+
+msgid "Booking deleted"
+msgstr ""
+
+msgid "Also a booking made in an order"
+msgstr ""
+
+msgid "Every change, including approvals, cancels and moves"
+msgstr ""
+
+#, js-format
+msgid "%1$d · %2$d ms"
+msgstr ""
+
+msgid "Not delivered"
+msgstr ""
+
+msgid "Delivered"
+msgstr ""
+
+msgid "Retrying"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Skipped"
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid "Sending"
+msgstr ""
+
+#, js-format
+msgid "%1$s · next try %2$s"
+msgstr ""
+
+msgid "Delivery URL"
+msgstr ""
+
+msgid "Signing Secret"
+msgstr ""
+
+msgid "Please select at least 1 event"
+msgstr ""
+
+msgid "Search events"
+msgstr ""
+
+#. translators: %s: an object such as Booking
+#, js-format
+msgid "Select all %s events"
+msgstr ""
+
+msgid "No events match. Try another word."
+msgstr ""
+
+msgid "Send test request"
+msgstr ""
+
+msgid "Save the webhook first"
+msgstr ""
+
+msgid "The test uses the saved URL and secret. Save first to test your changes."
+msgstr ""
+
+msgid "Bookster posts a sample event to your delivery URL, signed like a real one."
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+#. translators: 1: an event label, 2: the result, such as "200 · 320 ms"
+#, js-format
+msgid "%1$s sent · %2$s"
+msgstr ""
+
+#, js-format
+msgid "%1$s failed · %2$s"
+msgstr ""
+
+msgid "Enable Webhook to receive event notifications."
+msgstr ""
+
+msgid "Endpoint"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "Events"
+msgstr ""
+
+msgid "You will get two events for an approval, cancel or move: \"Booking updated\" sends them too."
+msgstr ""
+
+msgid "Changes made through the API"
+msgstr ""
+
+msgid "Also send changes made with API tokens."
+msgstr ""
+
+msgid "Create Webhook"
+msgstr ""
+
+msgid "Send booking events to a URL you choose."
+msgstr ""
+
+msgid "Webhook has been created successfully!"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete Webhook"
+msgstr ""
+
+msgid "This action cannot be undone. This will permanently delete this webhook."
+msgstr ""
+
+msgid "Webhook has been deleted successfully!"
+msgstr ""
+
+#. translators: %s: a status such as Sent
+#, js-format
+msgid "Resent: %s"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+msgid "Tries"
+msgstr ""
+
+msgid "Resend"
+msgstr ""
+
+msgid "Nothing sent yet."
+msgstr ""
+
+msgid "Last 30 days. Bodies are kept for 7 days; older ones can't be resent."
+msgstr ""
+
+msgid "Newer"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "the webhook was paused"
+msgstr ""
+
+msgid "the webhook was off"
+msgstr ""
+
+msgid "the webhook was deleted"
+msgstr ""
+
+#, js-format
+msgid "Not sent: %s"
+msgstr ""
+
+msgid "Sent again by hand."
+msgstr ""
+
+msgid "Delivery id"
+msgstr ""
+
+msgid "Event id"
+msgstr ""
+
+msgid "Body"
+msgstr ""
+
+msgid "Cleared after 7 days, so it can no longer be resent."
+msgstr ""
+
+msgid "Reply"
+msgstr ""
+
+msgid "Webhook is on again."
+msgstr ""
+
+msgid "Webhook has been updated successfully!"
+msgstr ""
+
+msgid "Edit Webhook"
+msgstr ""
+
+msgid "Change where events go, or look at what was sent."
+msgstr ""
+
+msgid "Paused: this site's address changed, so it may be a copy. Turn it on again to send from here."
+msgstr ""
+
+msgid "Paused after 7 days of failed deliveries. Fix the receiver, then turn it on again."
+msgstr ""
+
+msgid "Turn on again"
+msgstr ""
+
+msgid "Webhook"
+msgstr ""
+
+msgid "Deliveries"
+msgstr ""
+
+msgid "Webhooks are event notifications sent to URLs of your choice, to integrate with third-party services which support them."
+msgstr ""
+
+msgid "No Webhook Yet"
+msgstr ""
+
+msgid "Create your first Webhook to get started."
+msgstr ""
+
+msgid "Paused"
 msgstr ""
 
 msgid "Email Notification has been Sent Successfully!"
@@ -3347,7 +4381,64 @@ msgstr ""
 msgid "Appointment has been Deleted Successfully!"
 msgstr ""
 
+msgid "Loading"
+msgstr ""
+
 msgid "No Data"
+msgstr ""
+
+msgid "to %(services)s"
+msgstr ""
+
+msgid "Hide this hint"
+msgstr ""
+
+#. translators: 1: comma-separated features, 2: the last feature
+#, js-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: 1: what the addons add, 2: where (to services)
+#, js-format
+msgid "Addons add %1$s %2$s."
+msgstr ""
+
+#. translators: %s: what the addons add
+#, js-format
+msgid "Addons add %s."
+msgstr ""
+
+#. translators: 1: addon name, 2: plan name
+#, js-format
+msgid "The %1$s addon comes with %2$s."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "Your %s license has expired. Renew it to turn the addon on."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "Your %s license is deactivated on this site. Reactivate it to turn the addon on."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "Install the %s addon to use it here."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "The %s addon is installed. Activate it to use it here."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "The %s addon adds it here."
+msgstr ""
+
+msgid "View addon"
 msgstr ""
 
 msgid "Clear Filters"
@@ -3359,268 +4450,218 @@ msgstr ""
 msgid "No %(services)s found"
 msgstr ""
 
-msgid "Best %(service)s Ever"
+msgid "You might need to refresh the page to see the changes."
 msgstr ""
 
-msgid "Content"
+msgid "Refresh now"
 msgstr ""
 
-msgid "Sender Name"
+msgid "Booking Options"
 msgstr ""
 
-msgid "Sender Email"
+msgid "Default Time Slot Step"
 msgstr ""
 
-msgid "Mail Footer"
+msgid "Interval between time slots in booking form, time picker and calendar."
 msgstr ""
 
-msgid "Site"
+msgid "Default Appointment Status"
 msgstr ""
 
-msgid "Appointment Number"
+msgid "Pending"
 msgstr ""
 
-msgid "%(customer)s Full Name"
+msgid "Default Items Per Page"
 msgstr ""
 
-msgid "%(customer)s Email"
+msgid "Apply to records pages."
 msgstr ""
 
-msgid "%(customer)s Phone"
+msgid "Items"
 msgstr ""
 
-msgid "%(agent)s Full Name"
+msgid "Default Phone Country"
 msgstr ""
 
-msgid "%(agent)s Email"
+msgid "Default phone country code for phone number field."
 msgstr ""
 
-msgid "%(agent)s Phone"
+msgid "Datetime Formats"
 msgstr ""
 
-msgid "%(service)s Name"
+msgid "Time Format"
 msgstr ""
 
-msgid "Appointment Date & Time"
+msgid "How to display time in Bookster, also apply to time picker."
 msgstr ""
 
-msgid "Appointment Book Status"
+msgid "Date Format"
 msgstr ""
 
-msgid "Appointment Payment Status"
+msgid "How to display date in Bookster."
 msgstr ""
 
-msgid "Customer Note"
+#, js-format
+msgid "%s pages"
 msgstr ""
 
-msgid "Appointment URL"
+msgid "Pages"
 msgstr ""
 
-msgid "Bookster Credit Link"
+msgid "Off removes these pages, their sitemap entries and \"View details\" links."
 msgstr ""
 
-msgid "%(customer)s:"
+#. translators: %s: page type, such as Agent pages
+#, js-format
+msgid "%s slug"
 msgstr ""
 
-msgid "Placeholders"
+msgid "Restrictions"
 msgstr ""
 
-msgid "Send Test Email"
+msgid "Earliest Possible Booking Time"
 msgstr ""
 
-msgid "Style"
+msgid "Time Slots before this time will not be available for booking."
 msgstr ""
 
-msgid "Primary Color"
+msgid "Latest Possible Booking Time"
 msgstr ""
 
-msgid "Text Color"
+msgid "Time Slots after this time will not be available for booking."
 msgstr ""
 
-msgid "Mail Background"
+msgid "Add holiday"
 msgstr ""
 
-msgid "Body Background"
+msgid "Add day off"
 msgstr ""
 
-msgid "Email Options has been Saved Successfully!"
+msgid "Special Day"
 msgstr ""
 
-msgid "Email Options"
+msgid "Once Off"
 msgstr ""
 
-msgid "Customize your email appearance and test your server with 'Send Test Email'"
+msgid "Repeat Yearly"
 msgstr ""
 
-msgid "Reset To Default"
+msgid "Agent Day Off"
 msgstr ""
 
-msgid "Test Email has been Sent Successfully!"
+msgid "Shop Day Off"
 msgstr ""
 
-msgid "Event name is not defined"
+msgid "Previous year"
 msgstr ""
 
-msgid "Preview Email has been Sent Successfully!"
+msgid "Next year"
 msgstr ""
 
-msgid "Turn on to send this notification"
+msgid "Holiday Title"
 msgstr ""
 
-msgid "automatically in the background"
+msgid "Day Off Title"
 msgstr ""
 
-msgid "Approved Appointment"
+msgid "Please enter holiday title"
 msgstr ""
 
-msgid "to %(agent)s"
+msgid "Please enter day off title"
 msgstr ""
 
-msgid "Subject"
+msgid "Enable"
 msgstr ""
 
-msgid "Heading"
+msgid "Holiday status is active"
 msgstr ""
 
-msgid "Message"
+msgid "Day off status is active"
 msgstr ""
 
-msgid "to %(customer)s"
+msgid "Add Work Period"
 msgstr ""
 
-msgid "Canceled Appointment"
+msgid "Repeat"
 msgstr ""
 
-msgid "New Booking"
+#. translators: %s: day off or working day.
+#, js-format
+msgid "Select \"Repeat yearly\" to apply the chosen %s to every year."
 msgstr ""
 
-msgid "to Manager"
+msgid "working Day"
 msgstr ""
 
-msgid "Recipient"
+msgid "Working Day"
 msgstr ""
 
-msgid "New Pending Booking"
+msgid "Repeat yearly"
 msgstr ""
 
-msgid "TO %(customer)s"
+msgid "Edit Holiday"
 msgstr ""
 
-msgid "Resend Appointment"
+msgid "New Holiday"
 msgstr ""
 
-msgid "Email Notifications"
+msgid "Edit Day Off"
 msgstr ""
 
-msgid "The notifications from Bookster are listed below."
+msgid "New Day Off"
 msgstr ""
 
-msgid "Options"
+msgid "Every year"
 msgstr ""
 
-msgid "Notifications"
+#, js-format
+msgid "%d only"
 msgstr ""
 
-msgid "Configure"
+msgid "Business holiday"
 msgstr ""
 
-msgid "Activate Now"
+#, js-format
+msgid "Special hours %s"
 msgstr ""
 
-msgid "Install Now"
+msgid "Special hours"
 msgstr ""
 
-msgid "Download Now"
+#. translators: %s: a reminder's name
+#. translators: %s: a category's name
+#, js-format
+msgid "Actions for %s"
 msgstr ""
 
-msgid "Get Pro Version"
+msgid "Edit"
 msgstr ""
 
-msgid "Automation and Integrations"
+msgid "View year calendar"
 msgstr ""
 
-msgid "Install Addons and extend your workflow, connect with other tools and automate your tasks."
+#, js-format
+msgid "Delete \"%s\"?"
 msgstr ""
 
-msgid "Notification Channels"
+msgid "It repeats every year. Deleting removes it from every year."
 msgstr ""
 
-msgid "Send booking details to your %(customers)s using popular notification providers."
+msgid "Insert tag"
 msgstr ""
 
-msgid "The default notifications channel for Bookster"
+msgid "Search tags"
 msgstr ""
 
-msgid "Twilio SMS Notifications"
+msgid "No tags match. Try another word."
 msgstr ""
 
-msgid "Send SMS notifications to your customers"
+msgid "Common"
 msgstr ""
 
-msgid "Reminder Schedule"
-msgstr ""
-
-msgid "Schedule reminders to be sent to customers before/after appointments"
-msgstr ""
-
-msgid "Payment Gateways"
-msgstr ""
-
-msgid "Accept payments from your %(customers)s using popular online payment providers."
-msgstr ""
-
-msgid "Stripe"
-msgstr ""
-
-msgid "Secure checkout via Stripe payment"
-msgstr ""
-
-msgid "Paypal"
-msgstr ""
-
-msgid "Pay easily with PayPal checkout."
-msgstr ""
-
-msgid "Google Calendar and Meet"
-msgstr ""
-
-msgid "%(agent)s could connect appointments with Google Calendar and Meet."
-msgstr ""
-
-msgid "Third-party Integrations"
-msgstr ""
-
-msgid "Integrate your Bookster with other services, AI agents and other automation tools."
-msgstr ""
-
-msgid "Allows external apps to view and manage booking data"
-msgstr ""
-
-msgid "Send booking event to notify other services"
-msgstr ""
-
-msgid "Pro"
-msgstr ""
-
-msgid "All Access"
-msgstr ""
-
-msgid "Overview"
-msgstr ""
-
-msgid "copied"
-msgstr ""
-
-msgid "Invalid drop."
-msgstr ""
-
-msgid "A full-day appointment can only move to another date."
-msgstr ""
-
-msgid "Only full-day appointments go in the Full day row."
-msgstr ""
-
-msgid "An appointment cannot run past midnight."
+#. translators: %s: the number in the period before
+#, js-format
+msgid "Period before: %s"
 msgstr ""
 
 #, js-format
@@ -3655,6 +4696,9 @@ msgstr ""
 msgid "No capacity left"
 msgstr ""
 
+msgid "The customer canceled their booking in this session"
+msgstr ""
+
 msgid "Day off"
 msgstr ""
 
@@ -3683,7 +4727,7 @@ msgstr ""
 msgid "No capacity"
 msgstr ""
 
-msgid "Override"
+msgid "Customer canceled"
 msgstr ""
 
 #. translators: 1: agent name, 2: number of appointments, 3: new agent name
@@ -3718,6 +4762,12 @@ msgstr ""
 msgid "Show month"
 msgstr ""
 
+msgid "Reload"
+msgstr ""
+
+msgid "Current date"
+msgstr ""
+
 msgid "Current time"
 msgstr ""
 
@@ -3728,49 +4778,6 @@ msgid "No available times in these dates. Try the next range."
 msgstr ""
 
 msgid "Next Week"
-msgstr ""
-
-msgid "Why use this"
-msgstr ""
-
-msgid "Only times that work for your booking are shown. Pick one and confirm; nothing changes until then."
-msgstr ""
-
-msgid "Find a free time before you move. Changing the date in the form doesn't check your calendar. Here you see only times you're free, with conflicts flagged before anything is saved."
-msgstr ""
-
-msgid "Find a free time before you move. Changing the date in the form doesn't check anyone's calendar. Here you see open times for every agent, compare them side by side, and get warned about conflicts (busy customer, buffer, capacity) before anything is saved."
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "No available times on this day. Try another day."
-msgstr ""
-
-msgid "Next Day"
-msgstr ""
-
-#. translators: %d: number of people
-#, js-format
-msgid "%d person"
-msgid_plural "%d people"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Show past slots"
-msgstr ""
-
-msgid "Reschedule Appointment"
-msgstr ""
-
-msgid "Move Booking"
-msgstr ""
-
-msgid "Move Appointment"
-msgstr ""
-
-msgid "No %(agent)s offers this %(service)s."
 msgstr ""
 
 msgid "Pick a new time."
@@ -3791,7 +4798,309 @@ msgstr ""
 msgid "Confirm Move"
 msgstr ""
 
-msgid "Order"
+msgid "Why use this"
+msgstr ""
+
+msgid "Only times that work for your booking are shown. Pick one and confirm; nothing changes until then."
+msgstr ""
+
+msgid "Find a free time before you move. Changing the date in the form doesn't check your calendar. Here you see only times you're free, with conflicts flagged before anything is saved."
+msgstr ""
+
+msgid "Find a free time before you move. Changing the date in the form doesn't check anyone's calendar. Here you see open times for every agent, compare them side by side, and get warned about conflicts (busy customer, buffer, capacity) before anything is saved."
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Reschedule Appointment"
+msgstr ""
+
+msgid "Move Booking"
+msgstr ""
+
+msgid "Move Appointment"
+msgstr ""
+
+msgid "Overlaps"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Past"
+msgstr ""
+
+msgid "No available times on this day. Try another day."
+msgstr ""
+
+msgid "Next Day"
+msgstr ""
+
+#. translators: %(name)s: agent name, %(service)s: the label for services
+msgid "%(name)s doesn't offer this %(service)s"
+msgstr ""
+
+#. translators: %s: agent name
+#, js-format
+msgid "%s is inactive"
+msgstr ""
+
+msgid "Show past slots"
+msgstr ""
+
+msgid "Move to a time that has passed, e.g. the customer came early."
+msgstr ""
+
+msgid "Show busy times"
+msgstr ""
+
+msgid "Book over the agent's other appointments, for a planned double booking."
+msgstr ""
+
+#. translators: %(reason)s: why the current agent can't take it, e.g. "Mia Coleman is inactive"; %(agent)s: the label for agents
+msgid "%(reason)s. Moving gives this appointment to the %(agent)s you pick; tick Show busy times to keep it."
+msgstr ""
+
+msgid "No %(agent)s offers this %(service)s."
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+#. translators: 1: who gets it, such as To Customers; 2: the notice, such as Booking canceled
+#, js-format
+msgid "%1$s when %2$s"
+msgstr ""
+
+msgid "Automatic sending"
+msgstr ""
+
+msgid "Send this email automatically."
+msgstr ""
+
+msgid "Send this SMS automatically."
+msgstr ""
+
+msgid "Reset to default"
+msgstr ""
+
+msgid "The preview could not load. Check the fields, then try again."
+msgstr ""
+
+msgid "Preview an order with 2 bookings"
+msgstr ""
+
+msgid "Send a test to"
+msgstr ""
+
+msgid "Email preview"
+msgstr ""
+
+#, js-format
+msgid "Test email sent to %s."
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Send Test Email"
+msgstr ""
+
+#, js-format
+msgid "Test SMS sent to %s."
+msgstr ""
+
+msgid "Text Message"
+msgstr ""
+
+#. translators: 1: characters, 2: number of SMS parts
+#, js-format
+msgid "%1$d characters · %2$d message"
+msgid_plural "%1$d characters · %2$d messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Test SMS"
+msgstr ""
+
+msgid "Sends a real SMS from your Twilio account."
+msgstr ""
+
+msgid "New reminder"
+msgstr ""
+
+msgid "No reminders yet"
+msgstr ""
+
+msgid "Add one to send a message before or after each booking."
+msgstr ""
+
+msgid "Reminder"
+msgstr ""
+
+msgid "Channel"
+msgstr ""
+
+#, js-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#. translators: %s: a reminder's name
+#, js-format
+msgid "Send %s"
+msgstr ""
+
+msgid "Delete this reminder?"
+msgstr ""
+
+msgid "It stops being sent. This cannot be undone."
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Start date"
+msgstr ""
+
+msgid "End date"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Search ref or address"
+msgstr ""
+
+msgid "All statuses"
+msgstr ""
+
+msgid "All channels"
+msgstr ""
+
+msgid "SMS"
+msgstr ""
+
+msgid "Resent"
+msgstr ""
+
+msgid "Notice"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+#, js-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#, js-format
+msgid "%s · resend"
+msgstr ""
+
+msgid "Messages sent"
+msgstr ""
+
+msgid "Every email and SMS Bookster sent or tried to send. Open a row to see its tries."
+msgstr ""
+
+msgid "Nothing sent matches these filters."
+msgstr ""
+
+msgid "Sending stopped half way: it may or may not have reached them."
+msgstr ""
+
+msgid "Refused on every try."
+msgstr ""
+
+msgid "Refused for now; it will be tried again automatically."
+msgstr ""
+
+#, js-format
+msgid "Sent to: %s"
+msgstr ""
+
+msgid "Resent already: see the newer row."
+msgstr ""
+
+#, js-format
+msgid "Try %d"
+msgstr ""
+
+msgid "Accepted"
+msgstr ""
+
+msgid "Refused"
+msgstr ""
+
+msgid "Best %(service)s Ever"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Sender Name"
+msgstr ""
+
+msgid "Sender Email"
+msgstr ""
+
+msgid "Mail Footer"
+msgstr ""
+
+msgid "%(customer)s:"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Primary Color"
+msgstr ""
+
+msgid "Text Color"
+msgstr ""
+
+msgid "Mail Background"
+msgstr ""
+
+msgid "Body Background"
+msgstr ""
+
+msgid "Customize your email appearance and test your server with 'Send Test Email'"
+msgstr ""
+
+msgid "Test Email has been Sent Successfully!"
+msgstr ""
+
+msgid "manual"
+msgstr ""
+
+#, js-format
+msgid "Send %1$s by %2$s"
+msgstr ""
+
+msgid "Channels"
+msgstr ""
+
+msgid "No contact"
+msgstr ""
+
+msgid "Booked as"
 msgstr ""
 
 msgid "Bookings"
@@ -3806,6 +5115,11 @@ msgstr[1] ""
 msgid "Created"
 msgstr ""
 
+#. translators: %s: order reference, e.g. OR-7F3K9Q
+#, js-format
+msgid "Order %s"
+msgstr ""
+
 msgid "Repeat booking"
 msgstr ""
 
@@ -3815,13 +5129,18 @@ msgstr ""
 msgid "Bundle"
 msgstr ""
 
+#. translators: %1$s: order reference, %2$s: customer name
+#, js-format
+msgid "Refund %1$s · %2$s"
+msgstr ""
+
+msgid "Complete payment"
+msgstr ""
+
 msgid "Cancel order"
 msgstr ""
 
 msgid "Approve all"
-msgstr ""
-
-msgid "Complete payment"
 msgstr ""
 
 msgid "Cancel this order?"
@@ -3847,6 +5166,27 @@ msgstr ""
 msgid "Order has been Updated Successfully!"
 msgstr ""
 
+msgid "One payment for several bookings, made by a repeating appointment or a bundle."
+msgstr ""
+
+msgid "One payment for several bookings, made by a repeating appointment."
+msgstr ""
+
+msgid "One payment for several bookings, made by a bundle."
+msgstr ""
+
+msgid "One payment for several bookings."
+msgstr ""
+
+msgid "No orders yet. Booking a repeating appointment or a bundle makes one."
+msgstr ""
+
+msgid "No orders yet. Booking a repeating appointment makes one."
+msgstr ""
+
+msgid "No orders yet. Booking a bundle makes one."
+msgstr ""
+
 msgid "No orders yet."
 msgstr ""
 
@@ -3860,6 +5200,9 @@ msgid "No notifications yet"
 msgstr ""
 
 msgid "Sorry, Your %(agent)s Record is Not Existed."
+msgstr ""
+
+msgid "Search by booking ref or #ID"
 msgstr ""
 
 msgid "Management"
@@ -3886,22 +5229,120 @@ msgstr ""
 msgid "Some of the Premium addons is not enabled. Click to enter license key."
 msgstr ""
 
-msgid "No Matched %(agent)s found!"
+msgid "Business"
 msgstr ""
 
-msgid "No Matched %(customer)s found!"
+msgid "Payments"
 msgstr ""
 
-msgid "No Matched %(service)s found!"
+msgid "Advanced"
+msgstr ""
+
+#. translators: %s: email address
+#, js-format
+msgid "Email: %s"
+msgstr ""
+
+#. translators: %s: phone number
+#, js-format
+msgid "Phone: %s"
+msgstr ""
+
+#. translators: customer: the "Customer" label; name: the customer's name
+msgid "%(customer)s: %(name)s"
+msgstr ""
+
+#. translators: 1: price, 2: duration in minutes
+#, js-format
+msgid "%1$s per %2$d minutes"
+msgstr ""
+
+msgid "overview"
+msgstr ""
+
+msgid "schedule"
+msgstr ""
+
+msgid "week"
+msgstr ""
+
+msgid "month"
+msgstr ""
+
+msgid "bookings"
+msgstr ""
+
+msgid "payments"
+msgstr ""
+
+msgid "invoices"
+msgstr ""
+
+msgid "staff"
+msgstr ""
+
+msgid "team"
+msgstr ""
+
+msgid "agents"
+msgstr ""
+
+msgid "services"
+msgstr ""
+
+msgid "categories"
+msgstr ""
+
+msgid "prices"
+msgstr ""
+
+msgid "customers"
+msgstr ""
+
+msgid "clients"
+msgstr ""
+
+msgid "booking form"
+msgstr ""
+
+msgid "design"
+msgstr ""
+
+msgid "colors"
+msgstr ""
+
+msgid "email"
+msgstr ""
+
+msgid "email templates"
+msgstr ""
+
+msgid "log"
+msgstr ""
+
+msgid "history"
+msgstr ""
+
+msgid "email sender"
+msgstr ""
+
+msgid "integrations"
+msgstr ""
+
+msgid "extensions"
+msgstr ""
+
+msgid "Search bookings, people, services, pages, settings"
+msgstr ""
+
+#, js-format
+msgid "No results for “%s”"
+msgstr ""
+
+msgid "Search finds bookings by number, agents, customers, services, pages and settings."
 msgstr ""
 
 msgid "Get All Access"
-msgstr ""
-
-msgid "Change License"
-msgstr ""
-
-msgid "Expired License"
 msgstr ""
 
 msgid "Link Customer with WP User to allow them to login and browse Appointment History."
@@ -3948,16 +5389,174 @@ msgstr ""
 msgid "All Appointments"
 msgstr ""
 
-msgid "List"
+msgid "Failed refunds"
 msgstr ""
 
-msgid "Holiday"
+msgid "List"
 msgstr ""
 
 msgid "Steps"
 msgstr ""
 
-msgid "Advanced"
+msgid "Take payments with Stripe"
+msgstr ""
+
+msgid "Take payments with PayPal"
+msgstr ""
+
+msgid "Sync appointments to Google Calendar"
+msgstr ""
+
+msgid "Send SMS to customers and agents"
+msgstr ""
+
+msgid "Let customers add extras when booking"
+msgstr ""
+
+msgid "Apply your booking process rules"
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "Use %s"
+msgstr ""
+
+#. translators: %s: service name, such as Stripe
+#, js-format
+msgid "Connect your %s account first."
+msgstr ""
+
+#. translators: %s: gateway name
+#, js-format
+msgid "%s is the only way customers can pay."
+msgstr ""
+
+msgid "No SMS goes out, Reminder SMS included."
+msgstr ""
+
+msgid "Auto-select (Location included), step order and random agent stop; a booking button on a service or agent page still books it."
+msgstr ""
+
+msgid "New bookings can’t add extras; existing bookings keep theirs."
+msgstr ""
+
+msgid "Appointments stop syncing to Google Calendar, and new ones get no Meet link."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "%s is on."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "%s is off."
+msgstr ""
+
+#. translators: %s: addon name
+#, js-format
+msgid "Turn off %s?"
+msgstr ""
+
+#. translators: %s: what stops
+#, js-format
+msgid "%s Its settings and data stay."
+msgstr ""
+
+msgid "Turn off"
+msgstr ""
+
+msgid "Time slots, approval, date formats and public pages."
+msgstr ""
+
+msgid "Your business hours, days off and holidays."
+msgstr ""
+
+msgid "Accounts & permissions"
+msgstr ""
+
+msgid "What customers and agents can do, and how they sign in."
+msgstr ""
+
+msgid "Create and Link WP User to %(customer)s"
+msgstr ""
+
+msgid "Cancel Appointment"
+msgstr ""
+
+msgid "%(customer)s Dashboard Page"
+msgstr ""
+
+msgid "Allow guest booking"
+msgstr ""
+
+msgid "Allow %(customer)s login when booking"
+msgstr ""
+
+msgid "Allow %(customer)s to create an account when booking"
+msgstr ""
+
+msgid "Create and Link WP User to %(agent)s"
+msgstr ""
+
+msgid "Appointment Status & Details"
+msgstr ""
+
+msgid "Move Appointments"
+msgstr ""
+
+msgid "Reassign to Another %(agent)s"
+msgstr ""
+
+msgid "Working Schedule"
+msgstr ""
+
+msgid "How customers pay, and your currency."
+msgstr ""
+
+msgid "Pay later"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "Import and export your data, addon hints, and troubleshooting."
+msgstr ""
+
+msgid "Show addon hints"
+msgstr ""
+
+msgid "Booking rules"
+msgstr ""
+
+msgid "When a time counts as taken, buffers and time zones."
+msgstr ""
+
+msgid "Branding & labels"
+msgstr ""
+
+msgid "Your logo, and the names you use for services, agents and customers."
+msgstr ""
+
+msgid "Security"
+msgstr ""
+
+msgid "Captcha and social login on the booking form."
+msgstr ""
+
+msgid "Enable Google Captcha"
+msgstr ""
+
+msgid "Enable Google Login"
+msgstr ""
+
+msgid "Enable Facebook Login"
+msgstr ""
+
+msgid "Developers"
+msgstr ""
+
+msgid "API tokens and webhooks."
 msgstr ""
 
 msgid "Welcome"
@@ -4044,6 +5643,9 @@ msgstr ""
 msgid "Edit Service"
 msgstr ""
 
+msgid "min"
+msgstr ""
+
 msgid "Add the details of the services you offer for booking."
 msgstr ""
 
@@ -4060,6 +5662,9 @@ msgid "Delete Previous Demo Data"
 msgstr ""
 
 msgid "Permanently remove the demo data an earlier setup imported. Records you created yourself are kept, and demo agents and services that have appointments are turned off instead."
+msgstr ""
+
+msgid "Continue"
 msgstr ""
 
 msgid "Skip"
@@ -4115,12 +5720,6 @@ msgid "Install addons"
 msgstr ""
 
 msgid "Remove previous demo data"
-msgstr ""
-
-msgid "Extras"
-msgstr ""
-
-msgid "Custom fields"
 msgstr ""
 
 msgid "Coupons"
@@ -4229,10 +5828,13 @@ msgstr ""
 msgid "From Monday to Saturday, 8AM to 5PM"
 msgstr ""
 
+msgid "Default"
+msgstr ""
+
 msgid "Click to enter your own schedule"
 msgstr ""
 
-msgid "Edit Week Schedule"
+msgid "Edit week hours"
 msgstr ""
 
 msgid "Let's Set Up Your Booking Form"
@@ -4247,18 +5849,6 @@ msgstr ""
 msgid "Timezone of the business. All time in Bookster will be converted to this timezone."
 msgstr ""
 
-msgid "Default Time Slot Step"
-msgstr ""
-
-msgid "Interval between time slots in booking form, time picker and calendar."
-msgstr ""
-
-msgid "Default Phone Country"
-msgstr ""
-
-msgid "Default phone country code for phone number field."
-msgstr ""
-
 msgid "Are you sure?"
 msgstr ""
 
@@ -4271,10 +5861,12 @@ msgstr ""
 msgid "Day Range"
 msgstr ""
 
-msgid "New Day Off"
+msgid "Days off"
 msgstr ""
 
-msgid "Edit Day Off"
+#. translators: %d: year.
+#, js-format
+msgid "No days off in %d."
 msgstr ""
 
 #, js-format
@@ -4293,22 +5885,410 @@ msgstr ""
 msgid "And Keep Repeating Every %s Weeks"
 msgstr ""
 
-msgid "Pending"
+msgid "Stripe"
+msgstr ""
+
+msgid "PayPal"
+msgstr ""
+
+msgid "Not active"
+msgstr ""
+
+msgid "Needs an update or a license"
+msgstr ""
+
+msgid "Addon installed. The page will reload in a moment."
+msgstr ""
+
+msgid "Addon activated. The page will reload in a moment."
+msgstr ""
+
+msgid "Activating..."
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Payment Gateways"
+msgstr ""
+
+msgid "Currency Options"
+msgstr ""
+
+msgid "Same as before"
+msgstr ""
+
+#. translators: %s: the number in the period before
+#, js-format
+msgid "vs %s"
+msgstr ""
+
+msgid "Today, compared with yesterday"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "Last 7 days, compared with the 7 days before"
+msgstr ""
+
+msgid "7 days before"
+msgstr ""
+
+msgid "Last 30 days, compared with the 30 days before"
+msgstr ""
+
+msgid "30 days before"
+msgstr ""
+
+#. translators: %s: the date Received starts counting from
+#, js-format
+msgid "Counted from %s"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "incl. %s packages"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "%s refunded"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "%s still due"
+msgstr ""
+
+msgid "Collect →"
+msgstr ""
+
+msgid "Nothing due on approved bookings"
+msgstr ""
+
+#. translators: %(count)d: number of new customers; %(customer)s, %(customers)s: the site's label
+msgid "%(count)d new %(customer)s"
+msgid_plural "%(count)d new %(customers)s"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "By day"
+msgstr ""
+
+msgid "By week"
+msgstr ""
+
+msgid "%(agent)s Permissions"
+msgstr ""
+
+msgid "%(agent)s would not be able to login to Bookster if WP User not linked."
 msgstr ""
 
 msgid "Manual"
 msgstr ""
 
-msgid "Pay later"
+msgid "Allow %(agent)s to approve or cancel appointments and edit notes. %(agents)s never delete appointments."
 msgstr ""
 
-msgid "Succeeded"
+msgid "Allow %(agent)s to move appointments to another time. Time slot conflicts are checked and cannot be overridden."
 msgstr ""
 
-msgid "Processing"
+msgid "Allow %(agent)s to move appointments to another %(agent)s."
 msgstr ""
 
-msgid "Failed"
+msgid "Allow %(agent)s to edit his/her working schedule"
+msgstr ""
+
+msgid "%(customer)s Permissions"
+msgstr ""
+
+msgid "%(customer)s would not be able to login to Bookster if WP User not linked."
+msgstr ""
+
+msgid "Allow %(customer)s to cancel his/her appointment"
+msgstr ""
+
+msgid "Allow %(customer)s to reschedule his/her appointment"
+msgstr ""
+
+msgid "Minimum hours before appointment"
+msgstr ""
+
+msgid "Customer cannot reschedule within this many hours of the appointment start."
+msgstr ""
+
+msgid "%(customer)s dashboard page"
+msgstr ""
+
+msgid "Not fully paid"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Installed. Reloading the page…"
+msgstr ""
+
+msgid "Activated. Reloading the page…"
+msgstr ""
+
+msgid "Updated. Reloading the page…"
+msgstr ""
+
+msgid "Deactivated. Reloading the page…"
+msgstr ""
+
+msgid "Booking essentials"
+msgstr ""
+
+msgid "Appointments, calendar, booking form, %(agent)s dashboard"
+msgstr ""
+
+msgid "Free addons"
+msgstr ""
+
+msgid "Discounts and fees, extras, PayPal, tax"
+msgstr ""
+
+msgid "Flexible %(service)s length"
+msgstr ""
+
+msgid "Full-day services, several lengths and prices"
+msgstr ""
+
+msgid "Multiple %(agents)s"
+msgstr ""
+
+msgid "%(agents)s per %(service)s, %(service)s categories"
+msgstr ""
+
+msgid "Advanced settings"
+msgstr ""
+
+msgid "Booking rules, custom labels, social login, captcha, webhooks, API access"
+msgstr ""
+
+msgid "Every premium addon"
+msgstr ""
+
+msgid "Groups, reminders, SMS, Google Calendar, Stripe, locations and more"
+msgstr ""
+
+msgid "Plans"
+msgstr ""
+
+msgid "Pro adds advanced scheduling. All Access includes Pro and every premium addon."
+msgstr ""
+
+msgid "Your plan"
+msgstr ""
+
+msgid "Included"
+msgstr ""
+
+msgid "Not included"
+msgstr ""
+
+msgid "See All Access"
+msgstr ""
+
+msgid "See Pro"
+msgstr ""
+
+msgid "I have a license key"
+msgstr ""
+
+msgid "Activate Premium License"
+msgstr ""
+
+msgid "Enter License Key to unlock all premium addons and advanced features!"
+msgstr ""
+
+msgid "License Key"
+msgstr ""
+
+msgid "Your license expired on"
+msgstr ""
+
+msgid "Your license is"
+msgstr ""
+
+msgid "Don't have a license key?"
+msgstr ""
+
+msgid "Purchase a license"
+msgstr ""
+
+msgid "Upgrading"
+msgstr ""
+
+msgid "Upgrade"
+msgstr ""
+
+msgid "Activating"
+msgstr ""
+
+msgid "Activate Pro"
+msgstr ""
+
+msgid "Updating"
+msgstr ""
+
+msgid "Update Pro"
+msgstr ""
+
+msgid "Renew License"
+msgstr ""
+
+msgid "You're now an All Access user"
+msgstr ""
+
+msgid "You're in! Enjoy all Premium features!"
+msgstr ""
+
+msgid "Your license includes Lifetime Access"
+msgstr ""
+
+msgid "The expiration date of this product is"
+msgstr ""
+
+msgid "Deactivating"
+msgstr ""
+
+msgid "Deactivate"
+msgstr ""
+
+msgid "You're now a Pro user"
+msgstr ""
+
+msgid "You're in! Enjoy the Pro features!"
+msgstr ""
+
+msgid "Upload Image"
+msgstr ""
+
+msgid "Image Selected"
+msgstr ""
+
+msgid "Choose images"
+msgstr ""
+
+msgid "Add Images"
+msgstr ""
+
+msgid "Drag to reorder"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "The first image is the cover. Drag to change it."
+msgstr ""
+
+msgid "Not set up"
+msgstr ""
+
+#. translators: 1: shortened Twilio Account SID, 2: sender phone number
+#, js-format
+msgid "Account %1$s · Sends from %2$s"
+msgstr ""
+
+msgid "Add your Twilio account to send SMS."
+msgstr ""
+
+msgid "Set up Twilio"
+msgstr ""
+
+msgid "SMS is disabled: none goes out. Your Twilio account stays saved."
+msgstr ""
+
+msgid "Turn on in Twilio"
+msgstr ""
+
+msgid "SMS needs the Twilio addon."
+msgstr ""
+
+msgid "SMS Notifications via Twilio"
+msgstr ""
+
+#. translators: 1: "4 messages", 2: "1 reminder"
+#, js-format
+msgid "%1$s and %2$s send by SMS."
+msgstr ""
+
+#, js-format
+msgid "%d message"
+msgid_plural "%d messages"
+msgstr[0] ""
+msgstr[1] ""
+
+#, js-format
+msgid "%d reminder"
+msgid_plural "%d reminders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "View all"
+msgstr ""
+
+#. translators: %s: a channel such as SMS
+#, js-format
+msgid "%s settings"
+msgstr ""
+
+msgid "To %(customers)s"
+msgstr ""
+
+msgid "To %(agents)s"
+msgstr ""
+
+msgid "To managers"
+msgstr ""
+
+msgid "Sent to the person who booked."
+msgstr ""
+
+msgid "Sent to the %(agent)s doing the booking."
+msgstr ""
+
+msgid "Sent to the shop manager."
+msgstr ""
+
+msgid "Refund for"
+msgstr ""
+
+msgid "Package purchase"
+msgstr ""
+
+msgid "What went wrong"
+msgstr ""
+
+msgid "Reason:"
+msgstr ""
+
+msgid "Gateway"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Marked handled"
+msgstr ""
+
+msgid "Mark handled"
+msgstr ""
+
+msgid "No refunds need attention."
 msgstr ""
 
 msgid "Log in to the mobile app"
@@ -4345,13 +6325,46 @@ msgstr ""
 msgid "Back to WP"
 msgstr ""
 
-msgid "%(service)s search e.g:"
+msgid "Side panel"
 msgstr ""
 
-msgid "%(customer)s or %(agent)s search e.g:"
+msgid "Search..."
 msgstr ""
 
-msgid "%(customer)s or %(agent)s phone search e.g:"
+msgid "No appointment found with this code."
+msgstr ""
+
+msgid "Booking or order"
+msgstr ""
+
+msgid "%(customer)s or %(agent)s"
+msgstr ""
+
+msgid "Name, email or phone"
+msgstr ""
+
+msgid "Name or category"
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "e.g. Calendar, Reminders, Twilio"
+msgstr ""
+
+msgid "e.g. Calendar"
+msgstr ""
+
+msgid "Setting"
+msgstr ""
+
+msgid "e.g. Time slot step"
+msgstr ""
+
+msgid "Booking Form"
+msgstr ""
+
+msgid "Something went wrong."
 msgstr ""
 
 msgid "Please Contact Us for Further Support."
@@ -4360,13 +6373,10 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-msgid "Search by ID"
+msgid "Go back"
 msgstr ""
 
-msgid "Start date"
-msgstr ""
-
-msgid "End date"
+msgid "Search by reference or ID"
 msgstr ""
 
 msgid "This week"
@@ -4381,10 +6391,263 @@ msgstr ""
 msgid "Next 30 days"
 msgstr ""
 
-msgid "Clear"
+msgid "Tomorrow reminder"
+msgstr ""
+
+#. translators: %s: a reminder's name
+#, js-format
+msgid "Edit %s"
+msgstr ""
+
+msgid "When to send"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "How many"
+msgstr ""
+
+msgid "hours"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "Before or after"
+msgstr ""
+
+#, js-format
+msgid "before %s"
+msgstr ""
+
+#, js-format
+msgid "after %s"
+msgstr ""
+
+msgid "at"
+msgstr ""
+
+msgid "Hour"
+msgstr ""
+
+msgid "Send this reminder automatically."
+msgstr ""
+
+msgid "Reminder deleted."
+msgstr ""
+
+#. translators: 1: booking day, 2: booking time, 3: send day, 4: send time
+#, js-format
+msgid "For a booking on %1$s at %2$s, this goes out %3$s at %4$s."
+msgstr ""
+
+#. translators: %d: number of hours
+#, js-format
+msgid "%d hour before"
+msgid_plural "%d hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#, js-format
+msgid "%d hour after"
+msgid_plural "%d hours after"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#, js-format
+msgid "%d day before"
+msgid_plural "%d days before"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#, js-format
+msgid "%d day after"
+msgid_plural "%d days after"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "booking start"
+msgstr ""
+
+msgid "booking end"
 msgstr ""
 
 msgid "Saved"
+msgstr ""
+
+msgid "Holidays"
+msgstr ""
+
+#. translators: %d: year.
+#, js-format
+msgid "No holidays in %d."
+msgstr ""
+
+msgid "Holidays Settings has been Saved Successfully!"
+msgstr ""
+
+#, js-format
+msgid "Edit %s hours"
+msgstr ""
+
+msgid "Edit hours"
+msgstr ""
+
+msgid "Complete reCAPTCHA Verification"
+msgstr ""
+
+msgid "Please complete the reCAPTCHA verification to test your keys."
+msgstr ""
+
+msgid "Loading reCAPTCHA..."
+msgstr ""
+
+msgid "This will test both your site key and secret key with Google's servers."
+msgstr ""
+
+msgid "Configure Google reCAPTCHA to protect your booking forms from spam and abuse."
+msgstr ""
+
+msgid "reCAPTCHA only applies to guest bookings. Enable \"Allow guest booking\" in Permission Settings for it to take effect."
+msgstr ""
+
+msgid "Check guest bookings with reCAPTCHA."
+msgstr ""
+
+msgid "Site Key"
+msgstr ""
+
+msgid "The public site key from your Google reCAPTCHA configuration."
+msgstr ""
+
+msgid "Enter your reCAPTCHA site key"
+msgstr ""
+
+msgid "Secret Key"
+msgstr ""
+
+msgid "The private secret key from your Google reCAPTCHA configuration."
+msgstr ""
+
+msgid "Enter your reCAPTCHA secret key"
+msgstr ""
+
+msgid "How to get your reCAPTCHA keys:"
+msgstr ""
+
+msgid "Go to https://www.google.com/recaptcha/admin and sign in with your Google account"
+msgstr ""
+
+msgid "Click the \"+\" button to register a new site"
+msgstr ""
+
+msgid "Choose \"reCAPTCHA v2\" and \"I'm not a robot\" Checkbox"
+msgstr ""
+
+msgid "Add your domain(s) and click \"Submit\""
+msgstr ""
+
+msgid "Copy the Site Key and Secret Key to the fields above"
+msgstr ""
+
+msgid "Please enter both Site Key and Secret Key before testing"
+msgstr ""
+
+msgid "Test Connection"
+msgstr ""
+
+msgid "Google Login"
+msgstr ""
+
+msgid "Let customers sign in with their Google account using your own Google OAuth credentials."
+msgstr ""
+
+msgid "Customers can sign in with Google."
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "The OAuth Client ID from your Google Cloud project."
+msgstr ""
+
+msgid "Enter your Google Client ID"
+msgstr ""
+
+msgid "Client Secret"
+msgstr ""
+
+msgid "The OAuth Client secret from your Google Cloud project."
+msgstr ""
+
+msgid "Enter your Google Client Secret"
+msgstr ""
+
+msgid "How to get your Google OAuth credentials:"
+msgstr ""
+
+msgid "Go to https://console.cloud.google.com/apis/credentials and sign in with your Google account"
+msgstr ""
+
+msgid "Click \"Create Credentials\" and choose \"OAuth client ID\""
+msgstr ""
+
+msgid "Choose \"Web application\" as the application type"
+msgstr ""
+
+msgid "Add your site URL to \"Authorized JavaScript origins: \""
+msgstr ""
+
+msgid "Copy the Client ID and Client Secret to the fields above"
+msgstr ""
+
+msgid "Facebook Login"
+msgstr ""
+
+msgid "Let customers sign in with their Facebook account using your own Facebook App credentials."
+msgstr ""
+
+msgid "Customers can sign in with Facebook."
+msgstr ""
+
+msgid "App ID"
+msgstr ""
+
+msgid "The App ID from your Facebook for Developers app."
+msgstr ""
+
+msgid "Enter your Facebook App ID"
+msgstr ""
+
+msgid "App Secret"
+msgstr ""
+
+msgid "The App secret from your Facebook for Developers app."
+msgstr ""
+
+msgid "Enter your Facebook App Secret"
+msgstr ""
+
+msgid "How to get your Facebook App credentials:"
+msgstr ""
+
+msgid "Go to https://developers.facebook.com/apps and sign in with your Facebook account"
+msgstr ""
+
+msgid "Click \"Create App\" and choose \"Consumer\" as the app type"
+msgstr ""
+
+msgid "Add the \"Facebook Login\" product to your app"
+msgstr ""
+
+msgid "Add your site URL to \"Valid OAuth Redirect URIs\": "
+msgstr ""
+
+msgid "Copy the App ID and App Secret to the fields above"
 msgstr ""
 
 msgid "Category Name"
@@ -4444,67 +6707,6 @@ msgstr ""
 msgid "e.g. Standard"
 msgstr ""
 
-msgid "Service form"
-msgstr ""
-
-msgid "Booking form"
-msgstr ""
-
-msgid "Book a whole day"
-msgstr ""
-
-msgid "%(customers)s pick a date instead of a time. Each appointment holds the %(agent)s for the whole day, for rentals, rooms and day-long services."
-msgstr ""
-
-msgid "Need several lengths and prices?"
-msgstr ""
-
-msgid "Let %(customers)s choose between options such as 30, 60 or 90 minutes, each with its own price."
-msgstr ""
-
-msgid "Choose which %(agents)s offer this %(service)s"
-msgstr ""
-
-msgid "Map each %(service)s to the %(agents)s who provide it. %(customers)s only see the %(agents)s who can serve them."
-msgstr ""
-
-msgid "Let groups book one time slot"
-msgstr ""
-
-msgid "%(customers)s book for several people, up to a capacity you set. The time stays open until it is full."
-msgstr ""
-
-msgid "Add extras %(customers)s can pick"
-msgstr ""
-
-msgid "Offer addon products, equipment or upgrades with their own price and extra time, chosen while booking."
-msgstr ""
-
-msgid "Compare plans"
-msgstr ""
-
-#, js-format
-msgid "Appears in: %s"
-msgstr ""
-
-msgid "Included in your license. Activate Bookster Pro to use it."
-msgstr ""
-
-msgid "Installed. Activate it from the Addons page."
-msgstr ""
-
-msgid "Free addon. Install it from the Addons page."
-msgstr ""
-
-msgid "Included in your license. Install it from the Addons page."
-msgstr ""
-
-msgid "Included in Pro and All Access."
-msgstr ""
-
-msgid "Included in All Access, along with every premium addon."
-msgstr ""
-
 msgid "Book by"
 msgstr ""
 
@@ -4529,7 +6731,7 @@ msgstr ""
 msgid "Buffer time to rest/clean after the appointment end."
 msgstr ""
 
-msgid "Delete All"
+msgid "Delete this category?"
 msgstr ""
 
 #, js-format
@@ -4584,19 +6786,31 @@ msgstr ""
 msgid "This %(service)s is available for all %(agents)s"
 msgstr ""
 
+msgid "Compare-at price"
+msgstr ""
+
+msgid "Customers see:"
+msgstr ""
+
+msgid "e.g."
+msgstr ""
+
+msgid "Not higher than the price, so customers won't see it."
+msgstr ""
+
+msgid "Customers don't see it on a \"From\" price."
+msgstr ""
+
+msgid "Set on the General tab."
+msgstr ""
+
 msgid "Tagline"
 msgstr ""
 
 msgid "Calm 60-minute reset"
 msgstr ""
 
-msgid "%(service)s Description"
-msgstr ""
-
-msgid "Compare-at price"
-msgstr ""
-
-msgid "The price before a discount. Shown struck through when higher than the price."
+msgid "The first 2 show over the card image on the booking form."
 msgstr ""
 
 msgid "What's included"
@@ -4605,13 +6819,7 @@ msgstr ""
 msgid "Hot stones included"
 msgstr ""
 
-#, js-format
-msgid "%1$d way to do more with this %2$s"
-msgid_plural "%1$d ways to do more with this %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Hide these tips"
+msgid "Nothing listed yet"
 msgstr ""
 
 msgid "Deactivate %(service)s to avoid Deleting referencing Appointment, Analytics Data in the past."
@@ -4623,7 +6831,10 @@ msgstr ""
 msgid "Private %(services)s are visible to Staff only."
 msgstr ""
 
-msgid "Use Custom Weekly Schedule for this Service"
+msgid "%(service)s Description"
+msgstr ""
+
+msgid "Use custom week hours for this Service"
 msgstr ""
 
 msgid "Delete Service"
@@ -4638,177 +6849,7 @@ msgstr ""
 msgid "%(service)s has been Deleted Successfully!"
 msgstr ""
 
-msgid "Booking Options"
-msgstr ""
-
-msgid "Default Appointment Status"
-msgstr ""
-
-msgid "Default Items Per Page"
-msgstr ""
-
-msgid "Apply to records pages."
-msgstr ""
-
-msgid "Items"
-msgstr ""
-
-msgid "Datetime Formats"
-msgstr ""
-
-msgid "Time Format"
-msgstr ""
-
-msgid "How to display time in Bookster, also apply to time picker."
-msgstr ""
-
-msgid "Date Format"
-msgstr ""
-
-msgid "How to display date in Bookster."
-msgstr ""
-
-#, js-format
-msgid "%s pages"
-msgstr ""
-
-msgid "Pages"
-msgstr ""
-
-msgid "Off removes these pages, their sitemap entries and \"View details\" links."
-msgstr ""
-
-#. translators: %s: page type, such as Agent pages
-#, js-format
-msgid "%s slug"
-msgstr ""
-
-msgid "Restrictions"
-msgstr ""
-
-msgid "Earliest Possible Booking Time"
-msgstr ""
-
-msgid "Time Slots before this time will not be available for booking."
-msgstr ""
-
-msgid "Latest Possible Booking Time"
-msgstr ""
-
-msgid "Time Slots after this time will not be available for booking."
-msgstr ""
-
-msgid "Repeat"
-msgstr ""
-
-#. translators: %s: day off or working day.
-#, js-format
-msgid "Select \"Repeat yearly\" to apply the chosen %s to every year."
-msgstr ""
-
-msgid "working Day"
-msgstr ""
-
-msgid "Once Off"
-msgstr ""
-
-msgid "Working Day"
-msgstr ""
-
-msgid "Repeat yearly"
-msgstr ""
-
-msgid "New Holiday"
-msgstr ""
-
-msgid "Edit Holiday"
-msgstr ""
-
-msgid "Payment for booking"
-msgstr ""
-
-msgid "Pay Later/Locally"
-msgstr ""
-
-msgid "Payment Method"
-msgstr ""
-
-msgid "Activating..."
-msgstr ""
-
-msgid "Currency Options"
-msgstr ""
-
-msgid "%(agent)s Permissions"
-msgstr ""
-
-msgid "Create and Link WP User to %(agent)s"
-msgstr ""
-
-msgid "%(agent)s would not be able to login to Bookster if WP User not linked."
-msgstr ""
-
-msgid "Appointment Status & Details"
-msgstr ""
-
-msgid "Allow %(agent)s to approve or cancel appointments and edit notes. %(agents)s never delete appointments."
-msgstr ""
-
-msgid "Move Appointments"
-msgstr ""
-
-msgid "Allow %(agent)s to move appointments to another time. Time slot conflicts are checked and cannot be overridden."
-msgstr ""
-
-msgid "Reassign to Another %(agent)s"
-msgstr ""
-
-msgid "Allow %(agent)s to move appointments to another %(agent)s."
-msgstr ""
-
-msgid "Working Schedule"
-msgstr ""
-
-msgid "Allow %(agent)s to edit his/her working schedule"
-msgstr ""
-
-msgid "%(customer)s Permissions"
-msgstr ""
-
-msgid "Create and Link WP User to %(customer)s"
-msgstr ""
-
-msgid "%(customer)s would not be able to login to Bookster if WP User not linked."
-msgstr ""
-
-msgid "Cancel Appointment"
-msgstr ""
-
-msgid "Allow %(customer)s to cancel his/her appointment"
-msgstr ""
-
-msgid "Allow %(customer)s to reschedule his/her appointment"
-msgstr ""
-
-msgid "Minimum hours before appointment"
-msgstr ""
-
-msgid "Customer cannot reschedule within this many hours of the appointment start."
-msgstr ""
-
-msgid "%(customer)s Dashboard Page"
-msgstr ""
-
-msgid "%(customer)s dashboard page"
-msgstr ""
-
-msgid "Allow guest booking"
-msgstr ""
-
-msgid "Allow %(customer)s login when booking"
-msgstr ""
-
-msgid "Allow %(customer)s to create an account when booking"
+msgid "Settings page"
 msgstr ""
 
 msgid "View Booking Page"
@@ -4835,10 +6876,182 @@ msgstr ""
 msgid "Suggestions:"
 msgstr ""
 
-msgid "Show these fields anywhere on your site with Bookster blocks and patterns."
+msgid "Place these on any page with Bookster patterns."
+msgstr ""
+
+msgid "Browse patterns"
 msgstr ""
 
 msgid "Add item"
+msgstr ""
+
+msgid "No items yet"
+msgstr ""
+
+msgid "Service Extras"
+msgstr ""
+
+msgid "Coupons & Fees"
+msgstr ""
+
+msgid "Custom Fields"
+msgstr ""
+
+msgid "Export Bookster Data"
+msgstr ""
+
+msgid "Copy this site's setup to another Bookster site."
+msgstr ""
+
+msgid "Import the file using the \"Import Bookster Data\" button."
+msgstr ""
+
+msgid "Preparing export…"
+msgstr ""
+
+msgid "Could not prepare the export."
+msgstr ""
+
+msgid "In this file"
+msgstr ""
+
+msgid "Addon not active"
+msgstr ""
+
+msgid "None yet"
+msgstr ""
+
+msgid "There is nothing to export yet."
+msgstr ""
+
+msgid "Sensitive data not included: %(customers)s, appointments, license keys, API tokens, webhooks, and every third-party service connection."
+msgstr ""
+
+msgid "Export file downloaded."
+msgstr ""
+
+msgid "Download file"
+msgstr ""
+
+msgid "From %(host)s, exported %(date)s"
+msgstr ""
+
+#, js-format
+msgid "Exported %s"
+msgstr ""
+
+msgid "Import Bookster Data"
+msgstr ""
+
+#. translators: %(section)s: section name
+msgid "%(section)s: imported"
+msgstr ""
+
+#. translators: %(section)s: section name
+msgid "%(section)s: not imported"
+msgstr ""
+
+#. translators: %(section)s: section name, %(imported)d and %(skipped)d: record counts
+msgid "%(section)s: %(imported)d imported, %(skipped)d skipped"
+msgstr ""
+
+msgid "Images are uploading in the background and will appear in a few minutes."
+msgstr ""
+
+msgid "Reload the page to see the imported settings."
+msgstr ""
+
+msgid "Use a file from \"Export Bookster Data\" (bookster-data-YYYY-MM-DD.json) on another website."
+msgstr ""
+
+msgid "Choose a .json file."
+msgstr ""
+
+#, js-format
+msgid "File is too large (max %d MB)."
+msgstr ""
+
+msgid "The file is not valid JSON."
+msgstr ""
+
+msgid "This is not a Bookster export file."
+msgstr ""
+
+msgid "This export file comes from an unsupported version of Bookster."
+msgstr ""
+
+msgid "The file has nothing to import."
+msgstr ""
+
+msgid "Could not check which sections this site can import."
+msgstr ""
+
+msgid "Checking this site…"
+msgstr ""
+
+msgid "Needs a Pro license on this site."
+msgstr ""
+
+msgid "Its addon is not active on this site."
+msgstr ""
+
+msgid "Overwrites the settings here. Licenses and API keys are never included."
+msgstr ""
+
+msgid "Importing… keep this page open."
+msgstr ""
+
+#. translators: %s: list of section names
+#, js-format
+msgid "This file was already imported here (%s). Importing it again adds the records a second time."
+msgstr ""
+
+msgid "Import anyway"
+msgstr ""
+
+msgid "Records are added as copies; existing records are not changed. The settings here are overwritten. %(agents)s whose email already exists here are skipped."
+msgstr ""
+
+msgid "Records are added as copies; nothing here is changed or removed. %(agents)s whose email already exists here are skipped."
+msgstr ""
+
+msgid "Reload page"
+msgstr ""
+
+msgid "Could not import the file."
+msgstr ""
+
+msgid "Import/Export Tools"
+msgstr ""
+
+msgid "Use these tools to copy your Bookster setup to another website."
+msgstr ""
+
+msgid "Onboarding Bookster"
+msgstr ""
+
+msgid "If you need to access the setup wizard again, please click on the button below."
+msgstr ""
+
+msgid "Setup Wizard"
+msgstr ""
+
+msgid "Feature Hint"
+msgstr ""
+
+msgid "Troubleshoot"
+msgstr ""
+
+msgid "Check the logs, or copy your site details to send to support."
+msgstr ""
+
+msgid "Logs"
+msgstr ""
+
+msgid "Short notes where a plan or addon would add something, such as the service form."
+msgstr ""
+
+msgid "Settings saved."
 msgstr ""
 
 msgid "You have unsaved changes. Do you want to save them before leaving?"
@@ -4869,6 +7082,12 @@ msgstr ""
 msgid "Doesn't offer this %(service)s"
 msgstr ""
 
+msgid "Find a time"
+msgstr ""
+
+msgid "Use time"
+msgstr ""
+
 msgid "Save changes first?"
 msgstr ""
 
@@ -4890,10 +7109,16 @@ msgstr ""
 msgid "End Time"
 msgstr ""
 
-msgid "Pick a customer to check these times."
+msgid "Stay dates"
 msgstr ""
 
-msgid "Pick a customer to check these dates."
+msgid "Repeat dates"
+msgstr ""
+
+msgid "Each day becomes its own appointment, all in one order. Days with a conflict are left out unless you tick Book anyway."
+msgstr ""
+
+msgid "Each date becomes its own appointment, all in one order. Dates with a conflict are left out unless you tick Book anyway."
 msgstr ""
 
 #. translators: %d: number of services with a conflict
@@ -4913,10 +7138,357 @@ msgstr[1] ""
 msgid "Book anyway"
 msgstr ""
 
+msgid "Also book the services with a conflict. Otherwise none are booked."
+msgstr ""
+
+msgid "Also book the dates with a conflict. Otherwise only the free dates are booked."
+msgstr ""
+
 msgid "Type adjustment name"
 msgstr ""
 
 msgid "Adjust"
+msgstr ""
+
+msgid "Too little left on the payment to send again"
+msgstr ""
+
+msgid "Succeeded"
+msgstr ""
+
+msgid "Recorded"
+msgstr ""
+
+#. translators: %s: payment gateway name, e.g. Stripe
+#, js-format
+msgid "Refunded in %s"
+msgstr ""
+
+msgid "Refunded directly"
+msgstr ""
+
+msgid "Not confirmed"
+msgstr ""
+
+msgid "Paid by a package: canceling a booking it paid returns the appointment to the package."
+msgstr ""
+
+msgid "returned on cancel"
+msgstr ""
+
+msgid "This gateway addon can’t refund from Bookster. Refund it in the gateway, then record the refund here."
+msgstr ""
+
+msgid "refund in gateway"
+msgstr ""
+
+msgid "Corrected by hand"
+msgstr ""
+
+msgid "Paid set by hand"
+msgstr ""
+
+msgid "Correction"
+msgstr ""
+
+msgid "By hand"
+msgstr ""
+
+msgid "No payments yet."
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "Record %s"
+msgstr ""
+
+msgid "Payment recorded"
+msgstr ""
+
+#. translators: %s: amount still due
+#, js-format
+msgid "%s is due. Record part of it for a deposit."
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Optional. Cash, bank transfer… Shown in the payment history."
+msgstr ""
+
+msgid "Paid corrected"
+msgstr ""
+
+msgid "Save correction"
+msgstr ""
+
+msgid "Fixes a mistake in Paid, or an appointment from before payments were recorded. No money moves and it doesn’t count as a refund. To give money back, use Refund."
+msgstr ""
+
+msgid "Paid should be"
+msgstr ""
+
+#. translators: %s: amount refunded
+#, js-format
+msgid "Can’t be less than the %s refunded."
+msgstr ""
+
+#. translators: %s: amount paid now
+#, js-format
+msgid "Now %s."
+msgstr ""
+
+#. translators: 1: amount paid now, 2: signed change
+#, js-format
+msgid "Now %1$s. Change: %2$s"
+msgstr ""
+
+msgid "Reason"
+msgstr ""
+
+msgid "Required. Shown in the payment history."
+msgstr ""
+
+msgid "Give money back. Card payments go back through the gateway; money returned another way is only recorded."
+msgstr ""
+
+msgid "Only records the refund. Hand the money back yourself."
+msgstr ""
+
+#. translators: %s: payment gateway
+#, js-format
+msgid "Only records the refund. Refund it in %s, or hand the money back another way, then record it here."
+msgstr ""
+
+#. translators: %s: payment gateway, e.g. Stripe
+#, js-format
+msgid "Only records the refund. Refunds made in the %s dashboard are recorded on their own: don’t record them here."
+msgstr ""
+
+msgid "The money goes back to how the customer paid."
+msgstr ""
+
+msgid "Nothing left to refund from Bookster."
+msgstr ""
+
+msgid "The customer gets this money back. Due doesn't change."
+msgstr ""
+
+msgid "Refund from"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "%s left to refund."
+msgstr ""
+
+msgid "How"
+msgstr ""
+
+#. translators: %s: payment gateway, e.g. Stripe
+#, js-format
+msgid "Through %s"
+msgstr ""
+
+#. translators: %s: payment gateway, e.g. Stripe
+#, js-format
+msgid "%s can’t refund this payment from Bookster."
+msgstr ""
+
+msgid "Money already returned another way"
+msgstr ""
+
+msgid "Cash, bank transfer…"
+msgstr ""
+
+msgid "Amount per booking"
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Refund all"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "up to %s"
+msgstr ""
+
+#. translators: %s: booking
+#, js-format
+msgid "Refund for %s"
+msgstr ""
+
+msgid "Refund total"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "This payment has %s left to refund."
+msgstr ""
+
+msgid "A booking can’t get back more than this payment gave it."
+msgstr ""
+
+msgid "Optional. Shown in the payment history."
+msgstr ""
+
+#. translators: %s: customer email
+#, js-format
+msgid "Email the customer about the refund (%s)"
+msgstr ""
+
+#. translators: %s: why the gateway refused
+#, js-format
+msgid "The refund failed: %s"
+msgstr ""
+
+msgid "the gateway refused it."
+msgstr ""
+
+msgid "Refund sent. The gateway confirms it later."
+msgstr ""
+
+msgid "Refund recorded"
+msgstr ""
+
+#. translators: %s: amount
+#. translators: %s: service name
+#, js-format
+msgid "Refund %s"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "Record refund %s"
+msgstr ""
+
+msgid "Given back to the customer. It doesn't change Due."
+msgstr ""
+
+msgid "The refund failed again."
+msgstr ""
+
+#. translators: %s: amount paid over the order's total
+#, js-format
+msgid "%s more than the total was paid. Refund it if needed."
+msgstr ""
+
+#. translators: %s: service name
+#, js-format
+msgid "Record payment for %s"
+msgstr ""
+
+msgid "Correct Paid"
+msgstr ""
+
+#. translators: %s: package name
+#, js-format
+msgid "Package price (%s)"
+msgstr ""
+
+msgid "Paid by package"
+msgstr ""
+
+msgid "Record the rest on the appointment after it is created."
+msgstr ""
+
+#. translators: 1: package name, 2: package reference
+#, js-format
+msgid "Pay with %1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: dates the package covers, 2: dates in the series
+#, js-format
+msgid "Covers %1$d of %2$d dates; the rest are paid as usual"
+msgstr ""
+
+#. translators: 1: appointments left, 2: expiry date, 3: appointments left after this booking
+#, js-format
+msgid "%1$d left · use by %2$s · %3$d left after this"
+msgstr ""
+
+#. translators: 1: appointments left, 2: appointments left after this booking
+#, js-format
+msgid "%1$d left · %2$d left after this"
+msgstr ""
+
+#. translators: 1: package name, 2: service name
+#, js-format
+msgid "%1$s covers %2$s · "
+msgstr ""
+
+msgid "Sell package"
+msgstr ""
+
+#. translators: 1: package name, 2: date
+#, js-format
+msgid "%1$s expired %2$s · "
+msgstr ""
+
+msgid "Extend"
+msgstr ""
+
+#. translators: %s: package name
+#, js-format
+msgid "%s is used up · "
+msgstr ""
+
+msgid "Adjust count"
+msgstr ""
+
+#. translators: %s: package name
+#, js-format
+msgid "Paid by %s"
+msgstr ""
+
+#. translators: 1: date, 2: appointments left in the package
+#, js-format
+msgid "Used %1$s · %2$d left"
+msgstr ""
+
+msgid "Canceling this booking returns the appointment to the package."
+msgstr ""
+
+msgid "Canceling this booking doesn't return the appointment to the package."
+msgstr ""
+
+msgid "Paid now"
+msgstr ""
+
+msgid "Already paid in full"
+msgstr ""
+
+#. translators: %s: the booking's total
+#, js-format
+msgid "Paid in full, %s"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
+#. translators: %s: amount paid over the total
+#, js-format
+msgid "The new total is %s less than what was paid. Refund it if needed."
+msgstr ""
+
+msgid "More payment actions"
+msgstr ""
+
+msgid "Correct paid amount…"
+msgstr ""
+
+msgid "Still due after the appointment"
+msgstr ""
+
+msgid "Save the new total first."
+msgstr ""
+
+msgid "Add money the customer paid you directly, like cash or a bank transfer. It counts as received and can be refunded later."
+msgstr ""
+
+msgid "Record payment"
 msgstr ""
 
 #. translators: %d: number of appointments
@@ -4926,28 +7498,81 @@ msgid_plural "Total for %d appointments"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Unpaid. Collect payment from the order."
+msgid "Collect payment from the order."
 msgstr ""
 
-msgid "Booking Detail"
+msgid "Price details"
 msgstr ""
 
 msgid "Recalculate"
 msgstr ""
 
+#. translators: %s: customer name
+#, js-format
+msgid "This booking shows in %s's history and customer dashboard."
+msgstr ""
+
+msgid "Edits to the fields below change this booking only, not the customer record."
+msgstr ""
+
+msgid "Not them?"
+msgstr ""
+
+msgid "Unlink"
+msgstr ""
+
+msgid "keeps these details on this booking only."
+msgstr ""
+
+msgid "Pick a customer to add this booking to their history, or type the details: a new email saves as a new customer."
+msgstr ""
+
+msgid "No customer"
+msgstr ""
+
+msgid "View customer details"
+msgstr ""
+
+msgid "Saves as a new customer."
+msgstr ""
+
+#. translators: %s: customer name
+#, js-format
+msgid "%s is already in this appointment."
+msgstr ""
+
+#. translators: %s: customer name
+#, js-format
+msgid "Use existing customer: %s"
+msgstr ""
+
+msgid "Search or add a customer"
+msgstr ""
+
+msgid "Already in this appointment"
+msgstr ""
+
+msgid "No name"
+msgstr ""
+
+#. translators: %s: what was typed in the customer search: a name, email or phone
+#, js-format
+msgid "Add “%s”"
+msgstr ""
+
 msgid "%(customer)s Note"
 msgstr ""
 
-msgid "Service, length and payment are managed on the order."
+msgid "Changes apply to this booking only; the order’s other bookings stay as they are."
 msgstr ""
 
-msgid "Service, length, price and payment are managed on the order."
+msgid "This booking is part of an order."
+msgstr ""
+
+msgid "Edit this booking"
 msgstr ""
 
 msgid "Invalid %(service)s id"
-msgstr ""
-
-msgid "Activity (coming soon)"
 msgstr ""
 
 #. translators: %s: service name
@@ -4958,21 +7583,13 @@ msgstr ""
 msgid "Select a %(service)s to begin edit datetime, price, payment..."
 msgstr ""
 
+msgid "Changes this date only."
+msgstr ""
+
 msgid "Closing"
 msgstr ""
 
-msgid "Information"
-msgstr ""
-
-#. translators: %s: customer name
-#, js-format
-msgid "%s is already in this appointment."
-msgstr ""
-
 msgid "Additional"
-msgstr ""
-
-msgid "More"
 msgstr ""
 
 msgid "Part of an order — cancel it instead"
@@ -4982,21 +7599,202 @@ msgid "Move this booking"
 msgstr ""
 
 #, js-format
-msgid "Edit Appointment #%d"
+msgid "Deleted user (%s)"
+msgstr ""
+
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: what changed, "it" or a person's booking
+#, js-format
+msgid "approved %s"
+msgstr ""
+
+#, js-format
+msgid "canceled %s"
+msgstr ""
+
+#, js-format
+msgid "marked %s completed"
+msgstr ""
+
+#, js-format
+msgid "set %s to pending"
+msgstr ""
+
+#, js-format
+msgid "marked %s as no-show"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "refunded %s"
+msgstr ""
+
+#. translators: %s: what changed, "it" or a person's booking
+#, js-format
+msgid "marked %s refunded"
+msgstr ""
+
+#, js-format
+msgid "marked %s unpaid"
+msgstr ""
+
+#, js-format
+msgid "marked %s partly refunded"
+msgstr ""
+
+#. translators: %s: what changed
+#, js-format
+msgid "marked %s paid"
+msgstr ""
+
+#. translators: %s: what changed
+#, js-format
+msgid "marked %s partly paid"
+msgstr ""
+
+#. translators: 1: what moved, 2: new time
+#, js-format
+msgid "moved %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: what moved, 2: old time, 3: new time
+#, js-format
+msgid "moved %1$s from %2$s to %3$s"
+msgstr ""
+
+#, js-format
+msgid "%1$s with %2$s"
+msgstr ""
+
+#. translators: %s: field names, such as "service and price"
+#, js-format
+msgid "edited %s"
+msgstr ""
+
+#. translators: 1: three field names, 2: number of other fields
+#, js-format
+msgid "edited %1$s and %2$d more"
+msgstr ""
+
+msgid "it"
+msgstr ""
+
+#, js-format
+msgid "%1$s's booking %2$s"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "All people"
+msgstr ""
+
+msgid "Show details"
+msgstr ""
+
+msgid "Add a comment for your team…"
+msgstr ""
+
+msgid "Add a comment"
+msgstr ""
+
+msgid "Only staff and agents see comments, never customers."
+msgstr ""
+
+msgid "Post"
+msgstr ""
+
+msgid "Show older"
+msgstr ""
+
+msgid "Nothing here yet. Changes, notices and comments show up as they happen."
+msgstr ""
+
+msgid "Delete this comment?"
+msgstr ""
+
+msgid "The comment is removed. History keeps a line saying it was deleted."
+msgstr ""
+
+msgid "Comment actions"
+msgstr ""
+
+#. translators: 1: who deleted, 2: comment's author
+#, js-format
+msgid "%1$s deleted %2$s's comment"
+msgstr ""
+
+#, js-format
+msgid "%1$s deleted %2$s"
+msgstr ""
+
+#, js-format
+msgid "%1$s booked %2$s"
+msgstr ""
+
+#, js-format
+msgid "%1$s created %2$s"
+msgstr ""
+
+#. translators: 1: who, 2: amount
+#, js-format
+msgid "%1$s refunded %2$s"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "Refunded %s"
+msgstr ""
+
+#. translators: 1: who, 2: amount
+#, js-format
+msgid "%1$s recorded a payment of %2$s"
+msgstr ""
+
+#. translators: %s: amount
+#, js-format
+msgid "Paid %s"
+msgstr ""
+
+#. translators: 1: recipient name, 2: notice title
+#, js-format
+msgid "Email to %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: recipient name, 2: notice title
+#, js-format
+msgid "SMS to %1$s: %2$s"
+msgstr ""
+
+msgid "May not have gone out"
+msgstr ""
+
+msgid "Resent."
+msgstr ""
+
+msgid "Record"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+#. translators: %s: the booking reference, e.g. BK-7F3K9Q, or how many people booked, e.g. 3 people
+#, js-format
+msgid "Edit Appointment · %s"
 msgstr ""
 
 msgid "This appointment was changed elsewhere."
 msgstr ""
 
-msgid "Reload"
-msgstr ""
-
 msgid "Appointment moved. It's no longer on your calendar."
 msgstr ""
 
-#. translators: %d: appointment id
+#. translators: %s: booking reference, e.g. BK-7F3K9Q
 #, js-format
-msgid "Booking moved to #%d."
+msgid "Booking %s moved."
 msgstr ""
 
 msgid "Open"
@@ -5008,48 +7806,6 @@ msgstr ""
 msgid "Appointment moved."
 msgstr ""
 
-msgid "Add Holiday"
-msgstr ""
-
-msgid "Add Day Off"
-msgstr ""
-
-msgid "Special Day"
-msgstr ""
-
-msgid "Repeat Yearly"
-msgstr ""
-
-msgid "Agent Day Off"
-msgstr ""
-
-msgid "Shop Day Off"
-msgstr ""
-
-msgid "Holiday Title"
-msgstr ""
-
-msgid "Day Off Title"
-msgstr ""
-
-msgid "Please enter holiday title"
-msgstr ""
-
-msgid "Please enter day off title"
-msgstr ""
-
-msgid "Enable"
-msgstr ""
-
-msgid "Holiday status is active"
-msgstr ""
-
-msgid "Day off status is active"
-msgstr ""
-
-msgid "Add Work Period"
-msgstr ""
-
 msgid "Copy to"
 msgstr ""
 
@@ -5057,6 +7813,191 @@ msgid "Apply"
 msgstr ""
 
 msgid "OK"
+msgstr ""
+
+#, js-format
+msgid "Please enter %s"
+msgstr ""
+
+msgid "This field"
+msgstr ""
+
+#, js-format
+msgid "Please select %s"
+msgstr ""
+
+#, js-format
+msgid "%1$s must be %2$s characters or less"
+msgstr ""
+
+msgid "Please enter a valid email address"
+msgstr ""
+
+msgid "Please enter a valid phone number"
+msgstr ""
+
+msgid "Please enter a valid URL"
+msgstr ""
+
+msgid "Some Work Periods are overlapping"
+msgstr ""
+
+msgid "Step Title"
+msgstr ""
+
+msgid "Step Description"
+msgstr ""
+
+msgid "Help Text"
+msgstr ""
+
+msgid "at least one timezone"
+msgstr ""
+
+msgid "Site key"
+msgstr ""
+
+msgid "Secret key"
+msgstr ""
+
+msgid "Client secret"
+msgstr ""
+
+msgid "App secret"
+msgstr ""
+
+msgid "Slug"
+msgstr ""
+
+msgid "Please enter subject"
+msgstr ""
+
+msgid "Subject must be 100 characters or less"
+msgstr ""
+
+msgid "Please enter heading"
+msgstr ""
+
+msgid "Heading must be 100 characters or less"
+msgstr ""
+
+msgid "Please enter message"
+msgstr ""
+
+msgid "Message must be 500 characters or less"
+msgstr ""
+
+msgid "Please enter sender name"
+msgstr ""
+
+msgid "Sender name must be 100 characters or less"
+msgstr ""
+
+msgid "Please enter mail footer"
+msgstr ""
+
+msgid "Mail footer must be 500 characters or less"
+msgstr ""
+
+msgid "Start Time"
+msgstr ""
+
+msgid "End Time must be after Start Time"
+msgstr ""
+
+msgid "Service Price must not be negative"
+msgstr ""
+
+msgid "Service Duration must be greater than 0"
+msgstr ""
+
+msgid "Please add at least one duration"
+msgstr ""
+
+msgid "Has Duplicated Advanced Duration Rows"
+msgstr ""
+
+msgid "Compare-at price must not be negative"
+msgstr ""
+
+msgid "Location Name"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Booking %(service)s title"
+msgstr ""
+
+msgid "Booking %(service)s description"
+msgstr ""
+
+#. translators: 1: first day, 2: last day
+#, js-format
+msgid "%1$s – %2$s"
+msgstr ""
+
+msgid "Confirm appointment"
+msgstr ""
+
+msgid "You already have an account!"
+msgstr ""
+
+msgid "Not supported this settings"
+msgstr ""
+
+msgid "Appointment Details"
+msgstr ""
+
+msgid "Popup blocked. Please allow popups for this site."
+msgstr ""
+
+msgid "Appointment info"
+msgstr ""
+
+msgid "Copied!"
+msgstr ""
+
+msgid "Date & time"
+msgstr ""
+
+msgid "Not specified"
+msgstr ""
+
+msgid "Service details"
+msgstr ""
+
+msgid "With"
+msgstr ""
+
+msgid "Total Payment"
+msgstr ""
+
+msgid "Booking summary"
+msgstr ""
+
+msgid "Partly paid"
+msgstr ""
+
+msgid "Partly refunded"
+msgstr ""
+
+#, js-format
+msgid "%d canceled"
+msgid_plural "%d canceled"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Online"
+msgstr ""
+
+msgid "By staff"
+msgstr ""
+
+msgid "Please enter a Valid Phone"
+msgstr ""
+
+msgid "All agents"
 msgstr ""
 
 msgid "This service's agents"
@@ -5165,9 +8106,6 @@ msgid "Codes are scanned locally in your browser. Nothing is uploaded."
 msgstr ""
 
 msgid "Invalid QR code"
-msgstr ""
-
-msgid "Booking summary"
 msgstr ""
 
 msgid "Edit Appointment"
@@ -5584,10 +8522,4 @@ msgid "Contact Description"
 msgstr ""
 
 msgid "Date Time Description"
-msgstr ""
-
-msgid "Pay now"
-msgstr ""
-
-msgid "The payment will be done on-site."
 msgstr ""

@@ -5,6 +5,10 @@ use Bookster\Controllers\AddonsController;
 use Bookster\Features\Auth\BearerAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Controllers\SettingsController;
+use Bookster\Controllers\NoticeCatalogController;
+use Bookster\Controllers\NoticeRemindersController;
+use Bookster\Controllers\NoticeSentController;
+use Bookster\Controllers\ActivityController;
 use Bookster\Controllers\SetupWizardController;
 use Bookster\Controllers\AgentsController;
 use Bookster\Controllers\AsAgentController;
@@ -14,6 +18,7 @@ use Bookster\Controllers\ServicesController;
 use Bookster\Controllers\ServicesCategoriesController;
 use Bookster\Controllers\AppointmentsController;
 use Bookster\Controllers\OrdersController;
+use Bookster\Controllers\PaymentsController;
 use Bookster\Controllers\AnalyticsController;
 use Bookster\Controllers\AuthController;
 use Bookster\Controllers\JwtController;
@@ -42,6 +47,10 @@ class RestAPI {
      */
     public function add_bookster_endpoint() {
         SettingsController::get_instance();
+        NoticeCatalogController::get_instance();
+        NoticeSentController::get_instance();
+        ActivityController::get_instance();
+        NoticeRemindersController::get_instance();
         SetupWizardController::get_instance();
         ServicesCategoriesController::get_instance();
         ServicesController::get_instance();
@@ -49,6 +58,7 @@ class RestAPI {
         CustomersController::get_instance();
         AppointmentsController::get_instance();
         OrdersController::get_instance();
+        PaymentsController::get_instance();
 
         BookingRequestController::get_instance();
         BookingMoveController::get_instance();

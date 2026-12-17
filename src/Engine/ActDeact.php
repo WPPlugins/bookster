@@ -7,6 +7,8 @@ use Bookster\Features\AgentBookingPage;
 use Bookster\Features\AgentPageSync;
 use Bookster\Features\RecordPages\ServicePage;
 use Bookster\Features\RecordPages\ServicePageSync;
+use Bookster\Features\Runs\RunWorker;
+use Bookster\Engine\Tasks\SendPushTask;
 use Bookster\Models\Schema;
 use Bookster\Models\Migrations\Migrations;
 use Bookster\Features\Auth\AuthFns;
@@ -20,21 +22,15 @@ class ActDeact {
 
     use SingletonTrait;
 
-    public const CORE_DB_VERSION = 'bookster_core_db_version';
+    public const CORE_DB_VERSION            = 'bookster_core_db_version';
     private const MIGRATION_RETRY_TRANSIENT = 'bookster_migration_retry';
-
-    /** @var SettingsService */
-    private $settings_service;
 
     /** Hooks Initialization */
     protected function __construct() {
-        $this->settings_service = SettingsService::get_instance();
-
         // Activate plugin when new blog is added
         add_action( 'wpmu_new_blog', [ $this, 'activate_new_site' ] );
         add_action( 'admin_init', [ $this, 'upgrade_procedure' ] );
         add_action( 'admin_notices', [ $this, 'render_migration_error_notice' ] );
-        add_filter( 'bookster_agent_capabilities', [ $this, 'add_agent_setting_caps' ] );
     }
 
     /**
@@ -178,6 +174,7 @@ class ActDeact {
         // Activating is a retry the admin asked for, so it does not wait out the pause.
         delete_transient( self::MIGRATION_RETRY_TRANSIENT );
         self::upgrade_procedure();
+        RunWorker::get_instance()->schedule_next();
         PageSetup::get_instance()->maybe_create_pages();
 
         // Initialize setup wizard completion status on first activation
@@ -195,6 +192,9 @@ class ActDeact {
     /** Fired for each blog when the plugin is deactivated. */
     private static function single_deactivate() {
         delete_option( self::CORE_DB_VERSION );
+        wp_clear_scheduled_hook( RunWorker::TASK . '_process_healthcheck' );
+        wp_clear_scheduled_hook( RunWorker::PRUNE_HOOK );
+        wp_clear_scheduled_hook( SendPushTask::RELEASE_HELD_HOOK );
         // AuthFns::remove_caps();
         // Clear the permalinks
         flush_rewrite_rules();
@@ -206,14 +206,5 @@ class ActDeact {
             AuthFns::uninstall_roles();
         }
         wp_cache_flush();
-    }
-
-    public function add_agent_setting_caps( $caps ) {
-        $permissions_settings       = $this->settings_service->get_manager_data()['permissionsSettings'];
-        $agents_allow_edit_settings = isset( $permissions_settings['agents_allow_edit_settings'] ) ? $permissions_settings['agents_allow_edit_settings'] : false;
-
-        $caps['bookster_manage_agent_settings'] = $agents_allow_edit_settings;
-
-        return $caps;
     }
 }

@@ -79,8 +79,9 @@ class Caps {
             return [];
         }
 
-        $user     = wp_get_current_user();
-        $all_caps = array_keys( $user->allcaps );
+        $user = wp_get_current_user();
+        // A role stores off caps as `false` (`add_role()` with `get_agent_caps()`); the client must not read them as held.
+        $all_caps = array_keys( array_filter( $user->allcaps ) );
 
         // Grant manager caps to super admins on multisite
         if ( is_multisite() && is_super_admin( $user->ID ) ) {

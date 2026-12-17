@@ -123,8 +123,8 @@ class EnqueueLogic {
             return;
         }
 
-        $script_deps = [ 'react', 'react-dom', 'wp-hooks', 'wp-i18n', 'wp-date' ];
-        $script_deps = apply_filters( 'bookster_scripts_dependencies', $script_deps );
+        $script_deps = [ 'react', 'react-dom', 'react-jsx-runtime', 'wp-hooks', 'wp-i18n', 'wp-date' ];
+        $script_deps = self::without_broken_deps( apply_filters( 'bookster_scripts_dependencies', $script_deps ) );
         wp_register_script( ScriptName::CLASSIC_SCRIPT_LIBS, '', $script_deps, BOOKSTER_VERSION, true );
         wp_enqueue_script( ScriptName::CLASSIC_SCRIPT_LIBS );
 
@@ -137,6 +137,42 @@ class EnqueueLogic {
         $this->add_inline_script_translations( 'bookster' );
 
         do_action( 'bookster_after_localize_meta', $this->is_prod );
+    }
+
+    /**
+     * Add-ons before 3.3 and custom snippets add scripts that depend on the `bookster/module/*` handles
+     * core stopped registering in 3.3. WordPress skips a script with a missing dependency and every script
+     * depending on it, so classic-libs and the data localized on it would vanish and the booking form
+     * throw. Drop those scripts instead; their own features are lost until they are updated.
+     * A handle not registered yet is kept: it may still be registered before the footer prints.
+     *
+     * @param string[] $deps
+     * @return string[]
+     */
+    private static function without_broken_deps( array $deps ): array {
+        $scripts = wp_scripts();
+        return array_values(
+            array_filter(
+                $deps,
+                static fn( $handle ) => ! isset( $scripts->registered[ $handle ] ) || self::resolves( $scripts, $handle, [] )
+            )
+        );
+    }
+
+    private static function resolves( \WP_Scripts $scripts, string $handle, array $seen ): bool {
+        if ( isset( $seen[ $handle ] ) ) {
+            return true;
+        }
+        if ( ! isset( $scripts->registered[ $handle ] ) ) {
+            return false;
+        }
+        $seen[ $handle ] = true;
+        foreach ( $scripts->registered[ $handle ]->deps as $dep ) {
+            if ( ! self::resolves( $scripts, $dep, $seen ) ) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

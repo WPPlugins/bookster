@@ -6,12 +6,10 @@ namespace Bookster\Features\Scripts;
  */
 class ScriptName {
 
-    public const STYLE_BOOKSTER      = 'bookster/style/bookster';
-    /** @deprecated no longer registered; the booking form uses the theme's font */
-    public const STYLE_BOOKSTER_FONT = 'bookster/style/bookster-font';
-    public const STYLE_ADMIN_HIDDEN  = 'bookster/style/admin-hidden';
-    public const STYLE_INCLUDE       = 'bookster/style/include-style';
-    public const STYLE_RESET_THEME   = 'bookster/style/reset-theme';
+    public const STYLE_BOOKSTER     = 'bookster/style/bookster';
+    public const STYLE_ADMIN_HIDDEN = 'bookster/style/admin-hidden';
+    public const STYLE_INCLUDE      = 'bookster/style/include-style';
+    public const STYLE_RESET_THEME  = 'bookster/style/reset-theme';
 
     /** @deprecated will remove, use ES_MODULE_LIBS */
     public const LIB_CORE       = 'bookster/module/core';
@@ -31,6 +29,21 @@ class ScriptName {
     /** ES Module script deps container */
     public const ES_MODULE_LIBS = '@bookster/libs';
 
+    /** Router, tables and drag and drop: a static dependency of the pages that use them */
+    public const ES_MODULE_LIBS_ADMIN = '@bookster/utils-admin';
+
     /** Classic script deps container */
     public const CLASSIC_SCRIPT_LIBS = 'bookster/classic-libs';
+
+    /**
+     * Adds the admin libs to the deps of an entry that uses them.
+     *
+     * @param string[] $deps
+     * @param string   $handle
+     * @return string[]
+     */
+    public static function with_admin_libs( array $deps, string $handle ): array {
+        $uses_admin_libs = [ self::PAGE_MANAGER, self::PAGE_AGENT, self::PAGE_SETUP_WIZARD, self::BLOCK_CUSTOMER_DASHBOARD ];
+        return in_array( $handle, $uses_admin_libs, true ) ? array_merge( $deps, [ self::ES_MODULE_LIBS_ADMIN ] ) : $deps;
+    }
 }

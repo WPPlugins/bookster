@@ -24,6 +24,10 @@
     }
   },
   "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
     "anchor": true,
     "html": true,
     "spacing": {

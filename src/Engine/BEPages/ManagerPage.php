@@ -12,6 +12,7 @@ class ManagerPage {
     use SingletonTrait;
 
     public const MENU_SLUG = 'bookster-manager';
+    public const MENU_ICON = 'dashicons-calendar';
 
     /** @var EnqueueLogic */
     private $enqueue_logic;
@@ -36,13 +37,31 @@ class ManagerPage {
     }
 
     /**
+     * An admin bar item's icon, the same as its page's menu item. WordPress 7.2 draws its own admin bar and menu
+     * icons as SVGs and swaps a menu's Dashicon for one, but not an admin bar node's: this does that swap.
+     *
+     * @param string $dashicon A `dashicons-*` class.
+     */
+    public static function admin_bar_icon( string $dashicon ): string {
+        if ( function_exists( 'wp_get_icon' ) && class_exists( 'WP_Icons_Registry' ) && method_exists( 'WP_Icons_Registry', 'get_admin_icon_name_for_dashicon' ) ) {
+            $name = \WP_Icons_Registry::get_instance()->get_admin_icon_name_for_dashicon( $dashicon );
+            $svg  = $name ? wp_get_icon( $name ) : '';
+            if ( is_string( $svg ) && '' !== $svg ) {
+                // wp_get_icon() returns core's own sanitized SVG, as core's admin bar prints it.
+                return '<span class="ab-icon svg-icon" aria-hidden="true">' . $svg . '</span>';
+            }
+        }
+        return '<span class="ab-icon dashicons-before ' . esc_attr( $dashicon ) . '" aria-hidden="true"></span>';
+    }
+
+    /**
      * Add Link to Bookster to admin bar
      *
      * @param \WP_Admin_Bar $wp_admin_bar
      * @return void
      */
     public function add_bookster_link_to_admin_bar( \WP_Admin_Bar $wp_admin_bar ) {
-        $icon  = '<span class="ab-icon dashicons-before dashicons-calendar" aria-hidden="true"></span>';
+        $icon  = self::admin_bar_icon( self::MENU_ICON );
         $title = '<span class="ab-label" aria-hidden="true">' . __( 'Bookster', 'bookster' ) . '</span>';
 
         $wp_admin_bar->add_node(
@@ -94,7 +113,7 @@ class ManagerPage {
             $default_cap,
             self::MENU_SLUG,
             [ $this, 'render_manager_page' ],
-            'dashicons-calendar',
+            self::MENU_ICON,
             30
         );
 
@@ -159,7 +178,7 @@ class ManagerPage {
             __( 'Bookster', 'bookster' ),
             __( 'Settings', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
-            Caps::MANAGE_SHOP_SETTINGS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/settings/general',
+            Caps::MANAGE_SHOP_SETTINGS_CAP === $default_cap ? self::MENU_SLUG : self::MENU_SLUG . '#/settings',
             [ $this, 'render_manager_page' ],
         );
 
@@ -177,7 +196,7 @@ class ManagerPage {
             __( 'Bookster', 'bookster' ),
             __( 'Integrations', 'bookster' ),
             Caps::MANAGE_SHOP_SETTINGS_CAP,
-            self::MENU_SLUG . '#/integrations/overview',
+            self::MENU_SLUG . '#/addons?tag=Integration',
             [ $this, 'render_manager_page' ],
         );
 

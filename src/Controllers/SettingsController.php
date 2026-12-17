@@ -1,11 +1,14 @@
 <?php
 namespace Bookster\Controllers;
 
+use Bookster\Features\Addons\AddonGate;
 use Bookster\Features\Auth\RestAuth;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Features\RecordPages\RecordPageSettings;
+use Bookster\Services\PaymentService;
 use Bookster\Services\SettingsService;
 use Bookster\Services\AddonsService;
+use Bookster\Services\OrderGuardService;
 use Bookster\Services\EmailSettingsService;
 use Bookster\Services\EmailService;
 
@@ -38,7 +41,7 @@ class SettingsController extends BaseRestController {
             [
                 [
                     'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => [ $this, 'exec_get_mobile_calendar_settings' ],
+                    'callback'            => [ $this, 'exec_get_mobile_app_settings' ],
                     'permission_callback' => [ RestAuth::class, 'require_staff' ],
                 ],
             ]
@@ -129,28 +132,6 @@ class SettingsController extends BaseRestController {
         );
         register_rest_route(
             self::REST_NAMESPACE,
-            '/settings/email-notice-options',
-            [
-                [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_email_notice_options' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
-                ],
-            ]
-        );
-        register_rest_route(
-            self::REST_NAMESPACE,
-            '/settings/email-notice-options/enabled',
-            [
-                [
-                    'methods'             => 'PATCH',
-                    'callback'            => [ $this, 'exec_patch_email_notice_enabled' ],
-                    'permission_callback' => [ RestAuth::class, 'require_manage_shop_settings_cap' ],
-                ],
-            ]
-        );
-        register_rest_route(
-            self::REST_NAMESPACE,
             '/settings/send-preview-email',
             [
                 [
@@ -201,8 +182,13 @@ class SettingsController extends BaseRestController {
 
     public function patch_payment_settings( \WP_REST_Request $request ) {
         $json_params = $request->get_json_params();
-        $this->settings_service->update_payment_settings( $json_params['payment'] );
-        do_action( 'bookster_update_payment_settings', $json_params );
+        PaymentService::get_instance()->save_keeping_a_way_to_pay(
+            function () use ( $json_params ) {
+                $this->settings_service->update_payment_settings( $json_params['payment'] );
+                // Gateway add-ons save the values sent under their key (addonPaymentStripe, addonPaymentPaypal), an older add-on its keys too.
+                do_action( 'bookster_update_payment_settings', $json_params );
+            }
+        );
     }
 
     public function patch_customize_settings( \WP_REST_Request $request ) {
@@ -218,21 +204,6 @@ class SettingsController extends BaseRestController {
         return $this->email_settings_service->get_email_settings();
     }
 
-    public function patch_email_notice_options( \WP_REST_Request $request ) {
-        $json_params   = $request->get_json_params();
-        $manager_email = isset( $json_params['manager_email'] ) ? $json_params['manager_email'] : null;
-        $this->email_settings_service->update_notice_options( $json_params['notice_event'], $json_params['notice_options'], $manager_email );
-        do_action( 'bookster_update_email_notice_options', $json_params );
-
-        return $this->email_settings_service->get_email_settings();
-    }
-
-    public function patch_email_notice_enabled( \WP_REST_Request $request ) {
-        $json_params = $request->get_json_params();
-        $this->email_settings_service->update_notice_enabled( $json_params['notice_event'], $json_params['enabled'] );
-        return $this->email_settings_service->get_email_settings();
-    }
-
     public function send_preview_email( \WP_REST_Request $request ) {
         $json_params     = $request->get_json_params();
         $general_options = isset( $json_params['general_options'] ) ? $json_params['general_options'] : null;
@@ -243,18 +214,18 @@ class SettingsController extends BaseRestController {
      * What the mobile calendar needs to lay out its grid. The admin reads the same
      * values from localized script data, which the mobile app has no access to.
      */
-    public function get_mobile_calendar_settings() {
+    public function get_mobile_app_settings() {
         $public_data = $this->settings_service->get_public_data();
 
-        return [
+        $settings = [
             'weeklySchedule'             => $public_data['scheduleSettings']['weekly'],
             'timeSlotStep'               => (int) $public_data['generalSettings']['time_slot_step'],
             'startOfWeek'                => (int) get_option( 'start_of_week', 0 ),
             'timeFormat'                 => (string) get_option( 'time_format', 'g:i a' ),
             'timezone'                   => wp_timezone_string(),
             'gmtOffset'                  => (float) get_option( 'gmt_offset', 0 ),
-            'isPro'                      => \Bookster\Initialize::get_instance()->is_pro_activated,
-            'activeAddons'               => AddonsService::get_instance()->get_active_addon_slugs(),
+            'isPro'                      => \Bookster\Features\License\ProFeatures::on(),
+            'activeAddons'               => AddonsService::get_instance()->get_app_addon_slugs(),
             'customFields'               => array_values(
                 array_filter(
                     $public_data['customFieldsSettings']['appointment'] ?? [],
@@ -271,11 +242,20 @@ class SettingsController extends BaseRestController {
                 'decimalSeparator'  => (string) $public_data['paymentSettings']['decimal_separator'],
                 'decimals'          => (int) $public_data['paymentSettings']['number_of_decimals'],
             ],
+            'locale'                     => get_locale(),
+            'pluginVersion'              => BOOKSTER_VERSION,
+            'apiGen'                     => [
+                'current' => AddonGate::API_GEN,
+                'oldest'  => AddonGate::API_GEN_OLDEST,
+            ],
+            'orderPolicies'              => OrderGuardService::get_instance()->policies(),
         ];
+
+        return apply_filters( 'bookster_mobile_calendar_settings', $settings );
     }
 
-    public function exec_get_mobile_calendar_settings( $request ) {
-        return $this->exec_read( [ $this, 'get_mobile_calendar_settings' ], $request );
+    public function exec_get_mobile_app_settings( $request ) {
+        return $this->exec_read( [ $this, 'get_mobile_app_settings' ], $request );
     }
 
     public function exec_patch_general_settings( $request ) {
@@ -304,12 +284,6 @@ class SettingsController extends BaseRestController {
 
     public function exec_patch_email_general_options( $request ) {
         return $this->exec_write( [ $this, 'patch_email_general_options' ], $request );
-    }
-    public function exec_patch_email_notice_options( $request ) {
-        return $this->exec_write( [ $this, 'patch_email_notice_options' ], $request );
-    }
-    public function exec_patch_email_notice_enabled( $request ) {
-        return $this->exec_write( [ $this, 'patch_email_notice_enabled' ], $request );
     }
     public function exec_send_preview_email( $request ) {
         return $this->exec_read( [ $this, 'send_preview_email' ], $request );

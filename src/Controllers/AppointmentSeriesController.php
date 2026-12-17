@@ -2,11 +2,12 @@
 namespace Bookster\Controllers;
 
 use Bookster\Features\Auth\RestAuth;
-use Bookster\Features\Booking\GuestInfo;
+use Bookster\Features\Booking\BookingContact;
 use Bookster\Features\Order\SeriesItems;
 use Bookster\Features\Utils\AgentLock;
 use Bookster\Features\Utils\SingletonTrait;
 use Bookster\Services\BookingEventService;
+use Bookster\Services\BookingsService;
 use Bookster\Services\OrderCreatorService;
 use Bookster\Services\TriggerService;
 use Bookster\Features\Notice\TriggerCatalog;
@@ -59,7 +60,7 @@ class AppointmentSeriesController extends BaseRestController {
         $acknowledged                            = $request->get_json_params()['acknowledged'];
         return $this->order_creator_service->create_staff_series(
             $appt_input,
-            $bookings_input,
+            BookingsService::get_instance()->staff_contacts( $bookings_input ),
             $items,
             is_array( $acknowledged ) ? $acknowledged : []
         );
@@ -117,7 +118,7 @@ class AppointmentSeriesController extends BaseRestController {
         $payload = $request->get_json_params();
         return [
             is_array( $payload['apptInput'] ?? null ) ? $payload['apptInput'] : [],
-            GuestInfo::normalize_bookings_input( $payload['bookingsInput'] ?? [] ),
+            BookingContact::normalize_bookings_input( $payload['bookingsInput'] ?? [] ),
             $payload['items'] ?? null,
         ];
     }
